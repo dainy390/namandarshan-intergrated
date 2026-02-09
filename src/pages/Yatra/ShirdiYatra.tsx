@@ -3,6 +3,8 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Star, Car, Hotel, Users, Plane, Phone, Sparkles, MapPin, Calendar, Camera, Clock, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import BookingModal from "@/components/booking/BookingModal";
 
 const ShirdiYatra = () => {
     const packages = [
@@ -38,13 +40,23 @@ const ShirdiYatra = () => {
         }
     ];
 
-    const toggleBooking = () => {
-        // Placeholder for booking logic or modal
-        window.location.href = "https://api.whatsapp.com/send/?phone=919311973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0";
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [selectedPackage, setSelectedPackage] = useState("");
+
+    const handleBooking = (packageName: string) => {
+        setSelectedPackage(packageName);
+        setIsBookingOpen(true);
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
+            <BookingModal
+                isOpen={isBookingOpen}
+                onClose={() => setIsBookingOpen(false)}
+                title={selectedPackage}
+                type="yatra"
+                serviceName={selectedPackage}
+            />
             <SEO
                 title="Shirdi Yatra Packages - Sai Baba VIP Darshan & Shani Shingnapur"
                 description="Book your Shirdi Sai Baba pilgrimage with Naman Darshan. Our packages include VIP Darshan passes, accommodation near the temple, and a side trip to Shani Shingnapur. Experience peace and blessings at the Samadhi Mandir, Dwarkamai, and Gurusthan."
@@ -104,7 +116,7 @@ const ShirdiYatra = () => {
                                 <p className="text-gray-700 mb-4">
                                     Experience divine ease with Naman VIP Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey.
                                 </p>
-                                <Button onClick={toggleBooking} className="bg-orange-600 hover:bg-orange-700 text-white w-full">
+                                <Button onClick={() => handleBooking("Shirdi General")} className="bg-orange-600 hover:bg-orange-700 text-white w-full">
                                     Inquire Now
                                 </Button>
                             </div>
@@ -146,7 +158,7 @@ const ShirdiYatra = () => {
                                                 </li>
                                             ))}
                                         </ul>
-                                        <Button onClick={toggleBooking} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-6">
+                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-6">
                                             Book This Package
                                         </Button>
                                     </div>

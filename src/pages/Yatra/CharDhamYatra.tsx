@@ -3,6 +3,8 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import BookingModal from "@/components/booking/BookingModal";
 
 const CharDhamYatra = () => {
     const packages = [
@@ -35,12 +37,23 @@ const CharDhamYatra = () => {
         }
     ];
 
-    const toggleBooking = () => {
-        window.location.href = "https://api.whatsapp.com/send/?phone=919311973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0";
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [selectedPackage, setSelectedPackage] = useState("");
+
+    const handleBooking = (packageName: string) => {
+        setSelectedPackage(packageName);
+        setIsBookingOpen(true);
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
+            <BookingModal
+                isOpen={isBookingOpen}
+                onClose={() => setIsBookingOpen(false)}
+                title={selectedPackage}
+                type="yatra"
+                serviceName={selectedPackage}
+            />
             <SEO
                 title="Char Dham Yatra Packages 2026 - Kedarnath, Badrinath, Gangotri, Yamunotri"
                 description="Book the best Char Dham Yatra packages for 2026. Choose from 10-12 day road trips or quick luxury helicopter tours. Includes VIP Darshan at Kedarnath and Badrinath, comfortable stays, and biometric registration assistance. Safe and customized tours for senior citizens and families."
@@ -153,7 +166,7 @@ const CharDhamYatra = () => {
                                             <Phone className="w-5 h-5" />
                                             +91 93119 73199
                                         </a>
-                                        <Button onClick={toggleBooking} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-4 mt-auto">
+                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-4 mt-auto">
                                             Inquire Now
                                         </Button>
                                     </div>
@@ -180,7 +193,7 @@ const CharDhamYatra = () => {
                         <p className="text-gray-600 max-w-2xl mx-auto mb-8">
                             Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
                         </p>
-                        <Button onClick={toggleBooking} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
+                        <Button onClick={() => handleBooking("Char Dham General")} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
                             Start Your Yatra
                         </Button>
                     </div>

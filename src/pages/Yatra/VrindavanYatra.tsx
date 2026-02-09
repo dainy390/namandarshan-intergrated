@@ -3,6 +3,8 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import BookingModal from "@/components/booking/BookingModal";
 
 const VrindavanYatra = () => {
     const packages = [
@@ -25,12 +27,23 @@ const VrindavanYatra = () => {
         }
     ];
 
-    const toggleBooking = () => {
-        window.location.href = "https://api.whatsapp.com/send/?phone=919311973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0";
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [selectedPackage, setSelectedPackage] = useState("");
+
+    const handleBooking = (packageName: string) => {
+        setSelectedPackage(packageName);
+        setIsBookingOpen(true);
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
+            <BookingModal
+                isOpen={isBookingOpen}
+                onClose={() => setIsBookingOpen(false)}
+                title={selectedPackage}
+                type="yatra"
+                serviceName={selectedPackage}
+            />
             <SEO
                 title="Vrindavan Mathura Yatra Packages - Krishna Janmabhoomi & Banke Bihari"
                 description="Immerse yourself in the divine love of Radha Krishna with our Vrindavan Mathura Yatra. Visit Krishna Janmabhoomi, Banke Bihari Temple, Prem Mandir, and Nidhivan. Package includes guided parikrama of Govardhan and comfortable stay."
@@ -124,7 +137,7 @@ const VrindavanYatra = () => {
                                             ))}
                                         </ul>
 
-                                        <Button onClick={toggleBooking} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 mt-auto">
+                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 mt-auto">
                                             Inquire
                                         </Button>
                                     </div>

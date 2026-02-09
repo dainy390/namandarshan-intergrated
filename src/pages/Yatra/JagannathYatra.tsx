@@ -3,6 +3,8 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import BookingModal from "@/components/booking/BookingModal";
 
 const JagannathYatra = () => {
     const packages = [
@@ -27,12 +29,23 @@ const JagannathYatra = () => {
         }
     ];
 
-    const toggleBooking = () => {
-        window.location.href = "https://api.whatsapp.com/send/?phone=919311973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0";
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [selectedPackage, setSelectedPackage] = useState("");
+
+    const handleBooking = (packageName: string) => {
+        setSelectedPackage(packageName);
+        setIsBookingOpen(true);
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
+            <BookingModal
+                isOpen={isBookingOpen}
+                onClose={() => setIsBookingOpen(false)}
+                title={selectedPackage}
+                type="yatra"
+                serviceName={selectedPackage}
+            />
             <SEO
                 title="Jagannath Puri Yatra Packages - Puri, Konark & Chilika Tour"
                 description="Book a spiritual Jagannath Puri Yatra. Experience the divine Rath Yatra vibes, have Darshan of Lord Jagannath, and visit the UNESCO World Heritage Konark Sun Temple. Our package includes comfortable accommodation in Puri, guided temple tours, and a visit to the scenic Chilika Lake."
@@ -122,7 +135,7 @@ const JagannathYatra = () => {
                                             ))}
                                         </ul>
 
-                                        <Button onClick={toggleBooking} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 mt-auto">
+                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 mt-auto">
                                             Inquire
                                         </Button>
                                     </div>
