@@ -21,7 +21,7 @@ const MissionSection = () => {
                             muted
                             loop
                             playsInline
-                            src="/assets/mission_video.mp4"
+                            src="/assets/hd.mp4"
                         >
                             Your browser does not support the video tag.
                         </video>

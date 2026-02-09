@@ -188,54 +188,53 @@ const Mahashivratri = () => {
       <Header />
 
       <main>
-        {/* Hero Section - Poster Style */}
-        <section className="bg-[#1a0b00] py-10 lg:py-16 pt-48 lg:pt-64">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <div className="rounded-3xl overflow-hidden shadow-2xl bg-[#2a1205] border border-[#d68c45]/30 relative">
-              {/* Top Banner Image */}
-              <div className="w-full relative">
-                <img
-                  src="/image1.jpg"
-                  alt="Happy Maha Shivratri - Shiva & 12 Jyotirlingas"
-                  className="w-full h-auto object-top"
-                />
-              </div>
+        {/* Hero Section - Full Screen */}
+        <section className="relative w-full h-screen bg-[#1a0b00] overflow-hidden">
+          {/* Background Image */}
+          <div className="absolute left-0 right-0 bottom-0 top-28 lg:top-52">
+            <img
+              src="/image1.jpg"
+              alt="Happy Maha Shivratri - Shiva & 12 Jyotirlingas"
+              className="w-full h-full object-cover"
+            />
+            {/* Dark Overlay */}
+            <div className="absolute inset-0 bg-black/40" />
+          </div>
 
-              {/* Dark Text Content Section */}
-              <div className="text-center py-16 px-6 md:px-12 bg-gradient-to-b from-[#2a1205] to-[#150500] text-[#fcebd5]">
-                <p className="text-[#deb887] text-xl md:text-2xl font-serif mb-6 tracking-wide drop-shadow-md">
-                  एक रात, एक नमन, और महादेव का आशीर्वाद ।
-                </p>
+          {/* Text Content */}
+          <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-20">
+            <p className="text-[#deb887] text-xl md:text-3xl font-serif mb-6 tracking-wide drop-shadow-md animate-fade-in-up">
+              एक रात, एक नमन, और महादेव का आशीर्वाद ।
+            </p>
 
-                <h1
-                  className="text-5xl md:text-7xl font-serif font-bold text-white mb-2 tracking-tight leading-none drop-shadow-xl"
-                  style={{ textShadow: "0 4px 10px rgba(0,0,0,0.5)" }}
-                >
-                  Mahashivratri
-                </h1>
+            <h1
+              className="text-6xl md:text-8xl font-serif font-bold text-white mb-4 tracking-tight leading-none drop-shadow-2xl animate-fade-in-up delay-100"
+              style={{ textShadow: "0 4px 10px rgba(0,0,0,0.5)" }}
+            >
+              Mahashivratri
+            </h1>
 
-                <div className="flex justify-center items-center gap-2 my-6 opacity-60">
-                  <div className="w-2 h-2 rounded-full bg-[#d68c45]"></div>
-                  <div className="w-2 h-2 rounded-full bg-[#d68c45]"></div>
-                </div>
-
-                <p className="uppercase tracking-[0.3em] text-[#d68c45] text-sm md:text-base font-medium mb-8">
-                  Special Priority Darshan
-                </p>
-
-                <p className="text-gray-300 text-sm md:text-base mb-10 font-light max-w-lg mx-auto">
-                  Experience Divine Bliss at the 12 Jyotirlingas & Prominent
-                  Shiva Temples
-                </p>
-
-                <Button
-                  className="bg-gradient-to-r from-[#e65100] to-[#ff6d00] hover:from-[#bf360c] hover:to-[#e65100] text-white font-serif uppercase tracking-widest text-sm md:text-base px-10 py-6 rounded-full shadow-[0_0_20px_rgba(230,81,0,0.6)] border border-[#ffcc80]/50 transition-all hover:scale-105"
-                  onClick={() => setIsBookingModalOpen(true)}
-                >
-                  Book Your Sacred Darshan
-                </Button>
-              </div>
+            <div className="flex justify-center items-center gap-4 my-8 opacity-80 animate-fade-in-up delay-200">
+              <div className="w-16 h-[2px] bg-[#d68c45]"></div>
+              <div className="w-3 h-3 rounded-full bg-[#d68c45]"></div>
+              <div className="w-16 h-[2px] bg-[#d68c45]"></div>
             </div>
+
+            <p className="uppercase tracking-[0.3em] text-[#d68c45] text-base md:text-xl font-medium mb-8 animate-fade-in-up delay-300">
+              Special Priority Darshan
+            </p>
+
+            <p className="text-gray-200 text-lg md:text-2xl mb-12 font-light max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-400">
+              Experience Divine Bliss at the 12 Jyotirlingas & Prominent Shiva
+              Temples
+            </p>
+
+            <Button
+              className="bg-gradient-to-r from-[#e65100] to-[#ff6d00] hover:from-[#bf360c] hover:to-[#e65100] text-white font-serif uppercase tracking-widest text-lg px-12 py-8 rounded-full shadow-[0_0_30px_rgba(230,81,0,0.6)] border border-[#ffcc80]/50 transition-all hover:scale-105 hover:shadow-[0_0_50px_rgba(230,81,0,0.8)] animate-fade-in-up delay-500"
+              onClick={() => setIsBookingModalOpen(true)}
+            >
+              Book Your Sacred Darshan
+            </Button>
           </div>
         </section>
 

@@ -13,7 +13,21 @@ import astrology from "@/assets/astrology.avif";
 
 import { useNavigate } from "react-router-dom";
 
-const heroSlides = [
+interface HeroSlide {
+  image: string;
+  tagline: string;
+  heading: string;
+  cta: string;
+  path: string;
+  style?: React.CSSProperties;
+  hideOverlay?: boolean;
+  isExternal?: boolean;
+  customButtonStyle?: React.CSSProperties;
+  className?: string;
+}
+
+const heroSlides: HeroSlide[] = [
+
   // New: Mahashivratri Banner
   {
     image: "/image1.jpg",
@@ -22,6 +36,28 @@ const heroSlides = [
     cta: "View Details",
     path: "/mahashivratari",
     style: { backgroundPosition: "center 5%" }
+  },
+  // New: International Temple Darshan Banner 
+  {
+    image: "/IMG_3561.PNG",
+    tagline: "Book Darshan to revered temples worldwide, including foreign temples",
+    heading: "International Temple Darshan",
+    cta: "Darshan Now",
+    path: "https://wa.me/919311973199?text=I%20am%20interested%20in%20International%20Temple%20Darshan",
+    style: { backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" },
+    hideOverlay: true,
+    isExternal: true,
+    className: "top-28 lg:top-52",
+    customButtonStyle: {
+      position: "absolute",
+      bottom: "4%",
+      right: "10%",
+      width: "320px",
+      height: "70px",
+      opacity: 0,
+      cursor: "pointer",
+      zIndex: 50
+    }
   },
   // New: Prasadam Banner
   {
@@ -243,8 +279,13 @@ const HeroSection = () => {
       label: "PUJA DONE",
     },
   ];
+  const isInternational = heroSlides[currentSlide].heading === "International Temple Darshan";
+
   return (
-    <section className="relative min-h-[90vh] flex flex-col items-center overflow-hidden pt-20">
+    <section
+      className={`relative flex flex-col items-center overflow-hidden transition-all duration-500 ${isInternational ? "min-h-[100vh] pt-20 lg:pt-32" : "min-h-[90vh] pt-20"
+        }`}
+    >
       {/* Security Banner */}
       <div className="relative w-full z-20 bg-primary/90 backdrop-blur-sm h-10 overflow-hidden shrink-0">
         <div className="absolute top-0 h-full flex items-center text-primary-foreground animate-marquee-continuous px-4 w-max">
@@ -335,13 +376,13 @@ const HeroSection = () => {
         <div
           key={index}
           className={`absolute top-0 left-0 right-0 bottom-0 hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
-            }`}
+            } ${slide.className || ""}`}
           style={{
             backgroundImage: `url(${slide.image})`,
             ...(slide.style || {})
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
+          <div className={`absolute inset-0 ${slide.heading === "International Temple Darshan" ? "bg-black/10" : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"}`} />
         </div>
       ))}
 
@@ -364,57 +405,81 @@ const HeroSection = () => {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 pt-24 pb-16 flex-grow flex flex-col justify-center">
-        <div className="max-w-4xl mx-auto text-center text-white">
-          {/* Official Partner Badge */}
-          <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in-up">
-            <span className="text-xs font-bold tracking-widest uppercase text-white">Official Partner</span>
-            <div className="h-4 w-px bg-white/30"></div>
-            <div className="bg-black/80 rounded-sm p-1">
-              <img src="https://promos.makemytrip.com/Growth/Images/1x/mmt_dt_top_icon.png" alt="MakeMyTrip" className="h-6 w-auto object-contain" />
+        {/* Custom Button for generic placement if defined */}
+        {heroSlides[currentSlide].customButtonStyle && (
+          <button
+            onClick={() => {
+              if (heroSlides[currentSlide].isExternal) {
+                window.open(heroSlides[currentSlide].path, "_blank");
+              } else {
+                navigate(heroSlides[currentSlide].path);
+              }
+            }}
+            style={heroSlides[currentSlide].customButtonStyle as React.CSSProperties}
+            aria-label={heroSlides[currentSlide].cta}
+            className="absolute"
+          />
+        )}
+
+        {!heroSlides[currentSlide].hideOverlay && (
+          <div className="max-w-4xl mx-auto text-center text-white">
+            {/* Official Partner Badge */}
+            <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in-up">
+              <span className="text-xs font-bold tracking-widest uppercase text-white">Official Partner</span>
+              <div className="h-4 w-px bg-white/30"></div>
+              <div className="bg-black/80 rounded-sm p-1">
+                <img src="https://promos.makemytrip.com/Growth/Images/1x/mmt_dt_top_icon.png" alt="MakeMyTrip" className="h-6 w-auto object-contain" />
+              </div>
+            </div>
+
+            {/* Tagline */}
+            <p
+              className={`text-lg md:text-xl font-medium text-white/90 mb-4 transition-all duration-500 ${textVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-4"
+                }`}
+            >
+              {heroSlides[currentSlide].tagline}
+            </p>
+
+            {/* Main Heading */}
+            <h1
+              className={`font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-8 transition-all duration-500 delay-100 ${textVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-4"
+                }`}
+            >
+              {heroSlides[currentSlide].heading} <br />
+              <span className="text-gradient-sacred">by Naman</span>
+            </h1>
+
+            {/* Search Bar */}
+            <div className="max-w-2xl mx-auto mb-12 animate-fade-in-up delay-200">
+              <div className="relative"></div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300">
+              <Button
+                variant="hero"
+                size="lg"
+                className="min-w-[160px] hover:scale-105 transition-transform"
+                onClick={() => navigate(heroSlides[currentSlide].path)}
+              >
+                {heroSlides[currentSlide].cta}
+              </Button>
             </div>
           </div>
-
-          {/* Tagline */}
-          <p
-            className={`text-lg md:text-xl font-medium text-white/90 mb-4 transition-all duration-500 ${textVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-4"
-              }`}
-          >
-            {heroSlides[currentSlide].tagline}
-          </p>
-
-          {/* Main Heading */}
-          <h1
-            className={`font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-8 transition-all duration-500 delay-100 ${textVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-4"
-              }`}
-          >
-            {heroSlides[currentSlide].heading} <br />
-            <span className="text-gradient-sacred">by Naman</span>
-          </h1>
-
-          {/* Search Bar */}
-          <div className="max-w-2xl mx-auto mb-12 animate-fade-in-up delay-200">
-            <div className="relative"></div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300">
-            <Button
-              variant="hero"
-              size="lg"
-              className="min-w-[160px] hover:scale-105 transition-transform"
-              onClick={() => navigate(heroSlides[currentSlide].path)}
-            >
-              {heroSlides[currentSlide].cta}
-            </Button>
-          </div>
-        </div>
+        )}
 
         {/* Stats Cards */}
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in-up delay-400 w-full">
+        <div
+          className={
+            isInternational
+              ? "absolute left-4 top-[20%] -translate-y-1/2 flex flex-col gap-4 w-auto animate-fade-in-up delay-400 z-20"
+              : "max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in-up delay-400 w-full"
+          }
+        >
           {stats.map((stat, index) => {
             const { count, ref, suffix } = useCountUp(
               stat.numValue,
@@ -425,22 +490,41 @@ const HeroSection = () => {
               <div
                 key={stat.label}
                 ref={ref}
-                className="stat-card bg-white/95 backdrop-blur-md rounded-2xl p-4 md:p-6 flex items-center gap-3 md:gap-4 shadow-xl hover:scale-105 transition-transform cursor-pointer"
+                className={`stat-card bg-white/95 backdrop-blur-md rounded-2xl flex items-center gap-3 md:gap-4 shadow-xl hover:scale-105 transition-transform cursor-pointer ${isInternational ? "p-3 md:p-4" : "p-4 md:p-6"
+                  }`}
                 style={{
                   animationDelay: `${400 + index * 100}ms`,
                 }}
               >
-                <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <stat.icon className="w-6 h-6 text-primary" />
+                <div
+                  className={`rounded-xl bg-primary/10 flex items-center justify-center ${isInternational
+                    ? "w-10 h-10 md:w-12 md:h-12"
+                    : "w-12 h-12 md:w-14 md:h-14"
+                    }`}
+                >
+                  <stat.icon
+                    className={`text-primary ${isInternational ? "w-5 h-5" : "w-6 h-6"
+                      }`}
+                  />
                 </div>
                 <div>
-                  <p className="text-xl md:text-2xl font-bold text-primary">
+                  <p
+                    className={`font-bold text-primary ${isInternational
+                      ? "text-lg md:text-xl"
+                      : "text-xl md:text-2xl"
+                      }`}
+                  >
                     {stat.suffix.includes("L")
                       ? (count / 100).toFixed(2)
                       : count}
                     {stat.suffix}
                   </p>
-                  <p className="text-xs md:text-sm text-muted-foreground font-medium uppercase tracking-wide">
+                  <p
+                    className={`text-muted-foreground font-medium uppercase tracking-wide ${isInternational
+                      ? "text-[10px] md:text-xs"
+                      : "text-xs md:text-sm"
+                      }`}
+                  >
                     {stat.label}
                   </p>
                 </div>

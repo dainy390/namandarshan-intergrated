@@ -25,6 +25,7 @@ const Footer = () => {
     { name: "Chadhava Seva", href: "/chadhava" },
     { name: "Prasadam Seva", href: "/prasadam" },
     { name: "Astro Services", href: "/astro-naman" },
+    { name: "International Temple", href: "https://wa.me/919311973199?text=I%20am%20interested%20in%20International%20Temple%20Darshan" },
   ];
 
   const support = [
@@ -104,12 +105,23 @@ const Footer = () => {
             <ul className="space-y-3">
               {services.map((link) => (
                 <li key={link.name}>
-                  <Link
-                    to={link.href}
-                    className="text-white/70 hover:text-primary transition-colors"
-                  >
-                    {link.name}
-                  </Link>
+                  {link.href.startsWith("http") ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/70 hover:text-primary transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-white/70 hover:text-primary transition-colors"
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
