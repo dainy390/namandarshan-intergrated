@@ -171,71 +171,36 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
         setIsLoading(true);
 
         try {
-            let url = "/api/crm/leads";
-            let method = "POST";
-            let body = {};
+            // Determine type: 'inquiry' maps to 'general', 'chadhawa' to 'chadhava', otherwise use serviceType
+            const type = serviceType === 'inquiry' ? 'general' :
+                serviceType === 'chadhawa' ? 'chadhava' :
+                    (serviceType || 'darshan');
 
-            // Determine if we are editing a Booking or a Lead
-            const isBooking = lead && !!lead.userDetails;
+            const body = {
+                type: type,
+                serviceName: formData.templeAndDate.temple,
+                userDetails: {
+                    name: formData.leadInformation.name,
+                    email: formData.leadInformation.email,
+                    mobile: formData.contactDetails.mobile,
+                    whatsapp: formData.contactDetails.whatsapp,
+                },
+                bookingDetails: {
+                    date: formData.templeAndDate.preferredDate,
+                    darshanType: formData.templeAndDate.serviceType,
+                },
+                status: formData.currentStage,
+                assignedTo: formData.assignedTo,
+                nextAction: formData.nextAction.actionDate ? {
+                    actionDate: formData.nextAction.actionDate,
+                    actionType: formData.nextAction.actionType,
+                    notes: formData.nextAction.notes
+                } : undefined,
+                maybeLaterDate: formData.currentStage === 'maybe later' ? formData.maybeLaterDate : undefined
+            };
 
-            if (isBooking) {
-                // Editing a Booking (Astro, Prasadam, etc.)
-                url = `/api/crm/bookings/${lead._id}`;
-                method = "PUT";
-
-                // Construct Booking Payload
-                body = {
-                    type: lead.type || "darshan", // Preserve original type
-                    serviceName: formData.templeAndDate.temple,
-                    userDetails: {
-                        name: formData.leadInformation.name,
-                        email: formData.leadInformation.email,
-                        mobile: formData.contactDetails.mobile,
-                        whatsapp: formData.contactDetails.whatsapp,
-                    },
-                    bookingDetails: {
-                        ...lead.bookingDetails, // Keep existing details
-                        date: formData.templeAndDate.preferredDate,
-                        darshanType: formData.templeAndDate.serviceType,
-                        // Add quantity if it was Prasadam? logic is loose here but better than nothing
-                    },
-                    status: formData.currentStage,
-                    assignedTo: formData.assignedTo,
-                    nextAction: formData.nextAction.actionDate ? {
-                        actionDate: formData.nextAction.actionDate,
-                        actionType: formData.nextAction.actionType,
-                        notes: formData.nextAction.notes
-                    } : undefined,
-                    maybeLaterDate: formData.currentStage === 'maybe later' ? formData.maybeLaterDate : undefined
-                };
-
-            } else if (lead) {
-                // Editing a Lead
-                url = `/api/crm/leads/${lead.leadId}`;
-                method = "PUT";
-                // Map frontend state to backend Lead schema
-                body = {
-                    ...formData,
-                    nextAction: {
-                        action: formData.nextAction.actionType,
-                        dueDate: formData.nextAction.actionDate,
-                        notes: formData.nextAction.notes
-                    }
-                };
-            } else {
-                // Creating new Lead
-                url = "/api/crm/leads";
-                method = "POST";
-                // Map frontend state to backend Lead schema
-                body = {
-                    ...formData,
-                    nextAction: {
-                        action: formData.nextAction.actionType,
-                        dueDate: formData.nextAction.actionDate,
-                        notes: formData.nextAction.notes
-                    }
-                };
-            }
+            const url = lead ? `/api/crm/bookings/${lead._id}` : "/api/crm/bookings";
+            const method = lead ? "PUT" : "POST";
 
             const response = await fetch(getApiUrl(url), {
                 method,
@@ -251,22 +216,22 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             if (data.success) {
                 toast({
                     title: "Success",
-                    description: lead ? "Lead updated successfully" : "Lead created successfully",
+                    description: lead ? "Entry updated successfully" : "Entry created successfully",
                 });
                 onSuccess();
             } else {
                 toast({
                     variant: "destructive",
                     title: "Error",
-                    description: data.message || "Failed to save lead",
+                    description: data.message || "Failed to save",
                 });
             }
         } catch (error) {
-            console.error("Error saving lead:", error);
+            console.error("Error saving entry:", error);
             toast({
                 variant: "destructive",
                 title: "Error",
-                description: "Failed to save lead",
+                description: "Failed to save entry",
             });
         } finally {
             setIsLoading(false);

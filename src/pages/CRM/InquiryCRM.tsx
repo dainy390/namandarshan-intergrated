@@ -10,7 +10,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import LeadFormModal from "./components/LeadFormModal";
 import CRMSidebar from "./components/CRMSidebar";
 import LeadDetailsModal from "./components/LeadDetailsModal";
+import CRMHeader from "./components/CRMHeader";
 import { useNavigate } from "react-router-dom";
+import { useSidebar } from "@/hooks/useSidebar";
 
 const InquiryCRM = () => {
     const navigate = useNavigate();
@@ -24,6 +26,7 @@ const InquiryCRM = () => {
     const [selectedItem, setSelectedItem] = useState(null);
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
     const [selectedLead, setSelectedLead] = useState(null);
+    const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
         const crmUser = localStorage.getItem("crmUser");
@@ -43,8 +46,7 @@ const InquiryCRM = () => {
         setIsLoading(true);
         try {
             const params = new URLSearchParams();
-            params.append("type", "yatra");
-            if (searchTerm) params.append("search", searchTerm);
+            params.append("type", "general");
             if (searchTerm) params.append("search", searchTerm);
             if (categoryFilter !== "all") params.append("category", categoryFilter);
 
@@ -67,9 +69,17 @@ const InquiryCRM = () => {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            {user && <CRMSidebar user={user} onLogout={handleLogout} />}
+            {user && (
+                <CRMSidebar
+                    user={user}
+                    onLogout={handleLogout}
+                    isOpen={isSidebarOpen}
+                    onToggle={toggleSidebar}
+                />
+            )}
 
-            <div className="lg:pl-64">
+            <div className={`transition-all duration-300 ${isSidebarOpen ? "lg:pl-64" : "lg:pl-0"}`}>
+                <CRMHeader toggleSidebar={toggleSidebar} user={user} />
                 <div className="bg-gradient-to-r from-teal-600 to-teal-500 text-white p-6">
                     <div>
                         <h1 className="text-3xl font-bold">💬 Inquiry CRM</h1>
@@ -122,19 +132,19 @@ const InquiryCRM = () => {
                                 </TableHeader>
                                 <TableBody>
                                     {inquiries.map((item: any) => (
-                                        <TableRow key={item.leadId} className="hover:bg-gray-50 cursor-pointer" onClick={() => { setSelectedItem(item); setIsFormOpen(true); }}>
-                                            <TableCell className="font-medium">{item.leadId}</TableCell>
-                                            <TableCell>{item.leadInformation?.name || "-"}</TableCell>
-                                            <TableCell>📱 {item.contactDetails?.mobile || "-"}</TableCell>
-                                            <TableCell>{item.templeAndDate?.serviceType || "General"}</TableCell>
+                                        <TableRow key={item._id} className="hover:bg-gray-50 cursor-pointer" onClick={() => { setSelectedItem(item); setIsFormOpen(true); }}>
+                                            <TableCell className="font-medium">{(item._id || '').substring(0, 8)}...</TableCell>
+                                            <TableCell>{item.leadInformation?.name || item.userDetails?.name || "-"}</TableCell>
+                                            <TableCell>📱 {item.contactDetails?.mobile || item.userDetails?.mobile || "-"}</TableCell>
+                                            <TableCell>{item.templeAndDate?.serviceType || item.serviceName || "General"}</TableCell>
                                             <TableCell>
                                                 <span className={`px-3 py-1 rounded-full text-xs font-medium ${getPriorityColor(item.notes?.priority || "medium")}`}>
                                                     {(item.notes?.priority || "medium").toUpperCase()}
                                                 </span>
                                             </TableCell>
                                             <TableCell>
-                                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                                    {(item.currentStage || "pending").toUpperCase()}
+                                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 whitespace-nowrap">
+                                                    {(item.currentStage || item.status || "pending").toUpperCase()}
                                                 </span>
                                             </TableCell>
                                             <TableCell>{item.assignedTo || "Unassigned"}</TableCell>

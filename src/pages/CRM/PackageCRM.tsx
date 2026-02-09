@@ -64,7 +64,6 @@ const PackageCRM = () => {
         setIsLoading(true);
         try {
             const params = new URLSearchParams();
-            params.append("type", "package");
             params.append("type", "yatra");
             params.append("page", page.toString());
             params.append("limit", "50");

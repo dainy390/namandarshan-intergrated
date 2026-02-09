@@ -66,16 +66,18 @@ const CRMLogin = () => {
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50">
             <div className="w-full max-w-md px-6">
                 <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
-                    {/* Logo Placeholder */}
-                    <div className="text-center mb-6">
-                        <div className="inline-block px-6 py-2 bg-gray-100 rounded-lg text-gray-600 text-sm font-medium mb-4">
-                            Naman Logo
-                        </div>
+                    {/* Logo */}
+                    <div className="flex justify-center mb-6">
+                        <img 
+                            src="/naman.webp" 
+                            alt="Namandarshan Logo" 
+                            className="h-24 w-auto object-contain"
+                        />
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-10 text-gray-900 tracking-tight">
-                        TITAN CRM
+                    <h1 className="text-3xl md:text-4xl font-extrabold text-center mb-10 text-gray-900 tracking-tight uppercase">
+                        Namandarshan CRM
                     </h1>
 
                     {/* Login Form */}
@@ -83,10 +85,11 @@ const CRMLogin = () => {
                         <div>
                             <Input
                                 type="text"
-                                placeholder="User ID (amardeep / atharv / team)"
+                                placeholder="User ID"
                                 value={userId}
                                 onChange={(e) => setUserId(e.target.value)}
                                 required
+                                autoComplete="off"
                                 className="h-14 px-6 text-base border-gray-200 rounded-2xl focus:border-orange-500 focus:ring-orange-500"
                             />
                         </div>

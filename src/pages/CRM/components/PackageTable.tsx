@@ -29,9 +29,9 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
         return ((page - 1) * limit) + index + 1;
     };
 
-    const handleDelete = async (leadId: string) => {
+    const handleDelete = async (id: string) => {
         try {
-            const response = await fetch(getApiUrl(`/api/crm/leads/${leadId}`), { method: "DELETE" });
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), { method: "DELETE" });
             const data = await response.json();
             if (data.success) {
                 toast({ title: "Success", description: "Package booking deleted" });
@@ -46,6 +46,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
 
     const getStatusColor = (status: string) => {
         const colors: any = {
+            "new lead": "bg-blue-100 text-blue-800",
             new: "bg-blue-100 text-blue-800",
             contacted: "bg-yellow-100 text-yellow-800",
             confirmed: "bg-green-100 text-green-800",
@@ -94,7 +95,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                     </TableHeader>
                     <TableBody>
                         {packages.map((pkg: any, index: number) => (
-                            <TableRow key={pkg.leadId} className="hover:bg-gray-50">
+                            <TableRow key={pkg._id} className="hover:bg-gray-50">
                                 <TableCell className="font-medium">{getSerialNo(index)}</TableCell>
                                 <TableCell className="text-xs text-gray-500">
                                     {pkg.createdAt ? new Date(pkg.createdAt).toLocaleString("en-IN") : "-"}
@@ -134,7 +135,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                             </span>
                                         </div>
                                     ) : (
-                                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(pkg.status)}`}>
+                                        <span className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(pkg.status)}`}>
                                             {(pkg.status || 'pending').toUpperCase()}
                                         </span>
                                     )}
@@ -145,7 +146,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                         <Button variant="ghost" size="sm" onClick={() => onEdit(pkg)}>
                                             <Pencil className="w-4 h-4 text-blue-600" />
                                         </Button>
-                                        <Button variant="ghost" size="sm" onClick={() => setDeletingId(pkg.leadId)}>
+                                        <Button variant="ghost" size="sm" onClick={() => setDeletingId(pkg._id)}>
                                             <Trash2 className="w-4 h-4 text-red-600" />
                                         </Button>
                                     </div>

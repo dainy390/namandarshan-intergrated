@@ -10,6 +10,8 @@ import { RefreshCw, Plus, Search } from "lucide-react";
 import LeadFormModal from "./components/LeadFormModal";
 import CRMSidebar from "./components/CRMSidebar";
 import LeadDetailsModal from "./components/LeadDetailsModal";
+import CRMHeader from "./components/CRMHeader";
+import { useSidebar } from "@/hooks/useSidebar";
 
 const ChadhawaCRM = () => {
     const navigate = useNavigate();
@@ -23,6 +25,7 @@ const ChadhawaCRM = () => {
     const [selectedLead, setSelectedLead] = useState(null);
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
     const [viewLead, setViewLead] = useState(null);
+    const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
         const crmUser = localStorage.getItem("crmUser");
@@ -73,12 +76,20 @@ const ChadhawaCRM = () => {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            {user && <CRMSidebar user={user} onLogout={handleLogout} />}
+            {user && (
+                <CRMSidebar
+                    user={user}
+                    onLogout={handleLogout}
+                    isOpen={isSidebarOpen}
+                    onToggle={toggleSidebar}
+                />
+            )}
 
-            <div className="lg:pl-64">
+            <div className={`transition-all duration-300 ${isSidebarOpen ? "lg:pl-64" : "lg:pl-0"}`}>
+                <CRMHeader toggleSidebar={toggleSidebar} user={user} />
                 <div className="bg-gradient-to-r from-pink-600 to-pink-500 text-white p-6">
                     <div>
-                        <h1 className="text-3x font-bold">🕉️ Chadhawa CRM</h1>
+                        <h1 className="text-3xl font-bold">🕉️ Chadhawa CRM</h1>
                         <p className="text-pink-100">Manage chadhawa offerings and bookings</p>
                     </div>
                 </div>
@@ -167,7 +178,7 @@ const ChadhawaCRM = () => {
                                                 )}
                                             </TableCell>
                                             <TableCell>
-                                                <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(lead.status)}`}>
+                                                <span className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(lead.status)}`}>
                                                     {(lead.status || 'pending').toUpperCase()}
                                                 </span>
                                             </TableCell>

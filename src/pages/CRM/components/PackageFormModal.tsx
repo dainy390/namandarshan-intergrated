@@ -13,7 +13,7 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         name: "", email: "", mobile: "", packageName: "", travelDate: "", travelers: "1",
-        adults: "1", children: "0", assignedTo: "", status: "new", notes: "",
+        adults: "1", children: "0", assignedTo: "", status: "new lead", notes: "",
         nextActionDate: "", nextActionType: "", nextActionNotes: ""
     });
 
@@ -29,7 +29,7 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                 adults: pkg.notes?.adults || "1",
                 children: pkg.notes?.children || "0",
                 assignedTo: pkg.assignedTo || "",
-                status: pkg.currentStage || pkg.status || "new",
+                status: pkg.currentStage || pkg.status || "new lead",
                 notes: pkg.notes?.notes || (typeof pkg.notes === 'string' ? pkg.notes : "") || "",
                 nextActionDate: pkg.nextAction?.actionDate?.split("T")[0] || "",
                 nextActionType: pkg.nextAction?.actionType || "",
@@ -44,13 +44,23 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
         setIsSubmitting(true);
 
         const payload = {
-            serviceType: "package",
-            leadInformation: { name: formData.name, email: formData.email, source: "crm" },
-            contactDetails: { mobile: formData.mobile, whatsapp: formData.mobile },
-            templeAndDate: { temple: formData.packageName, preferredDate: formData.travelDate, serviceType: "Package Tour" },
-            currentStage: formData.status,
+            type: "yatra",
+            serviceName: formData.packageName,
+            userDetails: {
+                name: formData.name,
+                email: formData.email,
+                mobile: formData.mobile,
+                whatsapp: formData.mobile
+            },
+            bookingDetails: {
+                date: formData.travelDate,
+                numberOfPeople: formData.travelers,
+                adults: formData.adults,
+                children: formData.children
+            },
+            status: formData.status,
             assignedTo: formData.assignedTo,
-            notes: JSON.stringify({ travelers: formData.travelers, adults: formData.adults, children: formData.children, notes: formData.notes }),
+            notes: formData.notes,
             nextAction: formData.nextActionDate ? {
                 actionDate: formData.nextActionDate,
                 actionType: formData.nextActionType,
@@ -59,12 +69,18 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
         };
 
         try {
-            const url = pkg ? `/api/crm/leads/${pkg.leadId}` : "/api/crm/leads";
-            const response = await fetch(getApiUrl(url), { method: pkg ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+            const url = pkg ? `/api/crm/bookings/${pkg._id}` : "/api/crm/bookings";
+            const response = await fetch(getApiUrl(url), {
+                method: pkg ? "PUT" : "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
             const data = await response.json();
             if (data.success) {
                 toast({ title: "Success", description: pkg ? "Package updated" : "Package created" });
                 onSuccess();
+            } else {
+                toast({ variant: "destructive", title: "Error", description: data.message || "Failed to save" });
             }
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to save" });
@@ -121,7 +137,7 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                                 <Select value={formData.status} onValueChange={(val) => setFormData({ ...formData, status: val })}>
                                     <SelectTrigger><SelectValue /></SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="new">New</SelectItem>
+                                        <SelectItem value="new lead">New Lead</SelectItem>
                                         <SelectItem value="contacted">Contacted</SelectItem>
                                         <SelectItem value="confirmed">Confirmed</SelectItem>
                                         <SelectItem value="completed">Completed</SelectItem>
