@@ -13,6 +13,7 @@ interface DarshanTemple {
     name: string;
     image: string;
     location: string;
+    seoKeywords?: string;
 }
 
 
@@ -39,6 +40,11 @@ const Darshan = () => {
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedState, setSelectedState] = useState("all");
+    // Initialize from URL query param if present
+    const [selectedInternational, setSelectedInternational] = useState(() => {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("category") === "international" ? "all_international" : "all";
+    });
 
     useEffect(() => {
         fetch(getApiUrl('/api/darshan'))
@@ -53,15 +59,55 @@ const Darshan = () => {
             });
     }, []);
 
-    // Extract unique states
-    const states = Array.from(new Set(darshanTemples.map(t => t.location?.split(',').pop()?.trim() || "Unknown"))).filter(s => s !== "Unknown").sort();
+    // Partition darshans into Domestic and International
+    // Assuming backend returns seoKeywords. If not, we might need another way, but model has it.
+    // If seoKeywords is missing, assume domestic.
+    const isInternationalDarshan = (d: any) => d.seoKeywords?.toLowerCase().includes("international");
+
+    const internationalDarshans = darshanTemples.filter(isInternationalDarshan);
+    const domesticDarshans = darshanTemples.filter(d => !isInternationalDarshan(d));
+
+    // Extract unique states for domestic
+    const states = Array.from(new Set(domesticDarshans.map(t => t.location?.split(',').pop()?.trim() || "Unknown"))).filter(s => s !== "Unknown").sort();
+
+    // Extract unique locations for international
+    const internationalLocations = Array.from(new Set(internationalDarshans.map((d: any) => {
+        const parts = d.location?.split(',');
+        return parts[0]?.trim(); // Use City/First part as location
+    }))).filter(Boolean).sort();
 
     const filteredTemples = darshanTemples.filter(temple => {
+        const isInternational = isInternationalDarshan(temple);
+
+        // Search Filter
         const matchesSearch = temple.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
             temple.location.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || temple.location.includes(selectedState);
-        return matchesSearch && matchesState;
+
+        // Category Filter Logic
+        if (selectedInternational === "all_international") {
+            return matchesSearch && isInternational;
+        }
+
+        if (selectedInternational !== "all") {
+            return matchesSearch && isInternational && temple.location.includes(selectedInternational);
+        }
+
+        if (selectedState !== "all") {
+            return matchesSearch && !isInternational && temple.location.includes(selectedState);
+        }
+
+        return matchesSearch;
     });
+
+    const handleStateChange = (val: string) => {
+        setSelectedState(val);
+        if (val !== "all") setSelectedInternational("all");
+    };
+
+    const handleInternationalChange = (val: string) => {
+        setSelectedInternational(val);
+        if (val !== "all") setSelectedState("all");
+    };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
@@ -140,8 +186,10 @@ const Darshan = () => {
 
                     <FilterBar
                         onSearch={setSearchQuery}
-                        onStateChange={setSelectedState}
+                        onStateChange={handleStateChange}
+                        onInternationalChange={handleInternationalChange}
                         states={states}
+                        internationalLocations={internationalLocations}
                         placeholder="Search VIP Darshans..."
                         className="mb-10"
                     />

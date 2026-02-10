@@ -39,24 +39,12 @@ const heroSlides: HeroSlide[] = [
   },
   // New: International Temple Darshan Banner 
   {
-    image: "/IMG_3561.PNG",
-    tagline: "Book Darshan to revered temples worldwide, including foreign temples",
-    heading: "International Temple Darshan",
-    cta: "Darshan Now",
-    path: "https://wa.me/919311973199?text=I%20am%20interested%20in%20International%20Temple%20Darshan",
-    style: { backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" },
-    hideOverlay: true,
-    isExternal: true,
-    customButtonStyle: {
-      position: "absolute",
-      bottom: "4%",
-      right: "10%",
-      width: "320px",
-      height: "70px",
-      opacity: 0,
-      cursor: "pointer",
-      zIndex: 50
-    }
+    image: "https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+    tagline: "",
+    heading: "",
+    cta: "Explore Temples",
+    path: "/international-temples",
+    style: { backgroundPosition: "center 10%" }
   },
   // New: Prasadam Banner
   {
@@ -78,7 +66,7 @@ const heroSlides: HeroSlide[] = [
   {
     image: "/assets/Home_page_banner/temples_banner_hq.png",
     tagline: "Explore the rich history, sacred legends, and architectural marvels of India’s timeless temples.",
-    heading: "Unveil the Stories of the Divine",
+    heading: "Unveil the Stories of Divine",
     cta: "Explore Temples",
     path: "/temples"
   },
@@ -278,96 +266,13 @@ const HeroSection = () => {
       label: "PUJA DONE",
     },
   ];
-  const isInternational = heroSlides[currentSlide].heading === "International Temple Darshan";
+  const isInternational = heroSlides[currentSlide].path === "/international-temples";
 
   return (
     <section
-      className="relative flex flex-col items-center overflow-hidden transition-all duration-500 h-[100vh] pt-20"
+      className="relative flex flex-col items-center overflow-hidden transition-all duration-500 h-[calc(100vh-7rem)] md:h-[calc(100vh-8rem)] mt-28 md:mt-32"
     >
-      {/* Security Banner */}
-      <div className="relative w-full z-20 bg-primary/90 backdrop-blur-sm h-10 overflow-hidden shrink-0">
-        <div className="absolute top-0 h-full flex items-center text-primary-foreground animate-marquee-continuous px-4 w-max">
-          {/* Set 1 */}
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              Trusted by 40 million+ people
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              100% Darshan Guaranteed
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              India’s Largest Community for Devotees
-            </span>
-          </div>
 
-          {/* Set 2 */}
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              Trusted by 40 million+ people
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              100% Darshan Guaranteed
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              India’s Largest Community for Devotees
-            </span>
-          </div>
-
-          {/* Set 3 */}
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              Trusted by 40 million+ people
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              100% Darshan Guaranteed
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              India’s Largest Community for Devotees
-            </span>
-          </div>
-
-          {/* Set 4 */}
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              Trusted by 40 million+ people
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              100% Darshan Guaranteed
-            </span>
-          </div>
-          <div className="flex items-center gap-2 pr-12">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span className="text-sm font-medium whitespace-nowrap">
-              India’s Largest Community for Devotees
-            </span>
-          </div>
-        </div>
-      </div>
 
       {/* Background Images with Rotation */}
       {heroSlides.map((slide, index) => (
@@ -424,7 +329,7 @@ const HeroSection = () => {
         )}
 
         {!heroSlides[currentSlide].hideOverlay && (
-          <div className="max-w-4xl mx-auto text-center text-white">
+          <div className="w-full max-w-[90%] md:max-w-7xl mx-auto text-center text-white px-4">
             {/* Official Partner Badge */}
             <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in-up">
               <span className="text-xs font-bold tracking-widest uppercase text-white">Official Partner</span>
@@ -436,7 +341,7 @@ const HeroSection = () => {
 
             {/* Tagline */}
             <p
-              className={`text-lg md:text-xl font-medium text-white/90 mb-4 transition-all duration-500 ${textVisible
+              className={`text-lg md:text-xl font-medium text-white/90 mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap ${textVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-4"
                 }`}
@@ -446,13 +351,12 @@ const HeroSection = () => {
 
             {/* Main Heading */}
             <h1
-              className={`font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-8 transition-all duration-500 delay-100 ${textVisible
+              className={`font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-8 transition-all duration-500 delay-100 whitespace-nowrap ${textVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-4"
                 }`}
             >
-              {heroSlides[currentSlide].heading} <br />
-              <span className="text-gradient-sacred">by Naman</span>
+              {heroSlides[currentSlide].heading} {!isInternational && <span className="text-gradient-sacred">by Naman</span>}
             </h1>
 
             {/* Search Bar */}
@@ -461,7 +365,7 @@ const HeroSection = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300">
+            <div className={`flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300 ${isInternational ? "mt-48" : ""}`}>
               <Button
                 variant="hero"
                 size="lg"
@@ -476,7 +380,7 @@ const HeroSection = () => {
 
         {/* Stats Cards */}
         <div
-          className="absolute left-4 md:left-8 top-auto bottom-8 md:bottom-auto md:top-[20%] md:-translate-y-1/2 w-full md:w-auto px-4 md:px-0 grid grid-cols-2 gap-3 md:flex md:flex-col md:gap-4 animate-fade-in-up delay-400 z-20"
+          className="absolute left-0 right-0 w-full top-auto bottom-24 md:bottom-12 px-4 md:px-0 z-20 grid grid-cols-2 gap-3 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400"
         >
           {stats.map((stat, index) => {
             const { count, ref, suffix } = useCountUp(
@@ -502,7 +406,7 @@ const HeroSection = () => {
                 </div>
                 <div>
                   <p
-                    className="font-bold text-primary text-lg md:text-xl"
+                    className="font-bold text-primary text-base md:text-lg leading-tight"
                   >
                     {stat.suffix.includes("L")
                       ? (count / 100).toFixed(2)
@@ -510,7 +414,7 @@ const HeroSection = () => {
                     {stat.suffix}
                   </p>
                   <p
-                    className="text-muted-foreground font-medium uppercase tracking-wide text-[10px] md:text-xs"
+                    className="text-muted-foreground font-medium uppercase tracking-wide text-[10px] md:text-[11px] leading-tight"
                   >
                     {stat.label}
                   </p>
@@ -535,7 +439,7 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-    </section>
+    </section >
   );
 };
 export default HeroSection;

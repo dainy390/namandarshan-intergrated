@@ -12,9 +12,11 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/components/ui/use-toast";
+import { Input } from "@/components/ui/input";
 
 const DarshanList = () => {
     const [darshans, setDarshans] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
     const { toast } = useToast();
 
     useEffect(() => {
@@ -45,6 +47,10 @@ const DarshanList = () => {
         }
     };
 
+    const filteredDarshans = darshans.filter((item: any) =>
+        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
     return (
         <div className="p-8 max-w-7xl mx-auto">
             <div className="mb-6">
@@ -64,6 +70,16 @@ const DarshanList = () => {
                 </Link>
             </div >
 
+            <div className="mb-6 relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                    placeholder="Search darshan..."
+                    className="pl-10 max-w-sm"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+
             <div className="bg-white rounded-lg border shadow-sm">
                 <Table>
                     <TableHeader>
@@ -74,14 +90,14 @@ const DarshanList = () => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {darshans.length === 0 ? (
+                        {filteredDarshans.length === 0 ? (
                             <TableRow>
                                 <TableCell colSpan={3} className="text-center py-8 text-muted-foreground">
                                     No entries found.
                                 </TableCell>
                             </TableRow>
                         ) : (
-                            darshans.map((item: any) => (
+                            filteredDarshans.map((item: any) => (
                                 <TableRow key={item.id}>
                                     <TableCell className="flex gap-4 items-center">
                                         <img

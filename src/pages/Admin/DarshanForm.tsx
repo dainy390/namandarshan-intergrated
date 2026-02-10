@@ -283,12 +283,19 @@ const DarshanForm = () => {
                 body: JSON.stringify(formData)
             });
 
-            if (!res.ok) throw new Error("Failed to save");
+            if (!res.ok) {
+                const errorData = await res.json();
+                throw new Error(errorData.message || "Failed to save");
+            }
 
             toast({ title: `Darshan ${id ? "updated" : "created"} successfully` });
             navigate("/admin/darshan");
-        } catch (error) {
-            toast({ title: "Error saving darshan", variant: "destructive" });
+        } catch (error: any) {
+            toast({
+                title: "Error saving darshan",
+                description: error.message,
+                variant: "destructive"
+            });
         } finally {
             setLoading(false);
         }

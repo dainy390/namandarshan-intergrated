@@ -60,7 +60,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
                 </div>
 
                 {/* International Filter */}
-                {onInternationalChange && internationalLocations.length > 0 && (
+                {onInternationalChange && (
                     <div className="flex items-center gap-2 w-full md:w-auto border-l md:pl-4 border-stone-200">
                         <Filter className="text-blue-500 h-4 w-4" />
                         <Select onValueChange={onInternationalChange}>

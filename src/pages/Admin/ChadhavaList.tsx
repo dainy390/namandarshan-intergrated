@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { getApiUrl } from "@/utils/api";
-import { Plus, Pencil, Trash2, ArrowLeft } from "lucide-react";
+import { Plus, Pencil, Trash2, ArrowLeft, Search } from "lucide-react";
 import {
     Table,
     TableBody,
@@ -12,9 +12,11 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/components/ui/use-toast";
+import { Input } from "@/components/ui/input";
 
 const ChadhavaList = () => {
     const [chadhavas, setChadhavas] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
     const { toast } = useToast();
     const navigate = useNavigate();
 
@@ -44,6 +46,10 @@ const ChadhavaList = () => {
         }
     };
 
+    const filteredChadhavas = chadhavas.filter((chadhava: any) =>
+        chadhava.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
     return (
         <div className="p-8 max-w-7xl mx-auto">
             <div className="flex items-center gap-4 mb-8">
@@ -60,6 +66,16 @@ const ChadhavaList = () => {
                 </div>
             </div>
 
+            <div className="mb-6 relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                    placeholder="Search chadhava..."
+                    className="pl-10 max-w-sm"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+
             <div className="bg-white rounded-lg border shadow-sm">
                 <Table>
                     <TableHeader>
@@ -71,7 +87,7 @@ const ChadhavaList = () => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {chadhavas.map((chadhava: any) => (
+                        {filteredChadhavas.map((chadhava: any) => (
                             <TableRow key={chadhava.id}>
                                 <TableCell className="flex gap-4 items-center">
                                     <img

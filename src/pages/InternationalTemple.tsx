@@ -212,9 +212,15 @@ const InternationalTemple = () => {
                             <h1 className="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
                                 {content.hero.title}
                             </h1>
-                            <p className="text-xl md:text-2xl text-stone-200 font-light max-w-3xl mx-auto">
+                            <p className="text-xl md:text-2xl text-stone-200 font-light max-w-3xl mx-auto mb-8">
                                 {content.hero.subtitle}
                             </p>
+                            <Button
+                                onClick={() => setIsBookingModalOpen(true)}
+                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-lg px-8 py-6 rounded-full shadow-lg transition-all hover:scale-105"
+                            >
+                                Plan Your Visit
+                            </Button>
                         </RevealOnScroll>
                     </div>
                 </section>

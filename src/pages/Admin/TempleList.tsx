@@ -13,9 +13,11 @@ import {
 } from "@/components/ui/table";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/context/AuthContext";
+import { Input } from "@/components/ui/input";
 
 const TempleList = () => {
     const [temples, setTemples] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
     const { toast } = useToast();
     const { logoutAdmin } = useAuth();
 
@@ -44,6 +46,10 @@ const TempleList = () => {
             toast({ title: "Error deleting temple", variant: "destructive" });
         }
     };
+
+    const filteredTemples = temples.filter((temple: any) =>
+        temple.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
     return (
         <div className="p-8 max-w-7xl mx-auto">
@@ -77,6 +83,16 @@ const TempleList = () => {
                 </div>
             </div >
 
+            <div className="mb-6 relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                    placeholder="Search temples..."
+                    className="pl-10 max-w-sm"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+
             <div className="bg-white rounded-lg border shadow-sm">
                 <Table>
                     <TableHeader>
@@ -87,7 +103,7 @@ const TempleList = () => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {temples.map((temple: any) => (
+                        {filteredTemples.map((temple: any) => (
                             <TableRow key={temple.id}>
                                 <TableCell className="flex gap-4 items-center">
                                     <img
