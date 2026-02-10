@@ -43,19 +43,68 @@ const Temples = () => {
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedState, setSelectedState] = useState("all");
+    // Initialize from URL query param if present
+    const [selectedInternational, setSelectedInternational] = useState(() => {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("category") === "international" ? "all_international" : "all";
+    });
 
-    // Extract unique states from temples (assuming temple.location or similar property exists)
-    // We'll need to check the API response structure, but typically filtering by client-side if data is small is okay.
-    // If we don't know the exact structure, we can try to infer it. The TempleCard uses `temple.location`.
-    const states = Array.from(new Set(temples.map((temple: any) => temple.location?.split(',').pop()?.trim() || "Unknown"))).filter(s => s !== "Unknown").sort();
+    // Partition temples into Domestic and International
+    const internationalTemples = temples.filter((t: any) => t.seoKeywords?.toLowerCase().includes("international"));
+    const domesticTemples = temples.filter((t: any) => !t.seoKeywords?.toLowerCase().includes("international"));
+
+    // Extract unique states (last part of location string) for domestic
+    const states = Array.from(new Set(domesticTemples.map((temple: any) => temple.location?.split(',').pop()?.trim() || "Unknown")))
+        .filter(s => s !== "Unknown").sort();
+
+    // Extract unique locations for international (e.g. "Dubai, UAE" -> "Dubai")
+    // Assuming location format might be "City, Country" or just "City"
+    const internationalLocations = Array.from(new Set(internationalTemples.map((temple: any) => {
+        const parts = temple.location?.split(',');
+        // If "City, Country", maybe just take City? Or keep full? 
+        // Let's keep the main identifier. If user says "Dubai", let's try to extract City.
+        return parts[0]?.trim();
+    }))).filter(Boolean).sort();
 
     const filteredTemples = temples.filter((temple: any) => {
+        const isInternational = temple.seoKeywords?.toLowerCase().includes("international");
+
+        // Search Filter
         const matchesSearch = temple.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
             temple.location?.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || temple.location?.includes(selectedState);
 
-        return matchesSearch && matchesState;
+        // Category Filter Logic
+        // If "All International" is selected, show ALL international temples
+        if (selectedInternational === "all_international") {
+            return matchesSearch && isInternational;
+        }
+
+        // If a specific International location is selected, ONLY show international temples matching that location
+        if (selectedInternational !== "all") {
+            return matchesSearch && isInternational && temple.location?.includes(selectedInternational);
+        }
+
+        // If a Domestic State is selected, ONLY show domestic temples matching that state
+        if (selectedState !== "all") {
+            return matchesSearch && !isInternational && temple.location?.includes(selectedState);
+        }
+
+        // If NO filter is selected (all/all), show EVERYTHING? Or just Domestic?
+        // Usually "All Temples" implies everything.
+        // But if user wants to see "Domestic" vs "International", they use the dropdowns.
+        return matchesSearch;
     });
+
+    const handleStateChange = (val: string) => {
+        setSelectedState(val);
+        if (val !== "all") setSelectedInternational("all"); // Reset international if state selected
+    };
+
+    const handleInternationalChange = (val: string) => {
+        setSelectedInternational(val);
+        if (val !== "all") setSelectedState("all"); // Reset state if international selected
+    };
+
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
@@ -90,8 +139,10 @@ const Temples = () => {
 
                     <FilterBar
                         onSearch={setSearchQuery}
-                        onStateChange={setSelectedState}
+                        onStateChange={handleStateChange}
+                        onInternationalChange={handleInternationalChange}
                         states={states}
+                        internationalLocations={internationalLocations}
                         placeholder="Search temples..."
                         className="max-w-4xl mx-auto mb-12"
                     />

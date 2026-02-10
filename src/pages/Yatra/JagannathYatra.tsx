@@ -135,8 +135,15 @@ const JagannathYatra = () => {
                                             ))}
                                         </ul>
 
-                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 mt-auto">
-                                            Inquire
+                                        <a
+                                            href="tel:+919311973199"
+                                            className="inline-flex items-center justify-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors mb-4"
+                                        >
+                                            <Phone className="w-5 h-5" />
+                                            +91 93119 73199
+                                        </a>
+                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-4 mt-auto">
+                                            Inquire Now
                                         </Button>
                                     </div>
                                 </div>

@@ -12,6 +12,7 @@ interface TempleCardProps {
         location: string;
         image: string;
         description: string;
+        seoKeywords?: string;
     };
 }
 
@@ -19,6 +20,10 @@ import { generateSlug } from "@/utils/slugUtils";
 
 const TempleCard = ({ temple }: TempleCardProps) => {
     const [isBookingOpen, setIsBookingOpen] = useState(false);
+
+    const slug = temple.slug || generateSlug(temple.name, "temple");
+    const isInternational = temple.seoKeywords?.toLowerCase().includes("international");
+    const linkPath = isInternational ? `/international-temples/${slug}` : `/temples/${slug}`;
 
     return (
         <>
@@ -54,7 +59,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
                     </div>
 
                     <div className="mt-auto pt-4 border-t border-border/50 flex gap-2">
-                        <Link to={`/temples/${temple.slug || generateSlug(temple.name, "temple")}`} className="flex-1">
+                        <Link to={linkPath} className="flex-1">
                             <Button variant="outline" className="w-full font-medium">
                                 View More
                             </Button>

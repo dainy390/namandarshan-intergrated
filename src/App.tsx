@@ -17,6 +17,7 @@ import PrasadamDetails from "./pages/Prasadam/PrasadamDetails";
 import Chadhava from "./pages/Chadhava";
 import ChadhavaDetails from "./pages/Chadhava/ChadhavaDetails";
 import Mahashivratri from "./pages/Mahashivratari";
+import InternationalTemple from "./pages/InternationalTemple";
 import Astro from "./pages/Astro";
 import LiveDarshan from "./pages/LiveDarshan";
 import LiveDarshanDetail from "./pages/LiveDarshan/LiveDarshanDetail";
@@ -192,6 +193,8 @@ const App = () => (
                   <Route path="/admin/chadhava/edit/:id" element={<ChadhavaForm />} />
                 </Route>
                 <Route path="/mahashivratari" element={<Mahashivratri />} />
+                <Route path="/international-temples" element={<InternationalTemple />} />
+                <Route path="/international-temples/:slug" element={<InternationalTemple />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/news-events" element={<NewsEvents />} />

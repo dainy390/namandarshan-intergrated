@@ -48,7 +48,8 @@ const DarshanForm = () => {
         guidelines: [] as { title: string; description: string }[],
         guidelinesTitle: "",
         trustPoints: [] as string[],
-        ctaText: ""
+        ctaText: "",
+        crowdFreeExperience: { title: "", description: "", ctaText: "" }
     });
 
     // const [newFeature, setNewFeature] = useState("");
@@ -101,7 +102,8 @@ const DarshanForm = () => {
                 guidelines: data.guidelines || [],
                 guidelinesTitle: data.guidelinesTitle || "",
                 trustPoints: data.trustPoints || [],
-                ctaText: data.ctaText || ""
+                ctaText: data.ctaText || "",
+                crowdFreeExperience: data.crowdFreeExperience || { title: "", description: "", ctaText: "" }
             });
         } catch (error) {
             console.error("Error fetching darshan:", error);
@@ -719,6 +721,37 @@ const DarshanForm = () => {
                 </div>
 
                 <div className="border-t pt-4 mt-4">
+                    <h2 className="text-xl font-bold mb-4">Crowd Free Experience Section</h2>
+                    <div className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Section Title</label>
+                            <Input
+                                placeholder="e.g. Experience Mahadev's Blessings..."
+                                value={formData.crowdFreeExperience.title}
+                                onChange={(e) => setFormData({ ...formData, crowdFreeExperience: { ...formData.crowdFreeExperience, title: e.target.value } })}
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Description</label>
+                            <Textarea
+                                placeholder="Description text..."
+                                value={formData.crowdFreeExperience.description}
+                                onChange={(e) => setFormData({ ...formData, crowdFreeExperience: { ...formData.crowdFreeExperience, description: e.target.value } })}
+                                rows={3}
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">CTA Text (Button)</label>
+                            <Input
+                                placeholder="e.g. Book Kedarnath Dham Darshan Assistance Now"
+                                value={formData.crowdFreeExperience.ctaText}
+                                onChange={(e) => setFormData({ ...formData, crowdFreeExperience: { ...formData.crowdFreeExperience, ctaText: e.target.value } })}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="border-t pt-4 mt-4">
                     <h2 className="text-xl font-bold mb-4">SEO Settings</h2>
                     <div className="space-y-4">
                         <div>
@@ -760,8 +793,8 @@ const DarshanForm = () => {
                         {loading ? "Saving..." : "Save Darshan"}
                     </Button>
                 </div>
-            </form>
-        </div>
+            </form >
+        </div >
     );
 };
 

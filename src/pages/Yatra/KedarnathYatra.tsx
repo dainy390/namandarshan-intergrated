@@ -151,8 +151,15 @@ const KedarnathYatra = () => {
                                             ))}
                                         </ul>
 
-                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 mt-auto">
-                                            Inquire
+                                        <a
+                                            href="tel:+919311973199"
+                                            className="inline-flex items-center justify-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors mb-4"
+                                        >
+                                            <Phone className="w-5 h-5" />
+                                            +91 93119 73199
+                                        </a>
+                                        <Button onClick={() => handleBooking(pkg.title)} className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-4 mt-auto">
+                                            Inquire Now
                                         </Button>
                                     </div>
                                 </div>
@@ -180,6 +187,16 @@ const KedarnathYatra = () => {
                         <p className="mt-4">
                             The present temple structure is believed to have been revived and restored by Adi Shankaracharya in the 8th century. The temple has withstood centuries of harsh weather and natural calamities, standing as a powerful symbol of faith and divine protection.
                         </p>
+                    </div>
+
+                    <div className="mt-12 text-center">
+                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman VIP Darshan</h3>
+                        <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+                            Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+                        </p>
+                        <Button onClick={() => handleBooking("Kedarnath Yatra General")} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
+                            Start Your Yatra
+                        </Button>
                     </div>
                 </div>
 

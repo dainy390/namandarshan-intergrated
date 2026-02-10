@@ -47,7 +47,6 @@ const heroSlides: HeroSlide[] = [
     style: { backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" },
     hideOverlay: true,
     isExternal: true,
-    className: "top-28 lg:top-52",
     customButtonStyle: {
       position: "absolute",
       bottom: "4%",
@@ -283,8 +282,7 @@ const HeroSection = () => {
 
   return (
     <section
-      className={`relative flex flex-col items-center overflow-hidden transition-all duration-500 ${isInternational ? "min-h-[100vh] pt-20 lg:pt-32" : "min-h-[90vh] pt-20"
-        }`}
+      className="relative flex flex-col items-center overflow-hidden transition-all duration-500 h-[100vh] pt-20"
     >
       {/* Security Banner */}
       <div className="relative w-full z-20 bg-primary/90 backdrop-blur-sm h-10 overflow-hidden shrink-0">
@@ -389,7 +387,7 @@ const HeroSection = () => {
       {/* Navigation Buttons */}
       <button
         onClick={handlePrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/20 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-black/40 transition-all hover:scale-110 group"
+        className="absolute left-4 z-30 w-12 h-12 rounded-full bg-black/20 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-black/80 transition-all hover:scale-110 group top-[55%] -translate-y-1/2"
         aria-label="Previous slide"
       >
         <ChevronLeft className="w-8 h-8 group-hover:-translate-x-0.5 transition-transform" />
@@ -397,7 +395,7 @@ const HeroSection = () => {
 
       <button
         onClick={handleNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/20 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-black/40 transition-all hover:scale-110 group"
+        className="absolute right-4 z-30 w-12 h-12 rounded-full bg-black/20 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-black/80 transition-all hover:scale-110 group top-[55%] -translate-y-1/2"
         aria-label="Next slide"
       >
         <ChevronRight className="w-8 h-8 group-hover:translate-x-0.5 transition-transform" />
@@ -409,7 +407,11 @@ const HeroSection = () => {
         {heroSlides[currentSlide].customButtonStyle && (
           <button
             onClick={() => {
-              if (heroSlides[currentSlide].isExternal) {
+              // Special case for International Temple Darshan: Dual Action
+              if (heroSlides[currentSlide].heading === "International Temple Darshan") {
+                window.open(heroSlides[currentSlide].path, "_blank"); // Open WhatsApp
+                navigate('/temples?category=international'); // Navigate to Temples page with filter
+              } else if (heroSlides[currentSlide].isExternal) {
                 window.open(heroSlides[currentSlide].path, "_blank");
               } else {
                 navigate(heroSlides[currentSlide].path);
@@ -474,11 +476,7 @@ const HeroSection = () => {
 
         {/* Stats Cards */}
         <div
-          className={
-            isInternational
-              ? "absolute left-4 top-[20%] -translate-y-1/2 flex flex-col gap-4 w-auto animate-fade-in-up delay-400 z-20"
-              : "max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in-up delay-400 w-full"
-          }
+          className="absolute left-4 md:left-8 top-auto bottom-8 md:bottom-auto md:top-[20%] md:-translate-y-1/2 w-full md:w-auto px-4 md:px-0 grid grid-cols-2 gap-3 md:flex md:flex-col md:gap-4 animate-fade-in-up delay-400 z-20"
         >
           {stats.map((stat, index) => {
             const { count, ref, suffix } = useCountUp(
@@ -490,29 +488,21 @@ const HeroSection = () => {
               <div
                 key={stat.label}
                 ref={ref}
-                className={`stat-card bg-white/95 backdrop-blur-md rounded-2xl flex items-center gap-3 md:gap-4 shadow-xl hover:scale-105 transition-transform cursor-pointer ${isInternational ? "p-3 md:p-4" : "p-4 md:p-6"
-                  }`}
+                className="stat-card bg-white/95 backdrop-blur-md rounded-2xl flex items-center gap-3 shadow-xl hover:scale-105 transition-transform cursor-pointer p-3 md:p-4"
                 style={{
                   animationDelay: `${400 + index * 100}ms`,
                 }}
               >
                 <div
-                  className={`rounded-xl bg-primary/10 flex items-center justify-center ${isInternational
-                    ? "w-10 h-10 md:w-12 md:h-12"
-                    : "w-12 h-12 md:w-14 md:h-14"
-                    }`}
+                  className="rounded-xl bg-primary/10 flex items-center justify-center w-10 h-10 md:w-12 md:h-12"
                 >
                   <stat.icon
-                    className={`text-primary ${isInternational ? "w-5 h-5" : "w-6 h-6"
-                      }`}
+                    className="text-primary w-5 h-5"
                   />
                 </div>
                 <div>
                   <p
-                    className={`font-bold text-primary ${isInternational
-                      ? "text-lg md:text-xl"
-                      : "text-xl md:text-2xl"
-                      }`}
+                    className="font-bold text-primary text-lg md:text-xl"
                   >
                     {stat.suffix.includes("L")
                       ? (count / 100).toFixed(2)
@@ -520,10 +510,7 @@ const HeroSection = () => {
                     {stat.suffix}
                   </p>
                   <p
-                    className={`text-muted-foreground font-medium uppercase tracking-wide ${isInternational
-                      ? "text-[10px] md:text-xs"
-                      : "text-xs md:text-sm"
-                      }`}
+                    className="text-muted-foreground font-medium uppercase tracking-wide text-[10px] md:text-xs"
                   >
                     {stat.label}
                   </p>

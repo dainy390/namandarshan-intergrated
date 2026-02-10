@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Phone,
   Mail,
@@ -11,6 +11,7 @@ import {
 import namanLogo from "@/assets/naman.webp";
 
 const Footer = () => {
+  const navigate = useNavigate();
   const quickLinks = [
     { name: "Kedarnath Yatra", href: "/kedarnath-yatra" },
     { name: "Vrindavan Yatra", href: "/vrindavan-yatra" },
@@ -105,7 +106,17 @@ const Footer = () => {
             <ul className="space-y-3">
               {services.map((link) => (
                 <li key={link.name}>
-                  {link.href.startsWith("http") ? (
+                  {link.name === "International Temple" ? (
+                    <button
+                      onClick={() => {
+                        window.open(link.href, "_blank");
+                        navigate('/temples?category=international');
+                      }}
+                      className="text-white/70 hover:text-primary transition-colors text-left"
+                    >
+                      {link.name}
+                    </button>
+                  ) : link.href.startsWith("http") ? (
                     <a
                       href={link.href}
                       target="_blank"

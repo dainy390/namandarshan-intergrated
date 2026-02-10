@@ -11,6 +11,7 @@ interface Temple {
     name: string;
     location: string;
     slug?: string;
+    seoKeywords?: string;
     // Add other properties if needed
 }
 
@@ -68,7 +69,11 @@ const TempleSearch = ({ temples }: TempleSearchProps) => {
                             {filteredTemples.map((temple) => (
                                 <div
                                     key={temple._id}
-                                    onClick={() => navigate(temple.slug ? `/temples/${temple.slug}` : `/temples/${temple._id}`)}
+                                    onClick={() => {
+                                        const isInternational = temple.seoKeywords?.toLowerCase().includes("international");
+                                        const basePath = isInternational ? "/international-temples" : "/temples";
+                                        navigate(temple.slug ? `${basePath}/${temple.slug}` : `${basePath}/${temple._id}`);
+                                    }}
                                     className="flex items-center gap-3 p-3 bg-white rounded-lg border hover:border-primary/50 cursor-pointer hover:shadow-md transition-all group"
                                 >
                                     <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 group-hover:bg-primary group-hover:text-white transition-colors">

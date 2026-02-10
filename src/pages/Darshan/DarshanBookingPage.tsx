@@ -555,6 +555,34 @@ const DarshanBookingPage = () => {
                     </div>
                 </section>
 
+                {/* Crowd Free Experience Section */}
+                {temple.crowdFreeExperience && (temple.crowdFreeExperience.title || temple.crowdFreeExperience.description) && (
+                    <section id="CrowdFreeExperience" className="scroll-mt-32 mb-12">
+                        <div className="bg-orange-50/50 p-8 rounded-2xl border border-orange-100">
+                            {temple.crowdFreeExperience.title && (
+                                <h2 className="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                                    {temple.crowdFreeExperience.title}
+                                </h2>
+                            )}
+                            {temple.crowdFreeExperience.description && (
+                                <p className="text-lg text-gray-700 leading-relaxed">
+                                    {temple.crowdFreeExperience.description}
+                                </p>
+                            )}
+
+                            {temple.crowdFreeExperience.ctaText && (
+                                <button
+                                    onClick={() => setIsBookingOpen(true)}
+                                    className="mt-6 w-full md:w-auto px-8 py-3 bg-[#7000B5] hover:bg-[#5a0091] text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                                >
+                                    <span>🕉️</span>
+                                    {temple.crowdFreeExperience.ctaText}
+                                </button>
+                            )}
+                        </div>
+                    </section>
+                )}
+
             </main>
             <Footer />
         </div >
