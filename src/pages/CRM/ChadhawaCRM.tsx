@@ -12,6 +12,8 @@ import CRMSidebar from "./components/CRMSidebar";
 import LeadDetailsModal from "./components/LeadDetailsModal";
 import CRMHeader from "./components/CRMHeader";
 import { useSidebar } from "@/hooks/useSidebar";
+import NotesDialog from "@/components/crm/NotesDialog";
+import TakeLeadCell from "@/components/crm/TakeLeadCell";
 
 const ChadhawaCRM = () => {
     const navigate = useNavigate();
@@ -144,6 +146,10 @@ const ChadhawaCRM = () => {
                                     <TableHead>Amount</TableHead>
                                     <TableHead>Next Action</TableHead>
                                     <TableHead>Status</TableHead>
+                                    <TableHead>Assigned To</TableHead>
+                                    <TableHead>Taken Status</TableHead>
+                                    <TableHead>Take Lead</TableHead>
+                                    <TableHead>Notes</TableHead>
                                     <TableHead>Action</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -181,6 +187,39 @@ const ChadhawaCRM = () => {
                                                 <span className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(lead.status)}`}>
                                                     {(lead.status || 'pending').toUpperCase()}
                                                 </span>
+                                            </TableCell>
+                                            <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
+                                            <TableCell>
+                                                <TakeLeadCell
+                                                    bookingId={lead._id}
+                                                    assignedTo={lead.assignedTo}
+                                                    onUpdate={fetchLeads}
+                                                    type="status"
+                                                />
+                                            </TableCell>
+                                            <TableCell>
+                                                <TakeLeadCell
+                                                    bookingId={lead._id}
+                                                    assignedTo={lead.assignedTo}
+                                                    onUpdate={fetchLeads}
+                                                    type="action"
+                                                />
+                                            </TableCell>
+                                            <TableCell>
+                                                <NotesDialog
+                                                    initialNotes={lead.notes}
+                                                    bookingId={lead._id}
+                                                    onUpdate={fetchLeads}
+                                                    trigger={
+                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                            {lead.notes ? (
+                                                                <p className="text-xs truncate">{lead.notes}</p>
+                                                            ) : (
+                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                            )}
+                                                        </div>
+                                                    }
+                                                />
                                             </TableCell>
                                             <TableCell>
                                                 <div className="flex gap-2">

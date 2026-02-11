@@ -89,6 +89,7 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                 notes: formData.nextActionNotes
             } : undefined,
             status: formData.status || "pending",
+            assignedTo: formData.assignedTo,
         };
 
         try {

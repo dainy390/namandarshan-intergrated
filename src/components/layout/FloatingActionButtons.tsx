@@ -1,10 +1,16 @@
 import { MessageCircle, Gift } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const FloatingActionButtons = () => {
+    const location = useLocation();
     const whatsappUrl = "https://api.whatsapp.com/send/?phone=919311973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0";
+
+    // Hide on CRM and Ops pages
+    const isHidden = location.pathname.startsWith('/crm') || location.pathname.startsWith('/ops') || location.pathname.startsWith('/admin');
+
+    if (isHidden) return null;
 
     return (
         <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4 items-end">

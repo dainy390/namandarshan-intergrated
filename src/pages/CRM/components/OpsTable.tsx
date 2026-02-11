@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Star, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import NotesDialog from "@/components/crm/NotesDialog";
+import TakeLeadCell from "@/components/crm/TakeLeadCell";
 
 interface OpsTableProps {
     data: any[];
@@ -105,6 +107,9 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                 <TableHead className="font-semibold">HOTEL & TAXI</TableHead>
                                 <TableHead className="font-semibold">EXTRA SERVICES</TableHead>
                                 <TableHead onClick={() => handleSort("assignedTo")} className="font-semibold cursor-pointer hover:bg-gray-100">PANDIT ASSIGNED{renderSortIcon("assignedTo")}</TableHead>
+                                <TableHead className="font-semibold">TAKEN STATUS</TableHead>
+                                <TableHead className="font-semibold">TAKE LEAD</TableHead>
+                                <TableHead className="font-semibold">NOTES</TableHead>
                                 <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.panditPayment")} className="font-semibold cursor-pointer hover:bg-gray-100">PANDIT PAYMENT{renderSortIcon("bookingDetails.panditPayment")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.rating")} className="font-semibold cursor-pointer hover:bg-gray-100">RATING{renderSortIcon("bookingDetails.rating")}</TableHead>
@@ -150,6 +155,38 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                             </div>
                                         </TableCell>
                                         <TableCell>
+                                            <TakeLeadCell
+                                                bookingId={item._id}
+                                                assignedTo={item.assignedTo}
+                                                onUpdate={onRefresh}
+                                                type="status"
+                                            />
+                                        </TableCell>
+                                        <TableCell>
+                                            <TakeLeadCell
+                                                bookingId={item._id}
+                                                assignedTo={item.assignedTo}
+                                                onUpdate={onRefresh}
+                                                type="action"
+                                            />
+                                        </TableCell>
+                                        <TableCell>
+                                            <NotesDialog
+                                                initialNotes={item.notes}
+                                                bookingId={item._id}
+                                                onUpdate={onRefresh}
+                                                trigger={
+                                                    <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                        {item.notes ? (
+                                                            <p className="text-xs truncate">{item.notes}</p>
+                                                        ) : (
+                                                            <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                        )}
+                                                    </div>
+                                                }
+                                            />
+                                        </TableCell>
+                                        <TableCell>
                                             <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(item.status)}`}>
                                                 {(item.status || "pending").toUpperCase()}
                                                 {item.status === 'maybe later' && item.maybeLaterDate && (
@@ -181,7 +218,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                         </TableBody>
                     </Table>
                 </div>
-            </div>
+            </div >
 
             <AlertDialog open={!!deletingId} onOpenChange={(open) => !open && setDeletingId(null)}>
                 <AlertDialogContent>

@@ -42,7 +42,6 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsSubmitting(true);
-
         const payload = {
             type: "yatra",
             serviceName: formData.packageName,
@@ -140,6 +139,7 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                                         <SelectItem value="new lead">New Lead</SelectItem>
                                         <SelectItem value="contacted">Contacted</SelectItem>
                                         <SelectItem value="confirmed">Confirmed</SelectItem>
+                                        <SelectItem value="converted/won">Converted/Won</SelectItem>
                                         <SelectItem value="completed">Completed</SelectItem>
                                         <SelectItem value="cancelled">Cancelled</SelectItem>
                                     </SelectContent>

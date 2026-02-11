@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import NotesDialog from "@/components/crm/NotesDialog";
+import TakeLeadCell from "@/components/crm/TakeLeadCell";
 
 interface PackageTableProps {
     packages: any[];
@@ -90,6 +92,9 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                             <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
                             <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
                             <TableHead onClick={() => handleSort("assignedTo")} className="cursor-pointer hover:bg-gray-100">ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
+                            <TableHead>TAKEN STATUS</TableHead>
+                            <TableHead>TAKE LEAD</TableHead>
+                            <TableHead>NOTES</TableHead>
                             <TableHead>ACTIONS</TableHead>
                         </TableRow>
                     </TableHeader>
@@ -140,7 +145,39 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                         </span>
                                     )}
                                 </TableCell>
-                                <TableCell>Unassigned</TableCell>
+                                <TableCell>{pkg.assignedTo || "Unassigned"}</TableCell>
+                                <TableCell>
+                                    <TakeLeadCell
+                                        bookingId={pkg._id}
+                                        assignedTo={pkg.assignedTo}
+                                        onUpdate={onRefresh}
+                                        type="status"
+                                    />
+                                </TableCell>
+                                <TableCell>
+                                    <TakeLeadCell
+                                        bookingId={pkg._id}
+                                        assignedTo={pkg.assignedTo}
+                                        onUpdate={onRefresh}
+                                        type="action"
+                                    />
+                                </TableCell>
+                                <TableCell>
+                                    <NotesDialog
+                                        initialNotes={pkg.notes}
+                                        bookingId={pkg._id}
+                                        onUpdate={onRefresh}
+                                        trigger={
+                                            <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                {pkg.notes ? (
+                                                    <p className="text-xs truncate">{pkg.notes}</p>
+                                                ) : (
+                                                    <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                )}
+                                            </div>
+                                        }
+                                    />
+                                </TableCell>
                                 <TableCell>
                                     <div className="flex gap-2">
                                         <Button variant="ghost" size="sm" onClick={() => onEdit(pkg)}>

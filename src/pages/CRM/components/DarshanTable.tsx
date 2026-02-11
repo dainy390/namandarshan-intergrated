@@ -11,6 +11,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import NotesDialog from "@/components/crm/NotesDialog";
+import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -42,6 +44,8 @@ interface DarshanBooking {
     status: string;
     createdAt: string;
     maybeLaterDate?: string;
+    assignedTo?: string;
+    notes?: string;
 }
 
 interface DarshanTableProps {
@@ -149,11 +153,14 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                 <TableHead className="font-semibold">DEVOTEE NAME</TableHead>
                                 <TableHead className="font-semibold">MOBILE</TableHead>
                                 <TableHead className="font-semibold">TEMPLE</TableHead>
-                                <TableHead onClick={() => handleSort("type")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">DARSHAN TYPE{renderSortIcon("type")}</TableHead>
+
                                 <TableHead onClick={() => handleSort("bookingDetails.date")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">DATE{renderSortIcon("bookingDetails.date")}</TableHead>
                                 <TableHead onClick={() => handleSort("nextAction.actionDate")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
                                 <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">STATUS{renderSortIcon("status")}</TableHead>
                                 <TableHead className="font-semibold">ASSIGNED TO</TableHead>
+                                <TableHead className="font-semibold">TAKEN STATUS</TableHead>
+                                <TableHead className="font-semibold">TAKE LEAD</TableHead>
+                                <TableHead className="font-semibold">NOTES</TableHead>
                                 <TableHead className="font-semibold">ACTIONS</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -180,11 +187,7 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                             {booking.serviceName || "-"}
                                         </div>
                                     </TableCell>
-                                    <TableCell>
-                                        <div className="text-sm text-gray-700">
-                                            {booking.type || "-"}
-                                        </div>
-                                    </TableCell>
+
                                     <TableCell>
                                         <div className="text-sm">
                                             {formatDate(booking.bookingDetails?.date || booking.createdAt)}
@@ -231,8 +234,40 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                     </TableCell>
                                     <TableCell>
                                         <div className="text-sm text-gray-700">
-                                            Unassigned
+                                            {booking.assignedTo || "Unassigned"}
                                         </div>
+                                    </TableCell>
+                                    <TableCell>
+                                        <TakeLeadCell
+                                            bookingId={booking._id}
+                                            assignedTo={booking.assignedTo}
+                                            onUpdate={onRefresh}
+                                            type="status"
+                                        />
+                                    </TableCell>
+                                    <TableCell>
+                                        <TakeLeadCell
+                                            bookingId={booking._id}
+                                            assignedTo={booking.assignedTo}
+                                            onUpdate={onRefresh}
+                                            type="action"
+                                        />
+                                    </TableCell>
+                                    <TableCell>
+                                        <NotesDialog
+                                            initialNotes={booking.notes}
+                                            bookingId={booking._id}
+                                            onUpdate={onRefresh}
+                                            trigger={
+                                                <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                    {booking.notes ? (
+                                                        <p className="text-xs truncate">{booking.notes}</p>
+                                                    ) : (
+                                                        <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                    )}
+                                                </div>
+                                            }
+                                        />
                                     </TableCell>
                                     <TableCell>
                                         <div className="flex items-center gap-2">

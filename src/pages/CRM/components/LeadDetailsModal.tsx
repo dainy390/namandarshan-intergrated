@@ -228,6 +228,12 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
                                     <p className="text-sm text-gray-500">Specific Details</p>
                                     <p className="font-medium">{getSpecificService()}</p>
                                 </div>
+                                <div>
+                                    <p className="text-sm text-gray-500 flex items-center gap-1">
+                                        <User className="w-3 h-3" /> Assigned To
+                                    </p>
+                                    <p className="font-medium">{lead.assignedTo || 'Unassigned'}</p>
+                                </div>
                             </div>
                         </div>
 
