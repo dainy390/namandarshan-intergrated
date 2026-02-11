@@ -330,14 +330,14 @@ const HeroSection = () => {
 
         {!heroSlides[currentSlide].hideOverlay && (
           <div className="w-full max-w-[90%] md:max-w-7xl mx-auto text-center text-white px-4">
-            {/* Official Partner Badge */}
+            {/* Official Partner Badge
             <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in-up">
               <span className="text-xs font-bold tracking-widest uppercase text-white">Official Partner</span>
               <div className="h-4 w-px bg-white/30"></div>
               <div className="bg-black/80 rounded-sm p-1">
                 <img src="https://promos.makemytrip.com/Growth/Images/1x/mmt_dt_top_icon.png" alt="MakeMyTrip" className="h-6 w-auto object-contain" />
               </div>
-            </div>
+            </div> */}
 
             {/* Tagline */}
             <p
