@@ -339,25 +339,28 @@ const HeroSection = () => {
               </div>
             </div> */}
 
-            {/* Tagline */}
-            <p
-              className={`text-lg md:text-xl font-medium text-white/90 mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap ${textVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-4"
-                }`}
-            >
-              {heroSlides[currentSlide].tagline}
-            </p>
+            {/* Text Content Wrapper with Min Height to prevent CTA jumps */}
+            <div className="min-h-[200px] flex flex-col justify-center items-center">
+              {/* Tagline */}
+              <p
+                className={`text-lg md:text-xl font-medium text-white/90 mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap ${textVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4"
+                  }`}
+              >
+                {heroSlides[currentSlide].tagline}
+              </p>
 
-            {/* Main Heading */}
-            <h1
-              className={`font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-8 transition-all duration-500 delay-100 whitespace-nowrap ${textVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-4"
-                }`}
-            >
-              {heroSlides[currentSlide].heading} {!isInternational && <span className="text-gradient-sacred">by Naman</span>}
-            </h1>
+              {/* Main Heading */}
+              <h1
+                className={`font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-8 transition-all duration-500 delay-100 whitespace-nowrap ${textVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4"
+                  }`}
+              >
+                {heroSlides[currentSlide].heading} {!isInternational && <span className="text-gradient-sacred">by Naman</span>}
+              </h1>
+            </div>
 
             {/* Search Bar */}
             <div className="max-w-2xl mx-auto mb-12 animate-fade-in-up delay-200">
@@ -365,7 +368,7 @@ const HeroSection = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className={`flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300 ${isInternational ? "mt-48" : ""}`}>
+            <div className={`flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300`}>
               <Button
                 variant="hero"
                 size="lg"
