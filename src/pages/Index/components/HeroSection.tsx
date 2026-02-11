@@ -282,7 +282,13 @@ const HeroSection = () => {
             } ${slide.className || ""}`}
           style={{
             backgroundImage: `url(${slide.image})`,
-            ...(slide.style || {})
+            ...(slide.style || {}),
+            // Mobile Specific Override for "Full Image"
+            // We use a media query check or just standard CSS override if possible.
+            // Since we can't easily do media queries in inline styles without a hook or library, 
+            // we will use a class alias or rely on the fact that most users want 'cover' on desktop and '100% 100%' on mobile for banners.
+            // However, inline styles override classes. 
+            // Let's use a class utility if possible or conditional style.
           }}
         >
           <div className={`absolute inset-0 ${slide.heading === "International Temple Darshan" ? "bg-black/10" : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"}`} />
@@ -343,7 +349,7 @@ const HeroSection = () => {
             <div className="min-h-[200px] flex flex-col justify-center items-center">
               {/* Tagline */}
               <p
-                className={`text-lg md:text-xl font-medium text-white/90 mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap ${textVisible
+                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap px-4 ${textVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4"
                   }`}
@@ -353,7 +359,7 @@ const HeroSection = () => {
 
               {/* Main Heading */}
               <h1
-                className={`font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-8 transition-all duration-500 delay-100 whitespace-nowrap ${textVisible
+                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal md:whitespace-nowrap leading-tight px-2 ${textVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4"
                   }`}
@@ -368,7 +374,7 @@ const HeroSection = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className={`flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300`}>
+            <div className={`flex flex-wrap justify-center gap-4 mb-24 animate-fade-in-up delay-300`}>
               <Button
                 variant="hero"
                 size="lg"
@@ -383,7 +389,7 @@ const HeroSection = () => {
 
         {/* Stats Cards */}
         <div
-          className="absolute left-0 right-0 w-full top-auto bottom-24 md:bottom-12 px-4 md:px-0 z-20 grid grid-cols-2 gap-3 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400"
+          className="absolute left-0 right-0 w-full top-auto bottom-6 md:bottom-12 px-4 md:px-0 z-20 grid grid-cols-2 gap-2 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400"
         >
           {stats.map((stat, index) => {
             const { count, ref, suffix } = useCountUp(
@@ -395,21 +401,21 @@ const HeroSection = () => {
               <div
                 key={stat.label}
                 ref={ref}
-                className="stat-card bg-white/95 backdrop-blur-md rounded-2xl flex items-center gap-3 shadow-xl hover:scale-105 transition-transform cursor-pointer p-3 md:p-4"
+                className="stat-card bg-white/95 backdrop-blur-md rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 shadow-xl hover:scale-105 transition-transform cursor-pointer p-2 md:p-4"
                 style={{
                   animationDelay: `${400 + index * 100}ms`,
                 }}
               >
                 <div
-                  className="rounded-xl bg-primary/10 flex items-center justify-center w-10 h-10 md:w-12 md:h-12"
+                  className="rounded-lg md:rounded-xl bg-primary/10 flex items-center justify-center w-8 h-8 md:w-12 md:h-12 flex-shrink-0"
                 >
                   <stat.icon
-                    className="text-primary w-5 h-5"
+                    className="text-primary w-4 h-4 md:w-5 md:h-5"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p
-                    className="font-bold text-primary text-base md:text-lg leading-tight"
+                    className="font-bold text-primary text-sm md:text-lg leading-tight truncate"
                   >
                     {stat.suffix.includes("L")
                       ? (count / 100).toFixed(2)
@@ -417,7 +423,7 @@ const HeroSection = () => {
                     {stat.suffix}
                   </p>
                   <p
-                    className="text-muted-foreground font-medium uppercase tracking-wide text-[10px] md:text-[11px] leading-tight"
+                    className="text-muted-foreground font-medium uppercase tracking-wide text-[9px] md:text-[11px] leading-tight truncate"
                   >
                     {stat.label}
                   </p>

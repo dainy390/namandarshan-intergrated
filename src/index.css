@@ -347,6 +347,12 @@
   background-repeat: no-repeat;
 }
 
+@media (max-width: 768px) {
+  .hero-bg-custom {
+    background-size: 100% 100% !important;
+  }
+}
+
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
   width: 8px;
