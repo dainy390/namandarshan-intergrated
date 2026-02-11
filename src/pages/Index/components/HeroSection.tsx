@@ -435,12 +435,12 @@ const HeroSection = () => {
 
         {/* Live Booking Notification */}
         <div
-          className={`fixed bottom-4 left-4 md:left-8 z-50 transition-all duration-500 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+          className={`fixed bottom-4 left-4 md:left-8 z-50 transition-all duration-500 max-w-[85vw] md:max-w-none ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
             }`}
         >
-          <div className="bg-white/95 backdrop-blur-md rounded-full px-4 py-2 shadow-lg flex items-center gap-2">
-            <span className="text-xl">🚩</span>
-            <span className="text-sm font-medium text-foreground">
+          <div className="bg-white/95 backdrop-blur-md rounded-full px-3 py-1.5 md:px-4 md:py-2 shadow-lg flex items-center gap-2">
+            <span className="text-base md:text-xl">🚩</span>
+            <span className="text-[10px] md:text-sm font-medium text-foreground whitespace-normal leading-tight">
               <strong>{bookingNotifications[currentNotification].name}</strong>{" "}
               just booked {bookingNotifications[currentNotification].service} at{" "}
               {bookingNotifications[currentNotification].temple}
