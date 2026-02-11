@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Calendar, ChevronRight, Star, HandHeart, Car, Landmark, BookOpen, Users, Heart, CheckCircle2, AlarmClock } from "lucide-react";
@@ -84,6 +85,16 @@ const DarshanBookingPage = () => {
                 keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
                 image={temple?.image || ""}
             />
+            {temple?.structuredData && (
+                <Helmet>
+                    <script type="application/ld+json">
+                        {typeof temple.structuredData === 'string'
+                            ? temple.structuredData
+                            : JSON.stringify(temple.structuredData)
+                        }
+                    </script>
+                </Helmet>
+            )}
             <Header />
             <BookingModal
                 isOpen={isBookingOpen}

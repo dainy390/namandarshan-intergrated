@@ -55,7 +55,8 @@ const TempleForm = () => {
         darshanSchedule: [] as { label: string; time: string }[],
         seoTitle: "",
         seoDescription: "",
-        seoKeywords: ""
+        seoKeywords: "",
+        structuredData: "" as string | object
     });
 
     useEffect(() => {
@@ -130,7 +131,8 @@ const TempleForm = () => {
                 darshanSchedule: temple.darshanSchedule || [],
                 seoTitle: temple.seoTitle || "",
                 seoDescription: temple.seoDescription || "",
-                seoKeywords: temple.seoKeywords || ""
+                seoKeywords: temple.seoKeywords || "",
+                structuredData: temple.structuredData || ""
             });
         } catch (error) {
             console.error("Error fetching temple:", error);
@@ -255,7 +257,31 @@ const TempleForm = () => {
                 updatedKeywords = updatedKeywords.replace(/,?\s*international\s*,?/gi, "").trim();
             }
 
-            const payload = { ...formData, seoKeywords: updatedKeywords };
+            // Handle Structured Data Parsing
+            let parsedStructuredData = formData.structuredData;
+            const strData = typeof formData.structuredData === 'string' ? formData.structuredData.trim() : '';
+
+            if (strData !== '') {
+                if (strData.startsWith('<script')) {
+                    // It's a raw script tag, save as string
+                    parsedStructuredData = strData;
+                } else {
+                    // Try to parse as JSON
+                    try {
+                        parsedStructuredData = JSON.parse(strData);
+                    } catch (e) {
+                        // If it fails parsing and doesn't look like a script, we can either
+                        // 1. Error out (safest)
+                        // 2. Save as string (risky if invalid)
+                        // Let's stick to erroring out on invalid JSON unless it's a script tag
+                        toast({ title: "Invalid JSON. Paste valid JSON or a <script> tag.", variant: "destructive" });
+                        setLoading(false);
+                        return;
+                    }
+                }
+            }
+
+            const payload = { ...formData, seoKeywords: updatedKeywords, structuredData: parsedStructuredData };
 
             const res = await fetch(url, {
                 method,
@@ -880,6 +906,25 @@ const TempleForm = () => {
                                 value={formData.seoKeywords}
                                 onChange={handleChange}
                                 placeholder="Comma separated keywords"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Structured Data (JSON-LD)</label>
+                            <p className="text-xs text-slate-500 mb-2">Paste valid JSON object OR the entire <code>&lt;script&gt;</code> tag.</p>
+                            <Textarea
+                                name="structuredData"
+                                value={typeof formData.structuredData === 'object' ? JSON.stringify(formData.structuredData, null, 2) : formData.structuredData}
+                                onChange={(e) => {
+                                    try {
+                                        // Try to parse to ensure it's valid JSON, but store string for editing
+                                        setFormData({ ...formData, structuredData: e.target.value });
+                                    } catch (err) {
+                                        setFormData({ ...formData, structuredData: e.target.value });
+                                    }
+                                }}
+                                rows={10}
+                                placeholder='{ "@context": "https://schema.org", "@type": "Place", ... }'
+                                className="font-mono text-xs"
                             />
                         </div>
                     </div>

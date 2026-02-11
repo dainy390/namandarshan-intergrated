@@ -49,7 +49,8 @@ const DarshanForm = () => {
         guidelinesTitle: "",
         trustPoints: [] as string[],
         ctaText: "",
-        crowdFreeExperience: { title: "", description: "", ctaText: "" }
+        crowdFreeExperience: { title: "", description: "", ctaText: "" },
+        structuredData: "" as string | object
     });
 
     // const [newFeature, setNewFeature] = useState("");
@@ -103,7 +104,8 @@ const DarshanForm = () => {
                 guidelinesTitle: data.guidelinesTitle || "",
                 trustPoints: data.trustPoints || [],
                 ctaText: data.ctaText || "",
-                crowdFreeExperience: data.crowdFreeExperience || { title: "", description: "", ctaText: "" }
+                crowdFreeExperience: data.crowdFreeExperience || { title: "", description: "", ctaText: "" },
+                structuredData: data.structuredData || ""
             });
         } catch (error) {
             console.error("Error fetching darshan:", error);
@@ -277,10 +279,32 @@ const DarshanForm = () => {
             const url = id ? getApiUrl(`/api/darshan/${id}`) : getApiUrl("/api/darshan");
             const method = id ? "PUT" : "POST";
 
+            // Handle Structured Data Parsing
+            let parsedStructuredData = formData.structuredData;
+            const strData = typeof formData.structuredData === 'string' ? formData.structuredData.trim() : '';
+
+            if (strData !== '') {
+                if (strData.startsWith('<script')) {
+                    // It's a raw script tag, save as string
+                    parsedStructuredData = strData;
+                } else {
+                    // Try to parse as JSON
+                    try {
+                        parsedStructuredData = JSON.parse(strData);
+                    } catch (e) {
+                        toast({ title: "Invalid JSON. Paste valid JSON or a <script> tag.", variant: "destructive" });
+                        setLoading(false);
+                        return;
+                    }
+                }
+            }
+
+            const payload = { ...formData, structuredData: parsedStructuredData };
+
             const res = await fetch(url, {
                 method,
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData)
+                body: JSON.stringify(payload)
             });
 
             if (!res.ok) {
@@ -787,6 +811,24 @@ const DarshanForm = () => {
                                 value={formData.seoKeywords}
                                 onChange={handleChange}
                                 placeholder="Comma separated keywords"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Structured Data (JSON-LD)</label>
+                            <p className="text-xs text-slate-500 mb-2">Paste valid JSON object OR the entire <code>&lt;script&gt;</code> tag.</p>
+                            <Textarea
+                                name="structuredData"
+                                value={typeof formData.structuredData === 'object' ? JSON.stringify(formData.structuredData, null, 2) : formData.structuredData}
+                                onChange={(e) => {
+                                    try {
+                                        setFormData({ ...formData, structuredData: e.target.value });
+                                    } catch (err) {
+                                        setFormData({ ...formData, structuredData: e.target.value });
+                                    }
+                                }}
+                                rows={10}
+                                placeholder='{ "@context": "https://schema.org", "@type": "Place", ... }'
+                                className="font-mono text-xs"
                             />
                         </div>
                     </div>

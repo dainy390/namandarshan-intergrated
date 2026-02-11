@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
 import { newsData } from "@/data/newsData";
 import { Button } from "@/components/ui/button";
@@ -129,6 +130,16 @@ const TempleDetails = () => {
                 keywords={temple.seoKeywords || [temple.name, "Temple Darshan", "Online Booking", temple.location]}
                 image={temple.image}
             />
+            {temple.structuredData && (
+                <Helmet>
+                    <script type="application/ld+json">
+                        {typeof temple.structuredData === 'string'
+                            ? temple.structuredData
+                            : JSON.stringify(temple.structuredData)
+                        }
+                    </script>
+                </Helmet>
+            )}
             <Header />
             <BookingModal
                 isOpen={isBookingOpen}
