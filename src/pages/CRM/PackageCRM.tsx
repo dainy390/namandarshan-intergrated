@@ -163,60 +163,64 @@ const PackageCRM = () => {
                     </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-4 md:p-6">
                     <div className="bg-white rounded-lg shadow p-4 mb-6">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-                            <div className="relative">
+                        <div className="flex flex-col md:grid md:grid-cols-4 gap-4 mb-4">
+                            <div className="relative w-full">
                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <Input
-                                    placeholder="Search by name, mobile, package..."
+                                    placeholder="Search..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="pl-10"
+                                    className="pl-10 w-full"
                                 />
                             </div>
 
-                            <Select value={statusFilter} onValueChange={setStatusFilter}>
-                                <SelectTrigger>
-                                    <SelectValue placeholder="All Status" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All Status</SelectItem>
-                                    <SelectItem value="new">New</SelectItem>
-                                    <SelectItem value="contacted">Contacted</SelectItem>
-                                    <SelectItem value="confirmed">Confirmed</SelectItem>
-                                    <SelectItem value="completed">Completed</SelectItem>
-                                    <SelectItem value="cancelled">Cancelled</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <div className="w-full">
+                                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="All Status" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="all">All Status</SelectItem>
+                                        <SelectItem value="new">New</SelectItem>
+                                        <SelectItem value="contacted">Contacted</SelectItem>
+                                        <SelectItem value="confirmed">Confirmed</SelectItem>
+                                        <SelectItem value="completed">Completed</SelectItem>
+                                        <SelectItem value="cancelled">Cancelled</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
 
                             <Input
                                 placeholder="Assigned To..."
                                 value={assignedToFilter}
                                 onChange={(e) => setAssignedToFilter(e.target.value)}
-                                className="bg-white"
+                                className="bg-white w-full"
                             />
-                            <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white" />
+                            <div className="w-full">
+                                <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white w-full" />
+                            </div>
 
-                            <Button onClick={fetchPackages} className="bg-green-600 hover:bg-green-700">
+                            <Button onClick={fetchPackages} className="bg-green-600 hover:bg-green-700 w-full">
                                 <Search className="w-4 h-4 mr-2" />
                                 Filter
                             </Button>
 
-                            <div className="flex gap-2">
-                                <Button onClick={handleExportCSV} variant="outline">
+                            <div className="flex flex-col md:flex-row gap-2 w-full md:col-span-3 lg:col-span-3">
+                                <Button onClick={handleExportCSV} variant="outline" className="w-full md:w-auto">
                                     <Download className="w-4 h-4 mr-2" />
                                     Export CSV
                                 </Button>
-                                <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700">
+                                <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full md:w-auto">
                                     <Plus className="w-4 h-4 mr-2" />
                                     Add Booking
                                 </Button>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between border-t pt-4">
-                            <div className="flex items-center gap-4">
+                        <div className="flex flex-col md:flex-row items-center justify-between border-t pt-4 gap-4">
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
                                 <label className="flex items-center gap-2">
                                     <input
                                         type="checkbox"
@@ -247,12 +251,14 @@ const PackageCRM = () => {
                                         <SelectItem value="120">120s</SelectItem>
                                     </SelectContent>
                                 </Select>
-                                {autoRefresh && <span className="text-sm text-gray-600">Next refresh in {countdown}s</span>}
                             </div>
-                            <Button onClick={fetchPackages} disabled={isLoading} variant="outline" size="sm">
-                                <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
-                                Refresh
-                            </Button>
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                                {autoRefresh && <span className="text-sm text-gray-600 whitespace-nowrap">Next refresh in {countdown}s</span>}
+                                <Button onClick={fetchPackages} disabled={isLoading} variant="outline" size="sm" className="w-full md:w-auto">
+                                    <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
+                                    Refresh
+                                </Button>
+                            </div>
                         </div>
                     </div>
 

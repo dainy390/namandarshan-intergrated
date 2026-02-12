@@ -210,14 +210,14 @@ const CRMDashboard = () => {
             <div className={`transition-all duration-300 ${isSidebarOpen ? "lg:pl-64" : "lg:pl-0"}`}>
                 <CRMHeader toggleSidebar={toggleSidebar} user={user} />
 
-                <div className="p-6">
+                <div className="p-4 md:p-6">
                     <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 mb-6">
                         <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-4">
-                                <div>
+                            <div className="flex flex-col md:flex-row md:items-end gap-4 w-full">
+                                <div className="w-full md:w-auto">
                                     <label className="text-xs text-gray-500 block mb-1">📅 Date Range</label>
                                     <Select value={dateRange} onValueChange={setDateRange}>
-                                        <SelectTrigger className="w-48">
+                                        <SelectTrigger className="w-full md:w-48">
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -232,10 +232,10 @@ const CRMDashboard = () => {
                                 </div>
                                 {dateRange === 'month' && (
                                     <>
-                                        <div>
+                                        <div className="w-full md:w-auto">
                                             <label className="text-xs text-gray-500 block mb-1">📅 Month</label>
                                             <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-                                                <SelectTrigger className="w-32">
+                                                <SelectTrigger className="w-full md:w-32">
                                                     <SelectValue />
                                                 </SelectTrigger>
                                                 <SelectContent>
@@ -247,10 +247,10 @@ const CRMDashboard = () => {
                                                 </SelectContent>
                                             </Select>
                                         </div>
-                                        <div>
+                                        <div className="w-full md:w-auto">
                                             <label className="text-xs text-gray-500 block mb-1">📅 Year</label>
                                             <Select value={selectedYear} onValueChange={setSelectedYear}>
-                                                <SelectTrigger className="w-24">
+                                                <SelectTrigger className="w-full md:w-24">
                                                     <SelectValue />
                                                 </SelectTrigger>
                                                 <SelectContent>
@@ -264,10 +264,10 @@ const CRMDashboard = () => {
                                         </div>
                                     </>
                                 )}
-                                <div>
+                                <div className="w-full md:w-auto">
                                     <label className="text-xs text-gray-500 block mb-1">🎯 CRM Type</label>
                                     <Select value={crmType} onValueChange={setCrmType}>
-                                        <SelectTrigger className="w-48">
+                                        <SelectTrigger className="w-full md:w-48">
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -280,7 +280,7 @@ const CRMDashboard = () => {
                                         </SelectContent>
                                     </Select>
                                 </div>
-                                <Button onClick={fetchAnalytics} disabled={isLoading} className="bg-blue-600 hover:bg-blue-700 mt-5">
+                                <Button onClick={fetchAnalytics} disabled={isLoading} className="bg-blue-600 hover:bg-blue-700 w-full md:w-auto">
                                     {isLoading ? "Loading..." : "Apply Filters"}
                                 </Button>
                             </div>

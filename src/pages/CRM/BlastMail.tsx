@@ -9,9 +9,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { getApiUrl } from "@/utils/api";
 import CRMHeader from "./components/CRMHeader";
+import CRMSidebar from "./components/CRMSidebar";
+import { useSidebar } from "@/hooks/useSidebar";
 
 const BlastMail = () => {
     const { toast } = useToast();
+    const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
+    const [user, setUser] = useState<any>(null);
     const [isSending, setIsSending] = useState(false);
     const [stats, setStats] = useState({ total: 0, withEmail: 0 });
     const [testEmail, setTestEmail] = useState("");
@@ -23,6 +27,18 @@ const BlastMail = () => {
         stage: "all",
         message: "",
     });
+
+    useEffect(() => {
+        const crmUser = localStorage.getItem("crmUser");
+        if (crmUser) {
+            setUser(JSON.parse(crmUser));
+        }
+    }, []);
+
+    const handleLogout = () => {
+        localStorage.removeItem("crmUser");
+        window.location.href = "/crm";
+    };
 
     // Fetch counts when filters change
     useEffect(() => {
@@ -133,196 +149,210 @@ const BlastMail = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
-            <CRMHeader />
-            <div className="p-6">
-                <div className="bg-gradient-to-r from-indigo-600 to-indigo-500 text-white p-6 rounded-lg mb-6 shadow-md">
-                    <div className="flex items-center gap-4">
-                        <Link to="/crm/dashboard">
-                            <Button variant="ghost" className="text-white hover:bg-indigo-700">
-                                <ArrowLeft className="w-4 h-4 mr-2" />
-                                Back
-                            </Button>
-                        </Link>
-                        <div>
-                            <h1 className="text-3xl font-bold">📧 Blast Mail</h1>
-                            <p className="text-indigo-100">Send email campaigns to customers</p>
+        <div className="min-h-screen bg-gray-50 dark:bg-background transition-colors duration-300">
+            {/* Sidebar Navigation */}
+            {user && (
+                <CRMSidebar
+                    user={user}
+                    onLogout={handleLogout}
+                    isOpen={isSidebarOpen}
+                    onToggle={toggleSidebar}
+                />
+            )}
+
+            {/* Main Content */}
+            <div className={`transition-all duration-300 ${isSidebarOpen ? "lg:pl-64" : "lg:pl-0"}`}>
+                <CRMHeader toggleSidebar={toggleSidebar} user={user} />
+
+                <div className="p-4 md:p-6">
+                    <div className="bg-gradient-to-r from-indigo-600 to-indigo-500 text-white p-6 rounded-lg mb-6 shadow-md">
+                        <div className="flex items-center gap-4">
+                            <Link to="/crm/dashboard">
+                                <Button variant="ghost" className="text-white hover:bg-indigo-700">
+                                    <ArrowLeft className="w-4 h-4 mr-2" />
+                                    Back
+                                </Button>
+                            </Link>
+                            <div>
+                                <h1 className="text-3xl font-bold">📧 Blast Mail</h1>
+                                <p className="text-indigo-100">Send email campaigns to customers</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {/* Campaign Form */}
-                    <div className="lg:col-span-2">
-                        <div className="bg-white rounded-lg shadow p-6">
-                            <h2 className="text-xl font-semibold mb-6">Create Email Campaign</h2>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        {/* Campaign Form */}
+                        <div className="lg:col-span-2">
+                            <div className="bg-white rounded-lg shadow p-6">
+                                <h2 className="text-xl font-semibold mb-6">Create Email Campaign</h2>
 
-                            <form onSubmit={handleSend} className="space-y-6">
-                                {/* Subject */}
-                                <div>
-                                    <Label htmlFor="subject">Email Subject *</Label>
-                                    <Input
-                                        id="subject"
-                                        value={formData.subject}
-                                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                        placeholder="Enter email subject..."
-                                        required
-                                    />
-                                </div>
-
-                                {/* Recipient Selection */}
-                                <div className="space-y-4">
-                                    <h3 className="font-semibold text-sm">Recipient Selection</h3>
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <Label>Recipient Type</Label>
-                                            <Select value={formData.recipientType} onValueChange={(val) => setFormData({ ...formData, recipientType: val })}>
-                                                <SelectTrigger>
-                                                    <SelectValue />
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                    <SelectItem value="all">All Customers</SelectItem>
-                                                    <SelectItem value="serviceType">By Service Type</SelectItem>
-                                                    <SelectItem value="stage">By Stage</SelectItem>
-                                                </SelectContent>
-                                            </Select>
-                                        </div>
-
-                                        {formData.recipientType === "serviceType" && (
-                                            <div>
-                                                <Label>Service Type</Label>
-                                                <Select value={formData.serviceType} onValueChange={(val) => setFormData({ ...formData, serviceType: val })}>
-                                                    <SelectTrigger>
-                                                        <SelectValue />
-                                                    </SelectTrigger>
-                                                    <SelectContent>
-                                                        <SelectItem value="all">All Services</SelectItem>
-                                                        <SelectItem value="darshan">Darshan</SelectItem>
-                                                        <SelectItem value="astro">Astrology</SelectItem>
-                                                        <SelectItem value="package">Package Leads</SelectItem>
-                                                        <SelectItem value="inquiry">Inquiries</SelectItem>
-                                                        <SelectItem value="puja">Puja</SelectItem>
-                                                        <SelectItem value="prasadam">Prasadam</SelectItem>
-                                                        <SelectItem value="chadhava">Chadhawa</SelectItem>
-                                                    </SelectContent>
-                                                </Select>
-                                            </div>
-                                        )}
-
-                                        {formData.recipientType === "stage" && (
-                                            <div>
-                                                <Label>Lead Stage</Label>
-                                                <Select value={formData.stage} onValueChange={(val) => setFormData({ ...formData, stage: val })}>
-                                                    <SelectTrigger>
-                                                        <SelectValue />
-                                                    </SelectTrigger>
-                                                    <SelectContent>
-                                                        <SelectItem value="all">All Stages</SelectItem>
-                                                        <SelectItem value="new">New / Pending</SelectItem>
-                                                        <SelectItem value="converted">Confirmed / Completed</SelectItem>
-                                                    </SelectContent>
-                                                </Select>
-                                            </div>
-                                        )}
+                                <form onSubmit={handleSend} className="space-y-6">
+                                    {/* Subject */}
+                                    <div>
+                                        <Label htmlFor="subject">Email Subject *</Label>
+                                        <Input
+                                            id="subject"
+                                            value={formData.subject}
+                                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                                            placeholder="Enter email subject..."
+                                            required
+                                        />
                                     </div>
-                                </div>
 
-                                {/* Email Message */}
-                                <div>
-                                    <Label htmlFor="message">Email Message *</Label>
-                                    <Textarea
-                                        id="message"
-                                        value={formData.message}
-                                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                        placeholder="Enter your email message..."
-                                        rows={12}
-                                        required
-                                    />
-                                    <p className="text-sm text-gray-500 mt-1">Support for HTML formatting coming soon</p>
-                                </div>
+                                    {/* Recipient Selection */}
+                                    <div className="space-y-4">
+                                        <h3 className="font-semibold text-sm">Recipient Selection</h3>
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <Label>Recipient Type</Label>
+                                                <Select value={formData.recipientType} onValueChange={(val) => setFormData({ ...formData, recipientType: val })}>
+                                                    <SelectTrigger>
+                                                        <SelectValue />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        <SelectItem value="all">All Customers</SelectItem>
+                                                        <SelectItem value="serviceType">By Service Type</SelectItem>
+                                                        <SelectItem value="stage">By Stage</SelectItem>
+                                                    </SelectContent>
+                                                </Select>
+                                            </div>
 
-                                {/* Actions */}
-                                <div className="flex gap-3">
-                                    <Button type="button" variant="outline" className="flex-1">
-                                        Save as Draft
-                                    </Button>
-                                    <Button type="submit" disabled={isSending || stats.withEmail === 0} className="flex-1 bg-indigo-600 hover:bg-indigo-700">
-                                        {isSending ? (
-                                            "Sending..."
-                                        ) : (
-                                            <>
-                                                <Send className="w-4 h-4 mr-2" />
-                                                Send Campaign ({stats.withEmail} recipients)
-                                            </>
-                                        )}
-                                    </Button>
-                                </div>
-                            </form>
+                                            {formData.recipientType === "serviceType" && (
+                                                <div>
+                                                    <Label>Service Type</Label>
+                                                    <Select value={formData.serviceType} onValueChange={(val) => setFormData({ ...formData, serviceType: val })}>
+                                                        <SelectTrigger>
+                                                            <SelectValue />
+                                                        </SelectTrigger>
+                                                        <SelectContent>
+                                                            <SelectItem value="all">All Services</SelectItem>
+                                                            <SelectItem value="darshan">Darshan</SelectItem>
+                                                            <SelectItem value="astro">Astrology</SelectItem>
+                                                            <SelectItem value="package">Package Leads</SelectItem>
+                                                            <SelectItem value="inquiry">Inquiries</SelectItem>
+                                                            <SelectItem value="puja">Puja</SelectItem>
+                                                            <SelectItem value="prasadam">Prasadam</SelectItem>
+                                                            <SelectItem value="chadhava">Chadhawa</SelectItem>
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+                                            )}
+
+                                            {formData.recipientType === "stage" && (
+                                                <div>
+                                                    <Label>Lead Stage</Label>
+                                                    <Select value={formData.stage} onValueChange={(val) => setFormData({ ...formData, stage: val })}>
+                                                        <SelectTrigger>
+                                                            <SelectValue />
+                                                        </SelectTrigger>
+                                                        <SelectContent>
+                                                            <SelectItem value="all">All Stages</SelectItem>
+                                                            <SelectItem value="new">New / Pending</SelectItem>
+                                                            <SelectItem value="converted">Confirmed / Completed</SelectItem>
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* Email Message */}
+                                    <div>
+                                        <Label htmlFor="message">Email Message *</Label>
+                                        <Textarea
+                                            id="message"
+                                            value={formData.message}
+                                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                            placeholder="Enter your email message..."
+                                            rows={12}
+                                            required
+                                        />
+                                        <p className="text-sm text-gray-500 mt-1">Support for HTML formatting coming soon</p>
+                                    </div>
+
+                                    {/* Actions */}
+                                    <div className="flex flex-col md:flex-row gap-3">
+                                        <Button type="button" variant="outline" className="flex-1 w-full md:w-auto">
+                                            Save as Draft
+                                        </Button>
+                                        <Button type="submit" disabled={isSending || stats.withEmail === 0} className="flex-1 w-full md:w-auto bg-indigo-600 hover:bg-indigo-700">
+                                            {isSending ? (
+                                                "Sending..."
+                                            ) : (
+                                                <>
+                                                    <Send className="w-4 h-4 mr-2" />
+                                                    Send Campaign ({stats.withEmail} recipients)
+                                                </>
+                                            )}
+                                        </Button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
-                    </div>
 
 
-                    {/* Right Column */}
-                    <div className="space-y-6">
+                        {/* Right Column */}
+                        <div className="space-y-6">
 
-                        {/* Test Email Section */}
-                        <div className="bg-white rounded-lg shadow p-6 border-l-4 border-yellow-500">
-                            <h3 className="font-semibold mb-4 text-gray-800">🧪 Send Test Email</h3>
-                            <div className="space-y-4">
-                                <div>
-                                    <Label>Test Recipient</Label>
-                                    <Input
-                                        placeholder="Enter your email..."
-                                        value={testEmail}
-                                        onChange={(e) => setTestEmail(e.target.value)}
-                                    />
-                                    <p className="text-xs text-gray-500 mt-1">
-                                        Sends the current subject & message to this address.
+                            {/* Test Email Section */}
+                            <div className="bg-white rounded-lg shadow p-6 border-l-4 border-yellow-500">
+                                <h3 className="font-semibold mb-4 text-gray-800">🧪 Send Test Email</h3>
+                                <div className="space-y-4">
+                                    <div>
+                                        <Label>Test Recipient</Label>
+                                        <Input
+                                            placeholder="Enter your email..."
+                                            value={testEmail}
+                                            onChange={(e) => setTestEmail(e.target.value)}
+                                        />
+                                        <p className="text-xs text-gray-500 mt-1">
+                                            Sends the current subject & message to this address.
+                                        </p>
+                                    </div>
+                                    <Button
+                                        onClick={handleSendTest}
+                                        disabled={isTestSending || !testEmail || !formData.message}
+                                        variant="outline"
+                                        className="w-full border-yellow-500 text-yellow-700 hover:bg-yellow-50"
+                                    >
+                                        {isTestSending ? "Sending Test..." : "Send Test Email"}
+                                    </Button>
+                                </div>
+                            </div>
+
+                            {/* Recipient Preview */}
+                            <div className="space-y-6">
+                                <div className="bg-white rounded-lg shadow p-6">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <Users className="w-6 h-6 text-indigo-600" />
+                                        <h3 className="font-semibold">Recipient Preview</h3>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-gray-600">Total Found:</span>
+                                            <span className="font-semibold">{stats.total}</span>
+                                        </div>
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-gray-600">With Email:</span>
+                                            <span className="font-semibold">{stats.withEmail}</span>
+                                        </div>
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-gray-600">Will Receive:</span>
+                                            <span className="font-semibold text-indigo-600">{stats.withEmail}</span>
+                                        </div>
+                                    </div>
+                                    <p className="text-xs text-gray-500 mt-4">
+                                        Counts are calculated live from the database based on your filters.
                                     </p>
                                 </div>
-                                <Button
-                                    onClick={handleSendTest}
-                                    disabled={isTestSending || !testEmail || !formData.message}
-                                    variant="outline"
-                                    className="w-full border-yellow-500 text-yellow-700 hover:bg-yellow-50"
-                                >
-                                    {isTestSending ? "Sending Test..." : "Send Test Email"}
-                                </Button>
-                            </div>
-                        </div>
 
-                        {/* Recipient Preview */}
-                        <div className="space-y-6">
-                            <div className="bg-white rounded-lg shadow p-6">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <Users className="w-6 h-6 text-indigo-600" />
-                                    <h3 className="font-semibold">Recipient Preview</h3>
-                                </div>
-                                <div className="space-y-2">
-                                    <div className="flex justify-between text-sm">
-                                        <span className="text-gray-600">Total Found:</span>
-                                        <span className="font-semibold">{stats.total}</span>
+                                <div className="bg-white rounded-lg shadow p-6">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <Mail className="w-6 h-6 text-indigo-600" />
+                                        <h3 className="font-semibold">Campaign History</h3>
                                     </div>
-                                    <div className="flex justify-between text-sm">
-                                        <span className="text-gray-600">With Email:</span>
-                                        <span className="font-semibold">{stats.withEmail}</span>
-                                    </div>
-                                    <div className="flex justify-between text-sm">
-                                        <span className="text-gray-600">Will Receive:</span>
-                                        <span className="font-semibold text-indigo-600">{stats.withEmail}</span>
-                                    </div>
+                                    <p className="text-sm text-gray-500">No campaigns sent yet</p>
                                 </div>
-                                <p className="text-xs text-gray-500 mt-4">
-                                    Counts are calculated live from the database based on your filters.
-                                </p>
-                            </div>
-
-                            <div className="bg-white rounded-lg shadow p-6">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <Mail className="w-6 h-6 text-indigo-600" />
-                                    <h3 className="font-semibold">Campaign History</h3>
-                                </div>
-                                <p className="text-sm text-gray-500">No campaigns sent yet</p>
                             </div>
                         </div>
                     </div>

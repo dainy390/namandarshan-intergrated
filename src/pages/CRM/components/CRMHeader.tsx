@@ -88,7 +88,7 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
     };
 
     return (
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-6 shadow-sm">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 md:gap-4 border-b bg-background px-4 md:px-6 shadow-sm">
             {/* Sidebar Toggle (Mobile/Tablet) */}
             <div className="flex items-center gap-2">
                 {toggleSidebar && (
@@ -103,20 +103,23 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
             <div className="flex-1">
                 <Button
                     variant="outline"
-                    className="w-full max-w-md justify-start text-muted-foreground"
+                    className="w-full max-w-md justify-start text-muted-foreground px-2 md:px-4"
                     onClick={() => setOpen(true)}
                 >
                     <Search className="mr-2 h-4 w-4" />
-                    <span>Search leads, bookings...</span>
-                    <kbd className="pointer-events-none ml-auto inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+                    <span className="hidden sm:inline">Search leads, bookings...</span>
+                    <span className="inline sm:hidden">Search...</span>
+                    <kbd className="pointer-events-none ml-auto hidden md:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
                         <span className="text-xs">⌘</span>K
                     </kbd>
                 </Button>
             </div>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-4">
-                <ISTClock />
+            <div className="flex items-center gap-2 md:gap-4">
+                <div className="hidden md:block">
+                    <ISTClock />
+                </div>
 
                 {/* Theme Toggle */}
                 <DropdownMenu>

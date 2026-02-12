@@ -137,63 +137,70 @@ const OpsCRM = () => {
                 </div>
 
                 {/* Controls */}
-                <div className="p-6">
+                <div className="p-4 md:p-6">
                     <div className="bg-white rounded-lg shadow p-4 mb-6">
-                        <div className="flex items-center gap-4">
+                        <div className="flex flex-col md:grid md:grid-cols-4 gap-4">
                             {/* Search */}
-                            <div className="flex-1">
+                            <div className="flex-1 w-full">
                                 <Input
                                     placeholder="Search ID, Email, Pandit..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="max-w-md"
+                                    className="w-full"
                                 />
                             </div>
 
                             {/* Status Filter */}
-                            <Select value={statusFilter} onValueChange={setStatusFilter}>
-                                <SelectTrigger className="w-48">
-                                    <SelectValue placeholder="All Status" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All Status</SelectItem>
-                                    <SelectItem value="converted/won">Converted/Won</SelectItem>
-                                    <SelectItem value="in-progress">In Progress</SelectItem>
-                                    <SelectItem value="completed">Completed</SelectItem>
-                                    <SelectItem value="cancelled">Cancelled</SelectItem>
-                                    <SelectItem value="maybe later">Maybe Later</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <div className="w-full">
+                                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="All Status" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="all">All Status</SelectItem>
+                                        <SelectItem value="converted/won">Converted/Won</SelectItem>
+                                        <SelectItem value="in-progress">In Progress</SelectItem>
+                                        <SelectItem value="completed">Completed</SelectItem>
+                                        <SelectItem value="cancelled">Cancelled</SelectItem>
+                                        <SelectItem value="maybe later">Maybe Later</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
 
                             <Input
                                 placeholder="Assigned To..."
                                 value={assignedToFilter}
                                 onChange={(e) => setAssignedToFilter(e.target.value)}
-                                className="max-w-[180px]"
+                                className="w-full"
                             />
-                            <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white" />
+                            <div className="w-full">
+                                <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white w-full" />
+                            </div>
 
                             {/* Search Button */}
-                            <Button onClick={handleFilter} className="bg-orange-500 hover:bg-orange-600">
+                            <Button onClick={handleFilter} className="bg-orange-500 hover:bg-orange-600 w-full">
                                 Search
                             </Button>
 
-                            {/* Import CSV */}
-                            <Button onClick={() => setIsImportOpen(true)} className="bg-blue-600 hover:bg-blue-700">
-                                <Upload className="w-4 h-4 mr-2" />
-                                Import CSV
-                            </Button>
+                            {/* Actions */}
+                            <div className="flex flex-col md:flex-row gap-2 w-full md:col-span-3">
+                                {/* Import CSV */}
+                                <Button onClick={() => setIsImportOpen(true)} className="bg-blue-600 hover:bg-blue-700 w-full md:w-auto">
+                                    <Upload className="w-4 h-4 mr-2" />
+                                    Import CSV
+                                </Button>
 
-                            {/* Manual Add */}
-                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700">
-                                <Plus className="w-4 h-4 mr-2" />
-                                Manual Add
-                            </Button>
+                                {/* Manual Add */}
+                                <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full md:w-auto">
+                                    <Plus className="w-4 h-4 mr-2" />
+                                    Manual Add
+                                </Button>
+                            </div>
                         </div>
 
                         {/* Auto-refresh Controls */}
-                        <div className="flex items-center justify-between border-t pt-4 mt-4">
-                            <div className="flex items-center gap-4">
+                        <div className="flex flex-col md:flex-row items-center justify-between border-t pt-4 mt-4 gap-4">
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
                                 <label className="flex items-center gap-2">
                                     <input
                                         type="checkbox"
@@ -224,12 +231,14 @@ const OpsCRM = () => {
                                         <SelectItem value="120">120s</SelectItem>
                                     </SelectContent>
                                 </Select>
-                                {autoRefresh && <span className="text-sm text-gray-600">Next refresh in {countdown}s</span>}
                             </div>
-                            <Button onClick={fetchData} disabled={isLoading} variant="outline" size="sm">
-                                <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
-                                Refresh
-                            </Button>
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                                {autoRefresh && <span className="text-sm text-gray-600 whitespace-nowrap">Next refresh in {countdown}s</span>}
+                                <Button onClick={fetchData} disabled={isLoading} variant="outline" size="sm" className="w-full md:w-auto">
+                                    <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
+                                    Refresh
+                                </Button>
+                            </div>
                         </div>
                     </div>
 

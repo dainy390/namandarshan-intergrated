@@ -132,36 +132,40 @@ const AstroCRM = () => {
                     </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-4 md:p-6">
                     <div className="bg-white rounded-lg shadow p-4 mb-6">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-                            <div className="relative">
+                        <div className="flex flex-col md:grid md:grid-cols-4 gap-4 mb-4">
+                            <div className="relative w-full">
                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                                <Input placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
+                                <Input placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10 w-full" />
                             </div>
-                            <Select value={statusFilter} onValueChange={setStatusFilter}>
-                                <SelectTrigger><SelectValue placeholder="All Status" /></SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All Status</SelectItem>
-                                    <SelectItem value="new">New</SelectItem>
-                                    <SelectItem value="scheduled">Scheduled</SelectItem>
-                                    <SelectItem value="completed">Completed</SelectItem>
-                                    <SelectItem value="cancelled">Cancelled</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <div className="w-full">
+                                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                                    <SelectTrigger className="w-full"><SelectValue placeholder="All Status" /></SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="all">All Status</SelectItem>
+                                        <SelectItem value="new">New</SelectItem>
+                                        <SelectItem value="scheduled">Scheduled</SelectItem>
+                                        <SelectItem value="completed">Completed</SelectItem>
+                                        <SelectItem value="cancelled">Cancelled</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
                             <Input
                                 placeholder="Assigned To..."
                                 value={assignedToFilter}
                                 onChange={(e) => setAssignedToFilter(e.target.value)}
-                                className="bg-white"
+                                className="bg-white w-full"
                             />
-                            <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white" />
-                            <Button onClick={fetchData} className="bg-purple-600 hover:bg-purple-700"><Search className="w-4 h-4 mr-2" />Filter</Button>
-                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700"><Plus className="w-4 h-4 mr-2" />Add Consultation</Button>
+                            <div className="w-full">
+                                <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white w-full" />
+                            </div>
+                            <Button onClick={fetchData} className="bg-purple-600 hover:bg-purple-700 w-full"><Search className="w-4 h-4 mr-2" />Filter</Button>
+                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full"><Plus className="w-4 h-4 mr-2" />Add Consultation</Button>
                         </div>
 
-                        <div className="flex items-center justify-between border-t pt-4">
-                            <div className="flex items-center gap-4">
+                        <div className="flex flex-col md:flex-row items-center justify-between border-t pt-4 gap-4">
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
                                 <label className="flex items-center gap-2">
                                     <input type="checkbox" checked={autoRefresh} onChange={(e) => { setAutoRefresh(e.target.checked); if (e.target.checked) setCountdown(refreshInterval); }} className="w-4 h-4" />
                                     <span className="text-sm font-medium">Auto-refresh</span>
@@ -170,15 +174,17 @@ const AstroCRM = () => {
                                     <SelectTrigger className="w-32"><SelectValue /></SelectTrigger>
                                     <SelectContent><SelectItem value="15">15s</SelectItem><SelectItem value="30">30s</SelectItem><SelectItem value="60">60s</SelectItem></SelectContent>
                                 </Select>
-                                {autoRefresh && <span className="text-sm text-gray-600">Next refresh in {countdown}s</span>}
                             </div>
-                            <Button onClick={fetchData} disabled={isLoading} variant="outline" size="sm">
-                                <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />Refresh
-                            </Button>
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                                {autoRefresh && <span className="text-sm text-gray-600 whitespace-nowrap">Next refresh in {countdown}s</span>}
+                                <Button onClick={fetchData} disabled={isLoading} variant="outline" size="sm" className="w-full md:w-auto">
+                                    <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />Refresh
+                                </Button>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-lg shadow overflow-hidden">
+                    <div className="bg-white rounded-lg shadow overflow-hidden overflow-x-auto">
                         {consultations.length === 0 ? (
                             <div className="p-12 text-center">
                                 <p className="text-gray-500 text-lg">No consultations found</p>

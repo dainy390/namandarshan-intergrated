@@ -32,7 +32,7 @@ export function DateRangeFilter({
                             id="date"
                             variant={"outline"}
                             className={cn(
-                                "w-[260px] justify-start text-left font-normal bg-white",
+                                "w-full justify-start text-left font-normal bg-white",
                                 !date && "text-muted-foreground"
                             )}
                         >

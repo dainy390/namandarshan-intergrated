@@ -15,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { useSidebar } from "@/hooks/useSidebar";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import MobileBookingCard from "@/components/crm/MobileBookingCard";
 
 const InquiryCRM = () => {
     const navigate = useNavigate();
@@ -89,25 +90,27 @@ const InquiryCRM = () => {
                     </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-4 md:p-6">
                     <div className="bg-white rounded-lg shadow p-4 mb-6">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                            <div className="relative">
+                        <div className="flex flex-col md:grid md:grid-cols-4 gap-4">
+                            <div className="relative w-full">
                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                                <Input placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
+                                <Input placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10 w-full" />
                             </div>
-                            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                                <SelectTrigger><SelectValue placeholder="All Categories" /></SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All Categories</SelectItem>
-                                    <SelectItem value="general">General</SelectItem>
-                                    <SelectItem value="pricing">Pricing</SelectItem>
-                                    <SelectItem value="availability">Availability</SelectItem>
-                                    <SelectItem value="support">Support</SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <Button onClick={fetchData} className="bg-teal-600 hover:bg-teal-700"><Search className="w-4 h-4 mr-2" />Filter</Button>
-                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700"><Plus className="w-4 h-4 mr-2" />Add Inquiry</Button>
+                            <div className="w-full">
+                                <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                                    <SelectTrigger className="w-full"><SelectValue placeholder="All Categories" /></SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="all">All Categories</SelectItem>
+                                        <SelectItem value="general">General</SelectItem>
+                                        <SelectItem value="pricing">Pricing</SelectItem>
+                                        <SelectItem value="availability">Availability</SelectItem>
+                                        <SelectItem value="support">Support</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <Button onClick={fetchData} className="bg-teal-600 hover:bg-teal-700 w-full"><Search className="w-4 h-4 mr-2" />Filter</Button>
+                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full"><Plus className="w-4 h-4 mr-2" />Add Inquiry</Button>
                         </div>
                     </div>
 
@@ -118,92 +121,111 @@ const InquiryCRM = () => {
                                 <p className="text-gray-400 text-sm mt-2">Click "Add Inquiry" to create one</p>
                             </div>
                         ) : (
-                            <Table>
-                                <TableHeader>
-                                    <TableRow className="bg-gray-50">
-                                        <TableHead>ID</TableHead>
-                                        <TableHead>NAME</TableHead>
-                                        <TableHead>MOBILE</TableHead>
-                                        <TableHead>CATEGORY</TableHead>
-                                        <TableHead>PRIORITY</TableHead>
-                                        <TableHead>STATUS</TableHead>
-                                        <TableHead>ASSIGNED TO</TableHead>
-                                        <TableHead>TAKEN STATUS</TableHead>
-                                        <TableHead>TAKE LEAD</TableHead>
-                                        <TableHead>NOTES</TableHead>
-                                        <TableHead>CREATED</TableHead>
-                                        <TableHead>ACTIONS</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
+                            <>
+                                {/* Mobile View */}
+                                <div className="block md:hidden">
                                     {inquiries.map((item: any) => (
-                                        <TableRow key={item._id} className="hover:bg-gray-50 cursor-pointer" onClick={() => { setSelectedItem(item); setIsFormOpen(true); }}>
-                                            <TableCell className="font-medium">{(item._id || '').substring(0, 8)}...</TableCell>
-                                            <TableCell>{item.leadInformation?.name || item.userDetails?.name || "-"}</TableCell>
-                                            <TableCell>📱 {item.contactDetails?.mobile || item.userDetails?.mobile || "-"}</TableCell>
-                                            <TableCell>{item.templeAndDate?.serviceType || item.serviceName || "General"}</TableCell>
-                                            <TableCell>
-                                                <span className={`px-3 py-1 rounded-full text-xs font-medium ${getPriorityColor(item.notes?.priority || "medium")}`}>
-                                                    {(item.notes?.priority || "medium").toUpperCase()}
-                                                </span>
-                                            </TableCell>
-                                            <TableCell>
-                                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 whitespace-nowrap">
-                                                    {(item.currentStage || item.status || "pending").toUpperCase()}
-                                                </span>
-                                            </TableCell>
-                                            <TableCell>{item.assignedTo || "Unassigned"}</TableCell>
-                                            <TableCell>
-                                                <TakeLeadCell
-                                                    bookingId={item._id}
-                                                    assignedTo={item.assignedTo}
-                                                    onUpdate={fetchData}
-                                                    type="status"
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <TakeLeadCell
-                                                    bookingId={item._id}
-                                                    assignedTo={item.assignedTo}
-                                                    onUpdate={fetchData}
-                                                    type="action"
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <NotesDialog
-                                                    initialNotes={item.notes && typeof item.notes === 'string' ? item.notes : ""} // Safe check
-                                                    bookingId={item._id}
-                                                    onUpdate={fetchData}
-                                                    trigger={
-                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                            {item.notes && typeof item.notes === 'string' ? (
-                                                                <p className="text-xs truncate">{item.notes}</p>
-                                                            ) : (
-                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                            )}
-                                                        </div>
-                                                    }
-                                                />
-                                            </TableCell>
-                                            <TableCell className="text-sm text-gray-500">{new Date(item.createdAt || Date.now()).toLocaleString("en-IN")}</TableCell>
-                                            <TableCell>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        setSelectedLead(item);
-                                                        setIsDetailsOpen(true);
-                                                    }}
-                                                    className="text-purple-600 hover:text-purple-700"
-                                                >
-                                                    👁️ View
-                                                </Button>
-                                            </TableCell>
-                                        </TableRow>
+                                        <MobileBookingCard
+                                            key={item._id}
+                                            item={item}
+                                            onEdit={() => { setSelectedItem(item); setIsFormOpen(true); }}
+                                            onView={() => { setSelectedLead(item); setIsDetailsOpen(true); }}
+                                            onRefresh={fetchData}
+                                            setDeletingId={() => { }} // Lead delete not implemented here yet
+                                        />
                                     ))}
-                                </TableBody>
-                            </Table>
+                                </div>
+
+                                {/* Desktop View */}
+                                <div className="hidden md:block">
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow className="bg-gray-50">
+                                                <TableHead>ID</TableHead>
+                                                <TableHead>NAME</TableHead>
+                                                <TableHead>MOBILE</TableHead>
+                                                <TableHead>CATEGORY</TableHead>
+                                                <TableHead>PRIORITY</TableHead>
+                                                <TableHead>STATUS</TableHead>
+                                                <TableHead>ASSIGNED TO</TableHead>
+                                                <TableHead>TAKEN STATUS</TableHead>
+                                                <TableHead>TAKE LEAD</TableHead>
+                                                <TableHead>NOTES</TableHead>
+                                                <TableHead>CREATED</TableHead>
+                                                <TableHead>ACTIONS</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {inquiries.map((item: any) => (
+                                                <TableRow key={item._id} className="hover:bg-gray-50 cursor-pointer" onClick={() => { setSelectedItem(item); setIsFormOpen(true); }}>
+                                                    <TableCell className="font-medium">{(item._id || '').substring(0, 8)}...</TableCell>
+                                                    <TableCell>{item.leadInformation?.name || item.userDetails?.name || "-"}</TableCell>
+                                                    <TableCell>📱 {item.contactDetails?.mobile || item.userDetails?.mobile || "-"}</TableCell>
+                                                    <TableCell>{item.templeAndDate?.serviceType || item.serviceName || "General"}</TableCell>
+                                                    <TableCell>
+                                                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${getPriorityColor(item.notes?.priority || "medium")}`}>
+                                                            {(item.notes?.priority || "medium").toUpperCase()}
+                                                        </span>
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 whitespace-nowrap">
+                                                            {(item.currentStage || item.status || "pending").toUpperCase()}
+                                                        </span>
+                                                    </TableCell>
+                                                    <TableCell>{item.assignedTo || "Unassigned"}</TableCell>
+                                                    <TableCell>
+                                                        <TakeLeadCell
+                                                            bookingId={item._id}
+                                                            assignedTo={item.assignedTo}
+                                                            onUpdate={fetchData}
+                                                            type="status"
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <TakeLeadCell
+                                                            bookingId={item._id}
+                                                            assignedTo={item.assignedTo}
+                                                            onUpdate={fetchData}
+                                                            type="action"
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <NotesDialog
+                                                            initialNotes={item.notes && typeof item.notes === 'string' ? item.notes : ""} // Safe check
+                                                            bookingId={item._id}
+                                                            onUpdate={fetchData}
+                                                            trigger={
+                                                                <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                                    {item.notes && typeof item.notes === 'string' ? (
+                                                                        <p className="text-xs truncate">{item.notes}</p>
+                                                                    ) : (
+                                                                        <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                                    )}
+                                                                </div>
+                                                            }
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell className="text-sm text-gray-500">{new Date(item.createdAt || Date.now()).toLocaleString("en-IN")}</TableCell>
+                                                    <TableCell>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                setSelectedLead(item);
+                                                                setIsDetailsOpen(true);
+                                                            }}
+                                                            className="text-purple-600 hover:text-purple-700"
+                                                        >
+                                                            👁️ View
+                                                        </Button>
+                                                    </TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            </>
                         )}
                     </div>
 

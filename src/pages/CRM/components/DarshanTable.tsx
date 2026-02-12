@@ -1,4 +1,5 @@
 import { getApiUrl } from "@/utils/api";
+import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import {
     Table,
@@ -143,7 +144,22 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
 
     return (
         <>
-            <div className="bg-white dark:bg-card rounded-lg shadow overflow-hidden transition-colors">
+            {/* Mobile View */}
+            <div className="block md:hidden">
+                {bookings.map((booking: any) => (
+                    <MobileBookingCard
+                        key={booking._id}
+                        item={booking}
+                        onEdit={onEdit}
+                        onView={onView}
+                        onRefresh={onRefresh}
+                        setDeletingId={setDeletingId}
+                    />
+                ))}
+            </div>
+
+            {/* Desktop View */}
+            <div className="hidden md:block bg-white dark:bg-card rounded-lg shadow overflow-hidden transition-colors">
                 <div className="overflow-x-auto">
                     <Table>
                         <TableHeader>

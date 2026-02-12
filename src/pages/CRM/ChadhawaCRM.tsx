@@ -14,6 +14,7 @@ import CRMHeader from "./components/CRMHeader";
 import { useSidebar } from "@/hooks/useSidebar";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import MobileBookingCard from "@/components/crm/MobileBookingCard";
 
 const ChadhawaCRM = () => {
     const navigate = useNavigate();
@@ -96,36 +97,38 @@ const ChadhawaCRM = () => {
                     </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-4 md:p-6">
                     <div className="bg-white rounded-lg shadow p-4 mb-6">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                            <div className="relative">
+                        <div className="flex flex-col md:grid md:grid-cols-4 gap-4">
+                            <div className="relative w-full">
                                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                                 <Input
-                                    placeholder="Search by name, mobile, temple..."
+                                    placeholder="Search..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="pl-10"
+                                    className="pl-10 w-full"
                                 />
                             </div>
-                            <Select value={statusFilter} onValueChange={setStatusFilter}>
-                                <SelectTrigger>
-                                    <SelectValue placeholder="All Status" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All Status</SelectItem>
-                                    <SelectItem value="new">New</SelectItem>
-                                    <SelectItem value="contacted">Contacted</SelectItem>
-                                    <SelectItem value="follow-up">Follow-up</SelectItem>
-                                    <SelectItem value="converted">Converted</SelectItem>
-                                    <SelectItem value="lost">Lost</SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <Button onClick={fetchLeads} disabled={isLoading} className="bg-pink-600 hover:bg-pink-700">
+                            <div className="w-full">
+                                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="All Status" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="all">All Status</SelectItem>
+                                        <SelectItem value="new">New</SelectItem>
+                                        <SelectItem value="contacted">Contacted</SelectItem>
+                                        <SelectItem value="follow-up">Follow-up</SelectItem>
+                                        <SelectItem value="converted">Converted</SelectItem>
+                                        <SelectItem value="lost">Lost</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <Button onClick={fetchLeads} disabled={isLoading} className="bg-pink-600 hover:bg-pink-700 w-full">
                                 <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
                                 {isLoading ? "Loading..." : "Search"}
                             </Button>
-                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700">
+                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full">
                                 <Plus className="w-4 h-4 mr-2" />
                                 Add Chadhawa
                             </Button>
@@ -133,161 +136,182 @@ const ChadhawaCRM = () => {
                     </div>
 
                     <div className="bg-white rounded-lg shadow overflow-hidden">
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>ID</TableHead>
-                                    <TableHead>CREATED AT</TableHead>
-                                    <TableHead>Name</TableHead>
-                                    <TableHead>Mobile</TableHead>
-                                    <TableHead>Temple</TableHead>
-                                    <TableHead>Chadhawa Type</TableHead>
-                                    <TableHead>Date</TableHead>
-                                    <TableHead>Amount</TableHead>
-                                    <TableHead>Next Action</TableHead>
-                                    <TableHead>Status</TableHead>
-                                    <TableHead>Assigned To</TableHead>
-                                    <TableHead>Taken Status</TableHead>
-                                    <TableHead>Take Lead</TableHead>
-                                    <TableHead>Notes</TableHead>
-                                    <TableHead>Action</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {leads.length === 0 ? (
+                        {/* Mobile View */}
+                        <div className="block md:hidden p-4">
+                            {leads.length === 0 ? (
+                                <p className="text-center text-gray-500">No chadhawa bookings found.</p>
+                            ) : (
+                                leads.map((lead: any) => (
+                                    <MobileBookingCard
+                                        key={lead._id}
+                                        item={lead}
+                                        onEdit={() => { setSelectedLead(lead); setIsFormOpen(true); }}
+                                        onView={() => { setViewLead(lead); setIsDetailsOpen(true); }}
+                                        onRefresh={fetchLeads}
+                                        setDeletingId={() => { }} // Delete not implemented here
+                                    />
+                                ))
+                            )}
+                        </div>
+
+                        {/* Desktop View */}
+                        <div className="hidden md:block">
+                            <Table>
+                                <TableHeader>
                                     <TableRow>
-                                        <TableCell colSpan={9} className="text-center text-gray-500 py-8">
-                                            No chadhawa bookings found. Click "Add Chadhawa" to create one.
-                                        </TableCell>
+                                        <TableHead>ID</TableHead>
+                                        <TableHead>CREATED AT</TableHead>
+                                        <TableHead>Name</TableHead>
+                                        <TableHead>Mobile</TableHead>
+                                        <TableHead>Temple</TableHead>
+                                        <TableHead>Chadhawa Type</TableHead>
+                                        <TableHead>Date</TableHead>
+                                        <TableHead>Amount</TableHead>
+                                        <TableHead>Next Action</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead>Assigned To</TableHead>
+                                        <TableHead>Taken Status</TableHead>
+                                        <TableHead>Take Lead</TableHead>
+                                        <TableHead>Notes</TableHead>
+                                        <TableHead>Action</TableHead>
                                     </TableRow>
-                                ) : (
-                                    leads.map((lead: any) => (
-                                        <TableRow key={lead._id}>
-                                            <TableCell className="font-mono text-sm">{lead._id?.substring(0, 8)}...</TableCell>
-                                            <TableCell className="text-xs text-gray-500">
-                                                {lead.createdAt ? new Date(lead.createdAt).toLocaleString("en-IN") : "-"}
-                                            </TableCell>
-                                            <TableCell className="font-medium">{lead.userDetails?.name || "N/A"}</TableCell>
-                                            <TableCell>{lead.userDetails?.mobile || lead.userDetails?.whatsapp || "N/A"}</TableCell>
-                                            <TableCell>{lead.serviceName || "N/A"}</TableCell>
-                                            <TableCell>{lead.bookingDetails?.darshanType || lead.type || "Standard"}</TableCell>
-                                            <TableCell>{lead.bookingDetails?.date ? new Date(lead.bookingDetails.date).toLocaleDateString('en-IN') : (lead.createdAt ? new Date(lead.createdAt).toLocaleDateString('en-IN') : "N/A")}</TableCell>
-                                            <TableCell className="font-semibold">₹{lead.bookingDetails?.amount || 0}</TableCell>
-                                            <TableCell>
-                                                {lead.nextAction?.actionDate ? (
-                                                    <div className="text-sm">
-                                                        <div className="font-medium text-blue-600">{new Date(lead.nextAction.actionDate).toLocaleDateString('en-IN')}</div>
-                                                        <div className="text-xs text-gray-500 capitalize">{lead.nextAction.actionType?.replace('-', ' ')}</div>
-                                                    </div>
-                                                ) : (
-                                                    <span className="text-sm text-gray-400">-</span>
-                                                )}
-                                            </TableCell>
-                                            <TableCell>
-                                                <span className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(lead.status)}`}>
-                                                    {(lead.status || 'pending').toUpperCase()}
-                                                </span>
-                                            </TableCell>
-                                            <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
-                                            <TableCell>
-                                                <TakeLeadCell
-                                                    bookingId={lead._id}
-                                                    assignedTo={lead.assignedTo}
-                                                    onUpdate={fetchLeads}
-                                                    type="status"
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <TakeLeadCell
-                                                    bookingId={lead._id}
-                                                    assignedTo={lead.assignedTo}
-                                                    onUpdate={fetchLeads}
-                                                    type="action"
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <NotesDialog
-                                                    initialNotes={lead.notes}
-                                                    bookingId={lead._id}
-                                                    onUpdate={fetchLeads}
-                                                    trigger={
-                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                            {lead.notes ? (
-                                                                <p className="text-xs truncate">{lead.notes}</p>
-                                                            ) : (
-                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                            )}
-                                                        </div>
-                                                    }
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <div className="flex gap-2">
-                                                    <Button
-                                                        onClick={() => {
-                                                            setViewLead(lead);
-                                                            setIsDetailsOpen(true);
-                                                        }}
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        className="text-purple-600 hover:text-purple-700"
-                                                    >
-                                                        👁️ View
-                                                    </Button>
-                                                    <Button
-                                                        onClick={() => {
-                                                            setSelectedLead(lead);
-                                                            setIsFormOpen(true);
-                                                        }}
-                                                        variant="outline"
-                                                        size="sm"
-                                                    >
-                                                        Edit
-                                                    </Button>
-                                                </div>
+                                </TableHeader>
+                                <TableBody>
+                                    {leads.length === 0 ? (
+                                        <TableRow>
+                                            <TableCell colSpan={9} className="text-center text-gray-500 py-8">
+                                                No chadhawa bookings found. Click "Add Chadhawa" to create one.
                                             </TableCell>
                                         </TableRow>
-                                    ))
-                                )}
-                            </TableBody>
-                        </Table>
+                                    ) : (
+                                        leads.map((lead: any) => (
+                                            <TableRow key={lead._id}>
+                                                <TableCell className="font-mono text-sm">{lead._id?.substring(0, 8)}...</TableCell>
+                                                <TableCell className="text-xs text-gray-500">
+                                                    {lead.createdAt ? new Date(lead.createdAt).toLocaleString("en-IN") : "-"}
+                                                </TableCell>
+                                                <TableCell className="font-medium">{lead.userDetails?.name || "N/A"}</TableCell>
+                                                <TableCell>{lead.userDetails?.mobile || lead.userDetails?.whatsapp || "N/A"}</TableCell>
+                                                <TableCell>{lead.serviceName || "N/A"}</TableCell>
+                                                <TableCell>{lead.bookingDetails?.darshanType || lead.type || "Standard"}</TableCell>
+                                                <TableCell>{lead.bookingDetails?.date ? new Date(lead.bookingDetails.date).toLocaleDateString('en-IN') : (lead.createdAt ? new Date(lead.createdAt).toLocaleDateString('en-IN') : "N/A")}</TableCell>
+                                                <TableCell className="font-semibold">₹{lead.bookingDetails?.amount || 0}</TableCell>
+                                                <TableCell>
+                                                    {lead.nextAction?.actionDate ? (
+                                                        <div className="text-sm">
+                                                            <div className="font-medium text-blue-600">{new Date(lead.nextAction.actionDate).toLocaleDateString('en-IN')}</div>
+                                                            <div className="text-xs text-gray-500 capitalize">{lead.nextAction.actionType?.replace('-', ' ')}</div>
+                                                        </div>
+                                                    ) : (
+                                                        <span className="text-sm text-gray-400">-</span>
+                                                    )}
+                                                </TableCell>
+                                                <TableCell>
+                                                    <span className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(lead.status)}`}>
+                                                        {(lead.status || 'pending').toUpperCase()}
+                                                    </span>
+                                                </TableCell>
+                                                <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
+                                                <TableCell>
+                                                    <TakeLeadCell
+                                                        bookingId={lead._id}
+                                                        assignedTo={lead.assignedTo}
+                                                        onUpdate={fetchLeads}
+                                                        type="status"
+                                                    />
+                                                </TableCell>
+                                                <TableCell>
+                                                    <TakeLeadCell
+                                                        bookingId={lead._id}
+                                                        assignedTo={lead.assignedTo}
+                                                        onUpdate={fetchLeads}
+                                                        type="action"
+                                                    />
+                                                </TableCell>
+                                                <TableCell>
+                                                    <NotesDialog
+                                                        initialNotes={lead.notes}
+                                                        bookingId={lead._id}
+                                                        onUpdate={fetchLeads}
+                                                        trigger={
+                                                            <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                                {lead.notes ? (
+                                                                    <p className="text-xs truncate">{lead.notes}</p>
+                                                                ) : (
+                                                                    <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                                )}
+                                                            </div>
+                                                        }
+                                                    />
+                                                </TableCell>
+                                                <TableCell>
+                                                    <div className="flex gap-2">
+                                                        <Button
+                                                            onClick={() => {
+                                                                setViewLead(lead);
+                                                                setIsDetailsOpen(true);
+                                                            }}
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            className="text-purple-600 hover:text-purple-700"
+                                                        >
+                                                            👁️ View
+                                                        </Button>
+                                                        <Button
+                                                            onClick={() => {
+                                                                setSelectedLead(lead);
+                                                                setIsFormOpen(true);
+                                                            }}
+                                                            variant="outline"
+                                                            size="sm"
+                                                        >
+                                                            Edit
+                                                        </Button>
+                                                    </div>
+                                                </TableCell>
+                                            </TableRow>
+                                        ))
+                                    )}
+                                </TableBody>
+                            </Table>
+                        </div>
+
+                        {isFormOpen && (
+                            <LeadFormModal
+                                isOpen={isFormOpen}
+                                onClose={() => {
+                                    setIsFormOpen(false);
+                                    setSelectedLead(null);
+                                }}
+                                onSuccess={() => {
+                                    setIsFormOpen(false);
+                                    setSelectedLead(null);
+                                    fetchLeads();
+                                }}
+                                lead={selectedLead}
+                                serviceType="chadhawa"
+                                title="Chadhawa Booking"
+                                serviceOptions={["Standard Chadhawa", "Premium Chadhawa", "Special Occasion", "Annual Chadhawa", "Festival Chadhawa"]}
+                            />
+                        )}
+
+                        {/* Lead Details Modal */}
+                        {isDetailsOpen && viewLead && (
+                            <LeadDetailsModal
+                                isOpen={isDetailsOpen}
+                                onClose={() => {
+                                    setIsDetailsOpen(false);
+                                    setViewLead(null);
+                                }}
+                                lead={viewLead}
+                                onUpdate={() => {
+                                    fetchLeads();
+                                    setIsDetailsOpen(false);
+                                    setViewLead(null);
+                                }}
+                            />
+                        )}
                     </div>
-
-                    {isFormOpen && (
-                        <LeadFormModal
-                            isOpen={isFormOpen}
-                            onClose={() => {
-                                setIsFormOpen(false);
-                                setSelectedLead(null);
-                            }}
-                            onSuccess={() => {
-                                setIsFormOpen(false);
-                                setSelectedLead(null);
-                                fetchLeads();
-                            }}
-                            lead={selectedLead}
-                            serviceType="chadhawa"
-                            title="Chadhawa Booking"
-                            serviceOptions={["Standard Chadhawa", "Premium Chadhawa", "Special Occasion", "Annual Chadhawa", "Festival Chadhawa"]}
-                        />
-                    )}
-
-                    {/* Lead Details Modal */}
-                    {isDetailsOpen && viewLead && (
-                        <LeadDetailsModal
-                            isOpen={isDetailsOpen}
-                            onClose={() => {
-                                setIsDetailsOpen(false);
-                                setViewLead(null);
-                            }}
-                            lead={viewLead}
-                            onUpdate={() => {
-                                fetchLeads();
-                                setIsDetailsOpen(false);
-                                setViewLead(null);
-                            }}
-                        />
-                    )}
                 </div>
             </div>
         </div>

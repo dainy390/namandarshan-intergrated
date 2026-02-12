@@ -1,4 +1,5 @@
 import { getApiUrl } from "@/utils/api";
+import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
@@ -78,7 +79,22 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
 
     return (
         <>
-            <div className="bg-white rounded-lg shadow overflow-hidden">
+            {/* Mobile View */}
+            <div className="block md:hidden">
+                {packages.map((pkg: any) => (
+                    <MobileBookingCard
+                        key={pkg._id}
+                        item={pkg}
+                        onEdit={onEdit}
+                        onView={onView}
+                        onRefresh={onRefresh}
+                        setDeletingId={setDeletingId}
+                    />
+                ))}
+            </div>
+
+            {/* Desktop View */}
+            <div className="hidden md:block bg-white rounded-lg shadow overflow-hidden">
                 <Table>
                     <TableHeader>
                         <TableRow className="bg-gray-50">

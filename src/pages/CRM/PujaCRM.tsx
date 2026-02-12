@@ -138,50 +138,54 @@ const PujaCRM = () => {
                     </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-4 md:p-6">
                     <div className="bg-white rounded-lg shadow p-4 mb-6">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                            <div className="relative">
+                        <div className="flex flex-col md:grid md:grid-cols-4 gap-4">
+                            <div className="relative w-full">
                                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                                 <Input
-                                    placeholder="Search by name, mobile, temple..."
+                                    placeholder="Search..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="pl-10"
+                                    className="pl-10 w-full"
                                 />
                             </div>
-                            <Select value={statusFilter} onValueChange={setStatusFilter}>
-                                <SelectTrigger>
-                                    <SelectValue placeholder="All Status" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All Status</SelectItem>
-                                    <SelectItem value="new">New</SelectItem>
-                                    <SelectItem value="contacted">Contacted</SelectItem>
-                                    <SelectItem value="follow-up">Follow-up</SelectItem>
-                                    <SelectItem value="converted">Converted</SelectItem>
-                                    <SelectItem value="lost">Lost</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <div className="w-full">
+                                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="All Status" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="all">All Status</SelectItem>
+                                        <SelectItem value="new">New</SelectItem>
+                                        <SelectItem value="contacted">Contacted</SelectItem>
+                                        <SelectItem value="follow-up">Follow-up</SelectItem>
+                                        <SelectItem value="converted">Converted</SelectItem>
+                                        <SelectItem value="lost">Lost</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
                             <Input
                                 placeholder="Assigned To..."
                                 value={assignedToFilter}
                                 onChange={(e) => setAssignedToFilter(e.target.value)}
-                                className="bg-white"
+                                className="w-full"
                             />
-                            <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white" />
-                            <Button onClick={fetchLeads} disabled={isLoading} className="bg-amber-600 hover:bg-amber-700">
+                            <div className="w-full">
+                                <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white w-full" />
+                            </div>
+                            <Button onClick={fetchLeads} disabled={isLoading} className="bg-amber-600 hover:bg-amber-700 w-full">
                                 <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
                                 {isLoading ? "Loading..." : "Search"}
                             </Button>
-                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700">
+                            <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full">
                                 <Plus className="w-4 h-4 mr-2" />
                                 Add Puja
                             </Button>
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-lg shadow overflow-hidden">
+                    <div className="bg-white rounded-lg shadow overflow-hidden overflow-x-auto">
                         <Table>
                             <TableHeader>
                                 <TableRow>
