@@ -11,6 +11,17 @@ import LeadFormModal from "./components/LeadFormModal";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import LeadDetailsModal from "./components/LeadDetailsModal";
+import MobileBookingCard from "@/components/crm/MobileBookingCard";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useNavigate } from "react-router-dom";
 import { useSidebar } from "@/hooks/useSidebar";
 
@@ -35,6 +46,7 @@ const AstroCRM = () => {
     const [countdown, setCountdown] = useState(30);
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
     const [selectedLead, setSelectedLead] = useState(null);
+    const [deletingId, setDeletingId] = useState<string | null>(null);
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
@@ -112,6 +124,24 @@ const AstroCRM = () => {
         return sortConfig.direction === "asc" ? " ↑" : " ↓";
     };
 
+    const handleDelete = async (id: string) => {
+        try {
+            const response = await fetch(getApiUrl(`/bookings/${id}`), {
+                method: "DELETE",
+            });
+            if (response.ok) {
+                toast({ title: "Success", description: "Booking deleted successfully" });
+                fetchData();
+            } else {
+                toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
+            }
+        } catch (error) {
+            toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
+        } finally {
+            setDeletingId(null);
+        }
+    };
+
     return (
         <div className="min-h-screen bg-gray-50">
             {user && (
@@ -184,7 +214,27 @@ const AstroCRM = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-lg shadow overflow-hidden overflow-x-auto">
+                    {/* Mobile View */}
+                    <div className="block md:hidden">
+                        {consultations.map((item: any) => (
+                            <MobileBookingCard
+                                key={item._id}
+                                item={item}
+                                onEdit={(item) => {
+                                    setSelectedItem(item);
+                                    setIsFormOpen(true);
+                                }}
+                                onView={(item) => {
+                                    setSelectedLead(item);
+                                    setIsDetailsOpen(true);
+                                }}
+                                onRefresh={fetchData}
+                                setDeletingId={setDeletingId}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="hidden md:block bg-white rounded-lg shadow overflow-hidden overflow-x-auto">
                         {consultations.length === 0 ? (
                             <div className="p-12 text-center">
                                 <p className="text-gray-500 text-lg">No consultations found</p>
@@ -282,6 +332,30 @@ const AstroCRM = () => {
                             }}
                         />
                     )}
+
+                    {/* Delete Confirmation Dialog */}
+                    <AlertDialog
+                        open={!!deletingId}
+                        onOpenChange={(open) => !open && setDeletingId(null)}
+                    >
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    This action cannot be undone. This will permanently delete the consultation.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                    onClick={() => deletingId && handleDelete(deletingId)}
+                                    className="bg-red-600 hover:bg-red-700"
+                                >
+                                    Delete
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
                 </div>
             </div>
         </div>
