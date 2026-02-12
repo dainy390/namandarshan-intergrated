@@ -24,16 +24,27 @@ import {
     ArrowRight,
 } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
+import { Darshan } from "@/types/darshan";
 import { getApiUrl } from "@/utils/api";
 
-const InternationalTemple = () => {
+interface InternationalTempleProps {
+    initialData?: Darshan | null;
+}
+
+const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
     const { slug } = useParams();
     const navigate = useNavigate();
-    const [temple, setTemple] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
+    const [temple, setTemple] = useState<Darshan | null>(initialData || null);
+    const [loading, setLoading] = useState(!initialData);
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
     useEffect(() => {
+        if (initialData) {
+            setTemple(initialData);
+            setLoading(false);
+            return;
+        }
+
         const fetchTemple = async () => {
             try {
                 let data;
@@ -159,9 +170,9 @@ const InternationalTemple = () => {
         visitorInfo: {
             title: "Visiting Information",
             points: [
-                ...(temple.darshanTimings || (temple.darshanSchedule && temple.darshanSchedule.length > 0) ? [{
+                ...(temple.darshanTimings || (temple.schedule && temple.schedule.length > 0) ? [{
                     label: "Darshan Timings",
-                    text: temple.darshanTimings || temple.darshanSchedule.map((s: any) => `${s.label}: ${s.time}`).join(", "),
+                    text: temple.darshanTimings || temple.schedule.map((s: any) => `${s.label}: ${s.time}`).join(", "),
                     icon: <Clock className="w-5 h-5 text-gray-400" />,
                 }] : []),
                 ...(temple.entryFee ? [{
@@ -188,7 +199,7 @@ const InternationalTemple = () => {
     };
 
     return (
-        <div className="min-h-screen bg-stone-50 lg:pt-36">
+        <div className="min-h-screen bg-stone-50 pt-20 lg:pt-36">
             <SEO
                 title={temple.seoTitle || `International Temple Darshan | ${temple.name}`}
                 description={temple.seoDescription || temple.description}
@@ -214,10 +225,10 @@ const InternationalTemple = () => {
                                 <MapPin className="w-4 h-4" />
                                 {content.hero.location}
                             </div>
-                            <h1 className="text-3xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-4 md:mb-6 leading-tight">
                                 {content.hero.title}
                             </h1>
-                            <p className="text-xl md:text-2xl text-stone-200 font-light max-w-3xl mx-auto mb-8">
+                            <p className="text-lg md:text-2xl text-stone-200 font-light max-w-3xl mx-auto mb-6 md:mb-8 px-4">
                                 {content.hero.subtitle}
                             </p>
                             <Button
@@ -231,7 +242,7 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Intro Section */}
-                <section className="py-10 md:py-24 container mx-auto px-4">
+                <section className="py-12 md:py-24 container mx-auto px-6">
                     <div className="max-w-4xl mx-auto">
                         <RevealOnScroll>
                             <div className="space-y-6 text-lg text-stone-700 leading-relaxed">
@@ -262,11 +273,11 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Spiritual Essence */}
-                <section className="py-12 md:py-20 bg-[#fff8f0]">
+                <section className="py-12 md:py-20 bg-[#fff8f0] px-4">
                     <div className="container mx-auto px-4">
                         <RevealOnScroll>
                             <div className="text-center max-w-3xl mx-auto mb-16">
-                                <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#8B4513] mb-6">
+                                <h2 className="text-2xl md:text-4xl font-serif font-bold text-[#8B4513] mb-4 md:mb-6">
                                     {content.essence.title}
                                 </h2>
                                 <p className="text-lg text-stone-600">
@@ -295,10 +306,10 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Experience Section */}
-                <section className="py-12 md:py-20 container mx-auto px-4">
+                <section className="py-12 md:py-20 container mx-auto px-6">
                     <RevealOnScroll>
                         <div className="text-center max-w-3xl mx-auto mb-16">
-                            <h2 className="text-3xl md:text-4xl font-serif font-bold text-stone-900 mb-6">
+                            <h2 className="text-2xl md:text-4xl font-serif font-bold text-stone-900 mb-4 md:mb-6">
                                 {content.experience.title}
                             </h2>
                             <p className="text-lg text-stone-600">
@@ -329,9 +340,9 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Why Visit & Visitor Info */}
-                <section className="py-12 md:py-20 bg-stone-900 text-stone-200">
-                    <div className="container mx-auto px-4">
-                        <div className="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+                <section className="py-12 md:py-20 bg-stone-900 text-stone-200 px-4">
+                    <div className="container mx-auto">
+                        <div className="grid lg:grid-cols-2 gap-10 md:gap-16 max-w-6xl mx-auto">
                             {/* Why Visit */}
                             <RevealOnScroll>
                                 <h3 className="text-2xl md:text-3xl font-serif font-bold text-amber-500 mb-8">
@@ -486,17 +497,17 @@ const InternationalTemple = () => {
                     <div className="container mx-auto px-4 relative z-10">
                         <RevealOnScroll>
                             <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#8B4513] mb-6">
-                                {temple.ctaTitle || "Experience Divine Grace"}
+                                {temple.crowdFreeExperience?.title || "Experience Divine Grace"}
                             </h2>
                             <p className="text-xl text-stone-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                                {temple.ctaDescription || `Let ${temple.name} become your spiritual refuge.`}
+                                {temple.crowdFreeExperience?.description || `Let ${temple.name} become your spiritual refuge.`}
                             </p>
                             <Button
                                 onClick={() => setIsBookingModalOpen(true)}
                                 size="lg"
-                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white font-bold text-lg md:text-xl px-8 py-4 md:px-12 md:py-8 rounded-full shadow-2xl transition-all hover:scale-105"
+                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white font-bold text-lg md:text-xl px-6 py-4 md:px-12 md:py-8 h-auto whitespace-normal break-words max-w-full rounded-full shadow-2xl transition-all hover:scale-105"
                             >
-                                {temple.ctaText || "Plan Your Visit Now"}
+                                {temple.crowdFreeExperience?.ctaText || "Plan Your Visit Now"}
                             </Button>
                         </RevealOnScroll>
                     </div>

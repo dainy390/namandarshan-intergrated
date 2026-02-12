@@ -813,36 +813,80 @@ const DarshanForm = () => {
 
                     {/* International Why Visit / Surroundings */}
                     {category === "International" && (
-                        <div className="mb-6 p-4 border rounded-lg bg-gray-50">
-                            <h3 className="text-lg font-semibold mb-2">Why Visit / Surroundings</h3>
-                            <div className="mb-4">
-                                <label className="block text-sm font-medium mb-1">Section Title</label>
-                                <Input
-                                    name="whyVisitTitle"
-                                    value={formData.whyVisitTitle}
-                                    onChange={handleChange}
-                                    placeholder="Why Devotees Visit..."
-                                />
+                        <>
+                            <div className="mb-6 p-4 border rounded-lg bg-gray-50">
+                                <h3 className="text-lg font-semibold mb-2">Why Visit / Surroundings</h3>
+                                <div className="mb-4">
+                                    <label className="block text-sm font-medium mb-1">Section Title</label>
+                                    <Input
+                                        name="whyVisitTitle"
+                                        value={formData.whyVisitTitle}
+                                        onChange={handleChange}
+                                        placeholder="Why Devotees Visit..."
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium mb-1">Points (One per line)</label>
+                                    <Textarea
+                                        name="surroundingsDesc"
+                                        value={formData.surroundingsDesc}
+                                        onChange={handleChange}
+                                        rows={4}
+                                    />
+                                </div>
+                                <div className="mt-4">
+                                    <label className="block text-sm font-medium mb-1">Footer Quote</label>
+                                    <Input
+                                        name="whyVisitFooter"
+                                        value={formData.whyVisitFooter}
+                                        onChange={handleChange}
+                                        placeholder="...stands as a bridge..."
+                                    />
+                                </div>
                             </div>
-                            <div>
-                                <label className="block text-sm font-medium mb-1">Points (One per line)</label>
-                                <Textarea
-                                    name="surroundingsDesc"
-                                    value={formData.surroundingsDesc}
-                                    onChange={handleChange}
-                                    rows={4}
-                                />
+
+                            {/* Visitor Guide (New) */}
+                            <div className="mb-6 p-4 border rounded-lg bg-gray-50">
+                                <h3 className="text-lg font-semibold mb-2">Visitor Guide / Practical Info</h3>
+                                <p className="text-xs text-gray-500 mb-2">Add items like "Entry Fee", "Dress Code", "Timings", "Connectivity".</p>
+                                <div className="space-y-3">
+                                    {formData.visitorGuide.map((guide, index) => (
+                                        <div key={index} className="flex gap-2 items-start bg-white p-2 rounded border">
+                                            <div className="flex-1 space-y-2">
+                                                <Input
+                                                    placeholder="Title (e.g. Entry Fee)"
+                                                    value={guide.title}
+                                                    onChange={(e) => handleVisitorGuideChange(index, "title", e.target.value)}
+                                                    className="font-bold text-sm"
+                                                />
+                                                <Textarea
+                                                    placeholder="Details (e.g. Free for all)"
+                                                    value={guide.text}
+                                                    onChange={(e) => handleVisitorGuideChange(index, "text", e.target.value)}
+                                                    rows={1}
+                                                    className="text-sm"
+                                                />
+                                            </div>
+                                            <Button type="button" variant="ghost" size="icon" onClick={() => removeVisitorGuideRow(index)} className="text-red-500 mt-1">
+                                                <span className="text-lg">×</span>
+                                            </Button>
+                                        </div>
+                                    ))}
+                                    <Button type="button" variant="outline" onClick={addVisitorGuideRow} className="w-full text-xs">
+                                        + Add Guide Item
+                                    </Button>
+                                    <div className="mt-4">
+                                        <label className="block text-sm font-medium mb-1">Footer / Note</label>
+                                        <Input
+                                            name="visitorGuideFooter"
+                                            value={formData.visitorGuideFooter}
+                                            onChange={handleChange}
+                                            placeholder="e.g. * Timings may change on festivals."
+                                        />
+                                    </div>
+                                </div>
                             </div>
-                            <div className="mt-4">
-                                <label className="block text-sm font-medium mb-1">Footer Quote</label>
-                                <Input
-                                    name="whyVisitFooter"
-                                    value={formData.whyVisitFooter}
-                                    onChange={handleChange}
-                                    placeholder="...stands as a bridge..."
-                                />
-                            </div>
-                        </div>
+                        </>
                     )}
 
 

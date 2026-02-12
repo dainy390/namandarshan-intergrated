@@ -16,6 +16,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 
+import InternationalTemple from "../InternationalTemple";
+
 const DarshanBookingPage = () => {
     const { slug } = useParams();
     const [temple, setTemple] = useState<any>(null);
@@ -76,6 +78,14 @@ const DarshanBookingPage = () => {
 
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
     if (!temple) return <div className="min-h-screen flex items-center justify-center">Temple not found</div>;
+
+    // Check for International Temple
+    const isInternational = temple.seoKeywords?.toLowerCase().includes("international") ||
+        temple.category === "International"; // Check category if available in model
+
+    if (isInternational) {
+        return <InternationalTemple initialData={temple} />;
+    }
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
