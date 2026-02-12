@@ -319,9 +319,13 @@ const HeroSection = () => {
           <button
             onClick={() => {
               // Special case for International Temple Darshan: Dual Action
-              if (heroSlides[currentSlide].heading === "International Temple Darshan") {
-                window.open(heroSlides[currentSlide].path, "_blank"); // Open WhatsApp
-                navigate('/temples?category=international'); // Navigate to Temples page with filter
+              // Special case for International Temple Darshan: Manual WhatsApp Redirect
+              if (heroSlides[currentSlide].heading === "" && heroSlides[currentSlide].path === "/international-temples") {
+                const message = encodeURIComponent("I am interested in International Temple");
+                window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
+              } else if (heroSlides[currentSlide].heading === "International Temple Darshan") {
+                const message = encodeURIComponent("I am interested in International Temple");
+                window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
               } else if (heroSlides[currentSlide].isExternal) {
                 window.open(heroSlides[currentSlide].path, "_blank");
               } else {
@@ -379,7 +383,14 @@ const HeroSection = () => {
                 variant="hero"
                 size="lg"
                 className="min-w-[160px] hover:scale-105 transition-transform"
-                onClick={() => navigate(heroSlides[currentSlide].path)}
+                onClick={() => {
+                  if (heroSlides[currentSlide].path === "/international-temples") {
+                    const message = encodeURIComponent("I am interested in International Temple");
+                    window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
+                  } else {
+                    navigate(heroSlides[currentSlide].path);
+                  }
+                }}
               >
                 {heroSlides[currentSlide].cta}
               </Button>

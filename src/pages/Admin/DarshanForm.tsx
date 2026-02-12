@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,8 +9,10 @@ import { useToast } from "@/components/ui/use-toast";
 const DarshanForm = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
     const { toast } = useToast();
     const [loading, setLoading] = useState(false);
+    const [category, setCategory] = useState<"Domestic" | "International">("Domestic");
     const [formData, setFormData] = useState({
         name: "",
         location: "",
@@ -39,6 +41,24 @@ const DarshanForm = () => {
 
         // New Extended Fields
         subtitle: "",
+        introHighlights: [] as string[],
+        structureTitle: "",
+        structureDesc: "",
+        structurePoints: [] as string[],
+        structureFooter: "",
+        experienceTitle: "",
+        experienceDesc: "",
+        experienceSections: [] as { title: string; text: string }[],
+        whyVisitTitle: "",
+        whyVisitFooter: "",
+        ctaTitle: "",
+        ctaDescription: "",
+        ctaLink: "",
+        visitorGuide: [] as { title: string; text: string }[],
+        visitorGuideFooter: "",
+        surroundingsDesc: "",
+        reviews: [] as { name: string; rating: number; comment: string; date: string }[],
+
         significance: { title: "", description: "", points: [] as string[] },
         darshanOptionsTitle: "",
         darshanOptions: [] as { title: string; description: string; price?: string }[],
@@ -56,10 +76,17 @@ const DarshanForm = () => {
     // const [newFeature, setNewFeature] = useState("");
 
     useEffect(() => {
+        // Check for category query param
+        const searchParams = new URLSearchParams(location.search);
+        const categoryParam = searchParams.get("category");
+        if (categoryParam === "International") {
+            setCategory("International");
+        }
+
         if (id) {
             fetchDarshan();
         }
-    }, [id]);
+    }, [id, location.search]);
 
     const fetchDarshan = async () => {
         try {
@@ -72,6 +99,21 @@ const DarshanForm = () => {
             }
 
             const data = await res.json();
+
+            // Detect category based on keyword
+            if (data.seoKeywords?.toLowerCase().includes("international")) {
+                setCategory("International");
+            }
+
+            // Handle lists that might be stored as strings in legacy data
+            let highlightsArray: string[] = [];
+            if (Array.isArray(data.introHighlights)) {
+                highlightsArray = data.introHighlights;
+            } else if (typeof data.introHighlights === "string") {
+                // @ts-ignore
+                highlightsArray = data.introHighlights.split(',').map(s => s.trim()).filter(Boolean);
+            }
+
             setFormData({
                 ...data,
                 features: data.features || [],
@@ -79,7 +121,6 @@ const DarshanForm = () => {
                 historyArchitectureImage: data.historyArchitectureImage || "",
                 // removed fields assignments
                 faqs: data.faqs || [],
-                // entryFee, darshanTimings, address, notableEvents, connectivity, liveDarshanUrl REMOVED
                 scheduleSectionTitle: data.scheduleSectionTitle || "",
                 scheduleDescription: data.scheduleDescription || "",
                 schedule: data.schedule || [],
@@ -94,6 +135,24 @@ const DarshanForm = () => {
 
                 // Initialize new fields
                 subtitle: data.subtitle || "",
+                introHighlights: highlightsArray,
+                structureTitle: data.structureTitle || "",
+                structureDesc: data.structureDesc || "",
+                structurePoints: data.structurePoints || [],
+                structureFooter: data.structureFooter || "",
+                experienceTitle: data.experienceTitle || "",
+                experienceDesc: data.experienceDesc || "",
+                experienceSections: data.experienceSections || [],
+                whyVisitTitle: data.whyVisitTitle || "",
+                whyVisitFooter: data.whyVisitFooter || "",
+                ctaTitle: data.ctaTitle || "",
+                ctaDescription: data.ctaDescription || "",
+                ctaLink: data.ctaLink || "",
+                visitorGuide: data.visitorGuide || [],
+                visitorGuideFooter: data.visitorGuideFooter || "",
+                surroundingsDesc: data.surroundingsDesc || "",
+                reviews: data.reviews || [],
+
                 significance: data.significance || { title: "", description: "", points: [] },
                 darshanOptionsTitle: data.darshanOptionsTitle || "",
                 darshanOptions: data.darshanOptions || [],
@@ -271,6 +330,85 @@ const DarshanForm = () => {
         setFormData({ ...formData, trustPoints: newPoints });
     };
 
+    // --- International Specific Array Handlers ---
+
+    // Intro Highlights
+    const handleHighlightChange = (index: number, value: string) => {
+        const newHighlights = [...formData.introHighlights];
+        newHighlights[index] = value;
+        setFormData({ ...formData, introHighlights: newHighlights });
+    };
+    const addHighlight = () => {
+        setFormData({ ...formData, introHighlights: [...formData.introHighlights, ""] });
+    };
+    const removeHighlight = (index: number) => {
+        const newHighlights = formData.introHighlights.filter((_, i) => i !== index);
+        setFormData({ ...formData, introHighlights: newHighlights });
+    };
+
+    // Structure Points
+    const handleStructurePointChange = (index: number, value: string) => {
+        const newPoints = [...formData.structurePoints];
+        newPoints[index] = value;
+        setFormData({ ...formData, structurePoints: newPoints });
+    };
+    const addStructurePoint = () => {
+        setFormData({ ...formData, structurePoints: [...formData.structurePoints, ""] });
+    };
+    const removeStructurePoint = (index: number) => {
+        const newPoints = formData.structurePoints.filter((_, i) => i !== index);
+        setFormData({ ...formData, structurePoints: newPoints });
+    };
+
+    // Experience Sections
+    const handleExperienceSectionChange = (index: number, field: "title" | "text", value: string) => {
+        const newSections = [...formData.experienceSections];
+        newSections[index][field] = value;
+        setFormData({ ...formData, experienceSections: newSections });
+    };
+    const addExperienceSectionRow = () => {
+        setFormData({ ...formData, experienceSections: [...formData.experienceSections, { title: "", text: "" }] });
+    };
+    const removeExperienceSectionRow = (index: number) => {
+        const newSections = formData.experienceSections.filter((_, i) => i !== index);
+        setFormData({ ...formData, experienceSections: newSections });
+    };
+
+    // Visitor Guide
+    const handleVisitorGuideChange = (index: number, field: "title" | "text", value: string) => {
+        const newGuide = [...formData.visitorGuide];
+        newGuide[index][field] = value;
+        setFormData({ ...formData, visitorGuide: newGuide });
+    };
+    const addVisitorGuideRow = () => {
+        setFormData({ ...formData, visitorGuide: [...formData.visitorGuide, { title: "", text: "" }] });
+    };
+    const removeVisitorGuideRow = (index: number) => {
+        const newGuide = formData.visitorGuide.filter((_, i) => i !== index);
+        setFormData({ ...formData, visitorGuide: newGuide });
+    };
+
+    // Reviews Handlers
+    const handleReviewChange = (index: number, field: string, value: string) => {
+        const newReviews = [...formData.reviews];
+        // @ts-ignore
+        newReviews[index][field] = value;
+        setFormData({ ...formData, reviews: newReviews });
+    };
+
+    const addReview = () => {
+        setFormData({
+            ...formData,
+            reviews: [...formData.reviews, { name: "", rating: 5, comment: "", date: new Date().toISOString().split('T')[0] }]
+        });
+    };
+
+    const removeReview = (index: number) => {
+        const newReviews = formData.reviews.filter((_, i) => i !== index);
+        setFormData({ ...formData, reviews: newReviews });
+    };
+
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
@@ -278,6 +416,16 @@ const DarshanForm = () => {
         try {
             const url = id ? getApiUrl(`/api/darshan/${id}`) : getApiUrl("/api/darshan");
             const method = id ? "PUT" : "POST";
+
+            // Handle International Tagging
+            let updatedKeywords = formData.seoKeywords || "";
+            if (category === "International") {
+                if (!updatedKeywords.toLowerCase().includes("international")) {
+                    updatedKeywords = updatedKeywords ? `${updatedKeywords}, international` : "international";
+                }
+            } else {
+                updatedKeywords = updatedKeywords.replace(/,?\s*international\s*,?/gi, "").trim();
+            }
 
             // Handle Structured Data Parsing
             let parsedStructuredData = formData.structuredData;
@@ -299,7 +447,9 @@ const DarshanForm = () => {
                 }
             }
 
-            const payload = { ...formData, structuredData: parsedStructuredData };
+            const payload = { ...formData, seoKeywords: updatedKeywords, structuredData: parsedStructuredData };
+
+            console.log("SUBMITTING DARSHAN PAYLOAD:", payload); // DEBUG LOG
 
             const res = await fetch(url, {
                 method,
@@ -332,6 +482,36 @@ const DarshanForm = () => {
             </h1>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+
+                {/* Category Selection */}
+                <div className="bg-slate-100 p-4 rounded-lg border border-slate-200">
+                    <label className="block text-sm font-bold mb-3 text-slate-700">Category</label>
+                    <div className="flex gap-6">
+                        <label className="flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-white transition-colors">
+                            <input
+                                type="radio"
+                                name="category"
+                                value="Domestic"
+                                checked={category === "Domestic"}
+                                onChange={() => setCategory("Domestic")}
+                                className="w-5 h-5 text-amber-600 focus:ring-amber-500"
+                            />
+                            <span className="font-medium">Domestic (Standard Layout)</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-white transition-colors">
+                            <input
+                                type="radio"
+                                name="category"
+                                value="International"
+                                checked={category === "International"}
+                                onChange={() => setCategory("International")}
+                                className="w-5 h-5 text-amber-600 focus:ring-amber-500"
+                            />
+                            <span className="font-medium">International (Special Layout)</span>
+                        </label>
+                    </div>
+                </div>
+
                 <div>
                     <label className="block text-sm font-medium mb-2">Temple Name</label>
                     <Input
@@ -341,6 +521,18 @@ const DarshanForm = () => {
                         required
                     />
                 </div>
+
+                {category === "International" && (
+                    <div>
+                        <label className="block text-sm font-medium mb-2">Hero Subtitle</label>
+                        <Input
+                            name="subtitle"
+                            value={formData.subtitle}
+                            onChange={handleChange}
+                            placeholder="e.g. A Spiritual Home of Lord Krishna..."
+                        />
+                    </div>
+                )}
 
                 <div>
                     <label className="block text-sm font-medium mb-2">Location</label>
@@ -363,6 +555,29 @@ const DarshanForm = () => {
                     />
                 </div>
 
+                {category === "International" && (
+                    <div>
+                        <label className="block text-sm font-medium mb-2">Intro Highlights (List Items)</label>
+                        <div className="space-y-2">
+                            {formData.introHighlights.map((highlight, index) => (
+                                <div key={index} className="flex gap-2 items-center">
+                                    <Input
+                                        value={highlight}
+                                        onChange={(e) => handleHighlightChange(index, e.target.value)}
+                                        placeholder={`Highlight ${index + 1}`}
+                                    />
+                                    <Button type="button" variant="ghost" size="icon" onClick={() => removeHighlight(index)} className="text-red-500">
+                                        <span className="text-lg">×</span>
+                                    </Button>
+                                </div>
+                            ))}
+                            <Button type="button" variant="outline" onClick={addHighlight} className="w-full text-sm">
+                                + Add Highlight
+                            </Button>
+                        </div>
+                    </div>
+                )}
+
                 <div>
                     <label className="block text-sm font-medium mb-2">Main Image URL</label>
                     <Input
@@ -380,17 +595,184 @@ const DarshanForm = () => {
                 <div className="border-t pt-4 mt-4">
                     <h2 className="text-xl font-bold mb-4">Content Sections</h2>
                     <div className="space-y-6">
+
+                        {/* History / Structure Section */}
                         <div>
-                            <label className="block text-sm font-medium mb-2">Historical & Architecture</label>
-                            <Textarea
-                                name="historyArchitectureDesc"
-                                value={formData.historyArchitectureDesc}
-                                onChange={handleChange}
-                                rows={3}
-                                placeholder="Description..."
-                                className="mb-2"
-                            />
+                            <label className="block text-sm font-medium mb-2">
+                                {category === "International" ? "Spiritual Essence (Structure Section)" : "Historical & Architecture"}
+                            </label>
+
+                            {category === "International" ? (
+                                <div className="space-y-4 border p-4 rounded bg-slate-50">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-bold mb-1">Section Title</label>
+                                            <Input
+                                                name="structureTitle"
+                                                value={formData.structureTitle}
+                                                onChange={handleChange}
+                                                placeholder="The Spiritual Essence..."
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-bold mb-1">Intro Description</label>
+                                            <Input
+                                                name="structureDesc"
+                                                value={formData.structureDesc}
+                                                onChange={handleChange}
+                                                placeholder="Brief intro..."
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-bold mb-1">Essence Points (Cycling Icons)</label>
+                                        <div className="space-y-2">
+                                            {formData.structurePoints.map((point, index) => (
+                                                <div key={index} className="flex gap-2 items-center">
+                                                    <Input
+                                                        value={point}
+                                                        onChange={(e) => handleStructurePointChange(index, e.target.value)}
+                                                        placeholder={`Point ${index + 1}`}
+                                                    />
+                                                    <Button type="button" variant="ghost" size="icon" onClick={() => removeStructurePoint(index)} className="text-red-500">
+                                                        <span className="text-lg">×</span>
+                                                    </Button>
+                                                </div>
+                                            ))}
+                                            <Button type="button" variant="outline" onClick={addStructurePoint} className="w-full text-xs">
+                                                + Add Point
+                                            </Button>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-bold mb-1">Footer Text</label>
+                                        <Input
+                                            name="structureFooter"
+                                            value={formData.structureFooter}
+                                            onChange={handleChange}
+                                            placeholder="Devotees feel..."
+                                        />
+                                    </div>
+                                </div>
+                            ) : (
+                                <Textarea
+                                    name="historyArchitectureDesc"
+                                    value={formData.historyArchitectureDesc}
+                                    onChange={handleChange}
+                                    rows={3}
+                                    placeholder="Description..."
+                                    className="mb-2"
+                                />
+                            )}
                         </div>
+
+
+
+                        {/* Reviews Section (Admin Managed) */}
+                        <div className="border-t pt-4">
+                            <h3 className="text-lg font-semibold mb-2">Visitor Reviews (Admin Managed)</h3>
+                            <div className="space-y-4 border p-4 rounded bg-slate-50">
+                                {formData.reviews.map((review, index) => (
+                                    <div key={index} className="flex flex-col gap-3 bg-white p-3 rounded border relative">
+                                        <Button type="button" variant="destructive" size="icon" className="absolute top-2 right-2 h-6 w-6" onClick={() => removeReview(index)}>×</Button>
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <Input
+                                                placeholder="Reviewer Name"
+                                                value={review.name}
+                                                onChange={(e) => handleReviewChange(index, "name", e.target.value)}
+                                            />
+                                            <Input
+                                                type="date"
+                                                value={review.date}
+                                                onChange={(e) => handleReviewChange(index, "date", e.target.value)}
+                                            />
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-sm font-bold">Rating (1-5):</span>
+                                            <Input
+                                                type="number"
+                                                min="1"
+                                                max="5"
+                                                value={review.rating}
+                                                onChange={(e) => handleReviewChange(index, "rating", e.target.value)}
+                                                className="w-20"
+                                            />
+                                        </div>
+                                        <Textarea
+                                            placeholder="Review Comment"
+                                            value={review.comment}
+                                            onChange={(e) => handleReviewChange(index, "comment", e.target.value)}
+                                            rows={2}
+                                        />
+                                    </div>
+                                ))}
+                                <Button type="button" variant="outline" onClick={addReview} className="w-full text-sm">
+                                    + Add Review
+                                </Button>
+                            </div>
+                        </div>
+
+                        {/* International Experience Section */}
+                        {category === "International" && (
+                            <div className="border-t pt-4">
+                                <label className="block text-sm font-medium mb-2">Darshan Experience</label>
+                                <div className="space-y-4 border p-4 rounded bg-slate-50">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-bold mb-1">Title</label>
+                                            <Input
+                                                name="experienceTitle"
+                                                value={formData.experienceTitle}
+                                                onChange={handleChange}
+                                                placeholder="Darshan Experience at..."
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-bold mb-1">Description</label>
+                                            <Input
+                                                name="experienceDesc"
+                                                value={formData.experienceDesc}
+                                                onChange={handleChange}
+                                                placeholder="A personal and soulful..."
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-bold mb-1">Experience Steps</label>
+                                        <div className="space-y-3">
+                                            {formData.experienceSections.map((section, index) => (
+                                                <div key={index} className="flex gap-2 items-start bg-white p-2 rounded border">
+                                                    <div className="flex-1 space-y-2">
+                                                        <Input
+                                                            placeholder="Title (e.g. Morning Aarti)"
+                                                            value={section.title}
+                                                            onChange={(e) => handleExperienceSectionChange(index, "title", e.target.value)}
+                                                            className="font-bold text-sm"
+                                                        />
+                                                        <Textarea
+                                                            placeholder="Description"
+                                                            value={section.text}
+                                                            onChange={(e) => handleExperienceSectionChange(index, "text", e.target.value)}
+                                                            rows={2}
+                                                            className="text-sm"
+                                                        />
+                                                    </div>
+                                                    <Button type="button" variant="ghost" size="icon" onClick={() => removeExperienceSectionRow(index)} className="text-red-500 mt-1">
+                                                        <span className="text-lg">×</span>
+                                                    </Button>
+                                                </div>
+                                            ))}
+                                            <Button type="button" variant="outline" onClick={addExperienceSectionRow} className="w-full text-xs">
+                                                + Add Step
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Religious & Festival Sections removed */}
                     </div>
@@ -399,33 +781,70 @@ const DarshanForm = () => {
                 <div className="border-t pt-4 mt-4">
                     {/* Subtitle removed */}
 
-                    {/* Significance */}
-                    <div className="mb-6 p-4 border rounded-lg bg-gray-50">
-                        <h3 className="text-lg font-semibold mb-2">Significance</h3>
-                        <div className="grid gap-3 mb-3">
-                            <Input
-                                placeholder="Section Title (e.g. The Sacred Significance...)"
-                                value={formData.significance.title}
-                                onChange={(e) => setFormData({ ...formData, significance: { ...formData.significance, title: e.target.value } })}
-                            />
-                            <Textarea
-                                placeholder="Description"
-                                value={formData.significance.description}
-                                onChange={(e) => setFormData({ ...formData, significance: { ...formData.significance, description: e.target.value } })}
-                            />
-                        </div>
-                        <label className="block text-sm font-medium mb-1">Key Points (Bulleted)</label>
-                        {formData.significance.points.map((point, index) => (
-                            <div key={index} className="flex gap-2 mb-2">
+                    {/* Significance - Only for Domestic */}
+                    {category === "Domestic" && (
+                        <div className="mb-6 p-4 border rounded-lg bg-gray-50">
+                            <h3 className="text-lg font-semibold mb-2">Significance</h3>
+                            <div className="grid gap-3 mb-3">
                                 <Input
-                                    value={point}
-                                    onChange={(e) => handleSignificancePointChange(index, e.target.value)}
+                                    placeholder="Section Title (e.g. The Sacred Significance...)"
+                                    value={formData.significance.title}
+                                    onChange={(e) => setFormData({ ...formData, significance: { ...formData.significance, title: e.target.value } })}
                                 />
-                                <Button type="button" variant="destructive" size="icon" onClick={() => removeSignificancePoint(index)}>×</Button>
+                                <Textarea
+                                    placeholder="Description"
+                                    value={formData.significance.description}
+                                    onChange={(e) => setFormData({ ...formData, significance: { ...formData.significance, description: e.target.value } })}
+                                />
                             </div>
-                        ))}
-                        <Button type="button" variant="outline" size="sm" onClick={addSignificancePoint}>+ Add Point</Button>
-                    </div>
+                            <label className="block text-sm font-medium mb-1">Key Points (Bulleted)</label>
+                            {formData.significance.points.map((point, index) => (
+                                <div key={index} className="flex gap-2 mb-2">
+                                    <Input
+                                        value={point}
+                                        onChange={(e) => handleSignificancePointChange(index, e.target.value)}
+                                    />
+                                    <Button type="button" variant="destructive" size="icon" onClick={() => removeSignificancePoint(index)}>×</Button>
+                                </div>
+                            ))}
+                            <Button type="button" variant="outline" size="sm" onClick={addSignificancePoint}>+ Add Point</Button>
+                        </div>
+                    )}
+
+                    {/* International Why Visit / Surroundings */}
+                    {category === "International" && (
+                        <div className="mb-6 p-4 border rounded-lg bg-gray-50">
+                            <h3 className="text-lg font-semibold mb-2">Why Visit / Surroundings</h3>
+                            <div className="mb-4">
+                                <label className="block text-sm font-medium mb-1">Section Title</label>
+                                <Input
+                                    name="whyVisitTitle"
+                                    value={formData.whyVisitTitle}
+                                    onChange={handleChange}
+                                    placeholder="Why Devotees Visit..."
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Points (One per line)</label>
+                                <Textarea
+                                    name="surroundingsDesc"
+                                    value={formData.surroundingsDesc}
+                                    onChange={handleChange}
+                                    rows={4}
+                                />
+                            </div>
+                            <div className="mt-4">
+                                <label className="block text-sm font-medium mb-1">Footer Quote</label>
+                                <Input
+                                    name="whyVisitFooter"
+                                    value={formData.whyVisitFooter}
+                                    onChange={handleChange}
+                                    placeholder="...stands as a bridge..."
+                                />
+                            </div>
+                        </div>
+                    )}
+
 
                     {/* Darshan Options */}
                     <div className="mb-6 p-4 border rounded-lg bg-gray-50">

@@ -80,7 +80,7 @@ const DarshanBookingPage = () => {
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title={`${temple?.name || "Temple"} | Namandarshan`}
+                title={temple?.seoTitle || temple?.name || "Temple"}
                 description={temple?.seoDescription || `${(temple?.description || "").substring(0, 150)}...`}
                 keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
                 image={temple?.image || ""}

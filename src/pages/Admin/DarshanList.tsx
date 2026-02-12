@@ -51,6 +51,86 @@ const DarshanList = () => {
         item.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
+    console.log("All Darshans:", darshans);
+    console.log("Filtered Darshans:", filteredDarshans);
+
+    const domesticDarshans = filteredDarshans.filter((item: any) =>
+        !item.seoKeywords?.toLowerCase().includes("international")
+    );
+
+    const internationalTemples = filteredDarshans.filter((item: any) =>
+        item.seoKeywords?.toLowerCase().includes("international")
+    );
+
+    console.log("Domestic:", domesticDarshans);
+    console.log("International:", internationalTemples);
+
+    const DarshanTable = ({ data, title }: { data: any[], title: string }) => (
+        <div className="bg-white rounded-lg border shadow-sm mb-8">
+            <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
+                <h2 className="font-bold text-lg">{title}</h2>
+                {title === "International Temples" && (
+                    <Link to="/admin/darshan/new?category=International">
+                        <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
+                            <Plus className="w-4 h-4 mr-2" /> Add International
+                        </Button>
+                    </Link>
+                )}
+            </div>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Details</TableHead>
+                        <TableHead>Location</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {data.length === 0 ? (
+                        <TableRow>
+                            <TableCell colSpan={3} className="text-center py-8 text-muted-foreground">
+                                No entries found.
+                            </TableCell>
+                        </TableRow>
+                    ) : (
+                        data.map((item: any) => (
+                            <TableRow key={item.id}>
+                                <TableCell className="flex gap-4 items-center">
+                                    <img
+                                        src={item.image}
+                                        alt={item.name}
+                                        className="w-12 h-12 rounded object-cover bg-gray-100 border border-gray-200"
+                                    />
+                                    <div>
+                                        <div className="font-bold text-gray-900">{item.name}</div>
+                                        <div className="text-sm text-muted-foreground w-64 truncate">{item.description}</div>
+                                    </div>
+                                </TableCell>
+                                <TableCell>{item.location}</TableCell>
+                                <TableCell className="text-right">
+                                    <div className="flex justify-end gap-2">
+                                        <Link to={`/admin/darshan/edit/${item.id}`}>
+                                            <Button variant="outline" size="icon">
+                                                <Pencil className="w-4 h-4" />
+                                            </Button>
+                                        </Link>
+                                        <Button
+                                            variant="destructive"
+                                            size="icon"
+                                            onClick={() => handleDelete(item.id)}
+                                        >
+                                            <Trash2 className="w-4 h-4" />
+                                        </Button>
+                                    </div>
+                                </TableCell>
+                            </TableRow>
+                        ))
+                    )}
+                </TableBody>
+            </Table>
+        </div>
+    );
+
     return (
         <div className="p-8 max-w-7xl mx-auto">
             <div className="mb-6">
@@ -63,11 +143,13 @@ const DarshanList = () => {
 
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-3xl font-bold font-display">Manage Darshan Page</h1>
-                <Link to="/admin/darshan/new">
-                    <Button className="bg-orange-600 hover:bg-orange-700">
-                        <Plus className="w-4 h-4 mr-2" /> Add Darshan
-                    </Button>
-                </Link>
+                <div className="flex gap-2">
+                    <Link to="/admin/darshan/new">
+                        <Button className="bg-orange-600 hover:bg-orange-700">
+                            <Plus className="w-4 h-4 mr-2" /> Add Domestic Darshan
+                        </Button>
+                    </Link>
+                </div>
             </div >
 
             <div className="mb-6 relative">
@@ -80,64 +162,9 @@ const DarshanList = () => {
                 />
             </div>
 
-            <div className="bg-white rounded-lg border shadow-sm">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Details</TableHead>
-                            <TableHead>Location</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {filteredDarshans.length === 0 ? (
-                            <TableRow>
-                                <TableCell colSpan={3} className="text-center py-8 text-muted-foreground">
-                                    No entries found.
-                                </TableCell>
-                            </TableRow>
-                        ) : (
-                            filteredDarshans.map((item: any) => (
-                                <TableRow key={item.id}>
-                                    <TableCell className="flex gap-4 items-center">
-                                        <img
-                                            src={item.image}
-                                            alt={item.name}
-                                            className="w-12 h-12 rounded object-cover bg-gray-100 border border-gray-200"
-                                        />
-                                        <div>
-                                            <div className="font-bold text-gray-900">{item.name}</div>
-                                            <div className="text-sm text-muted-foreground w-64 truncate">{item.description}</div>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>{item.location}</TableCell>
-                                    <TableCell className="text-right">
-                                        <div className="flex justify-end gap-2">
-                                            <Link to={`/admin/darshan/edit/${item.id}`}>
-                                                <Button variant="outline" size="icon">
-                                                    <Pencil className="w-4 h-4" />
-                                                </Button>
-                                            </Link>
-                                            {/* Delete might not be fully supported in backend yet but good to have UI */}
-                                            {/* Actually I didn't implement DELETE in darshan.js yet! I should probably check that. */}
-                                            {/* Wait, the user didn't explicitly ask for delete, but "update data". I'll keep it but it might fail if backend route missing. */}
-                                            {/* Checking darshan.js content from previous steps... I only implemented GET /, GET /:id. I missed POST, PUT, DELETE for darshan.js! */}
-                                            {/* I need to update darshan.js to support full CRUD. Adding that task to next step. */}
-                                            <Button
-                                                variant="destructive"
-                                                size="icon"
-                                                onClick={() => handleDelete(item.id)}
-                                            >
-                                                <Trash2 className="w-4 h-4" />
-                                            </Button>
-                                        </div>
-                                    </TableCell>
-                                </TableRow>
-                            ))
-                        )}
-                    </TableBody>
-                </Table>
-            </div>
+            <DarshanTable data={internationalTemples} title="International Temples" />
+            <DarshanTable data={domesticDarshans} title="Domestic Darshan" />
+
         </div >
     );
 };

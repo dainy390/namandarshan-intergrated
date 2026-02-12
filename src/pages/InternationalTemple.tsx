@@ -38,20 +38,27 @@ const InternationalTemple = () => {
             try {
                 let data;
                 if (slug) {
-                    const res = await fetch(getApiUrl(`/api/temples/${slug}`));
-                    if (res.ok) data = await res.json();
+                    // Try fetch from Darshan API first
+                    const res = await fetch(getApiUrl(`/api/darshan/${slug}`));
+                    if (res.ok) {
+                        data = await res.json();
+                    } else {
+                        // Fallback purely for backward compatibility if mixed data exists
+                        const res2 = await fetch(getApiUrl(`/api/temples/${slug}`));
+                        if (res2.ok) data = await res2.json();
+                    }
                 }
 
-                // Fallback: fetch all and find first international if no slug or not found
+                // Fallback: fetch all Darshan entries and find International
                 if (!data) {
-                    const res = await fetch(getApiUrl("/api/temples"));
+                    const res = await fetch(getApiUrl("/api/darshan"));
                     if (res.ok) {
-                        const allTemples = await res.json();
-                        data = allTemples.find((t: any) => t.seoKeywords?.toLowerCase().includes("international"));
+                        const allDarshans = await res.json();
+                        data = allDarshans.find((t: any) => t.seoKeywords?.toLowerCase().includes("international"));
 
                         // If still not found, try to find by specific name as backup for hardcoded demo
                         if (!data) {
-                            data = allTemples.find((t: any) => t.name.includes("Haveli") || t.location.includes("Dubai"));
+                            data = allDarshans.find((t: any) => t.name.includes("Haveli") || t.location.includes("Dubai"));
                         }
                     }
                 }
@@ -152,28 +159,26 @@ const InternationalTemple = () => {
         visitorInfo: {
             title: "Visiting Information",
             points: [
-                {
+                ...(temple.darshanTimings || (temple.darshanSchedule && temple.darshanSchedule.length > 0) ? [{
                     label: "Darshan Timings",
-                    text: temple.darshanTimings || (temple.darshanSchedule && temple.darshanSchedule.length > 0
-                        ? temple.darshanSchedule.map((s: any) => `${s.label}: ${s.time}`).join(", ")
-                        : "As per schedule"),
+                    text: temple.darshanTimings || temple.darshanSchedule.map((s: any) => `${s.label}: ${s.time}`).join(", "),
                     icon: <Clock className="w-5 h-5 text-gray-400" />,
-                },
-                {
+                }] : []),
+                ...(temple.entryFee ? [{
                     label: "Entry Fee",
-                    text: temple.entryFee || "Free Entry",
+                    text: temple.entryFee,
                     icon: <Info className="w-5 h-5 text-gray-400" />,
-                },
-                {
+                }] : []),
+                ...(temple.connectivity ? [{
                     label: "Connectivity",
-                    text: temple.connectivity || "Easy access",
+                    text: temple.connectivity,
                     icon: <MapPin className="w-5 h-5 text-gray-400" />,
-                },
-                {
+                }] : []),
+                ...(temple.notableEvents ? [{
                     label: "Events",
-                    text: temple.notableEvents || "Check calendar",
+                    text: temple.notableEvents,
                     icon: <Calendar className="w-5 h-5 text-gray-400" />,
-                },
+                }] : []),
             ],
             note: "Timings and events may vary during festivals.",
         },
@@ -194,7 +199,7 @@ const InternationalTemple = () => {
 
             <main>
                 {/* Hero Section */}
-                <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900">
+                <section className="relative h-[50vh] md:h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900">
                     <div className="absolute inset-0">
                         <img
                             src={content.hero.image}
@@ -209,7 +214,7 @@ const InternationalTemple = () => {
                                 <MapPin className="w-4 h-4" />
                                 {content.hero.location}
                             </div>
-                            <h1 className="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                            <h1 className="text-3xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
                                 {content.hero.title}
                             </h1>
                             <p className="text-xl md:text-2xl text-stone-200 font-light max-w-3xl mx-auto mb-8">
@@ -217,7 +222,7 @@ const InternationalTemple = () => {
                             </p>
                             <Button
                                 onClick={() => setIsBookingModalOpen(true)}
-                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-lg px-8 py-6 rounded-full shadow-lg transition-all hover:scale-105"
+                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 rounded-full shadow-lg transition-all hover:scale-105"
                             >
                                 Plan Your Visit
                             </Button>
@@ -226,7 +231,7 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Intro Section */}
-                <section className="py-16 md:py-24 container mx-auto px-4">
+                <section className="py-10 md:py-24 container mx-auto px-4">
                     <div className="max-w-4xl mx-auto">
                         <RevealOnScroll>
                             <div className="space-y-6 text-lg text-stone-700 leading-relaxed">
@@ -247,7 +252,7 @@ const InternationalTemple = () => {
                             <div className="mt-12 text-center">
                                 <Button
                                     onClick={() => setIsBookingModalOpen(true)}
-                                    className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-lg px-8 py-6 rounded-full shadow-lg transition-all hover:-translate-y-1"
+                                    className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 rounded-full shadow-lg transition-all hover:-translate-y-1"
                                 >
                                     Plan Your Visit to {temple.name}
                                 </Button>
@@ -257,7 +262,7 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Spiritual Essence */}
-                <section className="py-20 bg-[#fff8f0]">
+                <section className="py-12 md:py-20 bg-[#fff8f0]">
                     <div className="container mx-auto px-4">
                         <RevealOnScroll>
                             <div className="text-center max-w-3xl mx-auto mb-16">
@@ -290,7 +295,7 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Experience Section */}
-                <section className="py-20 container mx-auto px-4">
+                <section className="py-12 md:py-20 container mx-auto px-4">
                     <RevealOnScroll>
                         <div className="text-center max-w-3xl mx-auto mb-16">
                             <h2 className="text-3xl md:text-4xl font-serif font-bold text-stone-900 mb-6">
@@ -324,7 +329,7 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Why Visit & Visitor Info */}
-                <section className="py-20 bg-stone-900 text-stone-200">
+                <section className="py-12 md:py-20 bg-stone-900 text-stone-200">
                     <div className="container mx-auto px-4">
                         <div className="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
                             {/* Why Visit */}
@@ -402,8 +407,57 @@ const InternationalTemple = () => {
                     </div>
                 </section>
 
+
+
+                {/* Reviews Section */}
+                {temple.reviews && temple.reviews.length > 0 && (
+                    <section className="py-12 md:py-20 bg-stone-50">
+                        <div className="container mx-auto px-4 max-w-5xl">
+                            <div className="text-center mb-12">
+                                <h2 className="text-3xl md:text-4xl font-serif font-bold text-stone-900 mb-4">
+                                    Devotee Experiences
+                                </h2>
+                                <div className="flex justify-center items-center gap-2">
+                                    <div className="flex text-amber-500">
+                                        {[...Array(5)].map((_, i) => (
+                                            <Star key={i} className="w-5 h-5 fill-current" />
+                                        ))}
+                                    </div>
+                                    <span className="text-stone-600 font-medium">
+                                        {((temple.reviews.reduce((acc: any, r: any) => acc + Number(r.rating), 0) / temple.reviews.length) || 5).toFixed(1)}/5
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {temple.reviews.map((review: any, idx: number) => (
+                                    <div key={idx} className="bg-white p-6 rounded-xl shadow-sm border border-stone-100 hover:shadow-md transition-shadow">
+                                        <div className="flex justify-between items-start mb-4">
+                                            <div>
+                                                <h4 className="font-bold text-stone-900">{review.name}</h4>
+                                                <p className="text-xs text-stone-500">{review.date}</p>
+                                            </div>
+                                            <div className="flex text-amber-400">
+                                                {[...Array(5)].map((_, i) => (
+                                                    <Star
+                                                        key={i}
+                                                        className={`w-4 h-4 ${i < review.rating ? "fill-current" : "text-stone-200"}`}
+                                                    />
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <p className="text-stone-600 text-sm leading-relaxed italic">
+                                            "{review.comment}"
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                )}
+
                 {/* FAQ Section */}
-                <section className="py-20 bg-white">
+                <section className="py-12 md:py-20 bg-white">
                     <div className="container mx-auto px-4 max-w-3xl">
                         <h2 className="text-3xl md:text-4xl font-serif text-center text-stone-900 mb-12">
                             Common Questions
@@ -428,7 +482,7 @@ const InternationalTemple = () => {
                 </section>
 
                 {/* Final CTA */}
-                <section className="py-24 bg-amber-50 border-t border-amber-100 text-center">
+                <section className="py-16 md:py-24 bg-amber-50 border-t border-amber-100 text-center">
                     <div className="container mx-auto px-4 relative z-10">
                         <RevealOnScroll>
                             <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#8B4513] mb-6">
@@ -440,7 +494,7 @@ const InternationalTemple = () => {
                             <Button
                                 onClick={() => setIsBookingModalOpen(true)}
                                 size="lg"
-                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white font-bold text-xl px-12 py-8 rounded-full shadow-2xl transition-all hover:scale-105"
+                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white font-bold text-lg md:text-xl px-8 py-4 md:px-12 md:py-8 rounded-full shadow-2xl transition-all hover:scale-105"
                             >
                                 {temple.ctaText || "Plan Your Visit Now"}
                             </Button>
@@ -459,7 +513,7 @@ const InternationalTemple = () => {
             />
 
             <Footer />
-        </div>
+        </div >
     );
 };
 

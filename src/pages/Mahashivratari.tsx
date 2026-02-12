@@ -189,9 +189,9 @@ const Mahashivratri = () => {
 
       <main>
         {/* Hero Section - Full Screen */}
-        <section className="relative w-full h-screen bg-[#1a0b00] overflow-hidden">
+        <section className="relative w-full h-[65vh] md:h-screen bg-[#1a0b00] overflow-hidden">
           {/* Background Image */}
-          <div className="absolute left-0 right-0 bottom-0 top-28 lg:top-52">
+          <div className="absolute left-0 right-0 bottom-0 top-32 md:top-36 lg:top-52">
             <img
               src="/image1.jpg"
               alt="Happy Maha Shivratri - Shiva & 12 Jyotirlingas"
@@ -202,13 +202,13 @@ const Mahashivratri = () => {
           </div>
 
           {/* Text Content */}
-          <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-20">
+          <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-20 md:pt-36">
             <p className="text-[#deb887] text-xl md:text-3xl font-serif mb-6 tracking-wide drop-shadow-md animate-fade-in-up">
               एक रात, एक नमन, और महादेव का आशीर्वाद ।
             </p>
 
             <h1
-              className="text-6xl md:text-8xl font-serif font-bold text-white mb-4 tracking-tight leading-none drop-shadow-2xl animate-fade-in-up delay-100"
+              className="text-4xl md:text-6xl lg:text-8xl font-serif font-bold text-white mb-4 tracking-tight leading-none drop-shadow-2xl animate-fade-in-up delay-100"
               style={{ textShadow: "0 4px 10px rgba(0,0,0,0.5)" }}
             >
               Mahashivratri
@@ -230,7 +230,7 @@ const Mahashivratri = () => {
             </p>
 
             <Button
-              className="bg-gradient-to-r from-[#e65100] to-[#ff6d00] hover:from-[#bf360c] hover:to-[#e65100] text-white font-serif uppercase tracking-widest text-lg px-12 py-8 rounded-full shadow-[0_0_30px_rgba(230,81,0,0.6)] border border-[#ffcc80]/50 transition-all hover:scale-105 hover:shadow-[0_0_50px_rgba(230,81,0,0.8)] animate-fade-in-up delay-500"
+              className="bg-gradient-to-r from-[#e65100] to-[#ff6d00] hover:from-[#bf360c] hover:to-[#e65100] text-white font-serif uppercase tracking-widest text-sm md:text-lg px-8 py-4 md:px-12 md:py-8 rounded-full shadow-[0_0_30px_rgba(230,81,0,0.6)] border border-[#ffcc80]/50 transition-all hover:scale-105 hover:shadow-[0_0_50px_rgba(230,81,0,0.8)] animate-fade-in-up delay-500"
               onClick={() => setIsBookingModalOpen(true)}
             >
               Book Your Sacred Darshan
@@ -239,7 +239,7 @@ const Mahashivratri = () => {
         </section>
 
         {/* Intro Section */}
-        <section className="py-16 container mx-auto px-4">
+        <section className="py-10 md:py-16 container mx-auto px-4">
           <RevealOnScroll>
             <div className="max-w-4xl mx-auto text-center text-[#fcebd5]">
               <img
@@ -255,12 +255,12 @@ const Mahashivratri = () => {
         </section>
 
         {/* Significance Cards */}
-        <section className="py-16 bg-[#1a0b00]">
+        <section className="py-12 md:py-16 bg-[#1a0b00]">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-serif text-center text-[#d68c45] mb-12">
               Significance and Rituals
             </h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
               {content.significance.map((item, index) => (
                 <RevealOnScroll key={index} delay={index * 100}>
                   <div className="bg-[#2a1205] p-8 rounded-xl border border-[#d68c45]/20 shadow-lg hover:shadow-[#d68c45]/10 transition-shadow h-full">
@@ -276,7 +276,7 @@ const Mahashivratri = () => {
         </section>
 
         {/* Fasting & Rules */}
-        <section className="py-16 container mx-auto px-4">
+        <section className="py-10 md:py-16 container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12">
             <RevealOnScroll>
               <div className="bg-[#2a1205] p-8 rounded-2xl shadow-lg border border-[#d68c45]/20">
@@ -367,11 +367,11 @@ const Mahashivratri = () => {
         </section>
 
         {/* Priority Darshan Service */}
-        <section className="py-16 bg-[#8B0000] text-white">
+        <section className="py-12 md:py-16 bg-[#8B0000] text-white">
           <div className="container mx-auto px-4">
             <RevealOnScroll>
               <div className="text-center max-w-4xl mx-auto mb-12">
-                <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6 text-[#FF9933]">
+                <h2 className="text-2xl md:text-5xl font-serif font-bold mb-6 text-[#FF9933]">
                   {content.priorityDarshan.title}
                 </h2>
                 <p className="text-xl text-orange-100 mb-8">
@@ -392,7 +392,7 @@ const Mahashivratri = () => {
                 <div className="mt-12 text-center">
                   <Button
                     size="lg"
-                    className="bg-[#FF9933] hover:bg-[#E68A00] text-black font-bold text-xl px-10 py-6 rounded-full shadow-xl"
+                    className="bg-[#FF9933] hover:bg-[#E68A00] text-black font-bold text-lg md:text-xl px-6 py-4 md:px-10 md:py-6 rounded-full shadow-xl"
                     onClick={() => setIsBookingModalOpen(true)}
                   >
                     Book Priority Darshan Now
@@ -404,7 +404,7 @@ const Mahashivratri = () => {
         </section>
 
         {/* Jyotirlingas & Prasad Section */}
-        <section className="py-20 bg-[#f9f4ee] text-[#1a0b00]">
+        <section className="py-12 md:py-20 bg-[#f9f4ee] text-[#1a0b00]">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
               <RevealOnScroll>
@@ -443,7 +443,7 @@ const Mahashivratri = () => {
         </section>
 
         {/* Who Should Book & Why Choose Us */}
-        <section className="py-20 container mx-auto px-4">
+        <section className="py-12 md:py-20 container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <RevealOnScroll className="order-2 md:order-1">
               <h3 className="text-3xl font-serif font-bold text-[#d68c45] mb-8">
@@ -488,7 +488,7 @@ const Mahashivratri = () => {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-16 bg-[#150500]">
+        <section className="py-10 md:py-16 bg-[#150500]">
           <div className="container mx-auto px-4 max-w-3xl">
             <h2 className="text-3xl md:text-4xl font-serif text-center text-[#d68c45] mb-12">
               Frequently Asked Questions
@@ -514,7 +514,7 @@ const Mahashivratri = () => {
 
         {/* Final CTA */}
         <section
-          className="py-20 bg-gradient-to-t from-[#2a1205] to-[#1a0b00] text-center"
+          className="py-12 md:py-20 bg-gradient-to-t from-[#2a1205] to-[#1a0b00] text-center"
           id="book"
         >
           <div className="container mx-auto px-4">
@@ -529,7 +529,7 @@ const Mahashivratri = () => {
               </p>
               <Button
                 size="lg"
-                className="bg-[#d68c45] hover:bg-[#b56b2a] text-black font-bold text-xl px-12 py-6 rounded-full shadow-2xl transition-all hover:-translate-y-1 shadow-[#d68c45]/20"
+                className="bg-[#d68c45] hover:bg-[#b56b2a] text-black font-bold text-lg md:text-xl px-8 py-4 md:px-12 md:py-6 rounded-full shadow-2xl transition-all hover:-translate-y-1 shadow-[#d68c45]/20"
                 onClick={() => setIsBookingModalOpen(true)}
               >
                 Book Your Mahashivratri Darshan
