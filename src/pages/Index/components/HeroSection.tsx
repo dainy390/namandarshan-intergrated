@@ -39,14 +39,14 @@ const heroSlides: HeroSlide[] = [
   },
 
   // New: Banke Bihari Banner
-  // {
-  //   image: "https://res.cloudinary.com/dryickpre/image/upload/v1770888388/Adobe_illustrator_new_4_r3fkqb.png",
-  //   tagline: "",
-  //   heading: "",
-  //   cta: "Secure Your Sacred Spot",
-  //   path: "/darshan/banke-bihari",
-  //   style: { backgroundPosition: "25% 15%" }
-  // },
+  {
+    image: "https://res.cloudinary.com/dryickpre/image/upload/v1770900508/Textless_xjhkt4.jpg",
+    tagline: "",
+    heading: "Vrindavan Holi 2026",
+    cta: "Secure Your Sacred Spot",
+    path: "/darshan/banke-bihari",
+    style: { backgroundPosition: "25% 15%" }
+  },
   // New: International Temple Darshan Banner 
   {
     image: "https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
@@ -360,7 +360,7 @@ const HeroSection = () => {
             </div> */}
 
             {/* Text Content Wrapper with Min Height to prevent CTA jumps */}
-            <div className="min-h-[200px] flex flex-col justify-center items-center">
+            <div className={`min-h-[200px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari" ? "relative top-8 md:top-14" : ""}`}>
               {/* Tagline */}
               <p
                 className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap px-4 ${textVisible
@@ -378,7 +378,9 @@ const HeroSection = () => {
                   : "opacity-0 translate-y-4"
                   }`}
               >
-                {heroSlides[currentSlide].heading} {!isInternational && heroSlides[currentSlide].path !== "/darshan/banke-bihari" && <span className="text-gradient-sacred">by Naman</span>}
+                {heroSlides[currentSlide].heading}
+                {!isInternational && heroSlides[currentSlide].path !== "/darshan/banke-bihari" && <span className="text-gradient-sacred"> by Naman</span>}
+                {heroSlides[currentSlide].path === "/darshan/banke-bihari" && <span className="text-gradient-sacred"> - VIP Experience</span>}
               </h1>
             </div>
 
