@@ -110,7 +110,7 @@ const Footer = () => {
                     <button
                       onClick={() => {
                         window.open(link.href, "_blank");
-                        navigate('/temples?category=international');
+                        navigate('/darshan?category=international');
                       }}
                       className="text-white/70 hover:text-primary transition-colors text-left"
                     >

@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2 } from "lucide-react";
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
 
 const AyodhyaYatra = () => {
@@ -27,19 +27,38 @@ const AyodhyaYatra = () => {
         }
     ];
 
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
-    const [selectedPackage, setSelectedPackage] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams(); // Removed useState import if not used elsewhere, but handleBooking uses it? No, handleBooking uses setSelectedPackage.
+    // Wait, let's keep selectedPackage in URL too? Or keep it local since it's transient?
+    // If I put selectedPackage in URL, it persists on reload. That's good.
+    // ?form=yatra-booking&package=Ayodhya...
+
+    const formId = "yatra-booking";
+    const isBookingOpen = searchParams.get("form") === formId;
+    const selectedPackage = searchParams.get("package") || "";
 
     const handleBooking = (packageName: string) => {
-        setSelectedPackage(packageName);
-        setIsBookingOpen(true);
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            newParams.set("package", packageName);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            newParams.delete("package"); // Clear package too?
+            return newParams;
+        }, { replace: false });
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
+                onClose={handleClose}
                 title={selectedPackage}
                 type="yatra"
                 serviceName={selectedPackage}
@@ -167,6 +186,17 @@ const AyodhyaYatra = () => {
                             <p>With the Pran Pratishtha of Ram Lalla on January 22, 2024, Ayodhya has reawakened. Today, it is undergoing a massive infrastructure overhaul to become a world-class spiritual destination, often referred to as the “Vatican of the East.”</p>
                         </div>
 
+
+                    </div>
+
+                    <div className="mt-12 text-center">
+                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman VIP Darshan</h3>
+                        <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+                            Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+                        </p>
+                        <Button onClick={() => handleBooking("Ayodhya General")} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
+                            Start Your Yatra
+                        </Button>
                     </div>
                 </div>
 

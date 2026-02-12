@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { MapPin } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
@@ -19,17 +19,36 @@ interface TempleCardProps {
 import { generateSlug } from "@/utils/slugUtils";
 
 const TempleCard = ({ temple }: TempleCardProps) => {
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const slug = temple.slug || generateSlug(temple.name, "temple");
     const isInternational = temple.seoKeywords?.toLowerCase().includes("international");
     const linkPath = isInternational ? `/international-temples/${slug}` : `/temples/${slug}`;
 
+    const formId = `booking-temple-${slug}`;
+    const isBookingOpen = searchParams.get("form") === formId;
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
+
     return (
         <>
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
+                onClose={handleClose}
                 type="temple"
                 serviceName={temple.name}
             />
@@ -66,7 +85,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
                         </Link>
                         <Button
                             className="flex-1 font-medium"
-                            onClick={() => setIsBookingOpen(true)}
+                            onClick={handleOpen}
                         >
                             Book Darshan
                         </Button>

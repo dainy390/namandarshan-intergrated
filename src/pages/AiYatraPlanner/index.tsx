@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Label } from "@/components/ui/label";
 import { Send, Sparkles, Bot, User, Map, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
+import BookingModal from "@/components/booking/BookingModal";
 
 interface Message {
     role: "user" | "assistant";
@@ -23,8 +25,27 @@ const AiYatraPlanner = () => {
     ]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+    const formId = "ai-yatra-booking";
+    const isBookingOpen = searchParams.get("form") === formId;
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
 
     const [bookingData, setBookingData] = useState({
         name: "",
@@ -95,7 +116,7 @@ const AiYatraPlanner = () => {
         // Mock Submission
         console.log("Booking Request:", { ...bookingData, itinerary: messages[messages.length - 1].content });
         toast.success("Yatra Request Received! Our team will contact you shortly to finalize your divine journey.");
-        setIsBookingOpen(false);
+        handleClose();
         setBookingData({ name: "", phone: "", email: "", startDate: "", travelers: "" });
     };
 
@@ -231,57 +252,21 @@ const AiYatraPlanner = () => {
                                         Once you are happy with the AI-suggested plan, click below to send it to our Yatra experts. We will handle all logistics.
                                     </p>
 
-                                    <Dialog open={isBookingOpen} onOpenChange={setIsBookingOpen}>
-                                        <DialogTrigger asChild>
-                                            <Button size="lg" className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg shadow-green-200 btn-glow">
-                                                Book This Yatra
-                                                <CheckCircle2 className="w-5 h-5 ml-2" />
-                                            </Button>
-                                        </DialogTrigger>
-                                        <DialogContent className="sm:max-w-md">
-                                            <DialogHeader>
-                                                <DialogTitle className="text-center font-display text-2xl text-primary">Finalize Your Yatra</DialogTitle>
-                                            </DialogHeader>
-                                            <form onSubmit={handleBookingSubmit} className="space-y-4 mt-4">
-                                                <div className="space-y-2">
-                                                    <Label htmlFor="name">Full Name *</Label>
-                                                    <Input id="name" placeholder="Enter your name" required
-                                                        value={bookingData.name} onChange={e => setBookingData({ ...bookingData, name: e.target.value })}
-                                                    />
-                                                </div>
-                                                <div className="space-y-2">
-                                                    <Label htmlFor="phone">Phone Number *</Label>
-                                                    <Input id="phone" type="tel" placeholder="+91 93119 73199" required
-                                                        value={bookingData.phone} onChange={e => setBookingData({ ...bookingData, phone: e.target.value })}
-                                                    />
-                                                </div>
-                                                <div className="grid grid-cols-2 gap-4">
-                                                    <div className="space-y-2">
-                                                        <Label htmlFor="travelers">No. of Travelers</Label>
-                                                        <Input id="travelers" type="number" min="1" placeholder="1"
-                                                            value={bookingData.travelers} onChange={e => setBookingData({ ...bookingData, travelers: e.target.value })}
-                                                        />
-                                                    </div>
-                                                    <div className="space-y-2">
-                                                        <Label htmlFor="date">Tentative Date</Label>
-                                                        <Input id="date" type="date"
-                                                            value={bookingData.startDate} onChange={e => setBookingData({ ...bookingData, startDate: e.target.value })}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="space-y-2">
-                                                    <Label htmlFor="email">Email (Optional)</Label>
-                                                    <Input id="email" type="email" placeholder="you@example.com"
-                                                        value={bookingData.email} onChange={e => setBookingData({ ...bookingData, email: e.target.value })}
-                                                    />
-                                                </div>
+                                    <Button
+                                        size="lg"
+                                        className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg shadow-green-200 btn-glow"
+                                        onClick={handleOpen}
+                                    >
+                                        Book This Yatra
+                                        <CheckCircle2 className="w-5 h-5 ml-2" />
+                                    </Button>
 
-                                                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 mt-2">
-                                                    My Request
-                                                </Button>
-                                            </form>
-                                        </DialogContent>
-                                    </Dialog>
+                                    <BookingModal
+                                        isOpen={isBookingOpen}
+                                        onClose={handleClose}
+                                        type="yatra"
+                                        serviceName="AI Custom Yatra"
+                                    />
                                 </CardContent>
                             </Card>
 

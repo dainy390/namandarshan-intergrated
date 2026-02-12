@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Star, Car, Hotel, Users, Plane, Phone, Sparkles, MapPin, Calendar, Camera, Clock, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
 
 const ShirdiYatra = () => {
@@ -40,19 +41,35 @@ const ShirdiYatra = () => {
         }
     ];
 
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
-    const [selectedPackage, setSelectedPackage] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const formId = "yatra-booking";
+    const isBookingOpen = searchParams.get("form") === formId;
+    const selectedPackage = searchParams.get("package") || "";
 
     const handleBooking = (packageName: string) => {
-        setSelectedPackage(packageName);
-        setIsBookingOpen(true);
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            newParams.set("package", packageName);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            newParams.delete("package");
+            return newParams;
+        }, { replace: false });
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
+                onClose={handleClose}
                 title={selectedPackage}
                 type="yatra"
                 serviceName={selectedPackage}
@@ -195,6 +212,16 @@ const ShirdiYatra = () => {
                                 <h4 className="font-bold text-gray-900">Mahasamadhi (1918)</h4>
                                 <p>Sai Baba passed away on October 15, 1918. He was entombed in the Buty Wada, which is now the world-famous Samadhi Mandir.</p>
                             </div>
+                        </div>
+
+                        <div className="mt-12 text-center">
+                            <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman VIP Darshan</h3>
+                            <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+                                Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+                            </p>
+                            <Button onClick={() => handleBooking("Shirdi General")} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
+                                Start Your Yatra
+                            </Button>
                         </div>
                     </div>
                 </div>

@@ -202,7 +202,7 @@ const RamMandirBlog = () => {
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-stone-100">
-                                <h3 className="font-bold text-lg mb-4 text-stone-900 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (
                                         <Link

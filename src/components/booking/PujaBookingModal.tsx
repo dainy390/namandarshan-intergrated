@@ -20,6 +20,7 @@ interface PujaBookingModalProps {
 const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }: PujaBookingModalProps) => {
     const { user } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
+
     const [formData, setFormData] = useState({
         name: "",
         email: "",

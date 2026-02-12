@@ -37,6 +37,16 @@ const heroSlides: HeroSlide[] = [
     path: "/mahashivratari",
     style: { backgroundPosition: "center 5%" }
   },
+
+  // New: Banke Bihari Banner
+  // {
+  //   image: "https://res.cloudinary.com/dryickpre/image/upload/v1770888388/Adobe_illustrator_new_4_r3fkqb.png",
+  //   tagline: "",
+  //   heading: "",
+  //   cta: "Secure Your Sacred Spot",
+  //   path: "/darshan/banke-bihari",
+  //   style: { backgroundPosition: "25% 15%" }
+  // },
   // New: International Temple Darshan Banner 
   {
     image: "https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
@@ -368,7 +378,7 @@ const HeroSection = () => {
                   : "opacity-0 translate-y-4"
                   }`}
               >
-                {heroSlides[currentSlide].heading} {!isInternational && <span className="text-gradient-sacred">by Naman</span>}
+                {heroSlides[currentSlide].heading} {!isInternational && heroSlides[currentSlide].path !== "/darshan/banke-bihari" && <span className="text-gradient-sacred">by Naman</span>}
               </h1>
             </div>
 
@@ -387,6 +397,7 @@ const HeroSection = () => {
                   if (heroSlides[currentSlide].path === "/international-temples") {
                     const message = encodeURIComponent("I am interested in International Temple");
                     window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
+                    navigate("/darshan?category=international");
                   } else {
                     navigate(heroSlides[currentSlide].path);
                   }

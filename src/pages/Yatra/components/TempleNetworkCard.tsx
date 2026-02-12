@@ -8,9 +8,10 @@ interface TempleNetworkCardProps {
     image: string;
     location: string;
     description: string;
+    slug: string;
 }
 
-const TempleNetworkCard = ({ id, name, image, location, description }: TempleNetworkCardProps) => {
+const TempleNetworkCard = ({ id, name, image, location, description, slug }: TempleNetworkCardProps) => {
     return (
         <div className="group bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full">
             {/* Image Container */}
@@ -38,7 +39,7 @@ const TempleNetworkCard = ({ id, name, image, location, description }: TempleNet
                 </div>
 
                 <div className="mt-auto pt-4 border-t border-border/50">
-                    <Link to={`/temples/${id}`} className="block w-full">
+                    <Link to={`/temples/${slug}`} className="block w-full">
                         <Button variant="outline" className="w-full font-medium">
                             View More
                         </Button>

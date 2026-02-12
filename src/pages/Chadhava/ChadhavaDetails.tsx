@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -16,7 +16,30 @@ const ChadhavaDetails = () => {
     const [offering, setOffering] = useState<Offering | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [allOfferings, setAllOfferings] = useState<Offering[]>([]);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const [searchParams, setSearchParams] = useSearchParams();
+    const formId = "chadhava-booking";
+    const [isModalOpen, setIsModalOpen] = useState(searchParams.get("form") === formId);
+
+    useEffect(() => {
+        setIsModalOpen(searchParams.get("form") === formId);
+    }, [searchParams]);
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
 
     useEffect(() => {
         const fetchOffering = async () => {
@@ -137,7 +160,7 @@ const ChadhavaDetails = () => {
                             <div className="flex flex-col items-start gap-6">
                                 <Button
                                     size="lg"
-                                    onClick={() => setIsModalOpen(true)}
+                                    onClick={handleOpen}
                                     className="bg-[#FF7F50] hover:bg-[#FF6347] text-white rounded-full px-10 py-7 text-lg font-bold shadow-lg hover:shadow-orange-200"
                                 >
                                     Book Seva Now <Sparkles className="ml-2 w-5 h-5" />
@@ -262,7 +285,7 @@ const ChadhavaDetails = () => {
 
             <BookingModal
                 isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
+                onClose={handleClose}
                 selectedOffering={offering}
             />
 

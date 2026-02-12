@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -20,14 +20,36 @@ const PujaDetails = () => {
         if (slug && !slug.endsWith("-puja") && p.id === `${slug}-puja`) return true;
         return false;
     });
-    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const formId = "puja-booking";
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(searchParams.get("form") === formId);
+
+    useEffect(() => {
+        setIsBookingModalOpen(searchParams.get("form") === formId);
+    }, [searchParams]);
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
     const [bookingMode, setBookingMode] = useState<"online" | "offline">("online");
     const [bookingType, setBookingType] = useState<"Individual" | "Family">("Individual");
 
     const handleBooking = (mode: "online" | "offline", type: "Individual" | "Family") => {
         setBookingMode(mode);
         setBookingType(type);
-        setIsBookingModalOpen(true);
+        handleOpen();
     };
 
     useEffect(() => {
@@ -260,7 +282,7 @@ const PujaDetails = () => {
 
             <PujaBookingModal
                 isOpen={isBookingModalOpen}
-                onClose={() => setIsBookingModalOpen(false)}
+                onClose={handleClose}
                 mode={bookingMode}
                 bookingType={bookingType}
             />

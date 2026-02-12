@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Check, Calendar, MapPin } from "lucide-react";
-import { useState } from "react";
+
 import BookingModal from "@/components/booking/BookingModal";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 interface YatraPackageProps {
     title: string;
@@ -14,14 +14,34 @@ interface YatraPackageProps {
 }
 
 const YatraPackageCard = ({ title, image, duration, location, description, slug }: YatraPackageProps) => {
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const uniqueId = slug || title.toLowerCase().replace(/\s+/g, '-');
+    const formId = `booking-yatra-${uniqueId}`;
+
+    const isBookingOpen = searchParams.get("form") === formId;
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
 
     return (
         <>
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
-                type="yatra"
+                onClose={handleClose}
+                type={`yatra-${uniqueId}`}
                 serviceName={title}
             />
             {/* Naman Darshan Style Card */}
@@ -55,7 +75,7 @@ const YatraPackageCard = ({ title, image, duration, location, description, slug 
                         ) : (
                             <Button
                                 className="bg-[#F0601A] hover:bg-[#d05015] text-white rounded-full px-8 font-bold shadow-md"
-                                onClick={() => setIsBookingOpen(true)}
+                                onClick={handleOpen}
                             >
                                 Explore Now
                             </Button>

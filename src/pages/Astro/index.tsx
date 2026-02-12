@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -33,7 +34,25 @@ const features = [
 ];
 
 const Astro = () => {
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const formId = "astro-booking";
+    const isBookingOpen = searchParams.get("form") === formId;
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     const faqs = [
@@ -62,7 +81,7 @@ const Astro = () => {
             <main className="flex-grow pt-44 pb-16">
                 <AstroBookingModal
                     isOpen={isBookingOpen}
-                    onClose={() => setIsBookingOpen(false)}
+                    onClose={handleClose}
                 />
 
                 {/* Hero Section */}
@@ -96,13 +115,13 @@ const Astro = () => {
 
                                 <div className="flex flex-wrap gap-4 pt-2">
                                     <button
-                                        onClick={() => setIsBookingOpen(true)}
+                                        onClick={handleOpen}
                                         className="px-8 py-3.5 bg-white text-orange-600 font-bold rounded-full hover:bg-orange-50 transition-colors shadow-sm"
                                     >
                                         Book Consultation
                                     </button>
                                     <button
-                                        onClick={() => setIsBookingOpen(true)}
+                                        onClick={handleOpen}
                                         className="px-8 py-3.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-colors"
                                     >
                                         Get Kundli
@@ -149,7 +168,7 @@ const Astro = () => {
                             </p>
 
                             <button
-                                onClick={() => setIsBookingOpen(true)}
+                                onClick={handleOpen}
                                 className="mt-4 px-10 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg rounded-full transition-all hover:scale-105 shadow-lg tracking-wider uppercase"
                             >
                                 Book Consultation

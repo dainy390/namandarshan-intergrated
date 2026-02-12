@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
 import { newsData } from "@/data/newsData";
@@ -25,11 +25,52 @@ const TempleDetails = () => {
     const navigate = useNavigate();
     const [temple, setTemple] = useState<any>(null);
     const [loading, setLoading] = useState(true);
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
 
-    // Request Modal State
-    const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
-    const [requestServiceType, setRequestServiceType] = useState<"Chadhava" | "Prasadam">("Chadhava");
+    // URL Tracking Logic
+    const [searchParams, setSearchParams] = useSearchParams();
+    const formId = `booking-temple-${slug}`;
+    const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
+
+    useEffect(() => {
+        setIsBookingOpen(searchParams.get("form") === formId);
+    }, [searchParams, formId]);
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
+
+    // Request Modal State (Derived from URL)
+    const requestFormId = searchParams.get("form");
+    const isRequestModalOpen = requestFormId === `book-chadhava-${slug}` || requestFormId === `book-prasadam-${slug}`;
+    const requestServiceType = requestFormId === `book-chadhava-${slug}` ? "Chadhava" : "Prasadam";
+
+    const handleRequestOpen = (type: "Chadhava" | "Prasadam") => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", `book-${type.toLowerCase()}-${slug}`);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleRequestClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
 
     const handleChadhavaClick = () => {
         if (!temple) return;
@@ -52,8 +93,7 @@ const TempleDetails = () => {
         if (foundOffering) {
             navigate(`/chadhava/${foundOffering.id}`);
         } else {
-            setRequestServiceType("Chadhava");
-            setIsRequestModalOpen(true);
+            handleRequestOpen("Chadhava");
         }
     };
 
@@ -79,8 +119,7 @@ const TempleDetails = () => {
         if (foundPrasadam) {
             navigate(`/prasadam/${foundPrasadam.id}`);
         } else {
-            setRequestServiceType("Prasadam");
-            setIsRequestModalOpen(true);
+            handleRequestOpen("Prasadam");
         }
     };
 
@@ -143,19 +182,19 @@ const TempleDetails = () => {
             <Header />
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
-                type="temple"
+                onClose={handleClose}
+                type={`temple-${slug}`} // Unique type for URL tracking
                 serviceName={temple ? temple.name : ""}
             />
             <RequestServiceModal
                 isOpen={isRequestModalOpen}
-                onClose={() => setIsRequestModalOpen(false)}
+                onClose={handleRequestClose}
                 templeName={temple ? temple.name : ""}
                 serviceType={requestServiceType}
             />
 
             {/* Hero Section */}
-            <div className="relative h-[60vh] w-full mt-20">
+            <div className="relative h-[60vh] w-full mt-20 md:mt-28">
                 <img
                     src={temple.image}
                     alt={temple.name}
@@ -436,7 +475,7 @@ const TempleDetails = () => {
                             <Button
                                 size="lg"
                                 className="w-full text-lg font-bold shadow-lg hover:shadow-xl transition-all"
-                                onClick={() => setIsBookingOpen(true)}
+                                onClick={handleOpen}
                             >
                                 Book VIP Darshan
                             </Button>

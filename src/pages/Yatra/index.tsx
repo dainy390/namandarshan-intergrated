@@ -9,7 +9,7 @@ import AstroBookingModal from "@/components/booking/AstroBookingModal";
 import Autoplay from "embla-carousel-autoplay";
 import { getApiUrl } from "@/utils/api";
 import { MapPin, Calendar, Users, ArrowRight, ShieldCheck, Star, Car, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
     Carousel,
@@ -99,7 +99,26 @@ const features = [
 const Yatra = () => {
     const [temples, setTemples] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [isAstroBookingOpen, setIsAstroBookingOpen] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const formId = "yatra-astro-booking";
+    const isAstroBookingOpen = searchParams.get("form") === formId;
+
+    const handleAstroOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleAstroClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
 
     useEffect(() => {
         fetch(getApiUrl('/api/temples'))
@@ -138,7 +157,7 @@ const Yatra = () => {
             <Header />
             <AstroBookingModal
                 isOpen={isAstroBookingOpen}
-                onClose={() => setIsAstroBookingOpen(false)}
+                onClose={handleAstroClose}
             />
             <main className="flex-grow pt-48 pb-16">
 
@@ -232,13 +251,13 @@ const Yatra = () => {
 
                                 <div className="flex flex-wrap gap-4 pt-2">
                                     <button
-                                        onClick={() => setIsAstroBookingOpen(true)}
+                                        onClick={handleAstroOpen}
                                         className="px-8 py-3.5 bg-white text-orange-600 font-bold rounded-full hover:bg-orange-50 transition-colors shadow-sm"
                                     >
                                         Book Consultation
                                     </button>
                                     <button
-                                        onClick={() => setIsAstroBookingOpen(true)}
+                                        onClick={handleAstroOpen}
                                         className="px-8 py-3.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-colors"
                                     >
                                         Get Kundli

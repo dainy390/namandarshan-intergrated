@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
@@ -20,9 +20,34 @@ import InternationalTemple from "../InternationalTemple";
 
 const DarshanBookingPage = () => {
     const { slug } = useParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const [temple, setTemple] = useState<any>(null);
     const [loading, setLoading] = useState(true);
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
+
+    // URL Tracking Logic
+    const formId = `booking-darshan-${slug}`;
+    const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
+
+    useEffect(() => {
+        setIsBookingOpen(searchParams.get("form") === formId);
+    }, [searchParams, formId]);
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
+
     const [activeTab, setActiveTab] = useState("About");
 
     const scrollToSection = (sectionId: string) => {
@@ -108,8 +133,8 @@ const DarshanBookingPage = () => {
             <Header />
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
-                type="darshan"
+                onClose={handleClose}
+                type={`darshan-${slug}`}
                 serviceName={temple ? temple.name : ""}
             />
 
@@ -170,7 +195,7 @@ const DarshanBookingPage = () => {
 
                         <Button
                             className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                            onClick={() => setIsBookingOpen(true)}
+                            onClick={handleOpen}
                         >
                             {temple.ctaText || "Book Now"}
                         </Button>
@@ -240,7 +265,7 @@ const DarshanBookingPage = () => {
                                     <li
                                         key={idx}
                                         className={className}
-                                        onClick={isBookCta ? () => setIsBookingOpen(true) : undefined}
+                                        onClick={isBookCta ? handleOpen : undefined}
                                     >
                                         <span className="mt-1 flex-shrink-0">{icon}</span>
                                         <span>{point}</span>
@@ -437,7 +462,7 @@ const DarshanBookingPage = () => {
                         <Button
                             size="lg"
                             className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
-                            onClick={() => setIsBookingOpen(true)}
+                            onClick={handleOpen}
                         >
                             Book {(temple?.name || "").split(' ')[0]} Darshan
                         </Button>
@@ -593,7 +618,7 @@ const DarshanBookingPage = () => {
 
                             {temple.crowdFreeExperience.ctaText && (
                                 <button
-                                    onClick={() => setIsBookingOpen(true)}
+                                    onClick={handleOpen}
                                     className="mt-6 w-full md:w-auto px-8 py-3 bg-[#7000B5] hover:bg-[#5a0091] text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2 h-auto whitespace-normal break-words"
                                 >
                                     <span>🕉️</span>

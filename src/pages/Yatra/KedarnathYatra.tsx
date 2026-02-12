@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
 
 const KedarnathYatra = () => {
@@ -42,19 +43,35 @@ const KedarnathYatra = () => {
         }
     ];
 
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
-    const [selectedPackage, setSelectedPackage] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const formId = "yatra-booking";
+    const isBookingOpen = searchParams.get("form") === formId;
+    const selectedPackage = searchParams.get("package") || "";
 
     const handleBooking = (packageName: string) => {
-        setSelectedPackage(packageName);
-        setIsBookingOpen(true);
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            newParams.set("package", packageName);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            newParams.delete("package");
+            return newParams;
+        }, { replace: false });
     };
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
+                onClose={handleClose}
                 title={selectedPackage}
                 type="yatra"
                 serviceName={selectedPackage}

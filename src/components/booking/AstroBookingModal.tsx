@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +16,7 @@ interface AstroBookingModalProps {
 
 const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
     const { user } = useAuth();
+    const [searchParams, setSearchParams] = useSearchParams();
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -27,6 +29,42 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
         appointmentDate: "",
     });
 
+    const isOpeningRef = useRef(false);
+
+    // Update URL when modal opens/closes
+    useEffect(() => {
+        const formId = "astro-booking";
+        if (isOpen) {
+            if (searchParams.get("form") !== formId) {
+                isOpeningRef.current = true;
+                setSearchParams(prev => {
+                    const newParams = new URLSearchParams(prev);
+                    newParams.set("form", formId);
+                    return newParams;
+                }, { replace: false });
+            }
+        } else {
+            if (searchParams.get("form") === formId) {
+                setSearchParams(prev => {
+                    const newParams = new URLSearchParams(prev);
+                    newParams.delete("form");
+                    return newParams;
+                }, { replace: false });
+            }
+        }
+    }, [isOpen, searchParams, setSearchParams]);
+
+    // Close modal if URL param is removed (e.g. back button)
+    useEffect(() => {
+        const formId = "astro-booking";
+        if (isOpen && searchParams.get("form") !== formId) {
+            if (isOpeningRef.current) {
+                isOpeningRef.current = false;
+                return;
+            }
+            onClose();
+        }
+    }, [searchParams, isOpen, onClose]);
     useEffect(() => {
         if (isOpen && user) {
             setFormData(prev => ({

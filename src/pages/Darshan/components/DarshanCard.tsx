@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { MapPin, CheckCircle2 } from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
 
 interface DarshanCardProps {
@@ -15,14 +15,38 @@ interface DarshanCardProps {
 import { generateSlug } from "@/utils/slugUtils";
 
 const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const uniqueId = slug || generateSlug(name, "darshan");
+    const formId = `booking-darshan-${uniqueId}`;
+
+    const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
+
+    useEffect(() => {
+        setIsBookingOpen(searchParams.get("form") === formId);
+    }, [searchParams, formId]);
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
 
     return (
         <>
             <BookingModal
                 isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
-                type="darshan"
+                onClose={handleClose}
+                type={`darshan-${uniqueId}`}
                 serviceName={name}
             />
             <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full group">
@@ -59,7 +83,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                         </Link>
                         <Button
                             className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white shadow-md font-semibold text-lg py-6"
-                            onClick={() => setIsBookingOpen(true)}
+                            onClick={handleOpen}
                         >
                             Book VIP Darshan
                         </Button>

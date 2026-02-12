@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { getApiUrl } from "@/utils/api";
@@ -12,10 +12,29 @@ import FilterBar from "@/components/common/FilterBar";
 
 
 const Temples = () => {
+    const [searchParams, setSearchParams] = useSearchParams();
     const [temples, setTemples] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [isBookingOpen, setIsBookingOpen] = useState(false);
+
+    const formId = "temple-booking";
+    const isBookingOpen = searchParams.get("form") === formId;
+
+    const handleOpen = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set("form", formId);
+            return newParams;
+        }, { replace: false });
+    };
+
+    const handleClose = () => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.delete("form");
+            return newParams;
+        }, { replace: false });
+    };
 
     useEffect(() => {
         fetch(getApiUrl('/api/temples'))
@@ -117,7 +136,7 @@ const Temples = () => {
             <main className="flex-grow pt-48 pb-16">
                 <BookingModal
                     isOpen={isBookingOpen}
-                    onClose={() => setIsBookingOpen(false)}
+                    onClose={handleClose}
                     type="temple"
                 />
                 <div className="container mx-auto px-4">

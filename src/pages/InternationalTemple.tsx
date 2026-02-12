@@ -24,7 +24,7 @@ import {
     ArrowRight,
 } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
-import { Darshan } from "@/types/darshan";
+import { Darshan } from "../types/darshan";
 import { getApiUrl } from "@/utils/api";
 
 interface InternationalTempleProps {

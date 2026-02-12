@@ -52,7 +52,7 @@ const SpiritualReads = () => {
                             </p>
 
                             <div className="mt-auto">
-                                <Link to={article.link} className="inline-flex items-center text-orange-500 font-bold text-sm tracking-wider hover:text-orange-600 transition-colors uppercase group-hover:gap-2 gap-1 transition-all duration-300">
+                                <Link to={article.link} className="inline-flex items-center text-orange-500 font-bold text-sm tracking-wider hover:text-orange-600 uppercase group-hover:gap-2 gap-1 transition-all duration-300">
                                     Read More <ArrowRight className="w-4 h-4 ml-1" />
                                 </Link>
                             </div>
