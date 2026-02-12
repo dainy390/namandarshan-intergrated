@@ -265,9 +265,9 @@ const PujaDetails = () => {
                                     {puja.faqs.map((faq, idx) => (
                                         <AccordionItem key={idx} value={`item-${idx}`} className="bg-white border text-stone-900 px-6 rounded-xl shadow-sm">
                                             <AccordionTrigger className="text-left font-semibold text-stone-900 hover:text-orange-600">
-                                                {faq.question}
+                                                <span>{faq.question}</span>
                                             </AccordionTrigger>
-                                            <AccordionContent className="text-stone-600 leading-relaxed pb-6">
+                                            <AccordionContent forceMount={true} className="text-stone-600 leading-relaxed pb-6">
                                                 {faq.answer}
                                             </AccordionContent>
                                         </AccordionItem>

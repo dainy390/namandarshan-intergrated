@@ -270,9 +270,9 @@ const ChadhavaDetails = () => {
                             {offering.faqs.map((faq, idx) => (
                                 <AccordionItem key={idx} value={`item-${idx}`}>
                                     <AccordionTrigger className="text-left font-medium text-gray-900 hover:text-orange-600 text-lg">
-                                        {faq.question}
+                                        <span>{faq.question}</span>
                                     </AccordionTrigger>
-                                    <AccordionContent className="text-gray-600 leading-relaxed">
+                                    <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed">
                                         {faq.answer}
                                     </AccordionContent>
                                 </AccordionItem>

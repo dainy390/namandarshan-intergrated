@@ -363,6 +363,7 @@ const HeroSection = () => {
             <div className={`min-h-[200px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari" ? "relative top-8 md:top-14" : ""}`}>
               {/* Tagline */}
               <p
+                key={`tagline-${currentSlide}`}
                 className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap px-4 ${textVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4"
@@ -373,6 +374,7 @@ const HeroSection = () => {
 
               {/* Main Heading */}
               <h1
+                key={`heading-${currentSlide}`}
                 className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal md:whitespace-nowrap leading-tight px-2 ${textVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4"
@@ -392,6 +394,7 @@ const HeroSection = () => {
             {/* CTA Buttons */}
             <div className={`flex flex-wrap justify-center gap-4 mb-24 animate-fade-in-up delay-300`}>
               <Button
+                key={`cta-${currentSlide}`}
                 variant="hero"
                 size="lg"
                 className="min-w-[160px] hover:scale-105 transition-transform"
@@ -441,9 +444,11 @@ const HeroSection = () => {
                   <p
                     className="font-bold text-primary text-sm md:text-lg leading-tight truncate"
                   >
-                    {stat.suffix.includes("L")
-                      ? (count / 100).toFixed(2)
-                      : count}
+                    <span className="notranslate">
+                      {stat.suffix.includes("L")
+                        ? (count / 100).toFixed(2)
+                        : count}
+                    </span>
                     {stat.suffix}
                   </p>
                   <p

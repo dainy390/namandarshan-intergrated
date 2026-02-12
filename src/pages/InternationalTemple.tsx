@@ -481,9 +481,9 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                                     className="border-b-stone-200"
                                 >
                                     <AccordionTrigger className="text-left text-lg font-medium text-stone-800 hover:text-amber-600">
-                                        {faq.q}
+                                        <span>{faq.q}</span>
                                     </AccordionTrigger>
-                                    <AccordionContent className="text-stone-600 text-base leading-relaxed">
+                                    <AccordionContent forceMount={true} className="text-stone-600 text-base leading-relaxed">
                                         {faq.a}
                                     </AccordionContent>
                                 </AccordionItem>

@@ -387,9 +387,9 @@ const PrasadamDetails = () => {
                             {prasadam.faqs.map((faq, idx) => (
                                 <AccordionItem key={idx} value={`item-${idx}`} className="border-b border-stone-200">
                                     <AccordionTrigger className="text-left font-medium text-stone-900 hover:text-orange-600 text-lg py-4">
-                                        {faq.question}
+                                        <span>{faq.question}</span>
                                     </AccordionTrigger>
-                                    <AccordionContent className="text-stone-600 leading-relaxed pb-6 text-base">
+                                    <AccordionContent forceMount={true} className="text-stone-600 leading-relaxed pb-6 text-base">
                                         {faq.answer}
                                     </AccordionContent>
                                 </AccordionItem>

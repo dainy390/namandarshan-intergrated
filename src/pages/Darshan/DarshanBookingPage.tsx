@@ -583,9 +583,9 @@ const DarshanBookingPage = () => {
                                     {temple.faqs.map((faq: any, index: number) => (
                                         <AccordionItem key={index} value={`item-${index}`} className="border-b-0 mb-4 rounded-xl bg-gray-50 px-4">
                                             <AccordionTrigger className="text-left font-semibold hover:text-orange-600 hover:no-underline">
-                                                {faq.question}
+                                                <span>{faq.question}</span>
                                             </AccordionTrigger>
-                                            <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-4">
+                                            <AccordionContent forceMount={true} className="text-muted-foreground text-base leading-relaxed pb-4">
                                                 {faq.answer}
                                             </AccordionContent>
                                         </AccordionItem>
