@@ -114,10 +114,10 @@ const DarshanBookingPage = () => {
             />
 
             {/* New Hero Section */}
-            <div className="container mx-auto px-6 md:px-16 pt-48 pb-8">
+            <div className="container mx-auto px-6 md:px-16 pt-32 md:pt-48 pb-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                     {/* Left Column - Image */}
-                    <div className="relative h-[400px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
+                    <div className="relative h-[300px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
                         <img
                             src={temple.image}
                             alt={temple.name}
@@ -132,7 +132,7 @@ const DarshanBookingPage = () => {
                             <span>{temple.location}</span>
                         </div>
 
-                        <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
                             Divine Darshan at {temple.name}
                         </h1>
 
@@ -169,7 +169,7 @@ const DarshanBookingPage = () => {
                         </p>
 
                         <Button
-                            className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl"
+                            className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
                             onClick={() => setIsBookingOpen(true)}
                         >
                             {temple.ctaText || "Book Now"}
@@ -199,7 +199,7 @@ const DarshanBookingPage = () => {
             </div>
 
             {/* Content Sections */}
-            <main className="flex-grow container mx-auto px-6 md:px-16 py-16 space-y-24">
+            <main className="flex-grow container mx-auto px-6 md:px-16 py-8 md:py-16 space-y-12 md:space-y-24">
 
                 {/* About Section */}
                 <section id="About" className="scroll-mt-32">
@@ -594,7 +594,7 @@ const DarshanBookingPage = () => {
                             {temple.crowdFreeExperience.ctaText && (
                                 <button
                                     onClick={() => setIsBookingOpen(true)}
-                                    className="mt-6 w-full md:w-auto px-8 py-3 bg-[#7000B5] hover:bg-[#5a0091] text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                                    className="mt-6 w-full md:w-auto px-8 py-3 bg-[#7000B5] hover:bg-[#5a0091] text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2 h-auto whitespace-normal break-words"
                                 >
                                     <span>🕉️</span>
                                     {temple.crowdFreeExperience.ctaText}

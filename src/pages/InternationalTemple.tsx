@@ -263,7 +263,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                             <div className="mt-12 text-center">
                                 <Button
                                     onClick={() => setIsBookingModalOpen(true)}
-                                    className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 rounded-full shadow-lg transition-all hover:-translate-y-1"
+                                    className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 h-auto whitespace-normal break-words max-w-full rounded-full shadow-lg transition-all hover:-translate-y-1"
                                 >
                                     Plan Your Visit to {temple.name}
                                 </Button>
