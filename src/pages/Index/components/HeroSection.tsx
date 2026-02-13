@@ -249,9 +249,9 @@ const HeroSection = () => {
   const stats = [
     {
       icon: Users,
-      value: "2.45L+",
-      numValue: 245,
-      suffix: "L+",
+      value: "2,45,000+",
+      numValue: 245000,
+      suffix: "+",
       label: "DARSHANS",
     },
     {
@@ -263,16 +263,16 @@ const HeroSection = () => {
     },
     {
       icon: Star,
-      value: "5.12L+",
-      numValue: 512,
-      suffix: "L+",
+      value: "5,12,000+",
+      numValue: 512000,
+      suffix: "+",
       label: "DEVOTEES",
     },
     {
       icon: MapPin,
-      value: "1.85L+",
-      numValue: 185,
-      suffix: "L+",
+      value: "1,85,000+",
+      numValue: 185000,
+      suffix: "+",
       label: "PUJA DONE",
     },
   ];
@@ -445,9 +445,7 @@ const HeroSection = () => {
                     className="font-bold text-primary text-sm md:text-lg leading-tight truncate"
                   >
                     <span className="notranslate">
-                      {stat.suffix.includes("L")
-                        ? (count / 100).toFixed(2)
-                        : count}
+                      {count.toLocaleString('en-IN')}
                     </span>
                     {stat.suffix}
                   </p>
