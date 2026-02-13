@@ -360,9 +360,9 @@ const TempleDetails = () => {
                                         {temple.faqs.map((faq: any, index: number) => (
                                             <AccordionItem key={index} value={`item-${index}`} className="border-b-0 mb-4 rounded-lg bg-blue-50/50 px-4">
                                                 <AccordionTrigger className="text-left font-semibold text-blue-600 hover:text-blue-700 hover:no-underline">
-                                                    {index + 1}. {faq.question}
+                                                    <span>{index + 1}. {faq.question}</span>
                                                 </AccordionTrigger>
-                                                <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-4">
+                                                <AccordionContent forceMount={true} className="text-muted-foreground text-base leading-relaxed pb-4">
                                                     {faq.answer}
                                                 </AccordionContent>
                                             </AccordionItem>

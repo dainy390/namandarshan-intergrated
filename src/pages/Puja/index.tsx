@@ -209,38 +209,38 @@ const Puja = () => {
 
                     <Accordion type="single" collapsible className="w-full">
                         <AccordionItem value="item-1">
-                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600">How do I book a Puja?</AccordionTrigger>
-                            <AccordionContent className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
+                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>How do I book a Puja?</span></AccordionTrigger>
+                            <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
                                 Choose the puja, click Details & Sankalp, fill the Sankalp form with names, gotra, date preference and submit. Our Sewa team will confirm and guide payment.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-2">
-                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600">What happens after I submit the Sankalp form?</AccordionTrigger>
-                            <AccordionContent className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
+                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>What happens after I submit the Sankalp form?</span></AccordionTrigger>
+                            <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
                                 You receive an acknowledgement. The Sewa team calls or messages to confirm details, finalize the date/time, and provide payment instructions.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-3">
-                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600">Will I receive a real video of the puja?</AccordionTrigger>
-                            <AccordionContent className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
+                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>Will I receive a real video of the puja?</span></AccordionTrigger>
+                            <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
                                 Yes. We provide a recorded video of the puja that includes the Sankalp and chanting of the names and gotra. Live-stream options are available for select pujas.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-4">
-                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600">What is included in the Shraddha Box?</AccordionTrigger>
-                            <AccordionContent className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
+                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>What is included in the Shraddha Box?</span></AccordionTrigger>
+                            <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
                                 The Shraddha Box contains prasad, blessed items used in the puja, and a small guide on how to complete any home rituals. Contents vary by puja and are listed on the puja details page.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-5">
-                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600">How are Gotra names handled in chanting?</AccordionTrigger>
-                            <AccordionContent className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
+                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>How are Gotra names handled in chanting?</span></AccordionTrigger>
+                            <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
                                 Priests chant the gotra and names exactly as provided. For clarity, include phonetic spelling if the name is uncommon. We confirm pronunciations during the Sewa team call.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-6">
-                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600">How do ticket bookings work for special events?</AccordionTrigger>
-                            <AccordionContent className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
+                            <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>How do ticket bookings work for special events?</span></AccordionTrigger>
+                            <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
                                 For special events, digital tickets are issued after payment. Tickets include event time, entry instructions, and your booking ID. Present the ticket on arrival or use it for priority access.
                             </AccordionContent>
                         </AccordionItem>

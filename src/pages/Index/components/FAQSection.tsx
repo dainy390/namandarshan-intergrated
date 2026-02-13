@@ -51,9 +51,9 @@ const FAQSection = () => {
                         {faqs.map((faq, index) => (
                             <AccordionItem key={index} value={`item-${index}`} className="border-b border-slate-100 last:border-0">
                                 <AccordionTrigger className="text-left text-lg md:text-xl font-bold text-slate-800 hover:text-orange-500 hover:no-underline py-6">
-                                    {faq.question}
+                                    <span>{faq.question}</span>
                                 </AccordionTrigger>
-                                <AccordionContent className="text-slate-600 text-base md:text-lg leading-relaxed pb-6">
+                                <AccordionContent forceMount={true} className="text-slate-600 text-base md:text-lg leading-relaxed pb-6">
                                     {faq.answer}
                                 </AccordionContent>
                             </AccordionItem>

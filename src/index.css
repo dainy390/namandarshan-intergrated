@@ -370,6 +370,32 @@
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--saffron-dark));
+
+/* Google Translate Widget Hiding */
+.goog-te-banner-frame,
+.goog-te-gadget-simple,
+.goog-te-gadget-icon,
+.goog-te-menu-value,
+.goog-te-menu-frame,
+.goog-te-spinner-pos,
+iframe[title="Language Translate Widget"],
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.goog-logo-link,
+#goog-gt-tt {
+  display: none !important;
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+}
+
+/* Hide the huge whitespace sometimes left behind */
+.skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
 }

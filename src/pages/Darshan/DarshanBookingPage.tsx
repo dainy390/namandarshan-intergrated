@@ -370,14 +370,14 @@ const DarshanBookingPage = () => {
 
                         {/* Right Column - Map/Image */}
                         <div className="flex flex-col items-center">
-                            <div className="w-full aspect-video bg-amber-50 rounded-xl border-4 border-double border-amber-200 overflow-hidden shadow-inner flex items-center justify-center relative">
+                            <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
                                 <img
                                     src={temple.mapImage || "https://t4.ftcdn.net/jpg/04/14/66/60/360_F_414666045_L7y5u0b1h1d3b0b1h1d3b0b1h1d3b0b1.jpg"} // Use dynamic or placeholder
                                     alt="Temple Map"
-                                    className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-all duration-500"
+                                    className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
                                 />
-                                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                    <span className="bg-white/80 px-3 py-1 rounded text-xs font-bold text-amber-900 shadow-sm border border-amber-200">Map View</span>
+                                <div className="absolute top-2 right-2 pointer-events-none">
+                                    <span className="bg-white/90 px-2 py-0.5 rounded text-[10px] font-bold text-amber-900 shadow-sm border border-amber-200">Map</span>
                                 </div>
                             </div>
                             <a
@@ -583,9 +583,9 @@ const DarshanBookingPage = () => {
                                     {temple.faqs.map((faq: any, index: number) => (
                                         <AccordionItem key={index} value={`item-${index}`} className="border-b-0 mb-4 rounded-xl bg-gray-50 px-4">
                                             <AccordionTrigger className="text-left font-semibold hover:text-orange-600 hover:no-underline">
-                                                {faq.question}
+                                                <span>{faq.question}</span>
                                             </AccordionTrigger>
-                                            <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-4">
+                                            <AccordionContent forceMount={true} className="text-muted-foreground text-base leading-relaxed pb-4">
                                                 {faq.answer}
                                             </AccordionContent>
                                         </AccordionItem>

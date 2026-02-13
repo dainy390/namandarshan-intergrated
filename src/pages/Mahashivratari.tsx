@@ -501,9 +501,9 @@ const Mahashivratri = () => {
                   className="border-b-[#d68c45]/20"
                 >
                   <AccordionTrigger className="text-left text-lg font-medium text-[#deb887] hover:text-[#d68c45]">
-                    {faq.q}
+                    <span>{faq.q}</span>
                   </AccordionTrigger>
-                  <AccordionContent className="text-[#fcebd5]/80 text-base leading-relaxed">
+                  <AccordionContent forceMount={true} className="text-[#fcebd5]/80 text-base leading-relaxed">
                     {faq.a}
                   </AccordionContent>
                 </AccordionItem>
