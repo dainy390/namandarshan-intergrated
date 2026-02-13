@@ -12,6 +12,8 @@ import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import LeadDetailsModal from "./components/LeadDetailsModal";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
+import NotesDialog from "@/components/crm/NotesDialog";
+import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -253,6 +255,9 @@ const AstroCRM = () => {
                                         <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
                                         <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
                                         <TableHead>CONSULTANT</TableHead>
+                                        <TableHead>TAKEN STATUS</TableHead>
+                                        <TableHead>TAKE LEAD</TableHead>
+                                        <TableHead>NOTES</TableHead>
                                         <TableHead>ACTIONS</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -282,7 +287,39 @@ const AstroCRM = () => {
                                                     {(item.status || 'pending').toUpperCase()}
                                                 </span>
                                             </TableCell>
-                                            <TableCell>Unassigned</TableCell>
+                                            <TableCell>{item.assignedTo || "Unassigned"}</TableCell>
+                                            <TableCell>
+                                                <TakeLeadCell
+                                                    bookingId={item._id}
+                                                    assignedTo={item.assignedTo}
+                                                    onUpdate={fetchData}
+                                                    type="status"
+                                                />
+                                            </TableCell>
+                                            <TableCell>
+                                                <TakeLeadCell
+                                                    bookingId={item._id}
+                                                    assignedTo={item.assignedTo}
+                                                    onUpdate={fetchData}
+                                                    type="action"
+                                                />
+                                            </TableCell>
+                                            <TableCell>
+                                                <NotesDialog
+                                                    initialNotes={item.notes}
+                                                    bookingId={item._id}
+                                                    onUpdate={fetchData}
+                                                    trigger={
+                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                            {item.notes ? (
+                                                                <p className="text-xs truncate">{item.notes}</p>
+                                                            ) : (
+                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                            )}
+                                                        </div>
+                                                    }
+                                                />
+                                            </TableCell>
                                             <TableCell>
                                                 <Button
                                                     variant="ghost"

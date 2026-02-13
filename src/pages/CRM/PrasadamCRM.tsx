@@ -12,6 +12,8 @@ import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import LeadDetailsModal from "./components/LeadDetailsModal";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
+import NotesDialog from "@/components/crm/NotesDialog";
+import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -248,13 +250,17 @@ const PrasadamCRM = () => {
                                     <TableHead>Quantity</TableHead>
                                     <TableHead onClick={() => handleSort("totalAmount")} className="cursor-pointer hover:bg-gray-100">Amount{renderSortIcon("totalAmount")}</TableHead>
                                     <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">Status{renderSortIcon("status")}</TableHead>
+                                    <TableHead>Assigned To</TableHead>
+                                    <TableHead>Taken Status</TableHead>
+                                    <TableHead>Take Lead</TableHead>
+                                    <TableHead>Notes</TableHead>
                                     <TableHead>Action</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {leads.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={9} className="text-center text-gray-500 py-8">
+                                        <TableCell colSpan={13} className="text-center text-gray-500 py-8">
                                             No prasadam orders found. Click "Add Prasadam" to create one.
                                         </TableCell>
                                     </TableRow>
@@ -274,6 +280,39 @@ const PrasadamCRM = () => {
                                                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(lead.status)}`}>
                                                     {(lead.status || 'pending').toUpperCase()}
                                                 </span>
+                                            </TableCell>
+                                            <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
+                                            <TableCell>
+                                                <TakeLeadCell
+                                                    bookingId={lead._id}
+                                                    assignedTo={lead.assignedTo}
+                                                    onUpdate={fetchLeads}
+                                                    type="status"
+                                                />
+                                            </TableCell>
+                                            <TableCell>
+                                                <TakeLeadCell
+                                                    bookingId={lead._id}
+                                                    assignedTo={lead.assignedTo}
+                                                    onUpdate={fetchLeads}
+                                                    type="action"
+                                                />
+                                            </TableCell>
+                                            <TableCell>
+                                                <NotesDialog
+                                                    initialNotes={lead.notes}
+                                                    bookingId={lead._id}
+                                                    onUpdate={fetchLeads}
+                                                    trigger={
+                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
+                                                            {lead.notes ? (
+                                                                <p className="text-xs truncate">{lead.notes}</p>
+                                                            ) : (
+                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
+                                                            )}
+                                                        </div>
+                                                    }
+                                                />
                                             </TableCell>
                                             <TableCell>
                                                 <div className="flex gap-2">

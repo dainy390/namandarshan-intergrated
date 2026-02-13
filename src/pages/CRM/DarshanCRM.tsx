@@ -282,13 +282,11 @@ const DarshanCRM = () => {
                                     </Button>
                                 )}
 
-                                {/* Add Button - Admin & Master Admin Only */}
-                                {user?.role !== 'team' && (
-                                    <Button onClick={() => setIsFormOpen(true)} className="bg-orange-600 hover:bg-orange-700 w-full md:w-auto">
-                                        <Plus className="w-4 h-4 mr-2" />
-                                        Add Manual
-                                    </Button>
-                                )}
+                                {/* Add Button - All Users */}
+                                <Button onClick={() => setIsFormOpen(true)} className="bg-orange-600 hover:bg-orange-700 w-full md:w-auto">
+                                    <Plus className="w-4 h-4 mr-2" />
+                                    Add Manual
+                                </Button>
                             </div>
                         </div>
 
