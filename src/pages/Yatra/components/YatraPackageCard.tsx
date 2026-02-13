@@ -41,7 +41,7 @@ const YatraPackageCard = ({ title, image, duration, location, description, slug 
             <BookingModal
                 isOpen={isBookingOpen}
                 onClose={handleClose}
-                type={`yatra-${uniqueId}`}
+                type="yatra"
                 serviceName={title}
             />
             {/* Naman Darshan Style Card */}
