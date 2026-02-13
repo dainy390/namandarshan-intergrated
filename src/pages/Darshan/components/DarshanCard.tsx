@@ -46,7 +46,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
             <BookingModal
                 isOpen={isBookingOpen}
                 onClose={handleClose}
-                type={`darshan-${uniqueId}`}
+                type="darshan"
                 serviceName={name}
             />
             <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full group">
