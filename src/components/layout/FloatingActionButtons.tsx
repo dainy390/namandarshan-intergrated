@@ -16,7 +16,7 @@ const FloatingActionButtons = () => {
         <Tooltip>
             <TooltipTrigger asChild>
                 <Link to="/darshan/banke-bihari" className={className}>
-                    <div className="h-14 w-14 md:h-24 md:w-24 rounded-full overflow-hidden shadow-2xl hover:scale-110 transition-all duration-300 cursor-pointer border-2 border-white/50 bg-white">
+                    <div className="h-20 w-20 md:h-24 md:w-24 rounded-full overflow-hidden shadow-2xl hover:scale-110 transition-all duration-300 cursor-pointer border-2 border-white/50 bg-white">
                         <img
                             src="https://res.cloudinary.com/dryickpre/image/upload/v1770974184/IMG_3568_nfx6vm.png"
                             alt="Banke Bihari Darshan"
@@ -35,7 +35,7 @@ const FloatingActionButtons = () => {
         <>
 
 
-            <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4 items-end md:items-center">
+            <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4 items-center md:items-center">
                 {/* Desktop: Banke Bihari Watermark (Top of stack) */}
                 <WatermarkButton className="hidden md:block" />
 
