@@ -183,7 +183,7 @@ const TempleDetails = () => {
             <BookingModal
                 isOpen={isBookingOpen}
                 onClose={handleClose}
-                type={`temple-${slug}`} // Unique type for URL tracking
+                type="temple" // Fixed: strict enum matching
                 serviceName={temple ? temple.name : ""}
             />
             <RequestServiceModal
