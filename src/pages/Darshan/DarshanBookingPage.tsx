@@ -134,7 +134,7 @@ const DarshanBookingPage = () => {
             <BookingModal
                 isOpen={isBookingOpen}
                 onClose={handleClose}
-                type={`darshan-${slug}`}
+                type="darshan"
                 serviceName={temple ? temple.name : ""}
             />
 
