@@ -72,15 +72,15 @@ const WhyChooseUs = () => {
           <p className="text-muted-foreground mb-6">Trusted by devotees across India</p>
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div>
-              <p className="text-4xl md:text-5xl font-bold text-gradient-sacred">2.45L+</p>
+              <p className="text-4xl md:text-5xl font-bold text-gradient-sacred">245000+</p>
               <p className="text-muted-foreground">Darshans Booked</p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-bold text-gradient-sacred">5.12L+</p>
+              <p className="text-4xl md:text-5xl font-bold text-gradient-sacred">512000+</p>
               <p className="text-muted-foreground">Happy Devotees</p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-bold text-gradient-sacred">1.85L+</p>
+              <p className="text-4xl md:text-5xl font-bold text-gradient-sacred">185000+</p>
               <p className="text-muted-foreground">Pujas Done</p>
             </div>
             <div>
