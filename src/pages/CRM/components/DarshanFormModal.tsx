@@ -92,6 +92,9 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
             assignedTo: formData.assignedTo,
         };
 
+        // Get user for RBAC
+        const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+
         try {
             const url = booking
                 ? `/api/crm/bookings/${booking._id}`
@@ -102,6 +105,7 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                 method,
                 headers: {
                     "Content-Type": "application/json",
+                    'x-user-id': user.userId
                 },
                 body: JSON.stringify(payload),
             });
