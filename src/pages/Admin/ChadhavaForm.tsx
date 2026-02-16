@@ -26,7 +26,11 @@ const ChadhavaForm = () => {
         features: [] as string[],
         significance: [] as Significance[],
         reviews: [] as Review[],
-        faqs: [] as FAQ[]
+
+        faqs: [] as FAQ[],
+        seoTitle: "",
+        seoDescription: "",
+        seoKeywords: ""
     });
 
     const [imageSource, setImageSource] = useState<'url' | 'public'>('url');
@@ -54,7 +58,11 @@ const ChadhavaForm = () => {
                 features: data.features || [],
                 significance: data.significance || [],
                 reviews: data.reviews || [],
-                faqs: data.faqs || []
+
+                faqs: data.faqs || [],
+                seoTitle: data.seoTitle || "",
+                seoDescription: data.seoDescription || "",
+                seoKeywords: data.seoKeywords || ""
             });
         } catch (error) {
             console.error("Error fetching chadhava:", error);
@@ -220,6 +228,23 @@ const ChadhavaForm = () => {
                     </div>
                 </div>
 
+                {/* SEO Details */}
+                <div className="space-y-4 pt-4 border-t">
+                    <h2 className="text-xl font-bold border-b pb-2">SEO Settings</h2>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium">SEO Title</label>
+                        <Input name="seoTitle" value={formData.seoTitle} onChange={handleChange} placeholder="Page Title for Search Engines" />
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium">SEO Description</label>
+                        <Textarea name="seoDescription" value={formData.seoDescription} onChange={handleChange} placeholder="Meta description..." rows={2} />
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium">SEO Keywords</label>
+                        <Input name="seoKeywords" value={formData.seoKeywords} onChange={handleChange} placeholder="keyword1, keyword2, keyword3" />
+                    </div>
+                </div>
+
                 {/* Seva Inclusions (Features) */}
                 <div className="space-y-4">
                     <div className="flex justify-between items-center border-b pb-2">
@@ -345,8 +370,8 @@ const ChadhavaForm = () => {
                         {loading ? "Saving..." : "Save Chadhava Details"}
                     </Button>
                 </div>
-            </form>
-        </div>
+            </form >
+        </div >
     );
 };
 

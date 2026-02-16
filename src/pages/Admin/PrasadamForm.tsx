@@ -26,7 +26,11 @@ const PrasadamForm = () => {
         inclusions: [] as Inclusion[],
         significance: [] as Significance[],
         reviews: [] as Review[],
-        faqs: [] as FAQ[]
+
+        faqs: [] as FAQ[],
+        seoTitle: "",
+        seoDescription: "",
+        seoKeywords: ""
     });
 
     useEffect(() => {
@@ -44,7 +48,11 @@ const PrasadamForm = () => {
                 inclusions: data.inclusions || [],
                 significance: data.significance || [],
                 reviews: data.reviews || [],
-                faqs: data.faqs || []
+
+                faqs: data.faqs || [],
+                seoTitle: data.seoTitle || "",
+                seoDescription: data.seoDescription || "",
+                seoKeywords: data.seoKeywords || ""
             });
         } catch (error) {
             console.error("Error fetching prasadam:", error);
@@ -140,6 +148,23 @@ const PrasadamForm = () => {
                     <div className="space-y-2">
                         <label className="text-sm font-medium">Description</label>
                         <Textarea name="description" value={formData.description} onChange={handleChange} required placeholder="Brief description..." rows={3} />
+                    </div>
+                </div>
+
+                {/* SEO Details */}
+                <div className="space-y-4 pt-4 border-t">
+                    <h2 className="text-xl font-bold border-b pb-2">SEO Settings</h2>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium">SEO Title</label>
+                        <Input name="seoTitle" value={formData.seoTitle} onChange={handleChange} placeholder="Page Title for Search Engines" />
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium">SEO Description</label>
+                        <Textarea name="seoDescription" value={formData.seoDescription} onChange={handleChange} placeholder="Meta description..." rows={2} />
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium">SEO Keywords</label>
+                        <Input name="seoKeywords" value={formData.seoKeywords} onChange={handleChange} placeholder="keyword1, keyword2, keyword3" />
                     </div>
                 </div>
 
@@ -268,8 +293,8 @@ const PrasadamForm = () => {
                         {loading ? "Saving..." : "Save Prasadam Details"}
                     </Button>
                 </div>
-            </form>
-        </div>
+            </form >
+        </div >
     );
 };
 
