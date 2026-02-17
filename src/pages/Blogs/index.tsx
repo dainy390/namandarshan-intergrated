@@ -100,7 +100,7 @@ const blogs = [
         excerpt: "Discover how Vedic astrology connects with divine temple remedies. Learn about planetary influences, doshas, and how sacred darshan can bring balance to your life.",
         image: "/assets/hero-aarti.jpg",
         date: "17 February 2026",
-        link: "/blog/vedic-astrology-temple-remedies",
+        link: "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.png",
         readTime: "15 min read"
     },
 ];
