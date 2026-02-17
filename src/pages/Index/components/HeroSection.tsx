@@ -15,8 +15,8 @@ import { useNavigate } from "react-router-dom";
 
 interface HeroSlide {
   image: string;
-  tagline: string;
-  heading: string;
+  tagline: string | React.ReactNode;
+  heading: string | React.ReactNode;
   cta: string;
   path: string;
   style?: React.CSSProperties;
@@ -28,22 +28,22 @@ interface HeroSlide {
 
 const heroSlides: HeroSlide[] = [
 
-  // New: Mahashivratri Banner
-  {
-    image: "/image1.jpg",
-    tagline: "Celebrate the Grand Night of Lord Shiva. Experience Divine Blessings.",
-    heading: "Mahashivratri Special",
-    cta: "View Details",
-    path: "/mahashivratari",
-    style: { backgroundPosition: "center 5%" }
-  },
+  // // New: Mahashivratri Banner
+  // {
+  //   image: "/image1.jpg",
+  //   tagline: "Celebrate the Grand Night of Lord Shiva. Experience Divine Blessings.",
+  //   heading: "Mahashivratri Special",
+  //   cta: "View Details",
+  //   path: "/mahashivratari",
+  //   style: { backgroundPosition: "center 5%" }
+  // },
 
   // New: Banke Bihari Banner
   {
     image: "https://res.cloudinary.com/dryickpre/image/upload/v1770900508/Textless_xjhkt4.jpg",
-    tagline: "",
-    heading: "Vrindavan Holi 2026",
-    cta: "Secure Your Sacred Spot",
+    tagline: <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>,
+    heading: <>Holi Rush at Banke Bihari Temple? </>,
+    cta: "Speak With Our Team",
     path: "/darshan/banke-bihari",
     style: { backgroundPosition: "25% 15%" }
   },
@@ -296,9 +296,7 @@ const HeroSection = () => {
             // Mobile Specific Override for "Full Image"
             // We use a media query check or just standard CSS override if possible.
             // Since we can't easily do media queries in inline styles without a hook or library, 
-            // we will use a class alias or rely on the fact that most users want 'cover' on desktop and '100% 100%' on mobile for banners.
-            // However, inline styles override classes. 
-            // Let's use a class utility if possible or conditional style.
+            // we will use a class utility if possible or conditional style.
           }}
         >
           <div className={`absolute inset-0 ${slide.heading === "International Temple Darshan" ? "bg-black/10" : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"}`} />
@@ -364,7 +362,7 @@ const HeroSection = () => {
               {/* Tagline */}
               <p
                 key={`tagline-${currentSlide}`}
-                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal md:whitespace-nowrap px-4 ${textVisible
+                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari" ? 'md:whitespace-normal order-last' : 'md:whitespace-nowrap'} px-4 ${textVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4"
                   }`}
@@ -375,14 +373,13 @@ const HeroSection = () => {
               {/* Main Heading */}
               <h1
                 key={`heading-${currentSlide}`}
-                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal md:whitespace-nowrap leading-tight px-2 ${textVisible
+                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari" ? 'md:whitespace-normal' : 'md:whitespace-nowrap'} leading-tight px-2 ${textVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4"
                   }`}
               >
                 {heroSlides[currentSlide].heading}
                 {!isInternational && heroSlides[currentSlide].path !== "/darshan/banke-bihari" && <span className="text-gradient-sacred"> by Naman</span>}
-                {heroSlides[currentSlide].path === "/darshan/banke-bihari" && <span className="text-gradient-sacred"> - VIP Experience</span>}
               </h1>
             </div>
 
