@@ -119,7 +119,7 @@ const Darshan = () => {
             <Header />
             <main className="flex-grow pt-28 md:pt-52 pb-16">
 
-                {/* Cover Image Section */}
+                {/* Cover Image Section
                 <div className="container mx-auto px-4 mb-12">
                     <div className="relative w-full h-[180px] md:h-[250px] rounded-3xl overflow-hidden shadow-lg border border-orange-100 group">
                         <img
@@ -138,7 +138,7 @@ const Darshan = () => {
                             </Link>
                         </div>
                     </div>
-                </div>
+                </div> */}
 
                 {/* Text Hero Section (Below Banner) */}
                 <div className="container mx-auto px-4 text-center mb-16 space-y-4">
