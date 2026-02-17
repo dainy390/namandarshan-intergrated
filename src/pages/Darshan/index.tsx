@@ -109,6 +109,16 @@ const Darshan = () => {
         if (val !== "all") setSelectedState("all");
     };
 
+    // Scroll to #available-darshans if hash is present
+    useEffect(() => {
+        if (window.location.hash === "#available-darshans") {
+            const element = document.getElementById("available-darshans");
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    }, [loading]); // Scroll after loading
+
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
@@ -132,7 +142,7 @@ const Darshan = () => {
                         <div className="absolute bottom-4 left-[75%] -translate-x-1/2 md:bottom-6 z-20">
                             <Link to="/mahashivratari">
                                 <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-1.5 px-6 rounded-full shadow-lg transition-all transform hover:scale-105 flex items-center gap-2 text-xs md:text-sm backdrop-blur-md border border-white/20">
-                                    View Details
+                                     View Details
                                     <ArrowRight className="w-4 h-4" />
                                 </button>
                             </Link>
@@ -178,7 +188,7 @@ const Darshan = () => {
                 </div>
 
                 {/* Darshan Grid */}
-                <div className="container mx-auto px-4">
+                <div id="available-darshans" className="container mx-auto px-4">
                     <div className="flex items-center justify-between mb-8">
                         <h2 className="font-display text-3xl font-bold text-primary">Available Temples</h2>
                         <div className="h-1 flex-grow mx-6 bg-gradient-to-r from-orange-200 to-transparent rounded-full" />

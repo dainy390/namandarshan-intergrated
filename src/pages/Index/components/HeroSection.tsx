@@ -331,6 +331,7 @@ const HeroSection = () => {
               if (heroSlides[currentSlide].heading === "" && heroSlides[currentSlide].path === "/international-temples") {
                 const message = encodeURIComponent("I am interested in International Temple");
                 window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
+                navigate("/darshan?category=international#available-darshans");
               } else if (heroSlides[currentSlide].heading === "International Temple Darshan") {
                 const message = encodeURIComponent("I am interested in International Temple");
                 window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
@@ -399,7 +400,7 @@ const HeroSection = () => {
                   if (heroSlides[currentSlide].path === "/international-temples") {
                     const message = encodeURIComponent("I am interested in International Temple");
                     window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
-                    navigate("/darshan?category=international");
+                    navigate("/darshan?category=international#available-darshans");
                   } else {
                     navigate(heroSlides[currentSlide].path);
                   }
