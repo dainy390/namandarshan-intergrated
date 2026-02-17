@@ -153,15 +153,8 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
         // Get user for RBAC
         const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
 
-        // Block creation for 'team' role
-        if (!lead && user.role === 'team') {
-            toast({
-                variant: "destructive",
-                title: "Permission Denied",
-                description: "Team members cannot create new leads. Please ask an Admin.",
-            });
-            return;
-        }
+        // Permission check removed to allow team members to create leads
+
 
         if (formData.currentStage === 'maybe later' && !formData.maybeLaterDate) {
             toast({ variant: "destructive", title: "Date Required", description: "Please select a date for Maybe Later status" });
