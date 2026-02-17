@@ -67,7 +67,7 @@ const VedicAstrologyBlog = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-stone-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-44 border border-stone-100">
                                 <h3 className="font-bold text-lg mb-4 text-stone-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -366,89 +366,176 @@ const VedicAstrologyBlog = () => {
                                             {[
                                                 {
                                                     name: "Mesh (Aries)",
-                                                    desc: "Strong fire energy, action-oriented, bold. Leadership comes naturally. Lesson: Patience. Avoid impulsive decisions.",
+                                                    desc: [
+                                                        "People born under Mesh Rashi carry strong fire energy. They are action-oriented, bold, and not afraid to take initiative. Leadership comes naturally to them.",
+                                                        "However, their biggest lesson in life is patience. Anger, impulsive decisions, or reacting too quickly can create unnecessary challenges — especially in marriage and career.",
+                                                        "When Mars is balanced, Mesh natives rise very fast in life."
+                                                    ],
                                                     image: "/assets/zodiac-mesh-aries.png"
                                                 },
                                                 {
                                                     name: "Vrishabh (Taurus)",
-                                                    desc: "Stable, dependable, values comfort. Challenge: Attachment. A strong Venus blesses them with prosperity.",
+                                                    desc: [
+                                                        "Vrishabh individuals are stable and dependable. They value comfort, security, and long-term commitment. Once they decide something, they stay loyal to it.",
+                                                        "Their challenge lies in attachment — whether to people, habits, or material comforts. Learning flexibility helps them grow emotionally and financially.",
+                                                        "A strong Venus blesses them with prosperity and harmonious relationships."
+                                                    ],
                                                     image: "/assets/zodiac-vrishabh-taurus.png"
                                                 },
                                                 {
                                                     name: "Mithun (Gemini)",
-                                                    desc: "Intelligent, expressive, good communication. Challenge: Overthinking. Needs mental discipline.",
+                                                    desc: [
+                                                        "Mithun Rashi people are naturally intelligent and expressive. Communication is their biggest strength. They adapt easily and usually do well in business, media, or networking fields.",
+                                                        "Their mind, however, rarely stays still. Overthinking and confusion in decision-making can slow them down.",
+                                                        "Mental discipline and clarity are key for them."
+                                                    ],
                                                     image: "/assets/zodiac-mithun-gemini.png"
                                                 },
                                                 {
                                                     name: "Karka (Cancer)",
-                                                    desc: "Emotional, family-oriented, protective. Challenge: Mood fluctuations. Needs emotional stability.",
+                                                    desc: [
+                                                        "Karka natives are deeply emotional and family-oriented. They feel everything strongly and are naturally protective of loved ones.",
+                                                        "Because the Moon rules this sign, mood fluctuations can affect their confidence and decision-making. Emotional stability is their life lesson.",
+                                                        "When mentally balanced, they create beautiful homes and strong family bonds."
+                                                    ],
                                                     image: "/assets/zodiac-karka-cancer.png"
                                                 },
                                                 {
                                                     name: "Simha (Leo)",
-                                                    desc: "Royal energy, likes respect and leadership. Challenge: Ego. Needs humility for growth.",
+                                                    desc: [
+                                                        "Simha Rashi carries royal energy. These individuals like respect, recognition, and leadership roles. They shine when they are appreciated.",
+                                                        "Their growth comes when they learn humility. Ego clashes or dominance can create relationship imbalance.",
+                                                        "A strong Sun gives them authority and long-term career success"
+                                                    ],
                                                     image: "/assets/zodiac-simha-leo.png"
                                                 },
                                                 {
                                                     name: "Kanya (Virgo)",
-                                                    desc: "Practical, detailed, planning-oriented. Challenge: Being too critical. Excels in service.",
+                                                    desc: [
+                                                        "Kanya natives are practical thinkers. They notice small details others miss. They prefer planning over impulsive action.",
+                                                        "Sometimes they become too critical — of themselves and others. Anxiety can also trouble them if Mercury is weak.",
+                                                        "When balanced, they excel in analytical and service-oriented professions."
+                                                    ],
                                                     image: "/assets/zodiac-kanya-virgo.png"
                                                 },
                                                 {
                                                     name: "Tula (Libra)",
-                                                    desc: "Values harmony and fairness. Challenge: Indecisiveness. Strong Venus supports partnerships.",
+                                                    desc: [
+                                                        "Tula represents balance and relationships. These individuals value harmony and fairness. They often act as peacemakers.",
+                                                        "Indecisiveness can become a challenge, especially in marriage matters. They may struggle to choose between heart and logic.",
+                                                        "A strong Venus supports them in partnerships and financial growth."
+                                                    ],
                                                     image: "/assets/zodiac-tula-libra.png"
                                                 },
                                                 {
                                                     name: "Vrishchik (Scorpio)",
-                                                    desc: "Intense, deep, secretive. inner power. Challenge: Emotional extremes. Needs spiritual practice.",
+                                                    desc: [
+                                                        "Vrishchik natives are intense and emotionally deep. They do not reveal everything easily and prefer privacy.",
+                                                        "They have strong inner power but may experience emotional extremes — either complete trust or complete withdrawal. ",
+                                                        "Spiritual practices help them channel their powerful energy in the right direction."
+                                                    ],
                                                     image: "/assets/zodiac-vrishchik-scorpio.png"
                                                 },
                                                 {
                                                     name: "Dhanu (Sagittarius)",
-                                                    desc: "Optimistic, philosophical, seeks meaning. Challenge: Restlessness. Jupiter blesses with wisdom.",
+                                                    desc: [
+                                                        "Dhanu Rashi individuals are naturally optimistic and philosophical. They seek meaning in life and often have spiritual interest.",
+                                                        "Sometimes they promise more than they deliver. Restlessness and desire for freedom can delay commitment.",
+                                                        "A strong Jupiter blesses them with wisdom, growth, and good fortune."
+                                                    ],
                                                     image: "/assets/zodiac-dhanu-sagittarius.png"
                                                 },
                                                 {
                                                     name: "Makar (Capricorn)",
-                                                    desc: "Disciplined, patient, responsible. Saturn teaches maturity. Success is stable and permanent.",
+                                                    desc: [
+                                                        "Makar natives understand responsibility from a young age. They are disciplined and patient, even during long struggles.",
+                                                        "Life may not give them quick results, but it gives them lasting success.",
+                                                        "Saturn teaches them maturity through experience. When they stay consistent, success becomes stable and permanent."
+                                                    ],
                                                     image: "/assets/zodiac-makar-capricorn.png"
                                                 },
                                                 {
                                                     name: "Kumbh (Aquarius)",
-                                                    desc: "Innovative, thinks differently. Challenge: Appealing detached. Balances independence with connection.",
+                                                    desc: [
+                                                        "Kumbh Rashi people think differently from others. They are innovative and often ahead of their time.",
+                                                        "Emotionally, they may appear detached, but internally they think deeply.",
+                                                        "Their journey is about balancing independence with emotional connection."
+                                                    ],
                                                     image: "/assets/zodiac-kumbh-aquarius.png"
                                                 },
                                                 {
                                                     name: "Meen (Pisces)",
-                                                    desc: "Compassionate, intuitive, spiritual. Challenge: Escapism. Jupiter brings spiritual and material growth.",
+                                                    desc: [
+                                                        "Meen natives are compassionate and intuitive. They often feel spiritually connected and naturally empathize with others.",
+                                                        "Their challenge is avoiding escapism or confusion. Clear direction and discipline strengthen their potential.",
+                                                        "When Jupiter is strong, they experience both spiritual and material growth."
+                                                    ],
                                                     image: "/assets/zodiac-meen-pisces.png"
                                                 }
                                             ].map((sign, i) => (
                                                 <div key={i} className="bg-white border rounded-xl overflow-hidden hover:shadow-md transition-shadow">
-                                                    <div className="h-48 overflow-hidden bg-stone-100">
+                                                    <div className="h-48 overflow-hidden bg-white flex items-center justify-center p-2">
                                                         <img
                                                             src={sign.image}
                                                             alt={sign.name}
-                                                            className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                                                            className="w-full h-full object-contain transform hover:scale-105 transition-transform duration-500"
                                                         />
                                                     </div>
                                                     <div className="p-5">
-                                                        <h3 className="text-xl font-bold text-primary mb-2 flex items-center gap-2">
+                                                        <h3 className="text-xl font-bold text-primary mb-3 flex items-center gap-2">
                                                             <Star className="w-5 h-5 text-orange-400" />
                                                             {sign.name}
                                                         </h3>
-                                                        <p className="text-sm text-stone-600 leading-relaxed">{sign.desc}</p>
+                                                        <div className="space-y-4">
+                                                            {sign.desc.map((paragraph, idx) => (
+                                                                <p key={idx} className="text-sm text-stone-600 leading-relaxed">
+                                                                    {paragraph}
+                                                                </p>
+                                                            ))}
+                                                        </div>
                                                     </div>
                                                 </div>
                                             ))}
                                         </div>
 
-                                        <div className="mt-8 bg-stone-900 text-white p-6 rounded-xl text-center">
-                                            <h3 className="text-xl font-bold mb-2">Why Understanding Your Rashi Matters</h3>
-                                            <p className="opacity-90 max-w-2xl mx-auto">
-                                                Your Rashi influences how you respond emotionally, your compatibility, career inclination, and spiritual growth. When astrology is understood correctly, it does not create fear. It creates awareness.
-                                            </p>
+                                        <div className="mt-8 bg-stone-900 text-white p-8 rounded-xl text-center">
+                                            <h3 className="text-2xl font-bold mb-6 font-display">Why Understanding Your Rashi Matters</h3>
+                                            <div className="max-w-2xl mx-auto space-y-6">
+                                                <div className="bg-stone-800/50 p-6 rounded-lg border border-stone-700">
+                                                    <p className="font-semibold text-lg mb-4 text-orange-200">Your Rashi influences:</p>
+                                                    <ul className="space-y-3 text-stone-300 text-left md:text-center">
+                                                        <li className="flex items-center justify-center gap-2">
+                                                            <span className="w-1.5 h-1.5 bg-orange-400 rounded-full"></span>
+                                                            How you respond emotionally
+                                                        </li>
+                                                        <li className="flex items-center justify-center gap-2">
+                                                            <span className="w-1.5 h-1.5 bg-orange-400 rounded-full"></span>
+                                                            Your natural compatibility in marriage
+                                                        </li>
+                                                        <li className="flex items-center justify-center gap-2">
+                                                            <span className="w-1.5 h-1.5 bg-orange-400 rounded-full"></span>
+                                                            Your career inclination
+                                                        </li>
+                                                        <li className="flex items-center justify-center gap-2">
+                                                            <span className="w-1.5 h-1.5 bg-orange-400 rounded-full"></span>
+                                                            Financial patterns
+                                                        </li>
+                                                        <li className="flex items-center justify-center gap-2">
+                                                            <span className="w-1.5 h-1.5 bg-orange-400 rounded-full"></span>
+                                                            Spiritual growth
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                                <div className="space-y-2 pt-2">
+                                                    <p className="text-lg leading-relaxed text-stone-200">
+                                                        "When astrology is understood correctly, it does not create fear. It creates awareness."
+                                                    </p>
+                                                    <p className="text-lg font-medium text-orange-200">
+                                                        And awareness, combined with right spiritual guidance, brings balance in life.
+                                                    </p>
+                                                </div>
+                                            </div>
                                         </div>
                                     </section>
 
@@ -479,7 +566,7 @@ const VedicAstrologyBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-stone-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-44 border border-stone-100">
                                 <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (
