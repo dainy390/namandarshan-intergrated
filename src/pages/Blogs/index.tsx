@@ -98,9 +98,9 @@ const blogs = [
     {
         title: "Vedic Astrology & Temple Remedies – Divine Guidance for Your Life",
         excerpt: "Discover how Vedic astrology connects with divine temple remedies. Learn about planetary influences, doshas, and how sacred darshan can bring balance to your life.",
-        image: "/assets/hero-aarti.jpg",
+        image: "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.png",
         date: "17 February 2026",
-        link: "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.png",
+        link: "/blog/vedic-astrology-temple-remedies",
         readTime: "15 min read"
     },
 ];
