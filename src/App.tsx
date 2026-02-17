@@ -63,7 +63,12 @@ import GoldenTempleBlog from "./pages/Blogs/GoldenTempleBlog";
 import ChardhamBlog from "./pages/Blogs/ChardhamBlog";
 import KashiBlog from "./pages/Blogs/KashiBlog";
 import MahakaleshwarBlog from "./pages/Blogs/MahakaleshwarBlog";
+import VedicAstrologyBlog from "./pages/Blogs/VedicAstrologyBlog";
 import ShirdiPromisesBlog from "./pages/Blogs/ShirdiPromisesBlog";
+
+// ... existing imports ...
+
+
 import Blogs from "./pages/Blogs";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/common/ProtectedRoute";
@@ -146,6 +151,7 @@ const App = () => (
                 <Route path="/blog/kashi-vishwanath-moksha-ganga-aarti-guide" element={<KashiBlog />} />
                 <Route path="/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti" element={<MahakaleshwarBlog />} />
                 <Route path="/blog/shirdi-sai-baba-11-vachan-promises-meaning" element={<ShirdiPromisesBlog />} />
+                <Route path="/blog/vedic-astrology-temple-remedies" element={<VedicAstrologyBlog />} />
                 {/* CRM Routes */}
                 <Route path="/crm" element={<CRMLogin />} />
                 <Route path="/crm/dashboard" element={<CRMDashboard />} />
