@@ -69,32 +69,86 @@ const PrasadamCRM = () => {
     const fetchLeads = async () => {
         setIsLoading(true);
         try {
-            const params = new URLSearchParams();
-            params.append("type", "prasadam");
-            if (searchTerm) params.append("search", searchTerm);
-            if (statusFilter !== "all") params.append("status", statusFilter);
-            if (assignedToFilter) params.append("assignedTo", assignedToFilter);
-            if (dateRange?.from) params.append("dateFrom", dateRange.from.toISOString());
-            if (dateRange?.to) params.append("dateTo", dateRange.to.toISOString());
+            // Params for Bookings API
+            const bookingParams = new URLSearchParams();
+            bookingParams.append("type", "prasadam");
+
+            // Params for Orders API
+            const orderParams = new URLSearchParams();
+
+            // Common params
+            if (searchTerm) {
+                bookingParams.append("search", searchTerm);
+                orderParams.append("search", searchTerm);
+            }
+            if (statusFilter !== "all") {
+                bookingParams.append("status", statusFilter);
+                orderParams.append("status", statusFilter);
+            }
+            if (dateRange?.from) {
+                bookingParams.append("dateFrom", dateRange.from.toISOString());
+                orderParams.append("dateFrom", dateRange.from.toISOString());
+            }
+            if (dateRange?.to) {
+                bookingParams.append("dateTo", dateRange.to.toISOString());
+                orderParams.append("dateTo", dateRange.to.toISOString());
+            }
             if (sortConfig) {
-                params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
+                const sortVal = `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`;
+                bookingParams.append("sort", sortVal);
+                orderParams.append("sort", sortVal);
             }
 
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": user.userId || user.id || user._id
-                }
-            });
-            const data = await response.json();
+            // Booking-specific params
+            if (assignedToFilter) bookingParams.append("assignedTo", assignedToFilter);
 
-            if (data.success) {
-                setLeads(data.data);
+            const headers = {
+                "Content-Type": "application/json",
+                "x-user-id": user.userId || user.id || user._id
+            };
+
+            const [bookingsResponse, ordersResponse] = await Promise.all([
+                fetch(getApiUrl(`/api/crm/bookings?${bookingParams}`), { headers }),
+                fetch(getApiUrl(`/api/orders?${orderParams}`), { headers })
+            ]);
+
+            const bookingsData = await bookingsResponse.json();
+            const ordersData = await ordersResponse.json();
+
+            let combinedLeads: any[] = [];
+
+            if (bookingsData.success) {
+                const bookings = bookingsData.data.map((item: any) => ({ ...item, source: 'booking' }));
+                combinedLeads = [...combinedLeads, ...bookings];
             } else {
-                console.error("Fetch failed:", data);
-                // Fallback to empty if success is false but no error thrown
-                setLeads([]);
+                console.error("Bookings fetch failed:", bookingsData);
             }
+
+            if (ordersData.success) {
+                // Map Order fields to match Booking schema for consistent display
+                const orders = ordersData.data.map((item: any) => ({
+                    ...item,
+                    source: 'order',
+                    serviceName: item.prasadamTitle, // Map title to serviceName
+                    bookingDetails: {
+                        quantity: item.quantity,
+                        amount: item.totalAmount
+                    }
+                }));
+                combinedLeads = [...combinedLeads, ...orders];
+            } else {
+                console.error("Orders fetch failed:", ordersData);
+            }
+
+            // Client-side sort to ensure merged list is ordered
+            combinedLeads.sort((a, b) => {
+                const dateA = new Date(a.createdAt).getTime();
+                const dateB = new Date(b.createdAt).getTime();
+                return sortConfig?.direction === 'asc' ? dateA - dateB : dateB - dateA;
+            });
+
+            setLeads(combinedLeads as any);
+
         } catch (error) {
             console.error("Error fetching leads:", error);
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch prasadam orders" });
@@ -140,21 +194,29 @@ const PrasadamCRM = () => {
     };
 
     const handleDelete = async (id: string) => {
+        // Find the item to check its source
+        const itemToDelete: any = leads.find((l: any) => l._id === id);
+        if (!itemToDelete) return;
+
+        const endpoint = itemToDelete.source === 'order'
+            ? `/api/orders/${id}`
+            : `/api/crm/bookings/${id}`;
+
         try {
-            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
+            const response = await fetch(getApiUrl(endpoint), {
                 method: "DELETE",
                 headers: {
                     "x-user-id": user.userId || user.id || user._id
                 }
             });
             if (response.ok) {
-                toast({ title: "Success", description: "Booking deleted successfully" });
+                toast({ title: "Success", description: "Entry deleted successfully" });
                 fetchLeads();
             } else {
-                toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
+                toast({ title: "Error", description: "Failed to delete entry", variant: "destructive" });
             }
         } catch (error) {
-            toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
+            toast({ title: "Error", description: "Failed to delete entry", variant: "destructive" });
         } finally {
             setDeletingId(null);
         }
