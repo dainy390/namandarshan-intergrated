@@ -80,24 +80,53 @@ const PrasadamCRM = () => {
                 params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
 
-            const response = await fetch(getApiUrl(`/api/orders?${params}`), {
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": user.userId || user.id || user._id
-                }
-            });
-            const data = await response.json();
+            // Fetch from BOTH endpoints
+            const headers = {
+                "Content-Type": "application/json",
+                "x-user-id": user.userId || user.id || user._id
+            };
 
-            if (data.success) {
-                setLeads(data.data);
-            } else {
-                console.error("Fetch failed:", data);
-                // Fallback to empty if success is false but no error thrown
-                setLeads([]);
+            const [ordersRes, bookingsRes] = await Promise.allSettled([
+                fetch(getApiUrl(`/api/orders?${params}`), { headers }),
+                fetch(getApiUrl(`/api/crm/bookings?${params}`), { headers })
+            ]);
+
+            let mergedLeads: any[] = [];
+
+            // Process Orders
+            if (ordersRes.status === 'fulfilled' && ordersRes.value.ok) {
+                const ordersData = await ordersRes.value.json();
+                if (ordersData.success && Array.isArray(ordersData.data)) {
+                    mergedLeads = [...mergedLeads, ...ordersData.data.map((item: any) => ({ ...item, source: 'order' }))];
+                }
             }
+
+            // Process Bookings
+            if (bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
+                const bookingsData = await bookingsRes.value.json();
+                if (bookingsData.success && Array.isArray(bookingsData.data)) {
+                    mergedLeads = [...mergedLeads, ...bookingsData.data.map((item: any) => ({ ...item, source: 'booking' }))];
+                }
+            }
+
+            // Client-side sort because we merged two paginated sources (simplified)
+            // Ideally backend should handle this, but for now we merge and sort.
+            if (sortConfig) {
+                mergedLeads.sort((a, b) => {
+                    const aValue = sortConfig.key.split('.').reduce((o, i) => o?.[i], a);
+                    const bValue = sortConfig.key.split('.').reduce((o, i) => o?.[i], b);
+
+                    if (aValue < bValue) return sortConfig.direction === "asc" ? -1 : 1;
+                    if (aValue > bValue) return sortConfig.direction === "asc" ? 1 : -1;
+                    return 0;
+                });
+            }
+
+            setLeads(mergedLeads as any);
+
         } catch (error) {
             console.error("Error fetching leads:", error);
-            toast({ variant: "destructive", title: "Error", description: "Failed to fetch prasadam orders" });
+            toast({ variant: "destructive", title: "Error", description: "Failed to fetch prasadam data" });
         } finally {
             setIsLoading(false);
         }
@@ -134,18 +163,26 @@ const PrasadamCRM = () => {
     };
 
     const handleDelete = async (id: string) => {
+        const itemToDelete = leads.find((l: any) => l._id === id);
+        const endpoint = itemToDelete?.['source'] === 'order'
+            ? `/api/orders/${id}`
+            : `/api/crm/bookings/${id}`; // Changed from /bookings/${id} to /api/crm/bookings/${id} to capture correct route
+
         try {
-            const response = await fetch(getApiUrl(`/bookings/${id}`), {
+            const response = await fetch(getApiUrl(endpoint), {
                 method: "DELETE",
+                headers: {
+                    "x-user-id": user.userId || user.id || user._id
+                }
             });
             if (response.ok) {
-                toast({ title: "Success", description: "Booking deleted successfully" });
+                toast({ title: "Success", description: "Item deleted successfully" });
                 fetchLeads();
             } else {
-                toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
+                toast({ title: "Error", description: "Failed to delete item", variant: "destructive" });
             }
         } catch (error) {
-            toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
+            toast({ title: "Error", description: "Failed to delete item", variant: "destructive" });
         } finally {
             setDeletingId(null);
         }
