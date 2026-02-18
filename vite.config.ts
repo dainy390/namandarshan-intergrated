@@ -12,7 +12,9 @@ export default defineConfig(({ mode }) => ({
     },
     proxy: {
       '/api': {
+        //live
         target: 'http://52.66.103.126:5001',
+        //local
         //target: 'http://127.0.0.1:5001',
         changeOrigin: true,
       },
