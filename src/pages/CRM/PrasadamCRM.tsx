@@ -80,7 +80,7 @@ const PrasadamCRM = () => {
                 params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
 
-            const response = await fetch(getApiUrl(`/api/orders?${params}`), {
+            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
                 headers: {
                     "Content-Type": "application/json",
                     "x-user-id": user.userId || user.id || user._id
@@ -110,13 +110,19 @@ const PrasadamCRM = () => {
 
     const getStatusColor = (status: string) => {
         const colors: any = {
-            pending: "bg-blue-100 text-blue-800",
-            confirmed: "bg-yellow-100 text-yellow-800",
-            shipped: "bg-purple-100 text-purple-800",
-            delivered: "bg-green-100 text-green-800",
+            "new lead": "bg-blue-100 text-blue-800",
+            contacted: "bg-purple-100 text-purple-800",
+            interested: "bg-green-100 text-green-800",
+            converted: "bg-emerald-100 text-emerald-800",
+            won: "bg-emerald-100 text-emerald-800",
+            lost: "bg-red-100 text-red-800",
+            pending: "bg-yellow-100 text-yellow-800",
+            confirmed: "bg-green-100 text-green-800",
+            shipped: "bg-indigo-100 text-indigo-800",
+            delivered: "bg-teal-100 text-teal-800",
             cancelled: "bg-red-100 text-red-800"
         };
-        return colors[status] || "bg-gray-100 text-gray-800";
+        return colors[status?.toLowerCase()] || "bg-gray-100 text-gray-800";
     };
 
     const handleSort = (key: string) => {
@@ -135,8 +141,11 @@ const PrasadamCRM = () => {
 
     const handleDelete = async (id: string) => {
         try {
-            const response = await fetch(getApiUrl(`/bookings/${id}`), {
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
                 method: "DELETE",
+                headers: {
+                    "x-user-id": user.userId || user.id || user._id
+                }
             });
             if (response.ok) {
                 toast({ title: "Success", description: "Booking deleted successfully" });
@@ -190,6 +199,10 @@ const PrasadamCRM = () => {
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="all">All Status</SelectItem>
+                                        <SelectItem value="new lead">New Lead</SelectItem>
+                                        <SelectItem value="contacted">Contacted</SelectItem>
+                                        <SelectItem value="interested">Interested</SelectItem>
+                                        <SelectItem value="converted/won">Converted/Won</SelectItem>
                                         <SelectItem value="pending">Pending</SelectItem>
                                         <SelectItem value="confirmed">Confirmed</SelectItem>
                                         <SelectItem value="shipped">Shipped</SelectItem>
@@ -246,14 +259,13 @@ const PrasadamCRM = () => {
                                     <TableHead onClick={() => handleSort("createdAt")} className="cursor-pointer hover:bg-gray-100">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                                     <TableHead onClick={() => handleSort("userDetails.name")} className="cursor-pointer hover:bg-gray-100">Name{renderSortIcon("userDetails.name")}</TableHead>
                                     <TableHead>Mobile</TableHead>
-                                    <TableHead onClick={() => handleSort("prasadamTitle")} className="cursor-pointer hover:bg-gray-100">Prasadam{renderSortIcon("prasadamTitle")}</TableHead>
+                                    <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">Prasadam{renderSortIcon("serviceName")}</TableHead>
                                     <TableHead>Quantity</TableHead>
                                     <TableHead onClick={() => handleSort("totalAmount")} className="cursor-pointer hover:bg-gray-100">Amount{renderSortIcon("totalAmount")}</TableHead>
                                     <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">Status{renderSortIcon("status")}</TableHead>
                                     <TableHead>Assigned To</TableHead>
                                     <TableHead>Taken Status</TableHead>
                                     <TableHead>Take Lead</TableHead>
-                                    <TableHead>Notes</TableHead>
                                     <TableHead>Action</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -273,12 +285,12 @@ const PrasadamCRM = () => {
                                             </TableCell>
                                             <TableCell className="font-medium">{lead.userDetails?.name || "N/A"}</TableCell>
                                             <TableCell>{lead.userDetails?.mobile || lead.userDetails?.whatsapp || "N/A"}</TableCell>
-                                            <TableCell>{lead.prasadamTitle || "N/A"}</TableCell>
-                                            <TableCell>{lead.quantity || "1"}</TableCell>
-                                            <TableCell className="font-semibold">₹{lead.totalAmount || 0}</TableCell>
+                                            <TableCell>{lead.serviceName || lead.prasadamTitle || "N/A"}</TableCell>
+                                            <TableCell>{lead.bookingDetails?.quantity || lead.quantity || "-"}</TableCell>
+                                            <TableCell className="font-semibold">₹{lead.bookingDetails?.amount || lead.totalAmount || 0}</TableCell>
                                             <TableCell>
                                                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(lead.status)}`}>
-                                                    {(lead.status || 'pending').toUpperCase()}
+                                                    {(lead.status || 'new lead').toUpperCase()}
                                                 </span>
                                             </TableCell>
                                             <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
