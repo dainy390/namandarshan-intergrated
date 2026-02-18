@@ -310,9 +310,9 @@ const PrasadamCRM = () => {
                                             </TableCell>
                                             <TableCell className="font-medium">{lead.userDetails?.name || "N/A"}</TableCell>
                                             <TableCell>{lead.userDetails?.mobile || lead.userDetails?.whatsapp || "N/A"}</TableCell>
-                                            <TableCell>{lead.prasadamTitle || "N/A"}</TableCell>
-                                            <TableCell>{lead.quantity || "1"}</TableCell>
-                                            <TableCell className="font-semibold">₹{lead.totalAmount || 0}</TableCell>
+                                            <TableCell>{lead.serviceName || lead.prasadamTitle || "N/A"}</TableCell>
+                                            <TableCell>{lead.bookingDetails?.quantity || lead.quantity || "1"}</TableCell>
+                                            <TableCell className="font-semibold">₹{lead.bookingDetails?.amount || lead.totalAmount || 0}</TableCell>
                                             <TableCell>
                                                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(lead.status)}`}>
                                                     {(lead.status || 'pending').toUpperCase()}
