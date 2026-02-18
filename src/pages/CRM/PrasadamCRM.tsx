@@ -117,25 +117,29 @@ const PrasadamCRM = () => {
 
             let combinedLeads: any[] = [];
 
-            if (bookingsData.success) {
+            if (bookingsData.success && Array.isArray(bookingsData.data)) {
                 const bookings = bookingsData.data.map((item: any) => ({ ...item, source: 'booking' }));
                 combinedLeads = [...combinedLeads, ...bookings];
+            } else if (bookingsData.success) {
+                console.warn("Bookings success but data is not array:", bookingsData);
             } else {
                 console.error("Bookings fetch failed:", bookingsData);
             }
 
-            if (ordersData.success) {
+            if (ordersData.success && Array.isArray(ordersData.data)) {
                 // Map Order fields to match Booking schema for consistent display
                 const orders = ordersData.data.map((item: any) => ({
                     ...item,
                     source: 'order',
-                    serviceName: item.prasadamTitle, // Map title to serviceName
+                    serviceName: item?.prasadamTitle, // Map title to serviceName
                     bookingDetails: {
-                        quantity: item.quantity,
-                        amount: item.totalAmount
+                        quantity: item?.quantity,
+                        amount: item?.totalAmount
                     }
                 }));
                 combinedLeads = [...combinedLeads, ...orders];
+            } else if (ordersData.success) {
+                console.warn("Orders success but data is not array:", ordersData);
             } else {
                 console.error("Orders fetch failed:", ordersData);
             }
