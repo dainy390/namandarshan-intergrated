@@ -18,9 +18,10 @@ interface NotesDialogProps {
     bookingId: string;
     onUpdate: () => void;
     trigger?: React.ReactNode;
+    endpoint?: string; // Optional custom endpoint
 }
 
-const NotesDialog = ({ initialNotes, bookingId, onUpdate, trigger }: NotesDialogProps) => {
+const NotesDialog = ({ initialNotes, bookingId, onUpdate, trigger, endpoint }: NotesDialogProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const [notes, setNotes] = useState(initialNotes || "");
     const [isSaving, setIsSaving] = useState(false);
@@ -29,7 +30,9 @@ const NotesDialog = ({ initialNotes, bookingId, onUpdate, trigger }: NotesDialog
     const handleSave = async () => {
         setIsSaving(true);
         try {
-            const response = await fetch(getApiUrl(`/api/crm/bookings/${bookingId}`), {
+            // Use provided endpoint or fallback to default booking endpoint
+            const apiEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
+            const response = await fetch(getApiUrl(apiEndpoint), {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

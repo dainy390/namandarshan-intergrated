@@ -8,9 +8,10 @@ interface TakeLeadCellProps {
     assignedTo?: string;
     onUpdate: () => void;
     type: "status" | "action";
+    endpoint?: string; // Optional custom endpoint
 }
 
-const TakeLeadCell = ({ bookingId, assignedTo, onUpdate, type }: TakeLeadCellProps) => {
+const TakeLeadCell = ({ bookingId, assignedTo, onUpdate, type, endpoint }: TakeLeadCellProps) => {
     const { toast } = useToast();
     const [loading, setLoading] = useState(false);
 
@@ -33,7 +34,9 @@ const TakeLeadCell = ({ bookingId, assignedTo, onUpdate, type }: TakeLeadCellPro
 
         setLoading(true);
         try {
-            const response = await fetch(getApiUrl(`/api/crm/bookings/${bookingId}`), {
+            // Use provided endpoint or fallback to default booking endpoint
+            const apiEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
+            const response = await fetch(getApiUrl(apiEndpoint), {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

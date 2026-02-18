@@ -366,6 +366,7 @@ const PrasadamCRM = () => {
                                                     assignedTo={lead.assignedTo}
                                                     onUpdate={fetchLeads}
                                                     type="status"
+                                                    endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
                                                 />
                                             </TableCell>
                                             <TableCell>
@@ -374,6 +375,7 @@ const PrasadamCRM = () => {
                                                     assignedTo={lead.assignedTo}
                                                     onUpdate={fetchLeads}
                                                     type="action"
+                                                    endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
                                                 />
                                             </TableCell>
                                             <TableCell>
@@ -381,6 +383,7 @@ const PrasadamCRM = () => {
                                                     initialNotes={lead.notes}
                                                     bookingId={lead._id}
                                                     onUpdate={fetchLeads}
+                                                    endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
                                                     trigger={
                                                         <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
                                                             {lead.notes ? (
