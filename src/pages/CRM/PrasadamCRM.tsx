@@ -69,90 +69,32 @@ const PrasadamCRM = () => {
     const fetchLeads = async () => {
         setIsLoading(true);
         try {
-            // Params for Bookings API
-            const bookingParams = new URLSearchParams();
-            bookingParams.append("type", "prasadam");
-
-            // Params for Orders API
-            const orderParams = new URLSearchParams();
-
-            // Common params
-            if (searchTerm) {
-                bookingParams.append("search", searchTerm);
-                orderParams.append("search", searchTerm);
-            }
-            if (statusFilter !== "all") {
-                bookingParams.append("status", statusFilter);
-                orderParams.append("status", statusFilter);
-            }
-            if (dateRange?.from) {
-                bookingParams.append("dateFrom", dateRange.from.toISOString());
-                orderParams.append("dateFrom", dateRange.from.toISOString());
-            }
-            if (dateRange?.to) {
-                bookingParams.append("dateTo", dateRange.to.toISOString());
-                orderParams.append("dateTo", dateRange.to.toISOString());
-            }
+            const params = new URLSearchParams();
+            params.append("type", "prasadam");
+            if (searchTerm) params.append("search", searchTerm);
+            if (statusFilter !== "all") params.append("status", statusFilter);
+            if (assignedToFilter) params.append("assignedTo", assignedToFilter);
+            if (dateRange?.from) params.append("dateFrom", dateRange.from.toISOString());
+            if (dateRange?.to) params.append("dateTo", dateRange.to.toISOString());
             if (sortConfig) {
-                const sortVal = `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`;
-                bookingParams.append("sort", sortVal);
-                orderParams.append("sort", sortVal);
+                params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
 
-            // Booking-specific params
-            if (assignedToFilter) bookingParams.append("assignedTo", assignedToFilter);
-
-            const headers = {
-                "Content-Type": "application/json",
-                "x-user-id": user.userId || user.id || user._id
-            };
-
-            const [bookingsResponse, ordersResponse] = await Promise.all([
-                fetch(getApiUrl(`/api/crm/bookings?${bookingParams}`), { headers }),
-                fetch(getApiUrl(`/api/orders?${orderParams}`), { headers })
-            ]);
-
-            const bookingsData = await bookingsResponse.json();
-            const ordersData = await ordersResponse.json();
-
-            let combinedLeads: any[] = [];
-
-            if (bookingsData.success && Array.isArray(bookingsData.data)) {
-                const bookings = bookingsData.data.map((item: any) => ({ ...item, source: 'booking' }));
-                combinedLeads = [...combinedLeads, ...bookings];
-            } else if (bookingsData.success) {
-                console.warn("Bookings success but data is not array:", bookingsData);
-            } else {
-                console.error("Bookings fetch failed:", bookingsData);
-            }
-
-            if (ordersData.success && Array.isArray(ordersData.data)) {
-                // Map Order fields to match Booking schema for consistent display
-                const orders = ordersData.data.map((item: any) => ({
-                    ...item,
-                    source: 'order',
-                    serviceName: item?.prasadamTitle, // Map title to serviceName
-                    bookingDetails: {
-                        quantity: item?.quantity,
-                        amount: item?.totalAmount
-                    }
-                }));
-                combinedLeads = [...combinedLeads, ...orders];
-            } else if (ordersData.success) {
-                console.warn("Orders success but data is not array:", ordersData);
-            } else {
-                console.error("Orders fetch failed:", ordersData);
-            }
-
-            // Client-side sort to ensure merged list is ordered
-            combinedLeads.sort((a, b) => {
-                const dateA = new Date(a.createdAt).getTime();
-                const dateB = new Date(b.createdAt).getTime();
-                return sortConfig?.direction === 'asc' ? dateA - dateB : dateB - dateA;
+            const response = await fetch(getApiUrl(`/api/orders?${params}`), {
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-id": user.userId || user.id || user._id
+                }
             });
+            const data = await response.json();
 
-            setLeads(combinedLeads as any);
-
+            if (data.success) {
+                setLeads(data.data);
+            } else {
+                console.error("Fetch failed:", data);
+                // Fallback to empty if success is false but no error thrown
+                setLeads([]);
+            }
         } catch (error) {
             console.error("Error fetching leads:", error);
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch prasadam orders" });
@@ -168,19 +110,13 @@ const PrasadamCRM = () => {
 
     const getStatusColor = (status: string) => {
         const colors: any = {
-            "new lead": "bg-blue-100 text-blue-800",
-            contacted: "bg-purple-100 text-purple-800",
-            interested: "bg-green-100 text-green-800",
-            converted: "bg-emerald-100 text-emerald-800",
-            won: "bg-emerald-100 text-emerald-800",
-            lost: "bg-red-100 text-red-800",
-            pending: "bg-yellow-100 text-yellow-800",
-            confirmed: "bg-green-100 text-green-800",
-            shipped: "bg-indigo-100 text-indigo-800",
-            delivered: "bg-teal-100 text-teal-800",
+            pending: "bg-blue-100 text-blue-800",
+            confirmed: "bg-yellow-100 text-yellow-800",
+            shipped: "bg-purple-100 text-purple-800",
+            delivered: "bg-green-100 text-green-800",
             cancelled: "bg-red-100 text-red-800"
         };
-        return colors[status?.toLowerCase()] || "bg-gray-100 text-gray-800";
+        return colors[status] || "bg-gray-100 text-gray-800";
     };
 
     const handleSort = (key: string) => {
@@ -198,29 +134,18 @@ const PrasadamCRM = () => {
     };
 
     const handleDelete = async (id: string) => {
-        // Find the item to check its source
-        const itemToDelete: any = leads.find((l: any) => l._id === id);
-        if (!itemToDelete) return;
-
-        const endpoint = itemToDelete.source === 'order'
-            ? `/api/orders/${id}`
-            : `/api/crm/bookings/${id}`;
-
         try {
-            const response = await fetch(getApiUrl(endpoint), {
+            const response = await fetch(getApiUrl(`/bookings/${id}`), {
                 method: "DELETE",
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
             });
             if (response.ok) {
-                toast({ title: "Success", description: "Entry deleted successfully" });
+                toast({ title: "Success", description: "Booking deleted successfully" });
                 fetchLeads();
             } else {
-                toast({ title: "Error", description: "Failed to delete entry", variant: "destructive" });
+                toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
             }
         } catch (error) {
-            toast({ title: "Error", description: "Failed to delete entry", variant: "destructive" });
+            toast({ title: "Error", description: "Failed to delete booking", variant: "destructive" });
         } finally {
             setDeletingId(null);
         }
@@ -265,10 +190,6 @@ const PrasadamCRM = () => {
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="all">All Status</SelectItem>
-                                        <SelectItem value="new lead">New Lead</SelectItem>
-                                        <SelectItem value="contacted">Contacted</SelectItem>
-                                        <SelectItem value="interested">Interested</SelectItem>
-                                        <SelectItem value="converted/won">Converted/Won</SelectItem>
                                         <SelectItem value="pending">Pending</SelectItem>
                                         <SelectItem value="confirmed">Confirmed</SelectItem>
                                         <SelectItem value="shipped">Shipped</SelectItem>
@@ -325,13 +246,14 @@ const PrasadamCRM = () => {
                                     <TableHead onClick={() => handleSort("createdAt")} className="cursor-pointer hover:bg-gray-100">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                                     <TableHead onClick={() => handleSort("userDetails.name")} className="cursor-pointer hover:bg-gray-100">Name{renderSortIcon("userDetails.name")}</TableHead>
                                     <TableHead>Mobile</TableHead>
-                                    <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">Prasadam{renderSortIcon("serviceName")}</TableHead>
+                                    <TableHead onClick={() => handleSort("prasadamTitle")} className="cursor-pointer hover:bg-gray-100">Prasadam{renderSortIcon("prasadamTitle")}</TableHead>
                                     <TableHead>Quantity</TableHead>
                                     <TableHead onClick={() => handleSort("totalAmount")} className="cursor-pointer hover:bg-gray-100">Amount{renderSortIcon("totalAmount")}</TableHead>
                                     <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">Status{renderSortIcon("status")}</TableHead>
                                     <TableHead>Assigned To</TableHead>
                                     <TableHead>Taken Status</TableHead>
                                     <TableHead>Take Lead</TableHead>
+                                    <TableHead>Notes</TableHead>
                                     <TableHead>Action</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -351,12 +273,12 @@ const PrasadamCRM = () => {
                                             </TableCell>
                                             <TableCell className="font-medium">{lead.userDetails?.name || "N/A"}</TableCell>
                                             <TableCell>{lead.userDetails?.mobile || lead.userDetails?.whatsapp || "N/A"}</TableCell>
-                                            <TableCell>{lead.serviceName || lead.prasadamTitle || "N/A"}</TableCell>
-                                            <TableCell>{lead.bookingDetails?.quantity || lead.quantity || "-"}</TableCell>
-                                            <TableCell className="font-semibold">₹{lead.bookingDetails?.amount || lead.totalAmount || 0}</TableCell>
+                                            <TableCell>{lead.prasadamTitle || "N/A"}</TableCell>
+                                            <TableCell>{lead.quantity || "1"}</TableCell>
+                                            <TableCell className="font-semibold">₹{lead.totalAmount || 0}</TableCell>
                                             <TableCell>
                                                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(lead.status)}`}>
-                                                    {(lead.status || 'new lead').toUpperCase()}
+                                                    {(lead.status || 'pending').toUpperCase()}
                                                 </span>
                                             </TableCell>
                                             <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
