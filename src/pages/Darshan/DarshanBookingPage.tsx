@@ -157,9 +157,9 @@ const DarshanBookingPage = () => {
                             <span>{temple.location}</span>
                         </div>
 
-                        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                            Divine Darshan at {temple.name}
-                        </h1>
+                        <h4 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+                            {temple.name} VIP Darshan
+                        </h4>
 
                         {temple.subtitle && (
                             <p className="text-xl text-orange-600 font-medium">{temple.subtitle}</p>
@@ -185,12 +185,12 @@ const DarshanBookingPage = () => {
                             <div className="flex items-center gap-1 text-orange-500 font-bold text-lg">
                                 <Star className="w-5 h-5 fill-current" />
                                 <span>4.7</span>
-                                <span className="text-muted-foreground font-normal text-base ml-1">(14K+ ratings)</span>
+                                <span className="text-muted-foreground font-normal text-base ml-1">(10k+ Successfull Temple Darshan)</span>
                             </div>
                         </div>
 
                         <p className="text-gray-600 italic">
-                            Experience the peace of Divine Grace with Namandarshan.
+                            Plan your darshan in advance.
                         </p>
 
                         <Button
@@ -230,10 +230,10 @@ const DarshanBookingPage = () => {
                 <section id="About" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                         <span className="text-3xl">🕉</span>
-                        About {temple.name}
+                        About {temple.name} Darshan
                     </h2>
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
-                        <p className="whitespace-pre-line">{temple.description}</p>
+                        {/* <p className="whitespace-pre-line">{temple.description}</p> */}
                         {temple.historyArchitectureDesc && (
                             <p className="whitespace-pre-line">{temple.historyArchitectureDesc}</p>
                         )}
