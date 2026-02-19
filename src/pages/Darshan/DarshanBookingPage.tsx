@@ -512,7 +512,7 @@ const DarshanBookingPage = () => {
                             className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
                             onClick={handleOpen}
                         >
-                            Book {(temple?.name || "").split(' ')[0]} Darshan
+                            Book {temple.name} Darshan
                         </Button>
                     </div>
                 </section>
