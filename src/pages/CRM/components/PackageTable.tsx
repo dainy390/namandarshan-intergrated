@@ -107,10 +107,8 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                             <TableHead onClick={() => handleSort("bookingDetails.numberOfPeople")} className="cursor-pointer hover:bg-gray-100">TRAVELERS{renderSortIcon("bookingDetails.numberOfPeople")}</TableHead>
                             <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
                             <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
-                            <TableHead onClick={() => handleSort("assignedTo")} className="cursor-pointer hover:bg-gray-100">ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
-                            <TableHead>TAKEN STATUS</TableHead>
-                            <TableHead>TAKE LEAD</TableHead>
-                            <TableHead>NOTES</TableHead>
+                            <TableHead onClick={() => handleSort("assignedTo")} className="cursor-pointer hover:bg-gray-100">TAKE LEAD / ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
+
                             <TableHead>ACTIONS</TableHead>
                         </TableRow>
                     </TableHeader>
@@ -161,39 +159,15 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                         </span>
                                     )}
                                 </TableCell>
-                                <TableCell>{pkg.assignedTo || "Unassigned"}</TableCell>
                                 <TableCell>
                                     <TakeLeadCell
                                         bookingId={pkg._id}
                                         assignedTo={pkg.assignedTo}
                                         onUpdate={onRefresh}
-                                        type="status"
+                                        type="merged"
                                     />
                                 </TableCell>
-                                <TableCell>
-                                    <TakeLeadCell
-                                        bookingId={pkg._id}
-                                        assignedTo={pkg.assignedTo}
-                                        onUpdate={onRefresh}
-                                        type="action"
-                                    />
-                                </TableCell>
-                                <TableCell>
-                                    <NotesDialog
-                                        initialNotes={pkg.notes}
-                                        bookingId={pkg._id}
-                                        onUpdate={onRefresh}
-                                        trigger={
-                                            <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                {pkg.notes ? (
-                                                    <p className="text-xs truncate">{pkg.notes}</p>
-                                                ) : (
-                                                    <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                )}
-                                            </div>
-                                        }
-                                    />
-                                </TableCell>
+
                                 <TableCell>
                                     <div className="flex gap-2">
                                         <Button variant="ghost" size="sm" onClick={() => onEdit(pkg)}>

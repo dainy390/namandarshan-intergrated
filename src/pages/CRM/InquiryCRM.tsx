@@ -147,10 +147,8 @@ const InquiryCRM = () => {
                                                 <TableHead>CATEGORY</TableHead>
                                                 <TableHead>PRIORITY</TableHead>
                                                 <TableHead>STATUS</TableHead>
-                                                <TableHead>ASSIGNED TO</TableHead>
-                                                <TableHead>TAKEN STATUS</TableHead>
-                                                <TableHead>TAKE LEAD</TableHead>
-                                                <TableHead>NOTES</TableHead>
+                                                <TableHead>TAKE LEAD / ASSIGNED TO</TableHead>
+
                                                 <TableHead>CREATED</TableHead>
                                                 <TableHead>ACTIONS</TableHead>
                                             </TableRow>
@@ -172,39 +170,15 @@ const InquiryCRM = () => {
                                                             {(item.currentStage || item.status || "pending").toUpperCase()}
                                                         </span>
                                                     </TableCell>
-                                                    <TableCell>{item.assignedTo || "Unassigned"}</TableCell>
                                                     <TableCell>
                                                         <TakeLeadCell
                                                             bookingId={item._id}
                                                             assignedTo={item.assignedTo}
                                                             onUpdate={fetchData}
-                                                            type="status"
+                                                            type="merged"
                                                         />
                                                     </TableCell>
-                                                    <TableCell>
-                                                        <TakeLeadCell
-                                                            bookingId={item._id}
-                                                            assignedTo={item.assignedTo}
-                                                            onUpdate={fetchData}
-                                                            type="action"
-                                                        />
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        <NotesDialog
-                                                            initialNotes={item.notes && typeof item.notes === 'string' ? item.notes : ""} // Safe check
-                                                            bookingId={item._id}
-                                                            onUpdate={fetchData}
-                                                            trigger={
-                                                                <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                                    {item.notes && typeof item.notes === 'string' ? (
-                                                                        <p className="text-xs truncate">{item.notes}</p>
-                                                                    ) : (
-                                                                        <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                                    )}
-                                                                </div>
-                                                            }
-                                                        />
-                                                    </TableCell>
+
                                                     <TableCell className="text-sm text-gray-500">{new Date(item.createdAt || Date.now()).toLocaleString("en-IN")}</TableCell>
                                                     <TableCell>
                                                         <Button

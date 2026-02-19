@@ -74,12 +74,56 @@ const OpsCRM = () => {
                 params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
 
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`));
-            const data = await response.json();
-            if (data.success) {
-                setFulfillments(data.data);
-                if (data.pagination) setPagination(data.pagination);
+            // Fetch from both endpoints
+            const [bookingsRes, ordersRes] = await Promise.allSettled([
+                fetch(getApiUrl(`/api/crm/bookings?${params}`)),
+                fetch(getApiUrl(`/api/orders?${params}`))
+            ]);
+
+            let mergedData: any[] = [];
+            let totalCount = 0;
+
+            // Process Bookings
+            if (bookingsRes.status === 'fulfilled') {
+                const data = await bookingsRes.value.json();
+                if (data.success && Array.isArray(data.data)) {
+                    mergedData = [...mergedData, ...data.data.map((item: any) => ({ ...item, source: 'booking' }))];
+                    totalCount += data.pagination?.total || 0;
+                }
             }
+
+            // Process Orders
+            if (ordersRes.status === 'fulfilled') {
+                const data = await ordersRes.value.json();
+                if (data.success && Array.isArray(data.data)) {
+                    // Normalize order data to match booking structure if needed
+                    const normalizedOrders = data.data.map((item: any) => ({
+                        ...item,
+                        source: 'order',
+                        serviceName: item.prasadamTitle, // Map title to serviceName for display
+                        type: 'prasadam' // Ensure type is set
+                    }));
+                    mergedData = [...mergedData, ...normalizedOrders];
+                    totalCount += data.pagination?.total || 0;
+                }
+            }
+
+            // Client-side sorting for merged list
+            if (sortConfig) {
+                mergedData.sort((a, b) => {
+                    const aValue = a[sortConfig.key] || '';
+                    const bValue = b[sortConfig.key] || '';
+                    if (sortConfig.direction === 'asc') {
+                        return aValue > bValue ? 1 : -1;
+                    } else {
+                        return aValue < bValue ? 1 : -1;
+                    }
+                });
+            }
+
+            setFulfillments(mergedData as any);
+            setPagination({ ...pagination, total: totalCount });
+
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch fulfilment data" });
         } finally {

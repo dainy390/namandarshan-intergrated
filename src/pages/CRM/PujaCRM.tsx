@@ -250,11 +250,8 @@ const PujaCRM = () => {
                                     <TableHead onClick={() => handleSort("bookingDetails.amount")} className="cursor-pointer hover:bg-gray-100">Amount{renderSortIcon("bookingDetails.amount")}</TableHead>
                                     <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">Next Action{renderSortIcon("nextAction.actionDate")}</TableHead>
                                     <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">Status{renderSortIcon("status")}</TableHead>
-                                    <TableHead>Assigned To</TableHead>
-                                    <TableHead>Taken Status</TableHead>
-                                    <TableHead>Take Lead</TableHead>
-                                    <TableHead>Notes</TableHead>
-                                    <TableHead>Action</TableHead>
+                                    <TableHead>Take Lead / Assigned To</TableHead>
+
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -292,39 +289,15 @@ const PujaCRM = () => {
                                                     {(lead.status || 'pending').toUpperCase()}
                                                 </span>
                                             </TableCell>
-                                            <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
                                             <TableCell>
                                                 <TakeLeadCell
                                                     bookingId={lead._id}
                                                     assignedTo={lead.assignedTo}
                                                     onUpdate={fetchLeads}
-                                                    type="status"
+                                                    type="merged"
                                                 />
                                             </TableCell>
-                                            <TableCell>
-                                                <TakeLeadCell
-                                                    bookingId={lead._id}
-                                                    assignedTo={lead.assignedTo}
-                                                    onUpdate={fetchLeads}
-                                                    type="action"
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <NotesDialog
-                                                    initialNotes={lead.notes}
-                                                    bookingId={lead._id}
-                                                    onUpdate={fetchLeads}
-                                                    trigger={
-                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                            {lead.notes ? (
-                                                                <p className="text-xs truncate">{lead.notes}</p>
-                                                            ) : (
-                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                            )}
-                                                        </div>
-                                                    }
-                                                />
-                                            </TableCell>
+
                                             <TableCell>
                                                 <div className="flex gap-2">
                                                     <Button

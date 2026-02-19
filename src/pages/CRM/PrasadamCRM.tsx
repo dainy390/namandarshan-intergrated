@@ -287,11 +287,8 @@ const PrasadamCRM = () => {
                                     <TableHead>Quantity</TableHead>
                                     <TableHead onClick={() => handleSort("totalAmount")} className="cursor-pointer hover:bg-gray-100">Amount{renderSortIcon("totalAmount")}</TableHead>
                                     <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">Status{renderSortIcon("status")}</TableHead>
-                                    <TableHead>Assigned To</TableHead>
-                                    <TableHead>Taken Status</TableHead>
-                                    <TableHead>Take Lead</TableHead>
-                                    <TableHead>Notes</TableHead>
-                                    <TableHead>Action</TableHead>
+                                    <TableHead>Take Lead / Assigned To</TableHead>
+
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -318,42 +315,17 @@ const PrasadamCRM = () => {
                                                     {(lead.status || 'pending').toUpperCase()}
                                                 </span>
                                             </TableCell>
-                                            <TableCell>{lead.assignedTo || "Unassigned"}</TableCell>
                                             <TableCell>
                                                 <TakeLeadCell
                                                     bookingId={lead._id}
                                                     assignedTo={lead.assignedTo}
                                                     onUpdate={fetchLeads}
-                                                    type="status"
+                                                    type="merged"
                                                     endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
                                                 />
                                             </TableCell>
-                                            <TableCell>
-                                                <TakeLeadCell
-                                                    bookingId={lead._id}
-                                                    assignedTo={lead.assignedTo}
-                                                    onUpdate={fetchLeads}
-                                                    type="action"
-                                                    endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <NotesDialog
-                                                    initialNotes={lead.notes}
-                                                    bookingId={lead._id}
-                                                    onUpdate={fetchLeads}
-                                                    endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
-                                                    trigger={
-                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                            {lead.notes ? (
-                                                                <p className="text-xs truncate">{lead.notes}</p>
-                                                            ) : (
-                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                            )}
-                                                        </div>
-                                                    }
-                                                />
-                                            </TableCell>
+
+
                                             <TableCell>
                                                 <div className="flex gap-2">
                                                     <Button
@@ -402,6 +374,7 @@ const PrasadamCRM = () => {
                             serviceType="prasadam"
                             title="Prasadam Order"
                             serviceOptions={["Tirupati Laddu", "Temple Modak", "Panchamrit", "Kheer Prasad", "Mixed Prasadam", "Festival Special", "Custom Prasadam"]}
+                            endpoint={selectedLead?.source === 'order' ? '/api/orders' : '/api/crm/bookings'}
                         />
                     )}
 

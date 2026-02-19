@@ -18,6 +18,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 
 interface LeadFormModalProps {
@@ -28,9 +29,10 @@ interface LeadFormModalProps {
     serviceType?: string;
     title?: string;
     serviceOptions?: string[];
+    endpoint?: string;
 }
 
-const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, serviceOptions }: LeadFormModalProps) => {
+const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, serviceOptions, endpoint }: LeadFormModalProps) => {
     const { toast } = useToast();
     const [isLoading, setIsLoading] = useState(false);
     const [formData, setFormData] = useState({
@@ -57,6 +59,15 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             notes: "",
         },
         maybeLaterDate: "",
+        conversionDetails: {
+            amount: "",
+            paymentMode: "Online",
+            taxi: "No",
+            hotel: "No",
+            extraServices: "",
+            enableTaxi: false,
+            enableHotel: false
+        }
     });
 
     useEffect(() => {
@@ -143,6 +154,15 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     notes: "",
                 },
                 maybeLaterDate: "",
+                conversionDetails: {
+                    amount: "",
+                    paymentMode: "Online",
+                    taxi: "No",
+                    hotel: "No",
+                    extraServices: "",
+                    enableTaxi: false,
+                    enableHotel: false
+                }
             });
         }
     }, [lead, isOpen]);
@@ -181,6 +201,13 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                 bookingDetails: {
                     date: formData.templeAndDate.preferredDate,
                     darshanType: formData.templeAndDate.serviceType,
+                    ...(formData.currentStage === 'converted/won' ? {
+                        amount: formData.conversionDetails.amount,
+                        paymentMode: formData.conversionDetails.paymentMode,
+                        taxi: formData.conversionDetails.enableTaxi ? formData.conversionDetails.taxi : "No",
+                        hotel: formData.conversionDetails.enableHotel ? formData.conversionDetails.hotel : "No",
+                        extraServices: formData.conversionDetails.extraServices
+                    } : {})
                 },
                 status: formData.currentStage,
                 assignedTo: formData.assignedTo,
@@ -192,7 +219,9 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                 maybeLaterDate: formData.currentStage === 'maybe later' ? formData.maybeLaterDate : undefined
             };
 
-            const url = lead ? `/api/crm/bookings/${lead._id}` : "/api/crm/bookings";
+            const url = lead
+                ? `${endpoint || '/api/crm/bookings'}/${lead._id}`
+                : (endpoint || "/api/crm/bookings");
             const method = lead ? "PUT" : "POST";
 
             const response = await fetch(getApiUrl(url), {

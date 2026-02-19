@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { FileText, Calendar, User, Phone, Mail, MapPin } from "lucide-react";
 import ActivityTimeline from "./ActivityTimeline";
 import InvoiceGeneratorModal from "./InvoiceGeneratorModal";
+import ConversionDetailsModal from "./ConversionDetailsModal";
 
 interface LeadDetailsModalProps {
     isOpen: boolean;
@@ -57,6 +58,8 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
     const [showInvoiceModal, setShowInvoiceModal] = useState(false);
     const [maybeLaterDate, setMaybeLaterDate] = useState(lead?.maybeLaterDate ? new Date(lead.maybeLaterDate).toISOString().split('T')[0] : "");
 
+    const [showConversionModal, setShowConversionModal] = useState(false);
+
     const handleStatusUpdate = async () => {
         const currentStatus = lead.status || lead.currentStage;
         if (selectedStatus === currentStatus && selectedStatus !== 'maybe later') {
@@ -69,7 +72,15 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
             return;
         }
 
+        if (selectedStatus === 'converted/won') {
+            setShowConversionModal(true);
+            return;
+        }
 
+        await updateStatus(selectedStatus);
+    };
+
+    const updateStatus = async (status: string, extraData: any = null) => {
         setIsUpdating(true);
         try {
             // Get user info for activity logging
@@ -77,22 +88,31 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
 
             // Determine if it's a booking (has _id) or old lead (leadId)
             const id = lead._id || lead.leadId;
-            const endpoint = lead._id ? `/api/crm/bookings/${id}` : `/api/crm/leads/${id}`;
+            let endpoint = '';
+
+            if (lead.source === 'order') {
+                endpoint = `/api/orders/${id}`;
+            } else {
+                endpoint = lead._id ? `/api/crm/bookings/${id}` : `/api/crm/leads/${id}`;
+            }
+
             const method = 'PUT';
 
             // For bookings, we update 'status'. For leads, 'currentStage'.
-            const body = lead._id
+            const body = (lead._id || lead.source === 'order')
                 ? {
-                    status: selectedStatus,
+                    status: status,
                     updatedBy: user.userId,
                     updatedByName: user.agentName || user.userId,
-                    maybeLaterDate: selectedStatus === 'maybe later' ? maybeLaterDate : undefined
+                    maybeLaterDate: status === 'maybe later' ? maybeLaterDate : undefined,
+                    bookingDetails: extraData ? { ...lead.bookingDetails, ...extraData } : undefined
                 }
                 : {
-                    currentStage: selectedStatus,
+                    currentStage: status,
                     _userId: user.userId,
                     _userName: user.agentName || user.userId,
-                    maybeLaterDate: selectedStatus === 'maybe later' ? maybeLaterDate : undefined
+                    maybeLaterDate: status === 'maybe later' ? maybeLaterDate : undefined,
+                    bookingDetails: extraData ? { ...lead.bookingDetails, ...extraData } : undefined
                 };
 
             const response = await fetch(getApiUrl(endpoint), {
@@ -108,10 +128,11 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
             if (data.success) {
                 toast({
                     title: "Status Updated",
-                    description: `Status changed to ${selectedStatus}`
+                    description: `Status changed to ${status}`
                 });
                 onUpdate();
-                onClose();
+                if (status !== 'converted/won') onClose(); // Close only if not converting (conversion modal closes itself)
+                else setShowConversionModal(false);
             } else {
                 toast({ variant: "destructive", title: "Update failed", description: data.message });
             }
@@ -324,6 +345,19 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
                 />
             )
             }
+
+            {showConversionModal && (
+                <ConversionDetailsModal
+                    isOpen={showConversionModal}
+                    onClose={() => setShowConversionModal(false)}
+                    lead={lead}
+                    onConfirm={async (data) => {
+                        await updateStatus('converted/won', data);
+                        setShowConversionModal(false);
+                        onClose();
+                    }}
+                />
+            )}
         </>
     );
 };

@@ -7,7 +7,7 @@ interface TakeLeadCellProps {
     bookingId: string;
     assignedTo?: string;
     onUpdate: () => void;
-    type: "status" | "action";
+    type: "status" | "action" | "merged";
     endpoint?: string; // Optional custom endpoint
 }
 
@@ -85,6 +85,26 @@ const TakeLeadCell = ({ bookingId, assignedTo, onUpdate, type, endpoint }: TakeL
     }
 
     // Action Type
+    if (type === "merged") {
+        if (isTaken) {
+            return (
+                <span className="font-medium text-purple-700">
+                    {assignedTo}
+                </span>
+            );
+        }
+        return (
+            <Button
+                size="sm"
+                onClick={handleTakeLead}
+                disabled={loading}
+                className="bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-3 shadow-md transition-all active:scale-95 whitespace-nowrap"
+            >
+                {loading ? "Taking..." : "Take Lead!"}
+            </Button>
+        );
+    }
+
     if (isTaken) {
         return <span className="text-gray-400 font-bold text-lg select-none">-</span>;
     }

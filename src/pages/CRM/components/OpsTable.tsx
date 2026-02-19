@@ -104,13 +104,12 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                 <TableHead onClick={() => handleSort("createdAt")} className="font-semibold cursor-pointer hover:bg-gray-100">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.date")} className="font-semibold cursor-pointer hover:bg-gray-100">PAYMENT DATE{renderSortIcon("bookingDetails.date")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.amount")} className="font-semibold cursor-pointer hover:bg-gray-100">RECEIVED (₹){renderSortIcon("bookingDetails.amount")}</TableHead>
+                                <TableHead className="font-semibold">PAYMENT MODE</TableHead>
                                 <TableHead onClick={() => handleSort("serviceName")} className="font-semibold cursor-pointer hover:bg-gray-100">SERVICE DETAILS{renderSortIcon("serviceName")}</TableHead>
                                 <TableHead className="font-semibold">HOTEL & TAXI</TableHead>
                                 <TableHead className="font-semibold">EXTRA SERVICES</TableHead>
-                                <TableHead onClick={() => handleSort("assignedTo")} className="font-semibold cursor-pointer hover:bg-gray-100">PANDIT ASSIGNED{renderSortIcon("assignedTo")}</TableHead>
-                                <TableHead className="font-semibold">TAKEN STATUS</TableHead>
-                                <TableHead className="font-semibold">TAKE LEAD</TableHead>
-                                <TableHead className="font-semibold">NOTES</TableHead>
+                                <TableHead onClick={() => handleSort("assignedTo")} className="font-semibold cursor-pointer hover:bg-gray-100">TAKE LEAD / ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
+
                                 <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.panditPayment")} className="font-semibold cursor-pointer hover:bg-gray-100">PANDIT PAYMENT{renderSortIcon("bookingDetails.panditPayment")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.rating")} className="font-semibold cursor-pointer hover:bg-gray-100">RATING{renderSortIcon("bookingDetails.rating")}</TableHead>
@@ -134,6 +133,11 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                         <TableCell>{item.bookingDetails?.date ? new Date(item.bookingDetails.date).toLocaleDateString("en-IN") : "-"}</TableCell>
                                         <TableCell className="font-semibold text-green-600">₹{item.bookingDetails?.amount || 0}</TableCell>
                                         <TableCell>
+                                            <span className="text-xs font-medium px-2 py-1 bg-gray-100 rounded-full">
+                                                {item.bookingDetails?.paymentMode || "N/A"}
+                                            </span>
+                                        </TableCell>
+                                        <TableCell>
                                             <div className="flex flex-col">
                                                 <span className="text-sm font-medium">{item.serviceName || "N/A"}</span>
                                                 <span className="text-xs text-gray-500 capitalize">{item.type || "-"}</span>
@@ -146,47 +150,19 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                             </div>
                                         </TableCell>
                                         <TableCell>
-                                            <div className="text-xs text-gray-500 max-w-[150px] truncate">
+                                            <div className="text-xs text-gray-500 whitespace-normal break-words min-w-[150px]">
                                                 {item.bookingDetails?.extraServices || "-"}
                                             </div>
                                         </TableCell>
                                         <TableCell>
-                                            <div className="text-sm font-medium text-purple-700">
-                                                {item.assignedTo || "Unassigned"}
-                                            </div>
-                                        </TableCell>
-                                        <TableCell>
                                             <TakeLeadCell
                                                 bookingId={item._id}
                                                 assignedTo={item.assignedTo}
                                                 onUpdate={onRefresh}
-                                                type="status"
+                                                type="merged"
                                             />
                                         </TableCell>
-                                        <TableCell>
-                                            <TakeLeadCell
-                                                bookingId={item._id}
-                                                assignedTo={item.assignedTo}
-                                                onUpdate={onRefresh}
-                                                type="action"
-                                            />
-                                        </TableCell>
-                                        <TableCell>
-                                            <NotesDialog
-                                                initialNotes={item.notes}
-                                                bookingId={item._id}
-                                                onUpdate={onRefresh}
-                                                trigger={
-                                                    <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                        {item.notes ? (
-                                                            <p className="text-xs truncate">{item.notes}</p>
-                                                        ) : (
-                                                            <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                        )}
-                                                    </div>
-                                                }
-                                            />
-                                        </TableCell>
+
                                         <TableCell>
                                             <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(item.status)}`}>
                                                 {(item.status || "pending").toUpperCase()}

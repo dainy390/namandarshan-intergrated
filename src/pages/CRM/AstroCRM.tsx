@@ -254,10 +254,8 @@ const AstroCRM = () => {
                                         <TableHead onClick={() => handleSort("bookingDetails.date")} className="cursor-pointer hover:bg-gray-100">SCHEDULED DATE{renderSortIcon("bookingDetails.date")}</TableHead>
                                         <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
                                         <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
-                                        <TableHead>CONSULTANT</TableHead>
-                                        <TableHead>TAKEN STATUS</TableHead>
-                                        <TableHead>TAKE LEAD</TableHead>
-                                        <TableHead>NOTES</TableHead>
+                                        <TableHead>TAKE LEAD / ASSIGNED TO</TableHead>
+
                                         <TableHead>ACTIONS</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -287,39 +285,15 @@ const AstroCRM = () => {
                                                     {(item.status || 'pending').toUpperCase()}
                                                 </span>
                                             </TableCell>
-                                            <TableCell>{item.assignedTo || "Unassigned"}</TableCell>
                                             <TableCell>
                                                 <TakeLeadCell
                                                     bookingId={item._id}
                                                     assignedTo={item.assignedTo}
                                                     onUpdate={fetchData}
-                                                    type="status"
+                                                    type="merged"
                                                 />
                                             </TableCell>
-                                            <TableCell>
-                                                <TakeLeadCell
-                                                    bookingId={item._id}
-                                                    assignedTo={item.assignedTo}
-                                                    onUpdate={fetchData}
-                                                    type="action"
-                                                />
-                                            </TableCell>
-                                            <TableCell>
-                                                <NotesDialog
-                                                    initialNotes={item.notes}
-                                                    bookingId={item._id}
-                                                    onUpdate={fetchData}
-                                                    trigger={
-                                                        <div className="cursor-pointer hover:bg-gray-100 p-2 rounded max-w-[150px]">
-                                                            {item.notes ? (
-                                                                <p className="text-xs truncate">{item.notes}</p>
-                                                            ) : (
-                                                                <span className="text-xs text-gray-400 italic">Add notes...</span>
-                                                            )}
-                                                        </div>
-                                                    }
-                                                />
-                                            </TableCell>
+
                                             <TableCell>
                                                 <Button
                                                     variant="ghost"
