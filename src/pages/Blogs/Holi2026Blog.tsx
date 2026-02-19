@@ -145,12 +145,12 @@ const Holi2026Blog = () => {
                 {/* Hero Section */}
                 <div className="relative h-[60vh] min-h-[400px] w-full bg-orange-100 overflow-hidden">
                     <img
-                        src="/assets/Picture 3.png"
+                        src="/assets/Holibanner.png"
                         alt="Holi Celebration"
                         className="w-full h-full object-cover opacity-90"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end">
-                        <div className="container mx-auto px-4 pb-12 text-white">
+                        <div className="w-full px-6 md:px-12 pb-12 text-white">
                             <div className="max-w-4xl">
                                 <span className="inline-block px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full mb-4 uppercase tracking-wider">
                                     Festivals of India

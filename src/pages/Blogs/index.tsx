@@ -152,6 +152,11 @@ const sidebarLinks = [
 ];
 
 const Blogs = () => {
+    // Sort blogs by date (latest first)
+    const sortedBlogs = [...blogs].sort((a, b) => {
+        return new Date(b.date).getTime() - new Date(a.date).getTime();
+    });
+
     return (
         <Layout>
             <Container className="py-12">
@@ -169,7 +174,7 @@ const Blogs = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     {/* Main Content - Blog List */}
                     <div className="lg:col-span-8 space-y-8">
-                        {blogs.map((blog, index) => (
+                        {sortedBlogs.map((blog, index) => (
                             <Link
                                 to={blog.link}
                                 key={index}
