@@ -106,7 +106,7 @@ const blogs = [
     {
         title: "Holi Festival 2026: History, Significance, Rituals & Celebration Guide",
         excerpt: "Explore the complete guide to Holi 2026. Learn about Holika Dahan, the legend of Prahlad, auspicious timings, rituals, and how India celebrates the Festival of Colors.",
-        image: "https://images.unsplash.com/photo-1583086656729-e61298495a86?q=80&w=2696&auto=format&fit=crop",
+        image: "/assets/Picture 2.png",
         date: "03 March 2026",
         link: "/blog/holi-2026-history-significance-rituals",
         readTime: "5 min read"
