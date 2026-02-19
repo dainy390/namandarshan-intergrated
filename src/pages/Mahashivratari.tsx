@@ -466,7 +466,7 @@ const Mahashivratri = () => {
             <RevealOnScroll className="order-1 md:order-2">
               <div className="bg-[#2a1205] p-10 rounded-3xl border border-[#d68c45]/30 shadow-2xl">
                 <h3 className="text-3xl font-serif font-bold text-[#d68c45] mb-8">
-                  Why Choose Naman Darshan?
+                  Why Devotees Trust Naman Darshan?
                 </h3>
                 <div className="space-y-6">
                   {content.whyChoose.map((item, i) => (

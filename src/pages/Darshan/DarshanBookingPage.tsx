@@ -3,7 +3,7 @@ import { useParams, Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Calendar, ChevronRight, Star, HandHeart, Car, Landmark, BookOpen, Users, Heart, CheckCircle2, AlarmClock } from "lucide-react";
+import { MapPin, Clock, Calendar, ChevronRight, Star, HandHeart, Car, Landmark, BookOpen, Users, Heart, CheckCircle2, AlarmClock, Video } from "lucide-react";
 import { testimonials } from "@/data/testimonialsData";
 import {
     Accordion,
@@ -313,21 +313,26 @@ const DarshanBookingPage = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                         {/* Left Column - Schedule */}
                         <div>
-                            <h3 className="font-bold text-xl text-gray-800 mb-6">Temple Schedule</h3>
-                            <div className="space-y-4 text-gray-700">
-                                {temple.schedule && temple.schedule.length > 0 ? (
-                                    temple.schedule.map((slot: any, index: number) => (
-                                        <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                            <span className="font-medium">{slot.label}:</span>
-                                            <span>{slot.time}</span>
-                                        </div>
-                                    ))
-                                ) : (
-                                    <div className="text-gray-500 italic py-4">
-                                        Timings will be updated soon.
+                            {/* Default Schedule - Only show if no seasonal schedule exists */}
+                            {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
+                                <>
+                                    <h3 className="font-bold text-xl text-gray-800 mb-6">Temple Schedule</h3>
+                                    <div className="space-y-4 text-gray-700">
+                                        {temple.schedule && temple.schedule.length > 0 ? (
+                                            temple.schedule.map((slot: any, index: number) => (
+                                                <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                    <span className="font-medium">{slot.label ? `${slot.label}:` : ""}</span>
+                                                    <span>{slot.time}</span>
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <div className="text-gray-500 italic py-4">
+                                                Timings will be updated soon.
+                                            </div>
+                                        )}
                                     </div>
-                                )}
-                            </div>
+                                </>
+                            )}
 
                             {/* Summer Schedule */}
                             {temple.scheduleSummer && temple.scheduleSummer.length > 0 && (
@@ -415,6 +420,49 @@ const DarshanBookingPage = () => {
                     </section>
                 )}
 
+                {/* Live Darshan Section */}
+                <section id="LiveDarshan" className="scroll-mt-32">
+                    <div className="bg-orange-50/50 p-8 rounded-2xl border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="space-y-2">
+                            <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 flex items-center gap-3">
+                                <Video className="w-8 h-8" />
+                                Watch Live Darshan
+                            </h2>
+                            <p className="text-lg text-gray-700">
+                                Can't visit in person? Experience the divine presence from anywhere.
+                            </p>
+                        </div>
+                        <Link to="/live-darshan">
+                            <Button className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all h-auto">
+                                Watch Now
+                            </Button>
+                        </Link>
+                    </div>
+                </section>
+
+
+                {/* Why Us Section */}
+                <section id="Why Us" className="scroll-mt-32">
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
+                        <Heart className="w-8 h-8 fill-current" />
+                        Why Devotees Trust Naman Darshan?
+                    </h2>
+                    <ul className="space-y-4">
+                        {[
+                            "Priority queue guidance",
+                            "Experienced spiritual coordinators",
+                            "Senior & special care help",
+                            "Devotee-first service approach",
+                            "Complete yatra coordination"
+                        ].map((item, idx) => (
+                            <li key={idx} className="flex items-center gap-4 text-lg font-bold text-gray-800">
+                                <CheckCircle2 className="w-6 h-6 text-green-600 fill-green-100" />
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
                 {/* What We Provide Section */}
                 <section id="What We Provide" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
@@ -426,7 +474,7 @@ const DarshanBookingPage = () => {
                             {temple.services.description}
                         </p>
                     )}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {/* Dynamic Services Rendering */}
                         {(temple.services?.items || []).map((item: any, idx: number) => (
                             <div key={idx} className="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
@@ -494,6 +542,8 @@ const DarshanBookingPage = () => {
                     </section>
                 )}
 
+
+
                 {/* Guidelines Section */}
                 {temple.guidelines && temple.guidelines.length > 0 && (
                     <section id="Guidelines" className="scroll-mt-32">
@@ -517,27 +567,7 @@ const DarshanBookingPage = () => {
                     </section>
                 )}
 
-                {/* Why Us Section */}
-                <section id="Why Us" className="scroll-mt-32">
-                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                        <Heart className="w-8 h-8 fill-current" />
-                        Why Choose Naman Darshan
-                    </h2>
-                    <ul className="space-y-4">
-                        {[
-                            "Trusted local temple assistance",
-                            "Experienced spiritual coordinators",
-                            "Transparent pricing",
-                            "Devotee-first service approach",
-                            "Respectful and professional guidance"
-                        ].map((item, idx) => (
-                            <li key={idx} className="flex items-center gap-4 text-lg font-bold text-gray-800">
-                                <CheckCircle2 className="w-6 h-6 text-green-600 fill-green-100" />
-                                {item}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+
 
                 {/* Reviews Section */}
                 <section id="Reviews" className="scroll-mt-32">
