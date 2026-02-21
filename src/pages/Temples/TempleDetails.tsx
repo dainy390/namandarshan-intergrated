@@ -213,22 +213,42 @@ const TempleDetails = () => {
                             Experience the Divine
                         </p>
 
-                        {/* Offering Buttons */}
-                        <div className="flex flex-wrap justify-center gap-4 mt-8 animate-fade-up" style={{ animationDelay: "0.1s" }}>
+                        {/* Offering Buttons Container */}
+                        <div className="flex flex-col items-center gap-6 mt-8 animate-fade-up" style={{ animationDelay: "0.1s" }}>
+
+                            {/* Primary CTA - VIP Darshan */}
                             <Button
-                                onClick={handleChadhavaClick}
-                                className="bg-orange-600 hover:bg-orange-700 text-white font-bold px-8 py-6 rounded-full shadow-lg shadow-orange-900/50 transition-all hover:scale-105 flex items-center gap-2 border border-white/10"
+                                onClick={handleOpen}
+                                className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white font-extrabold px-12 py-8 text-xl rounded-full shadow-[0_0_40px_-5px_var(--tw-shadow-color)] shadow-orange-500/50 transition-all hover:scale-105 flex items-center gap-3 border-2 border-white/30 animate-pulse-slow w-full md:w-auto min-w-[300px] justify-center"
                             >
-                                <Flower className="w-5 h-5" />
-                                Book Chadhava
+                                <Ticket className="w-7 h-7" />
+                                BOOK VIP DARSHAN
                             </Button>
-                            <Button
-                                onClick={handlePrasadamClick}
-                                className="bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-6 rounded-full shadow-lg shadow-amber-900/50 transition-all hover:scale-105 flex items-center gap-2 border border-white/10"
-                            >
-                                <ShoppingBag className="w-5 h-5" />
-                                Get Prasadam
-                            </Button>
+
+                            {/* Secondary Services Divider/Text */}
+                            <div className="flex items-center gap-4 w-full max-w-md opacity-80">
+                                <div className="h-px bg-white/30 flex-1"></div>
+                                <span className="text-sm font-medium tracking-widest uppercase text-white/90">Other Divine Services</span>
+                                <div className="h-px bg-white/30 flex-1"></div>
+                            </div>
+
+                            {/* Secondary CTAs */}
+                            <div className="flex flex-wrap justify-center gap-4 w-full">
+                                <Button
+                                    onClick={handleChadhavaClick}
+                                    className="bg-black/40 hover:bg-orange-600/90 backdrop-blur-md text-white font-semibold px-6 py-6 rounded-2xl shadow-lg border border-white/20 hover:border-orange-400/50 transition-all hover:-translate-y-1 flex items-center gap-2 group flex-1 md:flex-none min-w-[200px] justify-center"
+                                >
+                                    <Flower className="w-5 h-5 text-orange-400 group-hover:text-white transition-colors" />
+                                    Book Chadhava
+                                </Button>
+                                <Button
+                                    onClick={handlePrasadamClick}
+                                    className="bg-black/40 hover:bg-amber-500/90 backdrop-blur-md text-white font-semibold px-6 py-6 rounded-2xl shadow-lg border border-white/20 hover:border-amber-300/50 transition-all hover:-translate-y-1 flex items-center gap-2 group flex-1 md:flex-none min-w-[200px] justify-center"
+                                >
+                                    <ShoppingBag className="w-5 h-5 text-amber-400 group-hover:text-white transition-colors" />
+                                    Get Prasadam
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </div>
