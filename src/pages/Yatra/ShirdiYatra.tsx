@@ -93,7 +93,7 @@ const ShirdiYatra = () => {
                     <img
                         src="https://res.cloudinary.com/dryickpre/image/upload/v1770198267/WhatsApp_Image_2026-02-04_at_15.05.09_o78rkp.jpg"
                         alt="Shirdi Sai Baba"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-[center_32%]"
                     />
                     <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center text-white p-4">
                         <h1 className="font-display text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">Shirdi Yatra</h1>

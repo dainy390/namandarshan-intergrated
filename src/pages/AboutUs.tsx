@@ -130,15 +130,20 @@ const AboutUs = () => {
                             </p>
                             <div className="flex gap-6 pt-4">
                                 <div className="flex flex-col items-center gap-2">
-                                    <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
-                                        <Phone className="w-6 h-6 text-orange-400" />
-                                    </div>
+                                    <a href="tel:+919311973199">
+                                        <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm cursor-pointer hover:bg-white/20 transition">
+                                            <Phone className="w-6 h-6 text-orange-400" />
+                                        </div>
+                                    </a>
                                     <span className="text-xs text-blue-200">Support</span>
                                 </div>
+
                                 <div className="flex flex-col items-center gap-2">
-                                    <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
-                                        <Mail className="w-6 h-6 text-orange-400" />
-                                    </div>
+                                    <a href="mailto:sales@namandarshan.com">
+                                        <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm cursor-pointer hover:bg-white/20 transition">
+                                            <Mail className="w-6 h-6 text-orange-400" />
+                                        </div>
+                                    </a>
                                     <span className="text-xs text-blue-200">Contact</span>
                                 </div>
                                 <div className="flex flex-col items-center gap-2">
