@@ -22,6 +22,7 @@ interface OpsTableProps {
 const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, pagination }: OpsTableProps) => {
     const { toast } = useToast();
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
 
     const handleDelete = async (id: string) => {
         try {
@@ -184,9 +185,11 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                                 <Button variant="ghost" size="sm" onClick={() => onEdit(item)}>
                                                     <Pencil className="w-4 h-4 text-blue-600" />
                                                 </Button>
-                                                <Button variant="ghost" size="sm" onClick={() => setDeletingId(item.leadId)}>
-                                                    <Trash2 className="w-4 h-4 text-red-600" />
-                                                </Button>
+                                                {user?.role !== 'team' && (
+                                                    <Button variant="ghost" size="sm" onClick={() => setDeletingId(item.leadId)}>
+                                                        <Trash2 className="w-4 h-4 text-red-600" />
+                                                    </Button>
+                                                )}
                                             </div>
                                         </TableCell>
                                     </TableRow>

@@ -7,10 +7,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import ConversionDetailsModal from "./ConversionDetailsModal";
 
 const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => {
     const { toast } = useToast();
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [showConversionModal, setShowConversionModal] = useState(false);
     const [formData, setFormData] = useState({
         name: "", email: "", mobile: "", packageName: "", travelDate: "", travelers: "1",
         adults: "1", children: "0", assignedTo: "", status: "new lead", notes: "",
@@ -41,6 +43,15 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        const currentStatus = pkg?.status || pkg?.currentStage || "new lead";
+        if (formData.status === "converted/won" && currentStatus !== "converted/won") {
+            setShowConversionModal(true);
+            return;
+        }
+        await doSubmit();
+    };
+
+    const doSubmit = async (extraData: any = null) => {
         setIsSubmitting(true);
         const payload = {
             type: "yatra",
@@ -55,7 +66,8 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                 date: formData.travelDate,
                 numberOfPeople: formData.travelers,
                 adults: formData.adults,
-                children: formData.children
+                children: formData.children,
+                ...(extraData || {})
             },
             status: formData.status,
             assignedTo: formData.assignedTo,
@@ -181,6 +193,19 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                     </div>
                 </form>
             </DialogContent>
+
+            {showConversionModal && (
+                <ConversionDetailsModal
+                    isOpen={showConversionModal}
+                    onClose={() => setShowConversionModal(false)}
+                    lead={pkg || { bookingDetails: {} }}
+                    onConfirm={async (data) => {
+                        await doSubmit(data);
+                        setShowConversionModal(false);
+                        onClose();
+                    }}
+                />
+            )}
         </Dialog>
     );
 };

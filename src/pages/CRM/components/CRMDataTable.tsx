@@ -76,6 +76,7 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [bulkAction, setBulkAction] = useState<'reassign' | 'status' | null>(null);
     const [bulkValue, setBulkValue] = useState("");
+    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
 
     // Keep editingLead in sync with leads prop
     useEffect(() => {
@@ -327,13 +328,15 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                             >
                                                 <Pencil className="w-4 h-4 text-blue-600" />
                                             </Button>
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => setDeletingLeadId(lead._id)}
-                                            >
-                                                <Trash2 className="w-4 h-4 text-red-600" />
-                                            </Button>
+                                            {user?.role !== 'team' && (
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={() => setDeletingLeadId(lead._id)}
+                                                >
+                                                    <Trash2 className="w-4 h-4 text-red-600" />
+                                                </Button>
+                                            )}
                                         </div>
                                     </TableCell>
                                 </TableRow>

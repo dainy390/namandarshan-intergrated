@@ -20,6 +20,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import ConversionDetailsModal from "./ConversionDetailsModal";
 
 interface LeadFormModalProps {
     isOpen: boolean;
@@ -35,6 +36,7 @@ interface LeadFormModalProps {
 const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, serviceOptions, endpoint }: LeadFormModalProps) => {
     const { toast } = useToast();
     const [isLoading, setIsLoading] = useState(false);
+    const [showConversionModal, setShowConversionModal] = useState(false);
     const [formData, setFormData] = useState({
         leadInformation: {
             name: "",
@@ -100,6 +102,15 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                         notes: lead.nextAction?.notes || "",
                     },
                     maybeLaterDate: lead.maybeLaterDate?.split("T")[0] || "",
+                    conversionDetails: {
+                        amount: lead.bookingDetails?.amount || "",
+                        paymentMode: lead.bookingDetails?.paymentMode || "Online",
+                        taxi: lead.bookingDetails?.taxi || "No",
+                        hotel: lead.bookingDetails?.hotel || "No",
+                        extraServices: lead.bookingDetails?.extraServices || "",
+                        enableTaxi: lead.bookingDetails?.taxi && lead.bookingDetails.taxi !== "No",
+                        enableHotel: lead.bookingDetails?.hotel && lead.bookingDetails.hotel !== "No"
+                    }
                 });
             } else {
                 setFormData({
@@ -126,6 +137,15 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                         notes: lead.nextAction?.notes || "",
                     },
                     maybeLaterDate: lead.maybeLaterDate?.split("T")[0] || "",
+                    conversionDetails: {
+                        amount: lead.bookingDetails?.amount || "",
+                        paymentMode: lead.bookingDetails?.paymentMode || "Online",
+                        taxi: lead.bookingDetails?.taxi || "No",
+                        hotel: lead.bookingDetails?.hotel || "No",
+                        extraServices: lead.bookingDetails?.extraServices || "",
+                        enableTaxi: lead.bookingDetails?.taxi && lead.bookingDetails.taxi !== "No",
+                        enableHotel: lead.bookingDetails?.hotel && lead.bookingDetails.hotel !== "No"
+                    }
                 });
             }
         } else {
@@ -181,7 +201,19 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             return;
         }
 
+        const currentStatus = lead?.status || lead?.currentStage || "new lead";
+        if (formData.currentStage === "converted/won" && currentStatus !== "converted/won") {
+            setShowConversionModal(true);
+            return;
+        }
+
+        await doSubmit();
+    };
+
+    const doSubmit = async (extraData: any = null) => {
         setIsLoading(true);
+
+        const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
 
         try {
             // Determine type: 'inquiry' maps to 'general', 'chadhawa' to 'chadhava', otherwise use serviceType
@@ -202,11 +234,11 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     date: formData.templeAndDate.preferredDate,
                     darshanType: formData.templeAndDate.serviceType,
                     ...(formData.currentStage === 'converted/won' ? {
-                        amount: formData.conversionDetails.amount,
-                        paymentMode: formData.conversionDetails.paymentMode,
-                        taxi: formData.conversionDetails.enableTaxi ? formData.conversionDetails.taxi : "No",
-                        hotel: formData.conversionDetails.enableHotel ? formData.conversionDetails.hotel : "No",
-                        extraServices: formData.conversionDetails.extraServices
+                        amount: extraData?.amount || formData.conversionDetails?.amount,
+                        paymentMode: extraData?.paymentMode || formData.conversionDetails?.paymentMode,
+                        taxi: extraData?.taxi || (formData.conversionDetails?.enableTaxi ? formData.conversionDetails.taxi : "No"),
+                        hotel: extraData?.hotel || (formData.conversionDetails?.enableHotel ? formData.conversionDetails.hotel : "No"),
+                        extraServices: extraData?.extraServices || formData.conversionDetails?.extraServices
                     } : {})
                 },
                 status: formData.currentStage,
@@ -261,373 +293,390 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
     };
 
     return (
-        <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-card dark:text-foreground dark:border-border transition-colors duration-300">
-                <DialogHeader>
-                    <DialogTitle className="dark:text-foreground">{title || (lead ? "Edit Lead" : "Add New Lead")}</DialogTitle>
-                </DialogHeader>
+        <>
+            <Dialog open={isOpen} onOpenChange={onClose}>
+                <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-card dark:text-foreground dark:border-border transition-colors duration-300">
+                    <DialogHeader>
+                        <DialogTitle className="dark:text-foreground">{title || (lead ? "Edit Lead" : "Add New Lead")}</DialogTitle>
+                    </DialogHeader>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    {/* Lead Information */}
-                    <div className="space-y-3">
-                        <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Lead Information</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <Label htmlFor="name">Name *</Label>
-                                <Input
-                                    id="name"
-                                    value={formData.leadInformation.name}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            leadInformation: {
-                                                ...formData.leadInformation,
-                                                name: e.target.value,
-                                            },
-                                        })
-                                    }
-                                    className="dark:bg-background dark:border-input"
-                                    required
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="email">Email</Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    value={formData.leadInformation.email}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            leadInformation: {
-                                                ...formData.leadInformation,
-                                                email: e.target.value,
-                                            },
-                                        })
-                                    }
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                        {/* Lead Information */}
+                        <div className="space-y-3">
+                            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Lead Information</h3>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <Label htmlFor="name">Name *</Label>
+                                    <Input
+                                        id="name"
+                                        value={formData.leadInformation.name}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                leadInformation: {
+                                                    ...formData.leadInformation,
+                                                    name: e.target.value,
+                                                },
+                                            })
+                                        }
+                                        className="dark:bg-background dark:border-input"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <Label htmlFor="email">Email</Label>
+                                    <Input
+                                        id="email"
+                                        type="email"
+                                        value={formData.leadInformation.email}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                leadInformation: {
+                                                    ...formData.leadInformation,
+                                                    email: e.target.value,
+                                                },
+                                            })
+                                        }
 
-                                    className="dark:bg-background dark:border-input"
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="source">Source</Label>
-                                <Select
-                                    value={formData.leadInformation.source}
-                                    onValueChange={(value) =>
-                                        setFormData({
-                                            ...formData,
-                                            leadInformation: {
-                                                ...formData.leadInformation,
-                                                source: value,
-                                            },
-                                        })
-                                    }
-                                >
-                                    <SelectTrigger className="dark:bg-background dark:border-input">
-                                        <SelectValue />
-                                    </SelectTrigger>
-                                    <SelectContent className="dark:bg-card dark:border-border">
-                                        <SelectItem value="website">Website</SelectItem>
-                                        <SelectItem value="referral">Referral</SelectItem>
-                                        <SelectItem value="social_media">Social Media</SelectItem>
-                                        <SelectItem value="direct">Direct</SelectItem>
-                                        <SelectItem value="other">Other</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Contact Details */}
-                    <div className="space-y-3">
-                        <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Contact Details</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <Label htmlFor="mobile">Mobile *</Label>
-                                <Input
-                                    id="mobile"
-                                    value={formData.contactDetails.mobile}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            contactDetails: {
-                                                ...formData.contactDetails,
-                                                mobile: e.target.value,
-                                            },
-                                        })
-                                    }
-                                    required
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="whatsapp">WhatsApp</Label>
-                                <Input
-                                    id="whatsapp"
-                                    value={formData.contactDetails.whatsapp}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            contactDetails: {
-                                                ...formData.contactDetails,
-                                                whatsapp: e.target.value,
-                                            },
-                                        })
-                                    }
-
-                                    className="dark:bg-background dark:border-input"
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="alternatePhone">Alternate Phone</Label>
-                                <Input
-                                    id="alternatePhone"
-                                    value={formData.contactDetails.alternatePhone}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            contactDetails: {
-                                                ...formData.contactDetails,
-                                                alternatePhone: e.target.value,
-                                            },
-                                        })
-                                    }
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Temple & Date */}
-                    <div className="space-y-3">
-                        <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Temple & Service</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <Label htmlFor="temple">Temple</Label>
-                                <Input
-                                    id="temple"
-                                    value={formData.templeAndDate.temple}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            templeAndDate: {
-                                                ...formData.templeAndDate,
-                                                temple: e.target.value,
-                                            },
-                                        })
-                                    }
-
-                                    className="dark:bg-background dark:border-input"
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="preferredDate">Preferred Date</Label>
-                                <Input
-                                    id="preferredDate"
-                                    type="date"
-                                    value={formData.templeAndDate.preferredDate}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            templeAndDate: {
-                                                ...formData.templeAndDate,
-                                                preferredDate: e.target.value,
-                                            },
-                                        })
-                                    }
-
-                                    className="dark:bg-background dark:border-input"
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="serviceType">Service Type</Label>
-                                {serviceOptions ? (
+                                        className="dark:bg-background dark:border-input"
+                                    />
+                                </div>
+                                <div>
+                                    <Label htmlFor="source">Source</Label>
                                     <Select
-                                        value={formData.templeAndDate.serviceType}
+                                        value={formData.leadInformation.source}
                                         onValueChange={(value) =>
                                             setFormData({
                                                 ...formData,
-                                                templeAndDate: {
-                                                    ...formData.templeAndDate,
-                                                    serviceType: value,
+                                                leadInformation: {
+                                                    ...formData.leadInformation,
+                                                    source: value,
                                                 },
                                             })
                                         }
                                     >
                                         <SelectTrigger className="dark:bg-background dark:border-input">
-                                            <SelectValue placeholder="Select Service Type" />
+                                            <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent className="dark:bg-card dark:border-border">
-                                            {serviceOptions.map((option) => (
-                                                <SelectItem key={option} value={option}>
-                                                    {option}
-                                                </SelectItem>
-                                            ))}
+                                            <SelectItem value="website">Website</SelectItem>
+                                            <SelectItem value="referral">Referral</SelectItem>
+                                            <SelectItem value="social_media">Social Media</SelectItem>
+                                            <SelectItem value="direct">Direct</SelectItem>
+                                            <SelectItem value="other">Other</SelectItem>
                                         </SelectContent>
                                     </Select>
-                                ) : (
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Contact Details */}
+                        <div className="space-y-3">
+                            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Contact Details</h3>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <Label htmlFor="mobile">Mobile *</Label>
                                     <Input
-                                        id="serviceType"
-                                        value={formData.templeAndDate.serviceType}
+                                        id="mobile"
+                                        value={formData.contactDetails.mobile}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                contactDetails: {
+                                                    ...formData.contactDetails,
+                                                    mobile: e.target.value,
+                                                },
+                                            })
+                                        }
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <Label htmlFor="whatsapp">WhatsApp</Label>
+                                    <Input
+                                        id="whatsapp"
+                                        value={formData.contactDetails.whatsapp}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                contactDetails: {
+                                                    ...formData.contactDetails,
+                                                    whatsapp: e.target.value,
+                                                },
+                                            })
+                                        }
+
+                                        className="dark:bg-background dark:border-input"
+                                    />
+                                </div>
+                                <div>
+                                    <Label htmlFor="alternatePhone">Alternate Phone</Label>
+                                    <Input
+                                        id="alternatePhone"
+                                        value={formData.contactDetails.alternatePhone}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                contactDetails: {
+                                                    ...formData.contactDetails,
+                                                    alternatePhone: e.target.value,
+                                                },
+                                            })
+                                        }
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Temple & Date */}
+                        <div className="space-y-3">
+                            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Temple & Service</h3>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <Label htmlFor="temple">Temple</Label>
+                                    <Input
+                                        id="temple"
+                                        value={formData.templeAndDate.temple}
                                         onChange={(e) =>
                                             setFormData({
                                                 ...formData,
                                                 templeAndDate: {
                                                     ...formData.templeAndDate,
-                                                    serviceType: e.target.value,
+                                                    temple: e.target.value,
                                                 },
                                             })
                                         }
-                                        placeholder="Enter service type (darshan, puja, etc.)"
-                                    />
-                                )}
-                            </div>
-                        </div>
-                    </div>
 
-                    {/* Assignment & Stage */}
-                    <div className="space-y-3">
-                        <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Stage & Assignment</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <Label htmlFor="currentStage">Current Stage</Label>
-                                <Select
-                                    value={formData.currentStage}
-                                    onValueChange={(value) =>
-                                        setFormData({ ...formData, currentStage: value })
-                                    }
-                                >
-                                    <SelectTrigger className="dark:bg-background dark:border-input">
-                                        <SelectValue />
-                                    </SelectTrigger>
-                                    <SelectContent className="dark:bg-card dark:border-border">
-                                        <SelectItem value="new lead">New Lead</SelectItem>
-                                        <SelectItem value="contacted">Contacted</SelectItem>
-                                        <SelectItem value="not reachable">Not Reachable</SelectItem>
-                                        <SelectItem value="interested">Interested</SelectItem>
-                                        <SelectItem value="follow-up schedule">Follow-up Schedule</SelectItem>
-                                        <SelectItem value="proposal shared">Proposal Shared</SelectItem>
-                                        <SelectItem value="negotiation">Negotiation</SelectItem>
-                                        <SelectItem value="converted/won">Converted/Won</SelectItem>
-                                        <SelectItem value="not interested">Not Interested</SelectItem>
-                                        <SelectItem value="lost">Lost</SelectItem>
-                                        <SelectItem value="lost">Lost</SelectItem>
-                                        <SelectItem value="duplicate/invalid">Duplicate/Invalid</SelectItem>
-                                        <SelectItem value="maybe later">Maybe Later</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            {formData.currentStage === 'maybe later' && (
-                                <div>
-                                    <Label htmlFor="maybeLaterDate">Follow-up Date</Label>
-                                    <Input
-                                        id="maybeLaterDate"
-                                        type="date"
-                                        value={formData.maybeLaterDate}
-                                        onChange={(e) => setFormData({ ...formData, maybeLaterDate: e.target.value })}
                                         className="dark:bg-background dark:border-input"
-                                        required
                                     />
                                 </div>
-                            )}
-                            <div>
-                                <Label htmlFor="assignedTo">Assigned To</Label>
-                                <Input
-                                    id="assignedTo"
-                                    placeholder="Agent User ID"
-                                    value={formData.assignedTo}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, assignedTo: e.target.value })
-                                    }
+                                <div>
+                                    <Label htmlFor="preferredDate">Preferred Date</Label>
+                                    <Input
+                                        id="preferredDate"
+                                        type="date"
+                                        value={formData.templeAndDate.preferredDate}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                templeAndDate: {
+                                                    ...formData.templeAndDate,
+                                                    preferredDate: e.target.value,
+                                                },
+                                            })
+                                        }
 
-                                    className="dark:bg-background dark:border-input"
-                                />
+                                        className="dark:bg-background dark:border-input"
+                                    />
+                                </div>
+                                <div>
+                                    <Label htmlFor="serviceType">Service Type</Label>
+                                    {serviceOptions ? (
+                                        <Select
+                                            value={formData.templeAndDate.serviceType}
+                                            onValueChange={(value) =>
+                                                setFormData({
+                                                    ...formData,
+                                                    templeAndDate: {
+                                                        ...formData.templeAndDate,
+                                                        serviceType: value,
+                                                    },
+                                                })
+                                            }
+                                        >
+                                            <SelectTrigger className="dark:bg-background dark:border-input">
+                                                <SelectValue placeholder="Select Service Type" />
+                                            </SelectTrigger>
+                                            <SelectContent className="dark:bg-card dark:border-border">
+                                                {serviceOptions.map((option) => (
+                                                    <SelectItem key={option} value={option}>
+                                                        {option}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                    ) : (
+                                        <Input
+                                            id="serviceType"
+                                            value={formData.templeAndDate.serviceType}
+                                            onChange={(e) =>
+                                                setFormData({
+                                                    ...formData,
+                                                    templeAndDate: {
+                                                        ...formData.templeAndDate,
+                                                        serviceType: e.target.value,
+                                                    },
+                                                })
+                                            }
+                                            placeholder="Enter service type (darshan, puja, etc.)"
+                                        />
+                                    )}
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Next Action */}
-                    <div className="space-y-3">
-                        <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Next Action</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <Label htmlFor="actionDate">Action Date</Label>
-                                <Input
-                                    id="actionDate"
-                                    type="date"
-                                    value={formData.nextAction.actionDate}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            nextAction: {
-                                                ...formData.nextAction,
-                                                actionDate: e.target.value,
-                                            },
-                                        })
-                                    }
+                        {/* Assignment & Stage */}
+                        <div className="space-y-3">
+                            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Stage & Assignment</h3>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <Label htmlFor="currentStage">Current Stage</Label>
+                                    <Select
+                                        value={formData.currentStage}
+                                        onValueChange={(value) =>
+                                            setFormData({ ...formData, currentStage: value })
+                                        }
+                                    >
+                                        <SelectTrigger className="dark:bg-background dark:border-input">
+                                            <SelectValue />
+                                        </SelectTrigger>
+                                        <SelectContent className="dark:bg-card dark:border-border">
+                                            <SelectItem value="new lead">New Lead</SelectItem>
+                                            <SelectItem value="contacted">Contacted</SelectItem>
+                                            <SelectItem value="not reachable">Not Reachable</SelectItem>
+                                            <SelectItem value="interested">Interested</SelectItem>
+                                            <SelectItem value="follow-up schedule">Follow-up Schedule</SelectItem>
+                                            <SelectItem value="proposal shared">Proposal Shared</SelectItem>
+                                            <SelectItem value="negotiation">Negotiation</SelectItem>
+                                            <SelectItem value="converted/won">Converted/Won</SelectItem>
+                                            <SelectItem value="not interested">Not Interested</SelectItem>
+                                            <SelectItem value="lost">Lost</SelectItem>
+                                            <SelectItem value="lost">Lost</SelectItem>
+                                            <SelectItem value="duplicate/invalid">Duplicate/Invalid</SelectItem>
+                                            <SelectItem value="maybe later">Maybe Later</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                {formData.currentStage === 'maybe later' && (
+                                    <div>
+                                        <Label htmlFor="maybeLaterDate">Follow-up Date</Label>
+                                        <Input
+                                            id="maybeLaterDate"
+                                            type="date"
+                                            value={formData.maybeLaterDate}
+                                            onChange={(e) => setFormData({ ...formData, maybeLaterDate: e.target.value })}
+                                            className="dark:bg-background dark:border-input"
+                                            required
+                                        />
+                                    </div>
+                                )}
+                                <div>
+                                    <Label htmlFor="assignedTo">Assigned To</Label>
+                                    <Input
+                                        id="assignedTo"
+                                        placeholder="Agent User ID"
+                                        value={formData.assignedTo}
+                                        onChange={(e) =>
+                                            setFormData({ ...formData, assignedTo: e.target.value })
+                                        }
 
-                                    className="dark:bg-background dark:border-input"
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="actionType">Action Type</Label>
-                                <Select
-                                    value={formData.nextAction.actionType}
-                                    onValueChange={(value) =>
-                                        setFormData({
-                                            ...formData,
-                                            nextAction: {
-                                                ...formData.nextAction,
-                                                actionType: value,
-                                            },
-                                        })
-                                    }
-                                >
-                                    <SelectTrigger className="dark:bg-background dark:border-input">
-                                        <SelectValue placeholder="Select action type" />
-                                    </SelectTrigger>
-                                    <SelectContent className="dark:bg-card dark:border-border">
-                                        <SelectItem value="call">📞 Call</SelectItem>
-                                        <SelectItem value="email">✉️ Email</SelectItem>
-                                        <SelectItem value="whatsapp">💬 WhatsApp</SelectItem>
-                                        <SelectItem value="follow-up">🔄 Follow-up</SelectItem>
-                                        <SelectItem value="send-proposal">📋 Send Proposal</SelectItem>
-                                        <SelectItem value="meeting">🤝 Meeting</SelectItem>
-                                        <SelectItem value="other">⚙️ Other</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            <div className="col-span-2">
-                                <Label htmlFor="notes">Notes</Label>
-                                <Textarea
-                                    id="notes"
-                                    placeholder="Add any additional notes..."
-                                    value={formData.nextAction.notes}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            nextAction: {
-                                                ...formData.nextAction,
-                                                notes: e.target.value,
-                                            },
-                                        })
-                                    }
-                                    rows={3}
-                                    className="dark:bg-background dark:border-input"
-                                />
+                                        className="dark:bg-background dark:border-input"
+                                    />
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <DialogFooter>
-                        <Button type="button" variant="outline" onClick={onClose}>
-                            Cancel
-                        </Button>
-                        <Button type="submit" disabled={isLoading}>
-                            {isLoading ? "Saving..." : lead ? "Update Lead" : "Create Lead"}
-                        </Button>
-                    </DialogFooter>
-                </form>
-            </DialogContent>
-        </Dialog>
+                        {/* Conversion Details (Only for converted/won) Inline Section Removed */}
+
+                        {/* Next Action */}
+                        <div className="space-y-3">
+                            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Next Action</h3>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <Label htmlFor="actionDate">Action Date</Label>
+                                    <Input
+                                        id="actionDate"
+                                        type="date"
+                                        value={formData.nextAction.actionDate}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                nextAction: {
+                                                    ...formData.nextAction,
+                                                    actionDate: e.target.value,
+                                                },
+                                            })
+                                        }
+
+                                        className="dark:bg-background dark:border-input"
+                                    />
+                                </div>
+                                <div>
+                                    <Label htmlFor="actionType">Action Type</Label>
+                                    <Select
+                                        value={formData.nextAction.actionType}
+                                        onValueChange={(value) =>
+                                            setFormData({
+                                                ...formData,
+                                                nextAction: {
+                                                    ...formData.nextAction,
+                                                    actionType: value,
+                                                },
+                                            })
+                                        }
+                                    >
+                                        <SelectTrigger className="dark:bg-background dark:border-input">
+                                            <SelectValue placeholder="Select action type" />
+                                        </SelectTrigger>
+                                        <SelectContent className="dark:bg-card dark:border-border">
+                                            <SelectItem value="call">📞 Call</SelectItem>
+                                            <SelectItem value="email">✉️ Email</SelectItem>
+                                            <SelectItem value="whatsapp">💬 WhatsApp</SelectItem>
+                                            <SelectItem value="follow-up">🔄 Follow-up</SelectItem>
+                                            <SelectItem value="send-proposal">📋 Send Proposal</SelectItem>
+                                            <SelectItem value="meeting">🤝 Meeting</SelectItem>
+                                            <SelectItem value="other">⚙️ Other</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="col-span-2">
+                                    <Label htmlFor="notes">Notes</Label>
+                                    <Textarea
+                                        id="notes"
+                                        placeholder="Add any additional notes..."
+                                        value={formData.nextAction.notes}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                nextAction: {
+                                                    ...formData.nextAction,
+                                                    notes: e.target.value,
+                                                },
+                                            })
+                                        }
+                                        rows={3}
+                                        className="dark:bg-background dark:border-input"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <DialogFooter>
+                            <Button type="button" variant="outline" onClick={onClose}>
+                                Cancel
+                            </Button>
+                            <Button type="submit" disabled={isLoading}>
+                                {isLoading ? "Saving..." : lead ? "Update Lead" : "Create Lead"}
+                            </Button>
+                        </DialogFooter>
+                    </form>
+                </DialogContent>
+            </Dialog>
+
+            {showConversionModal && (
+                <ConversionDetailsModal
+                    isOpen={showConversionModal}
+                    onClose={() => setShowConversionModal(false)}
+                    lead={lead || { bookingDetails: {} }}
+                    onConfirm={async (data) => {
+                        await doSubmit(data);
+                        setShowConversionModal(false);
+                        onClose();
+                    }}
+                />
+            )}
+        </>
     );
 };
 
