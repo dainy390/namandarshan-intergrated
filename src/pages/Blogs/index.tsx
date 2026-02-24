@@ -111,6 +111,46 @@ const blogs = [
         link: "/blog/holi-2026-history-significance-rituals",
         readTime: "5 min read"
     },
+    {
+        title: "Laddu Mar Holi in Barsana: Darshan Guide & Booking Tips",
+        excerpt: "Experience the unique Laddu Mar Holi at Shriji Temple Barsana. Learn about darshan planning, travel tips, and the spiritual significance of this sacred festival.",
+        image: "/assets/blog3.jpg",
+        date: "24 February 2026",
+        link: "/blog/laddu-mar-holi-barsana-guide",
+        readTime: "7 min read"
+    },
+    {
+        title: "Phag Nimantran & Laddu Mar Holi in Barsana: Booking Guide",
+        excerpt: "Holi in Braj begins with a sacred invitation on 24 February 2026. Learn about Phag Nimantran from Nandgaon and the historic Laddu Mar Holi at Shriji Temple, Barsana.",
+        image: "/assets/blog1.jpg",
+        date: "24 February 2026",
+        link: "/blog/phag-nimantran-barsana-holi-guide",
+        readTime: "6 min read"
+    },
+    {
+        title: "Lathmar Holi Barsana 2026 Darshan Travel Planning Guide",
+        excerpt: "Discover what makes Lathmar Holi in Barsana unique with this complete guide. Learn temple darshan tips, crowd insights, and travel routes to attend Radha Rani Temple celebrations.",
+        image: "/assets/blog4.jpg",
+        date: "25 February 2026",
+        link: "/blog/lathmar-holi-barsana-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Nandgaon Lathmar Holi 2026 Darshan Travel Guide Tips",
+        excerpt: "Attend Nandgaon Lathmar Holi 2026 with a complete travel and darshan planning guide. Learn temple access tips, crowd advice, routes, timing, and how to experience Krishna's village Holi smoothly.",
+        image: "/assets/blog7.jpg",
+        date: "26 February 2026",
+        link: "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide",
+        excerpt: "Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights.",
+        image: "/assets/blog9.jpg",
+        date: "27 February 2026",
+        link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+        readTime: "12 min read"
+    }
 ];
 
 const sidebarLinks = [
