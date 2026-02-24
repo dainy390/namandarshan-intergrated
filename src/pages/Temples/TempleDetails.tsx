@@ -164,7 +164,7 @@ const TempleDetails = () => {
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title={`${temple.name} | Namandarshan`}
+                title={temple.seoTitle || `${temple.name} | Namandarshan`}
                 description={temple.seoDescription || `Complete guide to ${temple.name}, ${temple.location}. Timings, History, and Online Darshan Booking.`}
                 keywords={temple.seoKeywords || [temple.name, "Temple Darshan", "Online Booking", temple.location]}
                 image={temple.image}
