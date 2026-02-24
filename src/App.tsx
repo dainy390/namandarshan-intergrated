@@ -38,6 +38,7 @@ import PrasadamList from "./pages/Admin/PrasadamList";
 import PrasadamForm from "./pages/Admin/PrasadamForm";
 import ChadhavaList from "./pages/Admin/ChadhavaList";
 import ChadhavaForm from "./pages/Admin/ChadhavaForm";
+import Game from "./pages/Game";
 
 import DarshanBookingPage from "./pages/Darshan/DarshanBookingPage";
 
@@ -66,7 +67,6 @@ import MahakaleshwarBlog from "./pages/Blogs/MahakaleshwarBlog";
 import VedicAstrologyBlog from "./pages/Blogs/VedicAstrologyBlog";
 import ShirdiPromisesBlog from "./pages/Blogs/ShirdiPromisesBlog";
 import Holi2026Blog from "./pages/Blogs/Holi2026Blog";
-import Game from "./pages/Game";
 import PhagNimantranBlog from "./pages/Blogs/PhagNimantranBlog";
 import LadduMarHoliBlog from "./pages/Blogs/LadduMarHoliBlog";
 import LathmarHoliBlog from "./pages/Blogs/LathmarHoliBlog";
@@ -147,7 +147,6 @@ const App = () => (
                   <Route path="/login" element={<Login />} />
                   {/* Blog Routes */}
                   <Route path="/blogs" element={<Blogs />} />
-                  <Route path="/game" element={<Game />} />
                   <Route path="/blog" element={<Blogs />} />
                   <Route path="/blog/shirdi-yatra" element={<ShirdiYatra />} />
                   <Route path="/blogs/legend-of-kedarnath" element={<KedarnathLegend />} />
@@ -196,6 +195,7 @@ const App = () => (
                   <Route path="/admin/login" element={<AdminLogin />} />
 
                   {/* Admin Routes - Protected */}
+                  <Route path="/game" element={<Game />} />
                   <Route element={<ProtectedRoute authType="admin" redirectPath="/admin/login" />}>
                     <Route path="/admin" element={<TempleList />} />
                     <Route path="/admin/temples" element={<TempleList />} />
@@ -229,7 +229,7 @@ const App = () => (
               </TooltipProvider >
             </ThemeProvider >
           </BrowserRouter >
-        </SocketProvider>
+        </SocketProvider >
       </AuthProvider >
     </QueryClientProvider >
   </HelmetProvider >
