@@ -26,8 +26,8 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
         // But the vite proxy only routes `/api`. Websockets try to hit `/socket.io`.
         // So we need to explicitly connect to the backend server port (5001) in dev.
         let socketServerOrigin = urlObj.origin;
-        if (socketServerOrigin.includes("localhost:8080") || socketServerOrigin.includes("127.0.0.1:8080")) {
-            socketServerOrigin = "http://localhost:5001";
+        if (socketServerOrigin.includes("http://namandarshan.com") || socketServerOrigin.includes("https://namandarshan.com")) {
+            socketServerOrigin = "http://52.66.103.126:5001";
         }
 
         const socketInstance = io(socketServerOrigin, {
