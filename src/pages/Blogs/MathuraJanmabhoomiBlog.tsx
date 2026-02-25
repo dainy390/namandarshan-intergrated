@@ -123,7 +123,7 @@ const MathuraJanmabhoomiBlog = () => {
                                 {/* Title Section */}
                                 <div className="p-8 md:p-10">
                                     <h1 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-4 leading-tight">
-                                        6. Mathura Janmabhoomi Huranga
+                                        Mathura Janmabhoomi Huranga
                                     </h1>
                                     <div className="flex items-center gap-4 text-sm text-slate-600">
                                         <span>📅 1 January 2026</span>
@@ -136,7 +136,7 @@ const MathuraJanmabhoomiBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img src="/assets/blog11.jpg" alt="Mathura Janmabhoomi Huranga" className="w-full h-auto" />
                                 </div>
 

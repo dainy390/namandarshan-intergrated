@@ -124,7 +124,7 @@ const GokulChhadimarHoliBlog = () => {
                                 {/* Title Section */}
                                 <div className="p-8 md:p-10">
                                     <h1 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-4 leading-tight">
-                                        7. Chhadimar Holi Celebration in Gokul
+                                        Chhadimar Holi Celebration in Gokul
                                     </h1>
                                     <div className="flex items-center gap-4 text-sm text-slate-600">
                                         <span>📅 1 March 2026</span>
@@ -137,7 +137,7 @@ const GokulChhadimarHoliBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img src="/assets/blog12.jpg" alt="Chhadimar Holi Celebration in Gokul" className="w-full h-auto" />
                                 </div>
 

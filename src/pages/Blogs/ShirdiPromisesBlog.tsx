@@ -79,7 +79,7 @@ const ShirdiPromisesBlog = () => {
                                     </div>
                                 </div>
 
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img
                                         src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Sri_Sai_Baba_Temple_%2C_Shirdi.jpg"
                                         alt="Shirdi Sai Baba Temple"

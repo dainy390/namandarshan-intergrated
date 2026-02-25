@@ -85,7 +85,7 @@ const GoldenTempleBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img
                                         src="https://imgcld.yatra.com/holiday-india/image/upload/t_yt_blog_w_800_c_fill_g_auto_q_auto:good_f_jpg/v1441876623/blog/Golden_Temple_of_the_Darbar_Sahib.jpg"
                                         alt="Golden Temple Amritsar"

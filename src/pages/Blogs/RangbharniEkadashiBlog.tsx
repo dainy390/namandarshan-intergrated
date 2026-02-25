@@ -6,9 +6,11 @@ import { ChevronRight, Home, Calendar, MapPin, CheckCircle, Smile, HeartHandshak
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
-import LeadForm from "@/components/common/LeadForm";
+import BookingModal from "@/components/booking/BookingModal";
+import { useState } from "react";
 
 const RangbharniEkadashiBlog = () => {
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
     const festivalSchema = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -138,7 +140,7 @@ const RangbharniEkadashiBlog = () => {
                                         </div>
                                     </div>
                                     <h1 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-4 leading-tight">
-                                        5. Rangbharni Ekadashi in Vrindavan
+                                        Rangbharni Ekadashi in Vrindavan
                                     </h1>
                                     <h2 className="text-xl md:text-2xl text-slate-600 mb-6 font-medium">
                                         The Day Krishna Steps Out to Play Holi – Temple Darshan & Festival Planning Guide
@@ -301,7 +303,18 @@ const RangbharniEkadashiBlog = () => {
                                         <p className="text-lg mb-8 opacity-90 font-medium italic text-orange-200">
                                             Our purpose is not just travel arrangement — it is to help you experience Rangbharni Ekadashi with clarity, comfort, and spiritual focus.
                                         </p>
-                                        <LeadForm triggerText="Book Vrindavan Darshan" title="Vrindavan Holi Darshan" source="RangbharniEkadashiBlog" />
+                                        <BookingModal
+                                            isOpen={isBookingOpen}
+                                            onClose={() => setIsBookingOpen(false)}
+                                            type="darshan"
+                                            serviceName="Rangbharni Ekadashi Vrindavan 2026"
+                                        />
+                                        <button
+                                            onClick={() => setIsBookingOpen(true)}
+                                            className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
+                                        >
+                                            Book Darshan / Request Callback
+                                        </button>
                                     </section>
 
 

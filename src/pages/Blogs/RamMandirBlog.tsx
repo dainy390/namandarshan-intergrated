@@ -99,7 +99,7 @@ const RamMandirBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img src={ramMandirImage} alt="Ram Mandir Ayodhya" className="w-full h-auto" />
                                 </div>
 

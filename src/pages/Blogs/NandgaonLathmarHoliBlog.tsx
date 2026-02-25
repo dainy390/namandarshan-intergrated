@@ -6,9 +6,11 @@ import { ChevronRight, Home, Calendar, MapPin, CheckCircle, Smile, HeartHandshak
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
-import LeadForm from "@/components/common/LeadForm";
+import BookingModal from "@/components/booking/BookingModal";
+import { useState } from "react";
 
 const NandgaonLathmarHoliBlog = () => {
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
     const festivalSchema = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -138,7 +140,7 @@ const NandgaonLathmarHoliBlog = () => {
                                         </div>
                                     </div>
                                     <h1 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-6 leading-tight">
-                                        4. Nandgaon Lathmar Holi Celebration
+                                        Nandgaon Lathmar Holi Celebration
                                     </h1>
                                     <div className="flex items-center gap-4 text-sm text-slate-500">
                                         <span>By Naman Darshan</span>
@@ -289,7 +291,18 @@ const NandgaonLathmarHoliBlog = () => {
                                         <p className="text-lg mb-8 opacity-90 font-medium italic text-orange-200">
                                             The goal is simple: you focus on devotion, we help manage the structure around it.
                                         </p>
-                                        <LeadForm triggerText="Book Nandgaon Darshan" title="Nandgaon Holi Darshan" source="NandgaonHoliBlog" />
+                                        <BookingModal
+                                            isOpen={isBookingOpen}
+                                            onClose={() => setIsBookingOpen(false)}
+                                            type="darshan"
+                                            serviceName="Nandgaon Lathmar Holi 2026"
+                                        />
+                                        <button
+                                            onClick={() => setIsBookingOpen(true)}
+                                            className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
+                                        >
+                                            Book Darshan / Request Callback
+                                        </button>
                                     </section>
 
 

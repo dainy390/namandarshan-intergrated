@@ -81,7 +81,7 @@ const KashiBlog = () => {
                                     </div>
                                 </div>
 
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img
                                         src="/kashi-vishwanath.png"
                                         alt="Kashi Varanasi"

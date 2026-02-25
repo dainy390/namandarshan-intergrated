@@ -81,7 +81,7 @@ const MahakaleshwarBlog = () => {
                                     </div>
                                 </div>
 
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img
                                         src="https://trainyatra.com/assets/images/bus-yatra/mahakaleshwar.jpg"
                                         alt="Mahakaleshwar Temple"

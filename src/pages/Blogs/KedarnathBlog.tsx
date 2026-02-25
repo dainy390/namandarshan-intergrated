@@ -98,7 +98,7 @@ const KedarnathBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img src={blogImage} alt="Kedarnath Temple" className="w-full h-auto" />
                                 </div>
 

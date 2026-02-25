@@ -99,7 +99,7 @@ const TirupatiBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img src={tirupatiImage} alt="Tirupati Balaji" className="w-full h-auto" />
                                 </div>
 
