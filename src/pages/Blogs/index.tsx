@@ -68,7 +68,7 @@ const blogs = [
     {
         title: "Kashi: The City of Light & Moksha",
         excerpt: "Kashi is older than history. Discover the spiritual significance of Varanasi, the Ganga Aarti, and the new Kashi Vishwanath Corridor.",
-        image: "https://iskconmumbaipull-21250.kxcdn.com/web/image/2664-430d01b4/rathyatra.webp",
+        image: "/kashi-vishwanath.png",
         date: "31 January 2026",
         link: "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
         readTime: "7 min read"
