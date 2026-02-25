@@ -44,6 +44,8 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
         nextActionDate: "",
         nextActionType: "",
         nextActionNotes: "",
+        source: "website",
+        referredBy: "",
     });
 
     useEffect(() => {
@@ -61,6 +63,8 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                 nextActionDate: booking.nextAction?.actionDate?.split("T")[0] || "",
                 nextActionType: booking.nextAction?.actionType || "",
                 nextActionNotes: booking.nextAction?.notes || "",
+                source: booking.source || booking.leadInformation?.source || "website",
+                referredBy: booking.referredBy || booking.leadInformation?.referredBy || "",
             });
         }
     }, [booking]);
@@ -102,6 +106,8 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
             } : undefined,
             status: formData.status || "pending",
             assignedTo: formData.assignedTo,
+            source: formData.source,
+            referredBy: formData.referredBy,
         };
 
         // Get user for RBAC
@@ -266,6 +272,42 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                                     </SelectContent>
                                 </Select>
                             </div>
+                        </div>
+                    </div>
+
+                    {/* Source Information */}
+                    <div className="space-y-4">
+                        <h3 className="font-semibold text-sm text-gray-700">Source Information</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <Label htmlFor="source">Lead Source</Label>
+                                <Select value={formData.source} onValueChange={(val) => setFormData({ ...formData, source: val })}>
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="website">Website</SelectItem>
+                                        <SelectItem value="call">Call</SelectItem>
+                                        <SelectItem value="whatsapp">WhatsApp</SelectItem>
+                                        <SelectItem value="referral">Referral</SelectItem>
+                                        <SelectItem value="travel agent">Travel Agent</SelectItem>
+                                        <SelectItem value="social media">Social Media</SelectItem>
+                                        <SelectItem value="direct">Direct</SelectItem>
+                                        <SelectItem value="other">Other</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            {formData.source === 'referral' && (
+                                <div>
+                                    <Label htmlFor="referredBy">Referred By</Label>
+                                    <Input
+                                        id="referredBy"
+                                        value={formData.referredBy}
+                                        onChange={(e) => setFormData({ ...formData, referredBy: e.target.value })}
+                                        placeholder="Name of referrer"
+                                    />
+                                </div>
+                            )}
                         </div>
                     </div>
 

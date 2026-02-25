@@ -107,7 +107,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                             <TableHead onClick={() => handleSort("bookingDetails.date")} className="cursor-pointer hover:bg-gray-100">TRAVEL DATE{renderSortIcon("bookingDetails.date")}</TableHead>
                             <TableHead onClick={() => handleSort("bookingDetails.numberOfPeople")} className="cursor-pointer hover:bg-gray-100">TRAVELERS{renderSortIcon("bookingDetails.numberOfPeople")}</TableHead>
                             <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
-                            <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
+                            <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS / SOURCE{renderSortIcon("status")}</TableHead>
                             <TableHead onClick={() => handleSort("assignedTo")} className="cursor-pointer hover:bg-gray-100">TAKE LEAD / ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
 
                             <TableHead>ACTIONS</TableHead>
@@ -147,18 +147,23 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                     )}
                                 </TableCell>
                                 <TableCell>
-                                    {pkg.status === 'maybe later' && pkg.maybeLaterDate ? (
-                                        <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center bg-pink-100 text-pink-800`}>
-                                            <span className="uppercase leading-tight">{pkg.status}</span>
-                                            <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
-                                                {new Date(pkg.maybeLaterDate).toLocaleDateString("en-IN")}
+                                    <div className="flex flex-col gap-1 items-start">
+                                        {pkg.status === 'maybe later' && pkg.maybeLaterDate ? (
+                                            <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center bg-pink-100 text-pink-800`}>
+                                                <span className="uppercase leading-tight">{pkg.status}</span>
+                                                <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
+                                                    {new Date(pkg.maybeLaterDate).toLocaleDateString("en-IN")}
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            <span className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(pkg.status)}`}>
+                                                {(pkg.status || 'pending').toUpperCase()}
                                             </span>
-                                        </div>
-                                    ) : (
-                                        <span className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(pkg.status)}`}>
-                                            {(pkg.status || 'pending').toUpperCase()}
+                                        )}
+                                        <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold ml-1">
+                                            {pkg.source || pkg.leadInformation?.source || "WEBSITE"}
                                         </span>
-                                    )}
+                                    </div>
                                 </TableCell>
                                 <TableCell>
                                     <TakeLeadCell

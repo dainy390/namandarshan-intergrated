@@ -111,7 +111,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                 <TableHead className="font-semibold">EXTRA SERVICES</TableHead>
                                 <TableHead onClick={() => handleSort("assignedTo")} className="font-semibold cursor-pointer hover:bg-gray-100">TAKE LEAD / ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
 
-                                <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
+                                <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100">STATUS / SOURCE{renderSortIcon("status")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.panditPayment")} className="font-semibold cursor-pointer hover:bg-gray-100">PANDIT PAYMENT{renderSortIcon("bookingDetails.panditPayment")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.rating")} className="font-semibold cursor-pointer hover:bg-gray-100">RATING{renderSortIcon("bookingDetails.rating")}</TableHead>
                                 <TableHead className="font-semibold">ACTION</TableHead>
@@ -165,14 +165,19 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                         </TableCell>
 
                                         <TableCell>
-                                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(item.status)}`}>
-                                                {(item.status || "pending").toUpperCase()}
-                                                {item.status === 'maybe later' && item.maybeLaterDate && (
-                                                    <span className="block text-[10px] mt-0.5">
-                                                        {new Date(item.maybeLaterDate).toLocaleDateString("en-IN")}
-                                                    </span>
-                                                )}
-                                            </span>
+                                            <div className="flex flex-col gap-1 items-start">
+                                                <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(item.status)}`}>
+                                                    {(item.status || "pending").toUpperCase()}
+                                                    {item.status === 'maybe later' && item.maybeLaterDate && (
+                                                        <span className="block text-[10px] mt-0.5">
+                                                            {new Date(item.maybeLaterDate).toLocaleDateString("en-IN")}
+                                                        </span>
+                                                    )}
+                                                </span>
+                                                <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold ml-1">
+                                                    {item.source || item.leadInformation?.source || "CRM"}
+                                                </span>
+                                            </div>
                                         </TableCell>
                                         <TableCell className="font-mono text-xs">
                                             {item.bookingDetails?.panditPayment ? `₹${item.bookingDetails.panditPayment}` : "-"}

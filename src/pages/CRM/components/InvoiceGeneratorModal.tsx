@@ -204,7 +204,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                         <tbody>
                             <tr className="border-b border-gray-200">
                                 <td className="py-6 text-sm">{serviceDescription}</td>
-                                <td className="text-right py-6 text-sm">₹ {amount.toFixed(2)}</td>
+                                <td className="text-right py-6 text-sm">₹ {(Number(amount) || 0).toFixed(2)}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -213,7 +213,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                     <div className="flex justify-end mb-12">
                         <div className="text-right">
                             <p className="text-xl font-bold mb-1">TOTAL:</p>
-                            <p className="text-2xl font-bold text-green-600">₹ {amount.toFixed(2)}</p>
+                            <p className="text-2xl font-bold text-green-600">₹ {(Number(amount) || 0).toFixed(2)}</p>
                         </div>
                     </div>
 

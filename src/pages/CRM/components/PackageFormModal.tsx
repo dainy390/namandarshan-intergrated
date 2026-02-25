@@ -16,7 +16,8 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
     const [formData, setFormData] = useState({
         name: "", email: "", mobile: "", packageName: "", travelDate: "", travelers: "1",
         adults: "1", children: "0", assignedTo: "", status: "new lead", notes: "",
-        nextActionDate: "", nextActionType: "", nextActionNotes: ""
+        nextActionDate: "", nextActionType: "", nextActionNotes: "",
+        source: "website", referredBy: ""
     });
 
     useEffect(() => {
@@ -35,7 +36,9 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                 notes: pkg.notes?.notes || (typeof pkg.notes === 'string' ? pkg.notes : "") || "",
                 nextActionDate: pkg.nextAction?.actionDate?.split("T")[0] || "",
                 nextActionType: pkg.nextAction?.actionType || "",
-                nextActionNotes: pkg.nextAction?.notes || ""
+                nextActionNotes: pkg.nextAction?.notes || "",
+                source: pkg.source || pkg.leadInformation?.source || "website",
+                referredBy: pkg.referredBy || pkg.leadInformation?.referredBy || ""
             });
         }
 
@@ -71,6 +74,8 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
             },
             status: formData.status,
             assignedTo: formData.assignedTo,
+            source: formData.source,
+            referredBy: formData.referredBy,
             notes: formData.notes,
             nextAction: formData.nextActionDate ? {
                 actionDate: formData.nextActionDate,
@@ -157,6 +162,34 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                                     </SelectContent>
                                 </Select>
                             </div>
+                        </div>
+                    </div>
+
+                    <div className="space-y-4">
+                        <h3 className="font-semibold text-sm">Source Information</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <Label>Lead Source</Label>
+                                <Select value={formData.source} onValueChange={(val) => setFormData({ ...formData, source: val })}>
+                                    <SelectTrigger><SelectValue /></SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="website">Website</SelectItem>
+                                        <SelectItem value="call">Call</SelectItem>
+                                        <SelectItem value="whatsapp">WhatsApp</SelectItem>
+                                        <SelectItem value="referral">Referral</SelectItem>
+                                        <SelectItem value="travel agent">Travel Agent</SelectItem>
+                                        <SelectItem value="social media">Social Media</SelectItem>
+                                        <SelectItem value="direct">Direct</SelectItem>
+                                        <SelectItem value="other">Other</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            {formData.source === 'referral' && (
+                                <div>
+                                    <Label>Referred By</Label>
+                                    <Input value={formData.referredBy} onChange={(e) => setFormData({ ...formData, referredBy: e.target.value })} placeholder="Name of referrer" />
+                                </div>
+                            )}
                         </div>
                     </div>
 

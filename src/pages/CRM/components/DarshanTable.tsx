@@ -47,6 +47,8 @@ interface DarshanBooking {
     maybeLaterDate?: string;
     assignedTo?: string;
     notes?: string;
+    source?: string;
+    referredBy?: string;
 }
 
 interface DarshanTableProps {
@@ -172,7 +174,7 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
 
                                 <TableHead onClick={() => handleSort("bookingDetails.date")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">DATE{renderSortIcon("bookingDetails.date")}</TableHead>
                                 <TableHead onClick={() => handleSort("nextAction.actionDate")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
-                                <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">STATUS{renderSortIcon("status")}</TableHead>
+                                <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">STATUS / SOURCE{renderSortIcon("status")}</TableHead>
                                 <TableHead className="font-semibold">TAKE LEAD / ASSIGNED TO</TableHead>
 
                                 <TableHead className="font-semibold">ACTIONS</TableHead>
@@ -229,22 +231,27 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                         )}
                                     </TableCell>
                                     <TableCell>
-                                        {booking.status === 'maybe later' && booking.maybeLaterDate ? (
-                                            <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center bg-pink-100 text-pink-800`}>
-                                                <span className="uppercase leading-tight">{booking.status}</span>
-                                                <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
-                                                    {new Date(booking.maybeLaterDate).toLocaleDateString("en-IN")}
+                                        <div className="flex flex-col gap-1 items-start">
+                                            {booking.status === 'maybe later' && booking.maybeLaterDate ? (
+                                                <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center bg-pink-100 text-pink-800`}>
+                                                    <span className="uppercase leading-tight">{booking.status}</span>
+                                                    <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
+                                                        {new Date(booking.maybeLaterDate).toLocaleDateString("en-IN")}
+                                                    </span>
+                                                </div>
+                                            ) : (
+                                                <span
+                                                    className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
+                                                        booking.status
+                                                    )}`}
+                                                >
+                                                    {booking.status.toUpperCase()}
                                                 </span>
-                                            </div>
-                                        ) : (
-                                            <span
-                                                className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(
-                                                    booking.status
-                                                )}`}
-                                            >
-                                                {booking.status.toUpperCase()}
+                                            )}
+                                            <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold ml-1">
+                                                {booking.source || "WEBSITE"}
                                             </span>
-                                        )}
+                                        </div>
                                     </TableCell>
                                     <TableCell>
                                         <TakeLeadCell
