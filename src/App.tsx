@@ -66,6 +66,7 @@ import MahakaleshwarBlog from "./pages/Blogs/MahakaleshwarBlog";
 import VedicAstrologyBlog from "./pages/Blogs/VedicAstrologyBlog";
 import ShirdiPromisesBlog from "./pages/Blogs/ShirdiPromisesBlog";
 import Holi2026Blog from "./pages/Blogs/Holi2026Blog";
+import MathuraJanmabhoomiHuranga from "./pages/Blogs/MathuraHurangaBlog";
 
 // ... existing imports ...
 
