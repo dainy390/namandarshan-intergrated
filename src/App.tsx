@@ -69,6 +69,7 @@ import Holi2026Blog from "./pages/Blogs/Holi2026Blog";
 import MathuraJanmabhoomiHuranga from "./pages/Blogs/MathuraHurangaBlog";
 import GokulHoliBlog from "./pages/Blogs/GokulHoliBlog";
 import PhalenHoliBlog from "./pages/Blogs/PhalenHoliBlog";
+import DaujiHurangaBlog from "./pages/Blogs/DaujiHurangaBlog";
 
 // ... existing imports ...
 
@@ -160,6 +161,7 @@ const App = () => (
                 <Route path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" element={<MathuraJanmabhoomiHuranga />} />
                 <Route path="/blog/gokul-chhadimar-holi-2026-darshan-guide" element={<GokulHoliBlog />} />
                 <Route path="/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide" element={<PhalenHoliBlog />} />
+                <Route path="/blog/dauji-huranga-baldeo-2026-darshan-guide" element={<DaujiHurangaBlog />} />
                 {/* CRM Routes */}
                 <Route path="/crm" element={<CRMLogin />} />
                 <Route path="/crm/dashboard" element={<CRMDashboard />} />

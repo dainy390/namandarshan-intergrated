@@ -8,6 +8,7 @@ import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
 import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
 import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
+import daujiHurangaImage from "@/assets/blogs/dauji-huranga-baldeo.jpg";
 
 const blogs = [
     {
@@ -137,6 +138,14 @@ const blogs = [
         date: "01 January 2026",
         link: "/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide",
         readTime: "12 min read"
+    },
+    {
+        title: "Dauji Huranga 2026 Baldeo Darshan Travel Guide",
+        excerpt: "Complete guide for Dauji Huranga in Baldeo including temple darshan tips, travel planning, routes, timing, and crowd advice for a smooth Braj Holi experience.",
+        image: daujiHurangaImage,
+        date: "01 January 2026",
+        link: "/blog/dauji-huranga-baldeo-2026-darshan-guide",
+        readTime: "10 min read"
     }
 ];
 
