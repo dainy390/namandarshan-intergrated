@@ -137,7 +137,7 @@ const MathuraJanmabhoomiBlog = () => {
 
                                 {/* Hero Image */}
                                 <div className="w-full h-64 md:h-96">
-                                    <img src="/assets/blog11.jpg" alt="Mathura Janmabhoomi Huranga" className="w-full h-full object-cover" />
+                                    <img src="/assets/blog11.jpg" alt="Mathura Janmabhoomi Huranga" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}

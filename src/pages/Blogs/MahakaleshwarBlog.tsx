@@ -85,7 +85,7 @@ const MahakaleshwarBlog = () => {
                                     <img
                                         src="https://trainyatra.com/assets/images/bus-yatra/mahakaleshwar.jpg"
                                         alt="Mahakaleshwar Temple"
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-auto"
                                     />
                                 </div>
 

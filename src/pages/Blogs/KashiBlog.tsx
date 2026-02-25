@@ -85,7 +85,7 @@ const KashiBlog = () => {
                                     <img
                                         src="/kashi-vishwanath.png"
                                         alt="Kashi Varanasi"
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-auto"
                                     />
                                 </div>
 

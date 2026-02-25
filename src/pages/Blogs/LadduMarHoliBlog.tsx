@@ -127,7 +127,7 @@ const LadduMarHoliBlog = () => {
                                     <img
                                         src="/assets/blog3.jpg"
                                         alt="Laddu Mar Holi celebrations at Shriji Temple Barsana"
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-auto"
                                     />
                                 </div>
 

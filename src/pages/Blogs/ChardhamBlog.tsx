@@ -85,7 +85,7 @@ const ChardhamBlog = () => {
                                     <img
                                         src="https://www.shivkhori.in/wp-content/uploads/2025/11/Chardham-Registration--768x432.webp"
                                         alt="Chardham Yatra Registration"
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-auto"
                                     />
                                 </div>
 
