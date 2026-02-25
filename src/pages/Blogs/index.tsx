@@ -7,6 +7,7 @@ import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
 import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
+import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
 
 const blogs = [
     {
@@ -128,6 +129,14 @@ const blogs = [
         date: "01 January 2026",
         link: "/blog/gokul-chhadimar-holi-2026-darshan-guide",
         readTime: "8 min read"
+    },
+    {
+        title: "Phalen Gaon Holi 2026: The Extraordinary Fire Walking Ritual of Braj",
+        excerpt: "Witness the triumph of faith over fear. A complete guide to the Phalen Holika Dahan tradition where a priest walks barefoot through a blazing bonfire safely.",
+        image: phalenHoliImage,
+        date: "01 January 2026",
+        link: "/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide",
+        readTime: "12 min read"
     }
 ];
 
