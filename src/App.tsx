@@ -69,9 +69,13 @@ import ShirdiPromisesBlog from "./pages/Blogs/ShirdiPromisesBlog";
 import Holi2026Blog from "./pages/Blogs/Holi2026Blog";
 import PhagNimantranBlog from "./pages/Blogs/PhagNimantranBlog";
 import LadduMarHoliBlog from "./pages/Blogs/LadduMarHoliBlog";
-import LathmarHoliBlog from "./pages/Blogs/LathmarHoliBlog";
-import NandgaonLathmarHoliBlog from "./pages/Blogs/NandgaonLathmarHoliBlog";
-import RangbharniEkadashiBlog from "./pages/Blogs/RangbharniEkadashiBlog";
+import LathmarHoliBlog from '@/pages/Blogs/LathmarHoliBlog';
+import NandgaonLathmarHoliBlog from '@/pages/Blogs/NandgaonLathmarHoliBlog';
+import RangbharniEkadashiBlog from '@/pages/Blogs/RangbharniEkadashiBlog';
+import MathuraJanmabhoomiBlog from '@/pages/Blogs/MathuraJanmabhoomiBlog';
+import GokulChhadimarHoliBlog from '@/pages/Blogs/GokulChhadimarHoliBlog';
+import PhalenGaonHoliBlog from '@/pages/Blogs/PhalenGaonHoliBlog';
+import DaujiHurangaBlog from '@/pages/Blogs/DaujiHurangaBlog';
 
 // ... existing imports ...
 
@@ -167,6 +171,10 @@ const App = () => (
                   <Route path="/blog/lathmar-holi-barsana-2026-darshan-guide" element={<LathmarHoliBlog />} />
                   <Route path="/blog/nandgaon-lathmar-holi-2026-darshan-guide" element={<NandgaonLathmarHoliBlog />} />
                   <Route path="/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide" element={<RangbharniEkadashiBlog />} />
+                  <Route path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" element={<MathuraJanmabhoomiBlog />} />
+                  <Route path="/blog/chhadimar-holi-gokul-2026-darshan-guide-tips" element={<GokulChhadimarHoliBlog />} />
+                  <Route path="/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips" element={<PhalenGaonHoliBlog />} />
+                  <Route path="/blog/dauji-huranga-2026-baldeo-darshan-guide-tips" element={<DaujiHurangaBlog />} />
                   {/* CRM Routes */}
                   <Route path="/crm" element={<CRMLogin />} />
                   <Route path="/crm/dashboard" element={<CRMDashboard />} />

@@ -10,6 +10,38 @@ import jagannathImage from "@/assets/blogs/jagannath.jpg";
 
 const blogs = [
     {
+        title: "Dauji Huranga 2026 in Baldeo",
+        excerpt: "Plan your visit to Dauji Huranga 2026 in Baldeo with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Dauji Temple Holi smoothly.",
+        image: "/assets/blog14.jpg",
+        date: "25 February 2026",
+        link: "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+        readTime: "7 min read"
+    },
+    {
+        title: "Phalen Gaon Ki Holi (Near Kosi Kalan)",
+        excerpt: "Plan your visit to Phalen Gaon Holi 2026 with this complete travel guide. Learn fire ritual timings, crowd tips, routes, and planning advice...",
+        image: "/assets/blog13.jpg",
+        date: "01 March 2026",
+        link: "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+        readTime: "6 min read"
+    },
+    {
+        title: "Chhadimar Holi Celebration in Gokul",
+        excerpt: "Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Bal Krishna Holi celebrations...",
+        image: "/assets/blog12.jpg",
+        date: "01 March 2026",
+        link: "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+        readTime: "8 min read"
+    },
+    {
+        title: "Mathura Janmabhoomi Huranga 2026: Darshan Guide",
+        excerpt: "Plan your visit to Mathura Janmabhoomi Huranga 2026 with this complete darshan and travel guide. Learn entry rules, temple tips, security checks, and crowd planning.",
+        image: "/assets/blog11.jpg",
+        date: "28 February 2026",
+        link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+        readTime: "7 min read"
+    },
+    {
         title: "Kedarnath Temple: The Eternal Abode of Lord Shiva",
         excerpt: "Standing tall amidst the majestic Garhwal Himalayas, Kedarnath is more than just a temple—it is a testament to faith, resilience, and the eternal power of Lord Shiva.",
         image: kedarnathImage,
@@ -217,7 +249,7 @@ const Blogs = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     {/* Main Content - Blog List */}
-                    <div className="lg:col-span-8 space-y-8">
+                    <div className="lg:col-span-8 flex flex-col gap-8">
                         {sortedBlogs.map((blog, index) => (
                             <Link
                                 to={blog.link}

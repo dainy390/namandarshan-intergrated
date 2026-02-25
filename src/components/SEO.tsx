@@ -6,6 +6,7 @@ interface SEOProps {
     keywords?: string | string[];
     image?: string;
     url?: string;
+    schemas?: any[];
 }
 
 const SEO = ({
@@ -13,7 +14,8 @@ const SEO = ({
     description,
     keywords,
     image = '/og-image.png', // You might want to ensure this file exists or update it
-    url = window.location.href
+    url = window.location.href,
+    schemas
 }: SEOProps) => {
     const siteTitle = "Namandarshan - Your Gateway to Divine India";
     const defaultDescription = "Book verified online darshan, puja, and offerings at India's most sacred temples. Experience spiritual journeys with ease and trust.";
@@ -46,6 +48,13 @@ const SEO = ({
 
             {/* Canonical */}
             <link rel="canonical" href={url} />
+
+            {/* JSON-LD Schemas */}
+            {schemas && schemas.map((schema, index) => (
+                <script key={index} type="application/ld+json">
+                    {JSON.stringify(schema)}
+                </script>
+            ))}
         </Helmet>
     );
 };
