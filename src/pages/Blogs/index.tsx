@@ -1,8 +1,10 @@
 import Layout from "@/components/layout/Layout";
 import { Container } from "@/components/ui/container";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "lucide-react";
+import BookingModal from "@/components/booking/BookingModal";
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 
@@ -192,6 +194,8 @@ const sidebarLinks = [
 ];
 
 const Blogs = () => {
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
     // Sort blogs by date (latest first)
     const sortedBlogs = [...blogs].sort((a, b) => {
         return new Date(b.date).getTime() - new Date(a.date).getTime();
@@ -288,17 +292,25 @@ const Blogs = () => {
                                     <p className="text-orange-100 mb-6 text-sm">
                                         Let us plan your perfect spiritual journey customized to your needs.
                                     </p>
-                                    <Link to="/contact">
-                                        <Button className="bg-white text-orange-600 hover:bg-orange-50 w-full font-bold">
-                                            Contact Us
-                                        </Button>
-                                    </Link>
+                                    <Button
+                                        className="bg-white text-orange-600 hover:bg-orange-50 w-full font-bold"
+                                        onClick={() => setIsBookingModalOpen(true)}
+                                    >
+                                        Contact Us
+                                    </Button>
                                 </div>
                             </div>
                         </div>
                     </aside>
                 </div>
             </Container>
+
+            <BookingModal
+                isOpen={isBookingModalOpen}
+                onClose={() => setIsBookingModalOpen(false)}
+                title="Custom Yatra Request"
+                type="yatra"
+            />
         </Layout>
     );
 };
