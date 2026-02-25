@@ -6,6 +6,7 @@ import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "l
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
+import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
 
 const blogs = [
     {
@@ -119,6 +120,14 @@ const blogs = [
         date: "01 January 2026",
         link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
         readTime: "10 min read"
+    },
+    {
+        title: "Chhadimar Holi Celebration in Gokul 2026",
+        excerpt: "Discover the affectionate Chhadimar Holi in Gokul. A complete travel and darshan guide for experiencing Bal Krishna's Holi with traditional chhadis.",
+        image: gokulHoliImage,
+        date: "01 January 2026",
+        link: "/blog/gokul-chhadimar-holi-2026-darshan-guide",
+        readTime: "8 min read"
     }
 ];
 
