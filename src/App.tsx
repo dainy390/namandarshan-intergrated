@@ -154,6 +154,9 @@ const App = () => (
                 <Route path="/blog/shirdi-sai-baba-11-vachan-promises-meaning" element={<ShirdiPromisesBlog />} />
                 <Route path="/blog/vedic-astrology-temple-remedies" element={<VedicAstrologyBlog />} />
                 <Route path="/blog/holi-2026-history-significance-rituals" element={<Holi2026Blog />} /> 
+                <Route path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide"
+                element={<MathuraJanmabhoomiHuranga />}
+/>
                 {/* CRM Routes */}
                 <Route path="/crm" element={<CRMLogin />} />
                 <Route path="/crm/dashboard" element={<CRMDashboard />} />
