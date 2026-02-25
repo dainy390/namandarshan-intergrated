@@ -19,6 +19,7 @@ import ChadhavaDetails from "./pages/Chadhava/ChadhavaDetails";
 import Mahashivratri from "./pages/Mahashivratari";
 import InternationalTemple from "./pages/InternationalTemple";
 import Astro from "./pages/Astro";
+import VedicConsultants from "./pages/Astro/VedicConsultants";
 import LiveDarshan from "./pages/LiveDarshan";
 import LiveDarshanDetail from "./pages/LiveDarshan/LiveDarshanDetail";
 import ScrollToTop from "./components/ScrollToTop";
@@ -145,6 +146,7 @@ const App = () => (
                   <Route path="/chadhava/:slug" element={<ChadhavaDetails />} />
 
                   <Route path="/astro-naman" element={<Astro />} />
+                  <Route path="/vedic-consultants" element={<VedicConsultants />} />
                   <Route path="/live-darshan" element={<LiveDarshan />} />
                   <Route path="/live-darshan/:slug" element={<LiveDarshanDetail />} />
                   <Route path="/my-trips" element={<MyTrips />} />
