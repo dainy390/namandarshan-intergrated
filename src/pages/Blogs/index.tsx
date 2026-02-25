@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "lucide-react";
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
+import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
 
 const blogs = [
     {
@@ -111,6 +112,14 @@ const blogs = [
         link: "/blog/holi-2026-history-significance-rituals",
         readTime: "5 min read"
     },
+    {
+        title: "Mathura Janmabhoomi Huranga 2026 Darshan Travel Guide",
+        excerpt: "Complete guide for Mathura Janmabhoomi Huranga including temple darshan tips, travel planning, entry rules, timing, and crowd advice for a smooth Braj Holi experience.",
+        image: mathuraHurangaImage,
+        date: "01 January 2026",
+        link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+        readTime: "10 min read"
+    }
 ];
 
 const sidebarLinks = [
