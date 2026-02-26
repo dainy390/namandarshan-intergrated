@@ -195,7 +195,7 @@ const DarshanBookingPage = () => {
                                     <div key={i} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-gray-200">
                                         <img
                                             src={`https://i.pravatar.cc/100?img=${i + 10}`}
-                                            alt="User"
+                                            alt="Devotee sharing their darshan experience at the temple"
                                             className="w-full h-full object-cover"
                                         />
                                     </div>
@@ -397,7 +397,7 @@ const DarshanBookingPage = () => {
                             <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
                                 <img
                                     src={temple.mapImage || "https://t4.ftcdn.net/jpg/04/14/66/60/360_F_414666045_L7y5u0b1h1d3b0b1h1d3b0b1h1d3b0b1.jpg"} // Use dynamic or placeholder
-                                    alt="Temple Map"
+                                    alt={`${temple.name} Map Image`}
                                     className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
                                 />
                                 <div className="absolute top-2 right-2 pointer-events-none">
@@ -607,7 +607,7 @@ const DarshanBookingPage = () => {
                                 </p>
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
-                                        <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
+                                        <img src={testimonial.image} alt={`${testimonial.name} sharing their darshan experience at the temple`} className="w-full h-full object-cover" />
                                     </div>
                                     <div>
                                         <p className="font-bold text-sm text-gray-900">{testimonial.name}</p>
