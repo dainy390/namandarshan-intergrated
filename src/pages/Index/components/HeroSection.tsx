@@ -10,6 +10,7 @@ import pujaImage from "@/assets/puja-items.jpg";
 import puja from "@/assets/puja image.jpg";
 import chadhava from "@/assets/chadhava image.jpg";
 import astrology from "@/assets/astrology.avif";
+import { openWhatsApp } from "@/services/native";
 
 import { useNavigate } from "react-router-dom";
 
@@ -329,12 +330,10 @@ const HeroSection = () => {
               // Special case for International Temple Darshan: Dual Action
               // Special case for International Temple Darshan: Manual WhatsApp Redirect
               if (heroSlides[currentSlide].heading === "" && heroSlides[currentSlide].path === "/international-temples") {
-                const message = encodeURIComponent("I am interested in International Temple");
-                window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
+                openWhatsApp("919311973199", "I am interested in International Temple");
                 navigate("/darshan?category=international#available-darshans");
               } else if (heroSlides[currentSlide].heading === "International Temple Darshan") {
-                const message = encodeURIComponent("I am interested in International Temple");
-                window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
+                openWhatsApp("919311973199", "I am interested in International Temple");
               } else if (heroSlides[currentSlide].isExternal) {
                 window.open(heroSlides[currentSlide].path, "_blank");
               } else {
@@ -398,8 +397,7 @@ const HeroSection = () => {
                 className="min-w-[160px] hover:scale-105 transition-transform"
                 onClick={() => {
                   if (heroSlides[currentSlide].path === "/international-temples") {
-                    const message = encodeURIComponent("I am interested in International Temple");
-                    window.open(`https://wa.me/919311973199?text=${message}`, '_blank');
+                    openWhatsApp("919311973199", "I am interested in International Temple");
                     navigate("/darshan?category=international#available-darshans");
                   } else {
                     navigate(heroSlides[currentSlide].path);
