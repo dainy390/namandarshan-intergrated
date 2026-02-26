@@ -16,7 +16,6 @@ import pandit6 from "@/assets/Pandit6.png";
 interface Pundit {
     id: number;
     name: string;
-    phone: string;
     location: string;
     timing: string;
     experience: string;
@@ -32,7 +31,6 @@ const pundits: Pundit[] = [
     {
         id: 1,
         name: "Paladya Astra and Numero Expert",
-        phone: "9999624569",
         location: "Subhash Chauraha Civil Lines, Allahabad",
         timing: "Open until 9:00 pm",
         experience: "18 Years of Experience",
@@ -49,7 +47,6 @@ const pundits: Pundit[] = [
     {
         id: 2,
         name: "Pankaj Dubey",
-        phone: "8299573295",
         location: "Dariyabad, Allahabad",
         timing: "Open until 9:00 pm",
         experience: "25 Years of Experience",
@@ -66,7 +63,6 @@ const pundits: Pundit[] = [
     {
         id: 3,
         name: "Astro Rahul Srivastava",
-        phone: "9454621446",
         location: "Allahpur, Allahabad",
         timing: "Open until 8:00 pm",
         experience: "17 Years of Experience",
@@ -82,7 +78,6 @@ const pundits: Pundit[] = [
     {
         id: 4,
         name: 'ACHARYA RAJESH JI "MAHARAJ"',
-        phone: "8707370593",
         location: "Banda (U.P.)",
         timing: "Available on Call",
         experience: "15+ Years of Experience",
@@ -99,7 +94,6 @@ const pundits: Pundit[] = [
     {
         id: 5,
         name: "Astrologer Sri Ashimanandaji Jyotish Mahamohopadhay",
-        phone: "9592036949",
         location: "Benachity, Durgapur",
         timing: "Open until 10:00 pm",
         experience: "31 Years of Experience",
@@ -116,7 +110,6 @@ const pundits: Pundit[] = [
     {
         id: 6,
         name: "Acharya Pandit Sanjay Ji",
-        phone: "9920506535",
         location: "Jhotwara, Jaipur",
         timing: "Open until 9:00 pm",
         experience: "30 Years of Experience",
@@ -254,10 +247,12 @@ const VedicConsultants = () => {
 
                                         <div className="flex gap-2">
                                             <a
-                                                href={`tel:+91${pundit.phone}`}
-                                                className="flex-1 text-center bg-stone-100 text-stone-800 font-bold py-3 rounded-xl hover:bg-stone-200 transition-colors"
+                                                href={`https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(`Namaste 🙏\n\nI would like to book a Consultation with ${pundit.name}.`)}&type=phone_number&app_absent=0`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex-1 text-center bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5"
                                             >
-                                                Call Now
+                                                WhatsApp Now
                                             </a>
                                             <button
                                                 onClick={() => handleOpen(`Consultation with ${pundit.name}`)}
