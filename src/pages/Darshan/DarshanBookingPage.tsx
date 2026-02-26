@@ -176,9 +176,9 @@ const DarshanBookingPage = () => {
                             <span>{temple.location}</span>
                         </div>
 
-                        <h4 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+                        <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
                             {temple.name} VIP Darshan
-                        </h4>
+                        </h1>
 
                         {temple.subtitle && (
                             <p className="text-xl text-orange-600 font-medium">{temple.subtitle}</p>
@@ -247,10 +247,10 @@ const DarshanBookingPage = () => {
 
                 {/* About Section */}
                 <section id="About" className="scroll-mt-32">
-                    <h1 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                         <span className="text-3xl">🕉</span>
                         About {temple.name} Darshan
-                    </h1>
+                    </h2>
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                         {/* <p className="whitespace-pre-line">{temple.description}</p> */}
                         {temple.historyArchitectureDesc && (
@@ -335,7 +335,7 @@ const DarshanBookingPage = () => {
                             {/* Default Schedule - Only show if no seasonal schedule exists */}
                             {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
                                 <>
-                                    <h3 className="font-bold text-xl text-gray-800 mb-6">Temple Schedule</h3>
+                                    <h3 className="font-bold text-xl text-gray-800 mb-6">{temple.name} Darshan Timing</h3>
                                     <div className="space-y-4 text-gray-700">
                                         {temple.schedule && temple.schedule.length > 0 ? (
                                             temple.schedule.map((slot: any, index: number) => (
