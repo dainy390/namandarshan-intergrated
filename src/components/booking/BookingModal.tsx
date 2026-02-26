@@ -29,11 +29,15 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
     });
 
     useEffect(() => {
-        if (isOpen && user) {
+        if (isOpen) {
             setFormData(prev => ({
                 ...prev,
-                name: user.name || "",
-                email: user.email || ""
+                name: user?.name || "",
+                email: user?.email || "",
+                // Pre-fill the specific request if a serviceName is provided, specifically for Vedic Consultants
+                request: serviceName && serviceName.startsWith("Consultation with")
+                    ? `I would like to book a ${serviceName}.`
+                    : ""
             }));
         }
     }, [isOpen, user]);

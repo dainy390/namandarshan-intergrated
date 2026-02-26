@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import AstroBookingModal from "@/components/booking/AstroBookingModal";
+import BookingModal from "@/components/booking/BookingModal";
 import { Star, MapPin, Clock, Languages, Award, ChevronRight } from "lucide-react";
 
 import pandit1 from "@/assets/Pandit1.png";
@@ -135,8 +135,10 @@ const VedicConsultants = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const formId = "astro-booking";
     const isBookingOpen = searchParams.get("form") === formId;
+    const [selectedService, setSelectedService] = useState<string>("Vedic Consultation");
 
-    const handleOpen = () => {
+    const handleOpen = (serviceName?: string) => {
+        if (serviceName) setSelectedService(serviceName);
         setSearchParams(prev => {
             const newParams = new URLSearchParams(prev);
             newParams.set("form", formId);
@@ -161,9 +163,11 @@ const VedicConsultants = () => {
             />
             <Header />
             <main className="flex-grow pt-32 lg:pt-52 pb-16">
-                <AstroBookingModal
+                <BookingModal
                     isOpen={isBookingOpen}
                     onClose={handleClose}
+                    type="astro"
+                    serviceName={selectedService}
                 />
 
                 {/* Hero Header */}
@@ -256,7 +260,7 @@ const VedicConsultants = () => {
                                                 Call Now
                                             </a>
                                             <button
-                                                onClick={handleOpen}
+                                                onClick={() => handleOpen(`Consultation with ${pundit.name}`)}
                                                 className="flex-[2] bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-orange-700 hover:shadow-orange-500/20 transition-all flex items-center justify-center gap-2"
                                             >
                                                 Book Session
