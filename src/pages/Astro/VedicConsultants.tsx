@@ -240,7 +240,6 @@ const VedicConsultants = () => {
                                                 <div key={index} className="group/svc relative pl-4 border-l border-stone-200 hover:border-orange-400 transition-colors">
                                                     <div className="font-semibold text-stone-800 text-sm mb-1">{svc.name}</div>
                                                     {svc.desc && <p className="text-xs text-stone-500 leading-relaxed mb-1.5">{svc.desc}</p>}
-                                                    {svc.price && <span className="inline-block bg-orange-50 text-orange-700 text-xs font-bold px-2 py-0.5 rounded">{svc.price}</span>}
                                                 </div>
                                             ))}
                                         </div>
@@ -248,10 +247,7 @@ const VedicConsultants = () => {
 
                                     {/* Action Footers */}
                                     <div className="mt-8 space-y-3 pt-6 border-t border-stone-100">
-                                        <div className="flex items-center justify-between font-bold text-stone-900 text-sm mb-2">
-                                            <span>Consultation Fee:</span>
-                                            <span className="text-orange-600 text-base">{pundit.price}</span>
-                                        </div>
+
                                         <div className="flex gap-2">
                                             <a
                                                 href={`tel:+91${pundit.phone}`}
