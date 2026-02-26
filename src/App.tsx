@@ -39,6 +39,8 @@ import PrasadamList from "./pages/Admin/PrasadamList";
 import PrasadamForm from "./pages/Admin/PrasadamForm";
 import ChadhavaList from "./pages/Admin/ChadhavaList";
 import ChadhavaForm from "./pages/Admin/ChadhavaForm";
+import PujaList from "./pages/Admin/PujaList";
+import PujaForm from "./pages/Admin/PujaForm";
 import Game from "./pages/Game";
 
 import DarshanBookingPage from "./pages/Darshan/DarshanBookingPage";
@@ -223,6 +225,10 @@ const App = () => (
                     <Route path="/admin/chadhava" element={<ChadhavaList />} />
                     <Route path="/admin/chadhava/new" element={<ChadhavaForm />} />
                     <Route path="/admin/chadhava/edit/:id" element={<ChadhavaForm />} />
+
+                    <Route path="/admin/puja" element={<PujaList />} />
+                    <Route path="/admin/puja/new" element={<PujaForm />} />
+                    <Route path="/admin/puja/edit/:id" element={<PujaForm />} />
                   </Route>
                   <Route path="/mahashivratari" element={<Mahashivratri />} />
                   <Route path="/international-temples" element={<InternationalTemple />} />

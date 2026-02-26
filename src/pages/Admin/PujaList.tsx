@@ -1,0 +1,144 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { getApiUrl } from "@/utils/api";
+import { Plus, Pencil, Trash2, Search, ArrowLeft } from "lucide-react";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
+import { useToast } from "@/components/ui/use-toast";
+import { Input } from "@/components/ui/input";
+
+const PujaList = () => {
+    const [pujas, setPujas] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
+    const { toast } = useToast();
+
+    useEffect(() => {
+        fetchPujas();
+    }, []);
+
+    const fetchPujas = async () => {
+        try {
+            const res = await fetch(getApiUrl("/api/pujas"));
+            const data = await res.json();
+            setPujas(data);
+        } catch (error) {
+            console.error("Error fetching puja data:", error);
+        }
+    };
+
+    const handleDelete = async (id: number) => {
+        if (!confirm("Are you sure you want to delete this entry?")) return;
+
+        try {
+            const res = await fetch(getApiUrl(`/api/pujas/${id}`), { method: "DELETE" });
+            if (!res.ok) throw new Error("Delete failed");
+
+            toast({ title: "Puja entry deleted" });
+            fetchPujas(); // Refresh list
+        } catch (error) {
+            toast({ title: "Error deleting entry", variant: "destructive" });
+        }
+    };
+
+    const filteredPujas = pujas.filter((item: any) =>
+        item.title?.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    return (
+        <div className="p-8 max-w-7xl mx-auto">
+            <div className="mb-6">
+                <Link to="/admin">
+                    <Button variant="ghost" className="pl-0 hover:bg-transparent hover:text-orange-600">
+                        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Dashboard
+                    </Button>
+                </Link>
+            </div>
+
+            <div className="flex justify-between items-center mb-8">
+                <h1 className="text-3xl font-bold font-display">Manage Puja Page</h1>
+                <div className="flex gap-2">
+                    <Link to="/admin/puja/new">
+                        <Button className="bg-orange-600 hover:bg-orange-700">
+                            <Plus className="w-4 h-4 mr-2" /> Add Puja
+                        </Button>
+                    </Link>
+                </div>
+            </div>
+
+            <div className="mb-6 relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                    placeholder="Search pujas..."
+                    className="pl-10 max-w-sm"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+
+            <div className="bg-white rounded-lg border shadow-sm mb-8">
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Details</TableHead>
+                            <TableHead>Location</TableHead>
+                            <TableHead>Duration</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {filteredPujas.length === 0 ? (
+                            <TableRow>
+                                <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
+                                    No entries found.
+                                </TableCell>
+                            </TableRow>
+                        ) : (
+                            filteredPujas.map((item: any) => (
+                                <TableRow key={item.id}>
+                                    <TableCell className="flex gap-4 items-center">
+                                        <img
+                                            src={item.image}
+                                            alt={item.title}
+                                            className="w-12 h-12 rounded object-cover bg-gray-100 border border-gray-200"
+                                        />
+                                        <div>
+                                            <div className="font-bold text-gray-900">{item.title}</div>
+                                            <div className="text-sm text-muted-foreground w-64 truncate">{item.description}</div>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell>{item.location}</TableCell>
+                                    <TableCell>{item.duration}</TableCell>
+                                    <TableCell className="text-right">
+                                        <div className="flex justify-end gap-2">
+                                            <Link to={`/admin/puja/edit/${item.id}`}>
+                                                <Button variant="outline" size="icon">
+                                                    <Pencil className="w-4 h-4" />
+                                                </Button>
+                                            </Link>
+                                            <Button
+                                                variant="destructive"
+                                                size="icon"
+                                                onClick={() => handleDelete(item.id)}
+                                            >
+                                                <Trash2 className="w-4 h-4" />
+                                            </Button>
+                                        </div>
+                                    </TableCell>
+                                </TableRow>
+                            ))
+                        )}
+                    </TableBody>
+                </Table>
+            </div>
+        </div>
+    );
+};
+
+export default PujaList;
