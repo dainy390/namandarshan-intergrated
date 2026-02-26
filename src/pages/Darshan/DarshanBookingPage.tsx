@@ -122,12 +122,31 @@ const DarshanBookingPage = () => {
             />
             {temple?.structuredData && (
                 <Helmet>
-                    <script type="application/ld+json">
-                        {typeof temple.structuredData === 'string'
-                            ? temple.structuredData
-                            : JSON.stringify(temple.structuredData)
+                    {(() => {
+                        const strData = typeof temple.structuredData === 'string' ? temple.structuredData : '';
+                        if (strData.includes('<script')) {
+                            const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+                            const scripts = [];
+                            let match;
+                            while ((match = regex.exec(strData)) !== null) {
+                                scripts.push(match[1]);
+                            }
+                            if (scripts.length > 0) {
+                                return scripts.map((scriptContent, idx) => (
+                                    <script key={idx} type="application/ld+json">
+                                        {scriptContent}
+                                    </script>
+                                ));
+                            }
                         }
-                    </script>
+                        return (
+                            <script type="application/ld+json">
+                                {typeof temple.structuredData === 'string'
+                                    ? temple.structuredData
+                                    : JSON.stringify(temple.structuredData)}
+                            </script>
+                        );
+                    })()}
                 </Helmet>
             )}
             <Header />
