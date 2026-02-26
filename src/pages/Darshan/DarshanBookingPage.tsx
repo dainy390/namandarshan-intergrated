@@ -228,10 +228,10 @@ const DarshanBookingPage = () => {
 
                 {/* About Section */}
                 <section id="About" className="scroll-mt-32">
-                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
+                    <h1 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                         <span className="text-3xl">🕉</span>
                         About {temple.name} Darshan
-                    </h2>
+                    </h1>
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                         {/* <p className="whitespace-pre-line">{temple.description}</p> */}
                         {temple.historyArchitectureDesc && (
@@ -279,10 +279,10 @@ const DarshanBookingPage = () => {
                 {/* Significance Section (New) */}
                 {temple.significance && (temple.significance.title || temple.significance.description || (temple.significance.points && temple.significance.points.length > 0)) && (
                     <section>
-                        <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
+                        <h1 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                             <span className="text-3xl">✨</span>
                             {temple.significance.title || `Significance of ${temple.name}`}
-                        </h2>
+                        </h1>
                         <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
                             {temple.significance.description && <p>{temple.significance.description}</p>}
                             {temple.significance.points && temple.significance.points.length > 0 && (
@@ -299,10 +299,10 @@ const DarshanBookingPage = () => {
 
                 {/* Timings Section */}
                 <section id="Timings" className="scroll-mt-32">
-                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
+                    <h1 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
                         <Clock className="w-8 h-8" />
                         {temple.scheduleSectionTitle || "Darshan & Seva Timings"}
-                    </h2>
+                    </h1>
 
                     {temple.scheduleDescription && (
                         <p className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">
