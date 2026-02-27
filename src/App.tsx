@@ -79,7 +79,7 @@ import MathuraJanmabhoomiBlog from '@/pages/Blogs/MathuraJanmabhoomiBlog';
 import GokulChhadimarHoliBlog from '@/pages/Blogs/GokulChhadimarHoliBlog';
 import PhalenGaonHoliBlog from '@/pages/Blogs/PhalenGaonHoliBlog';
 import DaujiHurangaBlog from '@/pages/Blogs/DaujiHurangaBlog';
-
+import SunMoonSignBlog from '@/pages/Blogs/SunMoonSignBlog';
 // ... existing imports ...
 
 
@@ -179,6 +179,7 @@ const App = () => (
                   <Route path="/blog/chhadimar-holi-gokul-2026-darshan-guide-tips" element={<GokulChhadimarHoliBlog />} />
                   <Route path="/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips" element={<PhalenGaonHoliBlog />} />
                   <Route path="/blog/dauji-huranga-2026-baldeo-darshan-guide-tips" element={<DaujiHurangaBlog />} />
+                  <Route path="/blog/sun-sign-vs-moon-sign-difference" element={<SunMoonSignBlog />} />
                   {/* CRM Routes */}
                   <Route path="/crm" element={<CRMLogin />} />
                   <Route path="/crm/dashboard" element={<CRMDashboard />} />

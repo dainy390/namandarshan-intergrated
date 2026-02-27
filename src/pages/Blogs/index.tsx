@@ -10,6 +10,14 @@ import jagannathImage from "@/assets/blogs/jagannath.jpg";
 
 const blogs = [
     {
+        title: "Sun Sign vs Moon Sign Explained — Powerful Personality Combination",
+        excerpt: "Learn the real difference between Sun Sign and Moon Sign, how they shape your personality, and explore zodiac traits and powerful element combinations.",
+        image: "/assets/sunSignvsMoonSign.jpg",
+        date: "27 February 2026",
+        link: "/blog/sun-sign-vs-moon-sign-difference",
+        readTime: "6 min read"
+    },
+    {
         title: "Dauji Huranga 2026 in Baldeo",
         excerpt: "Plan your visit to Dauji Huranga 2026 in Baldeo with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Dauji Temple Holi smoothly.",
         image: "/assets/blog14.jpg",
