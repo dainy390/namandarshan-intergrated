@@ -15,6 +15,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import LinkifiedText from "@/components/common/LinkifiedText";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -184,9 +185,10 @@ const DarshanBookingPage = () => {
                             <p className="text-xl text-orange-600 font-medium">{temple.subtitle}</p>
                         )}
 
-                        <p className="text-lg text-muted-foreground leading-relaxed">
-                            {temple.description}
-                        </p>
+                        <LinkifiedText
+                            text={temple.description}
+                            className="text-lg text-muted-foreground leading-relaxed"
+                        />
 
                         {/* Social Proof */}
                         <div className="flex items-center gap-4 py-2">
@@ -254,7 +256,7 @@ const DarshanBookingPage = () => {
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                         {/* <p className="whitespace-pre-line">{temple.description}</p> */}
                         {temple.historyArchitectureDesc && (
-                            <p className="whitespace-pre-line">{temple.historyArchitectureDesc}</p>
+                            <LinkifiedText text={temple.historyArchitectureDesc} className="whitespace-pre-line" />
                         )}
 
                     </div>
@@ -303,11 +305,11 @@ const DarshanBookingPage = () => {
                             {temple.significance.title || `Significance of ${temple.name}`}
                         </h2>
                         <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
-                            {temple.significance.description && <p>{temple.significance.description}</p>}
+                            {temple.significance.description && <LinkifiedText text={temple.significance.description} />}
                             {temple.significance.points && temple.significance.points.length > 0 && (
                                 <ul className="list-disc pl-6 space-y-2">
                                     {temple.significance.points.map((point: string, idx: number) => (
-                                        <li key={idx}>{point}</li>
+                                        <li key={idx}><LinkifiedText text={point} /></li>
                                     ))}
                                 </ul>
                             )}
@@ -324,9 +326,7 @@ const DarshanBookingPage = () => {
                     </h2>
 
                     {temple.scheduleDescription && (
-                        <p className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">
-                            {temple.scheduleDescription}
-                        </p>
+                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
                     )}
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -427,7 +427,7 @@ const DarshanBookingPage = () => {
                             {temple.darshanOptions.map((option: any, idx: number) => (
                                 <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
                                     <h3 className="font-bold text-xl text-gray-900 mb-3">{option.title}</h3>
-                                    <p className="text-gray-600 mb-4">{option.description}</p>
+                                    <LinkifiedText text={option.description} className="text-gray-600 mb-4" />
                                     {option.price && (
                                         <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
                                             {option.price}
@@ -502,7 +502,7 @@ const DarshanBookingPage = () => {
                                     <HandHeart className="w-8 h-8 text-orange-500" />
                                 </div>
                                 <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
-                                <p className="text-gray-600 leading-relaxed text-sm">{item.description}</p>
+                                <LinkifiedText text={item.description} className="text-gray-600 leading-relaxed text-sm" />
                             </div>
                         ))}
 
@@ -552,7 +552,7 @@ const DarshanBookingPage = () => {
                                         </div>
                                         <div className="pt-1">
                                             <h3 className="font-bold text-xl text-gray-900 mb-2">{step.step}</h3>
-                                            <p className="text-gray-600">{step.description}</p>
+                                            <LinkifiedText text={step.description} className="text-gray-600" />
                                         </div>
                                     </div>
                                 ))}
@@ -577,9 +577,7 @@ const DarshanBookingPage = () => {
                                         <span className="text-orange-500 mt-1">✓</span>
                                         {guide.title}
                                     </h3>
-                                    <p className="text-gray-600 text-sm leading-relaxed pl-6">
-                                        {guide.description}
-                                    </p>
+                                    <LinkifiedText text={guide.description} className="text-gray-600 text-sm leading-relaxed pl-6" />
                                 </div>
                             ))}
                         </div>
@@ -661,7 +659,7 @@ const DarshanBookingPage = () => {
                             )}
                             {temple.crowdFreeExperience.description && (
                                 <p className="text-lg text-gray-700 leading-relaxed">
-                                    {temple.crowdFreeExperience.description}
+                                    <LinkifiedText text={temple.crowdFreeExperience.description} />
                                 </p>
                             )}
 
