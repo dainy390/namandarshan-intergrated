@@ -250,7 +250,7 @@ const AstrologyComparisonBlog = () => {
                                                 </Button>
                                             </Link>
                                             <Link to="/astro-naman">
-                                                <Button variant="outline" size="lg" className="border-white text-white hover:bg-white/10 font-bold px-8 py-6 text-lg rounded-xl">
+                                                <Button size="lg" className="bg-white text-primary hover:bg-orange-50 font-bold px-8 py-6 text-lg rounded-xl">
                                                     Explore Our Services
                                                 </Button>
                                             </Link>
