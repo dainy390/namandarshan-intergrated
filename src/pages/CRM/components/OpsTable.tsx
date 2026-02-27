@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface OpsTableProps {
     data: any[];
@@ -22,7 +23,64 @@ interface OpsTableProps {
 const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, pagination }: OpsTableProps) => {
     const { toast } = useToast();
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [sendingFeedback, setSendingFeedback] = useState<string | null>(null);
+    const [updatingTripStatus, setUpdatingTripStatus] = useState<string | null>(null);
     const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+
+    const handleSendFeedback = async (item: any) => {
+        setSendingFeedback(item._id);
+        try {
+            const token = localStorage.getItem('opsToken') || localStorage.getItem('crmToken');
+            const userId = user?.userId || user?._id;
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${item._id}/send-feedback`), {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-id": userId,
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+            const result = await response.json();
+            if (result.success) {
+                toast({ title: "Success", description: "Feedback email sent successfully." });
+                onRefresh();
+            } else {
+                toast({ variant: "destructive", title: "Error", description: result.message || "Failed to send feedback email." });
+            }
+        } catch (error) {
+            toast({ variant: "destructive", title: "Error", description: "Failed to send feedback email." });
+        } finally {
+            setSendingFeedback(null);
+        }
+    };
+
+    const handleTripStatusChange = async (item: any, val: string) => {
+        setUpdatingTripStatus(item._id);
+        try {
+            const token = localStorage.getItem('opsToken') || localStorage.getItem('crmToken');
+            const isCompleted = val === "Yes";
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${item._id}`), {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-id": user?.userId || user?._id,
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ isTripCompleted: isCompleted })
+            });
+            const result = await response.json();
+            if (result.success) {
+                toast({ title: "Updated", description: `Trip marked as ${isCompleted ? 'completed' : 'not completed'}` });
+                onRefresh();
+            } else {
+                toast({ variant: "destructive", title: "Error", description: result.message || "Failed to update trip status." });
+            }
+        } catch (error) {
+            toast({ variant: "destructive", title: "Error", description: "Failed to update trip status." });
+        } finally {
+            setUpdatingTripStatus(null);
+        }
+    };
 
     const handleDelete = async (id: string) => {
         try {
@@ -110,6 +168,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                 <TableHead className="font-semibold">HOTEL & TAXI</TableHead>
                                 <TableHead className="font-semibold">EXTRA SERVICES</TableHead>
                                 <TableHead onClick={() => handleSort("assignedTo")} className="font-semibold cursor-pointer hover:bg-gray-100">TAKE LEAD / ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
+                                <TableHead className="font-semibold cursor-pointer hover:bg-gray-100">TRIP COMPLETED</TableHead>
 
                                 <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100">STATUS / SOURCE{renderSortIcon("status")}</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.panditPayment")} className="font-semibold cursor-pointer hover:bg-gray-100">PANDIT PAYMENT{renderSortIcon("bookingDetails.panditPayment")}</TableHead>
@@ -162,6 +221,46 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                                 onUpdate={onRefresh}
                                                 type="merged"
                                             />
+                                        </TableCell>
+
+                                        <TableCell>
+                                            <div className="flex flex-col gap-2 min-w-[120px]">
+                                                <Select
+                                                    value={item.isTripCompleted ? "Yes" : "No"}
+                                                    onValueChange={(val) => handleTripStatusChange(item, val)}
+                                                    disabled={updatingTripStatus === item._id}
+                                                >
+                                                    <SelectTrigger className="h-8 text-xs">
+                                                        <SelectValue placeholder="No" />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        <SelectItem value="No">No</SelectItem>
+                                                        <SelectItem value="Yes">Yes</SelectItem>
+                                                    </SelectContent>
+                                                </Select>
+
+                                                {item.isTripCompleted && (
+                                                    item.feedbackSent ? (
+                                                        <span className="inline-flex items-center justify-center px-2 py-1 rounded text-[10px] font-medium bg-green-100 text-green-800">
+                                                            Feedback Sent
+                                                        </span>
+                                                    ) : (
+                                                        <>
+                                                            <Button
+                                                                size="sm"
+                                                                className="h-8 text-[10px] w-full bg-blue-600 hover:bg-blue-700 font-semibold"
+                                                                onClick={() => handleSendFeedback(item)}
+                                                                disabled={sendingFeedback === item._id || !item.userDetails?.email}
+                                                            >
+                                                                {sendingFeedback === item._id ? "Sending..." : "Send Feedback"}
+                                                            </Button>
+                                                            {!item.userDetails?.email && (
+                                                                <span className="text-[10px] text-red-500 text-center">No Email on file</span>
+                                                            )}
+                                                        </>
+                                                    )
+                                                )}
+                                            </div>
                                         </TableCell>
 
                                         <TableCell>

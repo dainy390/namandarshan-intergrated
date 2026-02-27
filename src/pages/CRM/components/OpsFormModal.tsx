@@ -157,7 +157,8 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
                     // Ops might not change core booking details but adds notes/status/assignedTo
                 },
                 status: formData.status,
-                assignedTo: formData.panditAssigned, // Ops uses pandit as assigned?
+                // Do not overwrite assignedTo (which tracks the CRM Agent) with the Pandit Name.
+                // The Pandit name is already correctly saved inside the JSON `notes` below.
                 notes: notes, // Store fulfillment details in notes
                 maybeLaterDate: formData.status === 'maybe later' ? formData.maybeLaterDate : undefined
             };
@@ -216,9 +217,25 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
         }
 
         try {
+            const token = localStorage.getItem('opsToken') || localStorage.getItem('crmToken');
+            const crmUserStr = localStorage.getItem('crmUser');
+            let userId = "";
+            if (crmUserStr) {
+                try {
+                    const parsedUser = JSON.parse(crmUserStr);
+                    userId = parsedUser.userId || parsedUser._id || "";
+                } catch (e) {
+                    // Ignore parse error
+                }
+            }
+
             const response = await fetch(getApiUrl(url), {
                 method,
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-id": userId,
+                    "Authorization": `Bearer ${token}`
+                },
                 body: JSON.stringify(payload),
             });
             const data = await response.json();
