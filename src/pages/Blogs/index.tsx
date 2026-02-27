@@ -119,6 +119,14 @@ const blogs = [
         date: "01 January 2026",
         link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
         readTime: "10 min read"
+    },
+    {
+        title: "Vedic vs Western Astrology: Which System is More Accurate?",
+        excerpt: "Compare the two most prominent astrological systems in the world. Understand the differences between the Sidereal and Tropical zodiacs, and how each system approaches fate and psychology.",
+        image: "https://res.cloudinary.com/dryickpre/image/upload/v1740645068/ezgif-1-667793d9ce_qcllyu.webp",
+        date: "27 February 2026",
+        link: "/blog/vedic-vs-western-astrology-difference",
+        readTime: "12 min read"
     }
 ];
 
