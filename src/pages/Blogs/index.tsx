@@ -150,7 +150,16 @@ const blogs = [
         date: "27 February 2026",
         link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
         readTime: "12 min read"
+    },
+    {
+        title: "Vedic vs Western Astrology: Understanding the Real Difference",
+        excerpt: "Learn the real difference between Vedic and Western astrology including zodiac systems, prediction techniques, and accuracy comparison.",
+        image: "/assets/blogs/vedic-vs-western-astrology.jpg",
+        date: "27 February 2026",
+        link: "/blog/vedic-vs-western-astrology-difference",
+        readTime: "12 min read"
     }
+
 ];
 
 const sidebarLinks = [

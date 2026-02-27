@@ -72,6 +72,8 @@ import LadduMarHoliBlog from "./pages/Blogs/LadduMarHoliBlog";
 import LathmarHoliBlog from "./pages/Blogs/LathmarHoliBlog";
 import NandgaonLathmarHoliBlog from "./pages/Blogs/NandgaonLathmarHoliBlog";
 import RangbharniEkadashiBlog from "./pages/Blogs/RangbharniEkadashiBlog";
+import AstrologyComparisonBlog from "./pages/Blogs/AstrologyComparisonBlog";
+
 
 // ... existing imports ...
 
@@ -167,6 +169,8 @@ const App = () => (
                   <Route path="/blog/lathmar-holi-barsana-2026-darshan-guide" element={<LathmarHoliBlog />} />
                   <Route path="/blog/nandgaon-lathmar-holi-2026-darshan-guide" element={<NandgaonLathmarHoliBlog />} />
                   <Route path="/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide" element={<RangbharniEkadashiBlog />} />
+                  <Route path="/blog/vedic-vs-western-astrology-difference" element={<AstrologyComparisonBlog />} />
+
                   {/* CRM Routes */}
                   <Route path="/crm" element={<CRMLogin />} />
                   <Route path="/crm/dashboard" element={<CRMDashboard />} />
