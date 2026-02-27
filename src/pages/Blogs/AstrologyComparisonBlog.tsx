@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Sparkles, Moon, Sun } from "lucide-react";
-import blogImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
+const blogImage = "/assets/blogs/vedic-vs-western-astrology.jpg";
 import CommentSection from "@/components/common/CommentSection";
 
 const AstrologyComparisonBlog = () => {
