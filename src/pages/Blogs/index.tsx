@@ -7,6 +7,10 @@ import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
 import astrologyComparisonImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
+import daujiHurangaImage from "@/assets/blogs/dauji-huranga-baldeo.jpg";
+import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
+import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
+
 
 const blogs = [
     {
@@ -128,7 +132,32 @@ const blogs = [
         date: "27 February 2026",
         link: "/blog/vedic-vs-western-astrology-difference",
         readTime: "12 min read"
+    },
+    {
+        title: "Dauji Huranga 2026 in Baldeo: The Most Powerful Holi Experience",
+        excerpt: "Complete guide for Dauji Huranga in Baldeo including temple darshan tips, travel planning, routes, timing, and crowd advice for a smooth Braj Holi experience.",
+        image: daujiHurangaImage,
+        date: "01 March 2026",
+        link: "/blog/dauji-huranga-baldeo-2026-darshan-guide",
+        readTime: "10 min read"
+    },
+    {
+        title: "Phalen Gaon Ki Holi: The Extraordinary Fire Walking Ritual of Braj",
+        excerpt: "Complete guide for Phalen Gaon Holi including fire ritual details, travel planning, routes, timing, and crowd tips to witness the Holika Dahan tradition safely.",
+        image: phalenHoliImage,
+        date: "04 March 2026",
+        link: "/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Chhadimar Holi Celebration in Gokul: Temple Darshan & Travel Guide",
+        excerpt: "Complete guide for Chhadimar Holi in Gokul including temple darshan tips, travel planning, routes, timing, and crowd advice for a peaceful Braj Holi experience.",
+        image: gokulHoliImage,
+        date: "01 March 2026",
+        link: "/blog/gokul-chhadimar-holi-2026-darshan-guide",
+        readTime: "8 min read"
     }
+
 ];
 
 const sidebarLinks = [
