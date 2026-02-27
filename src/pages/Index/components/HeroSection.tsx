@@ -40,7 +40,7 @@ const heroSlides: HeroSlide[] = [
 
   // New: Banke Bihari Banner
   {
-    image: "https://res.cloudinary.com/dryickpre/image/upload/v1770900508/Textless_xjhkt4.jpg",
+    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770900508/Textless_xjhkt4.jpg",
     tagline: <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>,
     heading: <>Holi Rush at Banke Bihari Temple? </>,
     cta: "Speak With Our Team",
@@ -49,7 +49,7 @@ const heroSlides: HeroSlide[] = [
   },
   // New: International Temple Darshan Banner 
   {
-    image: "https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     tagline: "",
     heading: "",
     cta: "Explore Temples",
@@ -290,15 +290,18 @@ const HeroSection = () => {
           key={index}
           className={`absolute top-0 left-0 right-0 bottom-0 hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
             } ${slide.className || ""}`}
-          style={{
-            backgroundImage: `url(${slide.image})`,
-            ...(slide.style || {}),
-            // Mobile Specific Override for "Full Image"
-            // We use a media query check or just standard CSS override if possible.
-            // Since we can't easily do media queries in inline styles without a hook or library, 
-            // we will use a class utility if possible or conditional style.
-          }}
         >
+          <img
+            src={slide.image}
+            alt="Hero Background"
+            width={1920}
+            height={1080}
+            loading={index === 0 ? "eager" : "lazy"}
+            className="w-full h-full object-cover"
+            style={{
+              objectPosition: (slide.style as any)?.backgroundPosition || "center",
+            }}
+          />
           <div className={`absolute inset-0 ${slide.heading === "International Temple Darshan" ? "bg-black/10" : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"}`} />
         </div>
       ))}
