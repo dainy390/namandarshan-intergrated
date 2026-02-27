@@ -4,8 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Sparkles, Moon, Sun } from "lucide-react";
-// Cloudinary optimized image URL
-const blogImage = "https://res.cloudinary.com/dryickpre/image/upload/v1740645068/ezgif-1-667793d9ce_qcllyu.webp";
+import blogImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
 import CommentSection from "@/components/common/CommentSection";
 
 const AstrologyComparisonBlog = () => {

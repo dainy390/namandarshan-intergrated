@@ -6,6 +6,7 @@ import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "l
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
+import astrologyComparisonImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
 
 const blogs = [
     {
@@ -123,7 +124,7 @@ const blogs = [
     {
         title: "Vedic vs Western Astrology: Which System is More Accurate?",
         excerpt: "Compare the two most prominent astrological systems in the world. Understand the differences between the Sidereal and Tropical zodiacs, and how each system approaches fate and psychology.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1740645068/ezgif-1-667793d9ce_qcllyu.webp",
+        image: astrologyComparisonImage,
         date: "27 February 2026",
         link: "/blog/vedic-vs-western-astrology-difference",
         readTime: "12 min read"
