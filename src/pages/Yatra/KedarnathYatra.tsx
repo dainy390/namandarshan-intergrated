@@ -182,15 +182,6 @@ const KedarnathYatra = () => {
                                 </div>
                             ))}
                         </div>
-                        <div className="text-center mt-12">
-                            <a
-                                href="tel:+919311973199"
-                                className="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors text-lg"
-                            >
-                                <Phone className="w-5 h-5" />
-                                +91 93119 73199
-                            </a>
-                        </div>
                     </div>
                 </div>
 

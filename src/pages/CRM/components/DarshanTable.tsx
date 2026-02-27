@@ -271,8 +271,8 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                                 <Pencil className="w-4 h-4 text-blue-500" />
                                             </Button>
 
-                                            {/* Delete Button - Master Admin Only */}
-                                            {user?.role === 'master_admin' && (
+                                            {/* Delete Button - All Users Except Team */}
+                                            {user?.role !== 'team' && (
                                                 <Button variant="ghost" size="icon" onClick={() => setDeletingId(booking._id)}>
                                                     <Trash2 className="w-4 h-4 text-red-500" />
                                                 </Button>

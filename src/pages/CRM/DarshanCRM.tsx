@@ -274,8 +274,8 @@ const DarshanCRM = () => {
 
                             {/* Actions */}
                             <div className="flex flex-col md:flex-row gap-2 w-full md:col-span-3 lg:col-span-3">
-                                {/* Export Button - Master Admin Only */}
-                                {user?.role === 'master_admin' && (
+                                {/* Export Button - All Users */}
+                                {user && (
                                     <Button variant="outline" onClick={handleExportCSV} className="w-full md:w-auto">
                                         <Download className="w-4 h-4 mr-2" />
                                         Export CSV

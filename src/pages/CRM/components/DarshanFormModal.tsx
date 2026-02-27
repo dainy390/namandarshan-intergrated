@@ -18,6 +18,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import ConversionDetailsModal from "./ConversionDetailsModal";
 
 interface DarshanFormModalProps {
     isOpen: boolean;
@@ -29,6 +30,7 @@ interface DarshanFormModalProps {
 const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormModalProps) => {
     const { toast } = useToast();
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [showConversionModal, setShowConversionModal] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -65,6 +67,15 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        const currentStatus = booking?.status || booking?.currentStage || "new lead";
+        if (formData.status === "converted/won" && currentStatus !== "converted/won") {
+            setShowConversionModal(true);
+            return;
+        }
+        await doSubmit();
+    };
+
+    const doSubmit = async (extraData: any = null) => {
         setIsSubmitting(true);
 
         // Use bookings schema format to match existing MongoDB data
@@ -81,7 +92,8 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
             bookingDetails: {
                 date: formData.preferredDate,
                 darshanType: formData.darshanType,
-                message: formData.notes || ""
+                message: formData.notes || "",
+                ...(extraData || {})
             },
             nextAction: formData.nextActionDate ? {
                 actionDate: formData.nextActionDate,
@@ -327,6 +339,19 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                     </div>
                 </form>
             </DialogContent>
+
+            {showConversionModal && (
+                <ConversionDetailsModal
+                    isOpen={showConversionModal}
+                    onClose={() => setShowConversionModal(false)}
+                    lead={booking || { bookingDetails: {} }}
+                    onConfirm={async (data) => {
+                        await doSubmit(data);
+                        setShowConversionModal(false);
+                        onClose();
+                    }}
+                />
+            )}
         </Dialog>
     );
 };

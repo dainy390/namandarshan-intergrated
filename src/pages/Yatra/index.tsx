@@ -220,65 +220,6 @@ const Yatra = () => {
                 {/* State Destination Map */}
                 <StateDestinationMap temples={temples} />
 
-                {/* Horoscope Section (From Astro) */}
-                <div className="container mx-auto px-4 my-16">
-                    <div className="bg-orange-600 rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl">
-                        {/* Decorative Background Pattern */}
-                        <div className="absolute inset-0 opacity-10 pointer-events-none">
-                            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                                <pattern id="pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-                                    <circle cx="20" cy="20" r="2" fill="currentColor" className="text-white" />
-                                </pattern>
-                                <rect width="100%" height="100%" fill="url(#pattern)" />
-                            </svg>
-                        </div>
-
-                        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 relative z-10">
-                            {/* Text Content */}
-                            <div className="flex-1 text-left space-y-6">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-sm font-semibold tracking-wide uppercase">
-                                    <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
-                                    Daily Update
-                                </div>
-
-                                <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-black leading-tight">
-                                    Daily Horoscope & Panchang
-                                </h1>
-
-                                <p className="text-orange-50 text-[16px] opacity-95 leading-[1.6] mb-[25px] font-medium max-w-2xl">
-                                    Today brings a wave of positive cosmic energy. The Moon enters a favorable position, making it an auspicious day for spiritual activities and travel planning. The Shubh Muhurat for new beginnings is between 10:15 AM and 01:30 PM. Focus on mental clarity and connect with the divine. For a personalized Kundli reading, consult Acharya Naman today.
-                                </p>
-
-                                <div className="flex flex-wrap gap-4 pt-2">
-                                    <button
-                                        onClick={handleAstroOpen}
-                                        className="px-8 py-3.5 bg-white text-orange-600 font-bold rounded-full hover:bg-orange-50 transition-colors shadow-sm"
-                                    >
-                                        Book Consultation
-                                    </button>
-                                    <button
-                                        onClick={handleAstroOpen}
-                                        className="px-8 py-3.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-colors"
-                                    >
-                                        Get Kundli
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Image */}
-                            <div className="w-full md:w-auto flex justify-center md:justify-end">
-                                <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-white/20 overflow-hidden shadow-2xl shrink-0">
-                                    <img
-                                        src="/assets/kedarnath.jpg"
-                                        alt="Temple"
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 {/* Packages Grid */}
                 <div id="packages" className="container mx-auto px-4">
                     <div className="text-center mb-10">

@@ -13,6 +13,7 @@ interface MobileBookingCardProps {
 }
 
 const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onView, onRefresh, setDeletingId }) => {
+    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
 
     const getStatusColor = (status: string) => {
         const colors: any = {
@@ -128,9 +129,11 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                     <Button variant="ghost" size="sm" onClick={() => onEdit(item)} className="h-8 w-8 p-0">
                         <Pencil className="w-4 h-4 text-blue-600" />
                     </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setDeletingId(item._id)} className="h-8 w-8 p-0">
-                        <Trash2 className="w-4 h-4 text-red-600" />
-                    </Button>
+                    {user?.role !== 'team' && (
+                        <Button variant="ghost" size="sm" onClick={() => setDeletingId(item._id)} className="h-8 w-8 p-0">
+                            <Trash2 className="w-4 h-4 text-red-600" />
+                        </Button>
+                    )}
                 </div>
             </div>
         </div>

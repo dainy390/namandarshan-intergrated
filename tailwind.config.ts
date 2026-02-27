@@ -108,12 +108,23 @@ export default {
           "0%, 100%": { boxShadow: "0 0 20px hsla(18, 100%, 60%, 0.3)" },
           "50%": { boxShadow: "0 0 40px hsla(18, 100%, 60%, 0.6)" },
         },
+        "gradient-xy": {
+          "0%, 100%": {
+            "background-size": "400% 400%",
+            "background-position": "left center"
+          },
+          "50%": {
+            "background-size": "200% 200%",
+            "background-position": "right center"
+          }
+        }
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out forwards",
         shimmer: "shimmer 2s infinite linear",
         glow: "glow 2s ease-in-out infinite",
+        "gradient-xy": "gradient-xy 15s ease infinite",
       },
       backgroundImage: {
         'gradient-sacred': 'linear-gradient(135deg, hsl(18, 100%, 60%) 0%, hsl(43, 96%, 56%) 100%)',

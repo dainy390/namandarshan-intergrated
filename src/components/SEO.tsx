@@ -19,7 +19,7 @@ const SEO = ({
     const defaultDescription = "Book verified online darshan, puja, and offerings at India's most sacred temples. Experience spiritual journeys with ease and trust.";
     const defaultKeywords = "temple darshan booking, online puja booking, india pilgrimage, namandarshan, chadhava, prasadam";
 
-    const fullTitle = title ? `${title} | Namandarshan` : siteTitle;
+    const fullTitle = title ? `${title}` : siteTitle;
     const metaDescription = description || defaultDescription;
     const metaKeywords = Array.isArray(keywords) ? keywords.join(', ') : (keywords || defaultKeywords);
 

@@ -1,6 +1,6 @@
 import { getApiUrl } from "@/utils/api";
 import { useState, useEffect } from "react";
-import { Menu, Search, Sun, Moon, Monitor, Laptop, Calendar, User, FileText } from "lucide-react";
+import { Menu, Search, Sun, Moon, Monitor, Laptop, Calendar, User, FileText, BellRing } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ISTClock } from "@/components/ISTClock";
 import { useTheme } from "@/components/theme-provider";
@@ -22,6 +22,8 @@ import {
 import { useNavigate } from "react-router-dom";
 import { DialogTitle } from "@/components/ui/dialog";
 import FollowUpRadar from "./FollowUpRadar";
+import { LeadAlertPopup } from "@/components/crm/LeadAlertPopup";
+import { useSocket } from "@/context/SocketContext";
 
 interface CRMHeaderProps {
     toggleSidebar?: () => void;
@@ -30,11 +32,33 @@ interface CRMHeaderProps {
 
 const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
     const { theme, setTheme } = useTheme();
+    const { socket } = useSocket();
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState("");
     const [results, setResults] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
+    const [pendingLeads, setPendingLeads] = useState(0);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (!socket) return;
+
+        const handleNewLead = () => {
+            setPendingLeads(prev => prev + 1);
+        };
+
+        const handleLeadAccepted = () => {
+            setPendingLeads(prev => Math.max(0, prev - 1));
+        };
+
+        socket.on("new_lead", handleNewLead);
+        socket.on("lead_accepted", handleLeadAccepted);
+
+        return () => {
+            socket.off("new_lead", handleNewLead);
+            socket.off("lead_accepted", handleLeadAccepted);
+        };
+    }, [socket]);
 
     useEffect(() => {
         const down = (e: KeyboardEvent) => {
@@ -145,6 +169,16 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
 
                 <FollowUpRadar />
 
+                {/* Unclaimed Leads Notification */}
+                <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors cursor-pointer group" title="Unclaimed Leads">
+                    <BellRing className={`w-4 h-4 ${pendingLeads > 0 ? 'text-primary animate-pulse' : 'text-muted-foreground'}`} />
+                    {pendingLeads > 0 && (
+                        <span className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-destructive rounded-full">
+                            {pendingLeads}
+                        </span>
+                    )}
+                </div>
+
                 {/* User Avatar / Name could go here */}
                 {user && (
                     <div className="hidden md:flex items-center gap-2 text-sm font-medium">
@@ -191,6 +225,8 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
                 </CommandList>
             </CommandDialog>
 
+            {/* Global CRM Live Lead Popup */}
+            <LeadAlertPopup />
         </header >
     );
 };
