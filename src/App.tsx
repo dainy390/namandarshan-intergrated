@@ -67,18 +67,15 @@ import MahakaleshwarBlog from "./pages/Blogs/MahakaleshwarBlog";
 import VedicAstrologyBlog from "./pages/Blogs/VedicAstrologyBlog";
 import ShirdiPromisesBlog from "./pages/Blogs/ShirdiPromisesBlog";
 import Holi2026Blog from "./pages/Blogs/Holi2026Blog";
-<<<<<<< HEAD
 import MathuraJanmabhoomiHuranga from "./pages/Blogs/MathuraHurangaBlog";
 import GokulHoliBlog from "./pages/Blogs/GokulHoliBlog";
 import PhalenHoliBlog from "./pages/Blogs/PhalenHoliBlog";
 import DaujiHurangaBlog from "./pages/Blogs/DaujiHurangaBlog";
-=======
 import PhagNimantranBlog from "./pages/Blogs/PhagNimantranBlog";
 import LadduMarHoliBlog from "./pages/Blogs/LadduMarHoliBlog";
 import LathmarHoliBlog from "./pages/Blogs/LathmarHoliBlog";
 import NandgaonLathmarHoliBlog from "./pages/Blogs/NandgaonLathmarHoliBlog";
 import RangbharniEkadashiBlog from "./pages/Blogs/RangbharniEkadashiBlog";
->>>>>>> main
 
 // ... existing imports ...
 
@@ -147,51 +144,6 @@ const App = () => (
                   <Route path="/chadhava" element={<Chadhava />} />
                   <Route path="/chadhava/:slug" element={<ChadhavaDetails />} />
 
-<<<<<<< HEAD
-                <Route path="/astro-naman" element={<Astro />} />
-                <Route path="/live-darshan" element={<LiveDarshan />} />
-                <Route path="/live-darshan/:slug" element={<LiveDarshanDetail />} />
-                <Route path="/my-trips" element={<MyTrips />} />
-                <Route path="/login" element={<Login />} />
-                {/* Blog Routes */}
-                <Route path="/blogs" element={<Blogs />} />
-                <Route path="/blog" element={<Blogs />} />
-                <Route path="/blog/shirdi-yatra" element={<ShirdiYatra />} />
-                <Route path="/blogs/legend-of-kedarnath" element={<KedarnathLegend />} />
-                <Route path="/blogs/mysteries-of-jagannath-puri" element={<JagannathMystery />} />
-                <Route path="/blog/kedarnath-temple-yatra-history-legend" element={<KedarnathBlog />} />
-                <Route path="/blog/ram-mandir-ayodhya-history-darshan-guide" element={<RamMandirBlog />} />
-                <Route path="/blog/tirupati-balaji-darshan-booking-laddu-mystery" element={<TirupatiBlog />} />
-                {/* New Blogs */}
-                <Route path="/blog/golden-temple-amritsar-history-langar-guide" element={<GoldenTempleBlog />} />
-                <Route path="/blog/chardham-yatra-medical-tips-packing-guide" element={<ChardhamBlog />} />
-                <Route path="/blog/kashi-vishwanath-moksha-ganga-aarti-guide" element={<KashiBlog />} />
-                <Route path="/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti" element={<MahakaleshwarBlog />} />
-                <Route path="/blog/shirdi-sai-baba-11-vachan-promises-meaning" element={<ShirdiPromisesBlog />} />
-                <Route path="/blog/vedic-astrology-temple-remedies" element={<VedicAstrologyBlog />} />
-                <Route path="/blog/holi-2026-history-significance-rituals" element={<Holi2026Blog />} />
-                <Route path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" element={<MathuraJanmabhoomiHuranga />} />
-                <Route path="/blog/gokul-chhadimar-holi-2026-darshan-guide" element={<GokulHoliBlog />} />
-                <Route path="/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide" element={<PhalenHoliBlog />} />
-                <Route path="/blog/dauji-huranga-baldeo-2026-darshan-guide" element={<DaujiHurangaBlog />} />
-                {/* CRM Routes */}
-                <Route path="/crm" element={<CRMLogin />} />
-                <Route path="/crm/dashboard" element={<CRMDashboard />} />
-                <Route path="/crm/admin" element={<AdminPanel />} />
-                <Route path="/crm/team-stats" element={<TeamStats />} />
-                <Route path="/crm/blast-mail" element={<BlastMail />} />
-                <Route path="/crm/darshan" element={<DarshanCRM />} />
-                <Route path="/crm/astro" element={<AstroCRM />} />
-                <Route path="/crm/package" element={<PackageCRM />} />
-                <Route path="/crm/inquiry" element={<InquiryCRM />} />
-                {/* Ops Routes */}
-                <Route path="/ops" element={<Navigate to="/ops/login" replace />} />
-                <Route path="/ops/login" element={<OpsLogin />} />
-                <Route path="/ops/dashboard" element={<OpsCRM />} />
-                <Route path="/crm/chadhawa" element={<ChadhawaCRM />} />
-                <Route path="/crm/puja" element={<PujaCRM />} />
-                <Route path="/crm/prasadam" element={<PrasadamCRM />} />
-=======
                   <Route path="/astro-naman" element={<Astro />} />
                   <Route path="/live-darshan" element={<LiveDarshan />} />
                   <Route path="/live-darshan/:slug" element={<LiveDarshanDetail />} />
@@ -214,6 +166,10 @@ const App = () => (
                   <Route path="/blog/shirdi-sai-baba-11-vachan-promises-meaning" element={<ShirdiPromisesBlog />} />
                   <Route path="/blog/vedic-astrology-temple-remedies" element={<VedicAstrologyBlog />} />
                   <Route path="/blog/holi-2026-history-significance-rituals" element={<Holi2026Blog />} />
+                  <Route path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" element={<MathuraJanmabhoomiHuranga />} />
+                  <Route path="/blog/gokul-chhadimar-holi-2026-darshan-guide" element={<GokulHoliBlog />} />
+                  <Route path="/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide" element={<PhalenHoliBlog />} />
+                  <Route path="/blog/dauji-huranga-baldeo-2026-darshan-guide" element={<DaujiHurangaBlog />} />
                   <Route path="/blog/phag-nimantran-barsana-holi-guide" element={<PhagNimantranBlog />} />
                   <Route path="/blog/laddu-mar-holi-barsana-guide" element={<LadduMarHoliBlog />} />
                   <Route path="/blog/lathmar-holi-barsana-2026-darshan-guide" element={<LathmarHoliBlog />} />
@@ -236,7 +192,6 @@ const App = () => (
                   <Route path="/crm/chadhawa" element={<ChadhawaCRM />} />
                   <Route path="/crm/puja" element={<PujaCRM />} />
                   <Route path="/crm/prasadam" element={<PrasadamCRM />} />
->>>>>>> main
 
                   <Route path="/admin/prasadam/edit/:id" element={<PrasadamForm />} />
 
