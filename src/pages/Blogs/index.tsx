@@ -6,9 +6,6 @@ import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "l
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
-import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
-import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
-import daujiHurangaImage from "@/assets/blogs/dauji-huranga-baldeo.jpg";
 
 const blogs = [
     {
@@ -116,77 +113,12 @@ const blogs = [
         readTime: "5 min read"
     },
     {
-<<<<<<< HEAD
         title: "Mathura Janmabhoomi Huranga 2026 Darshan Travel Guide",
         excerpt: "Complete guide for Mathura Janmabhoomi Huranga including temple darshan tips, travel planning, entry rules, timing, and crowd advice for a smooth Braj Holi experience.",
         image: mathuraHurangaImage,
         date: "01 January 2026",
         link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
         readTime: "10 min read"
-    },
-    {
-        title: "Chhadimar Holi Celebration in Gokul 2026",
-        excerpt: "Discover the affectionate Chhadimar Holi in Gokul. A complete travel and darshan guide for experiencing Bal Krishna's Holi with traditional chhadis.",
-        image: gokulHoliImage,
-        date: "01 January 2026",
-        link: "/blog/gokul-chhadimar-holi-2026-darshan-guide",
-        readTime: "8 min read"
-    },
-    {
-        title: "Phalen Gaon Holi 2026: The Extraordinary Fire Walking Ritual of Braj",
-        excerpt: "Witness the triumph of faith over fear. A complete guide to the Phalen Holika Dahan tradition where a priest walks barefoot through a blazing bonfire safely.",
-        image: phalenHoliImage,
-        date: "01 January 2026",
-        link: "/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide",
-        readTime: "12 min read"
-    },
-    {
-        title: "Dauji Huranga 2026 Baldeo Darshan Travel Guide",
-        excerpt: "Complete guide for Dauji Huranga in Baldeo including temple darshan tips, travel planning, routes, timing, and crowd advice for a smooth Braj Holi experience.",
-        image: daujiHurangaImage,
-        date: "01 January 2026",
-        link: "/blog/dauji-huranga-baldeo-2026-darshan-guide",
-        readTime: "10 min read"
-=======
-        title: "Laddu Mar Holi in Barsana: Darshan Guide & Booking Tips",
-        excerpt: "Experience the unique Laddu Mar Holi at Shriji Temple Barsana. Learn about darshan planning, travel tips, and the spiritual significance of this sacred festival.",
-        image: "/assets/blog3.jpg",
-        date: "24 February 2026",
-        link: "/blog/laddu-mar-holi-barsana-guide",
-        readTime: "7 min read"
-    },
-    {
-        title: "Phag Nimantran & Laddu Mar Holi in Barsana: Booking Guide",
-        excerpt: "Holi in Braj begins with a sacred invitation on 24 February 2026. Learn about Phag Nimantran from Nandgaon and the historic Laddu Mar Holi at Shriji Temple, Barsana.",
-        image: "/assets/blog1.jpg",
-        date: "24 February 2026",
-        link: "/blog/phag-nimantran-barsana-holi-guide",
-        readTime: "6 min read"
-    },
-    {
-        title: "Lathmar Holi Barsana 2026 Darshan Travel Planning Guide",
-        excerpt: "Discover what makes Lathmar Holi in Barsana unique with this complete guide. Learn temple darshan tips, crowd insights, and travel routes to attend Radha Rani Temple celebrations.",
-        image: "/assets/blog4.jpg",
-        date: "25 February 2026",
-        link: "/blog/lathmar-holi-barsana-2026-darshan-guide",
-        readTime: "12 min read"
-    },
-    {
-        title: "Nandgaon Lathmar Holi 2026 Darshan Travel Guide Tips",
-        excerpt: "Attend Nandgaon Lathmar Holi 2026 with a complete travel and darshan planning guide. Learn temple access tips, crowd advice, routes, timing, and how to experience Krishna's village Holi smoothly.",
-        image: "/assets/blog7.jpg",
-        date: "26 February 2026",
-        link: "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
-        readTime: "12 min read"
-    },
-    {
-        title: "Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide",
-        excerpt: "Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights.",
-        image: "/assets/blog9.jpg",
-        date: "27 February 2026",
-        link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
-        readTime: "12 min read"
->>>>>>> main
     }
 ];
 
