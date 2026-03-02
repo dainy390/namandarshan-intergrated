@@ -130,7 +130,7 @@ const AstrologyComparisonBlog = () => {
                                 </div>
 
                                 <div className="w-full h-64 md:h-96 bg-slate-200">
-                                    <img src={blogImage} alt="Vedic and Western Astrology Systems" className="w-full h-full object-cover" />
+                                    <img src={blogImage} alt="Vedic and Western Astrology Systems" className="w-full h-full object-top" />
                                 </div>
 
                                 <div className="p-8 md:p-10 space-y-8 text-lg leading-relaxed text-slate-700">
