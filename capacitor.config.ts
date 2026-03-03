@@ -4,6 +4,10 @@ const config: CapacitorConfig = {
   appId: 'com.namandarshan.app',
   appName: 'Naman Darshan',
   webDir: 'dist',
+  server: {
+    cleartext: true,
+    androidScheme: 'http'
+  },
   plugins: {
     SplashScreen: {
       launchShowDuration: 3000,

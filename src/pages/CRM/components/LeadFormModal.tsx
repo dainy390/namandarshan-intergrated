@@ -48,6 +48,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             mobile: "",
             whatsapp: "",
             alternatePhone: "",
+            address: "",
         },
         templeAndDate: {
             temple: "",
@@ -83,13 +84,14 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     leadInformation: {
                         name: lead.userDetails?.name || "",
                         email: lead.userDetails?.email || "",
-                        source: lead.leadInformation?.source || lead.source || "website", // Fallback or keep existing
+                        source: lead.leadInformation?.source || (lead.source && lead.source !== 'booking' && lead.source !== 'order' ? lead.source : "website"),
                         referredBy: lead.leadInformation?.referredBy || lead.referredBy || "",
                     },
                     contactDetails: {
                         mobile: lead.userDetails?.mobile || "",
                         whatsapp: lead.userDetails?.whatsapp || lead.userDetails?.mobile || "",
                         alternatePhone: lead.contactDetails?.alternatePhone || "",
+                        address: lead.userDetails?.address || "",
                     },
                     templeAndDate: {
                         temple: lead.serviceName || "",
@@ -126,6 +128,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                         mobile: lead.contactDetails?.mobile || "",
                         whatsapp: lead.contactDetails?.whatsapp || "",
                         alternatePhone: lead.contactDetails?.alternatePhone || "",
+                        address: lead.contactDetails?.address || lead.userDetails?.address || "",
                     },
                     templeAndDate: {
                         temple: lead.templeAndDate?.temple || "",
@@ -164,6 +167,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     mobile: "",
                     whatsapp: "",
                     alternatePhone: "",
+                    address: "",
                 },
                 templeAndDate: {
                     temple: "",
@@ -230,9 +234,10 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                 serviceName: formData.templeAndDate.temple,
                 userDetails: {
                     name: formData.leadInformation.name,
-                    email: formData.leadInformation.email,
+                    email: formData.leadInformation.email || "N/A",
                     mobile: formData.contactDetails.mobile,
                     whatsapp: formData.contactDetails.whatsapp,
+                    address: formData.contactDetails.address || "N/A",
                 },
                 source: formData.leadInformation.source,
                 referredBy: formData.leadInformation.referredBy,
@@ -453,6 +458,25 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                                                 },
                                             })
                                         }
+                                    />
+                                </div>
+                                <div className="col-span-2">
+                                    <Label htmlFor="address">Address</Label>
+                                    <Textarea
+                                        id="address"
+                                        value={formData.contactDetails.address}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                contactDetails: {
+                                                    ...formData.contactDetails,
+                                                    address: e.target.value,
+                                                },
+                                            })
+                                        }
+                                        className="dark:bg-background dark:border-input"
+                                        rows={2}
+                                        placeholder="Full address (required for Prasadam orders)"
                                     />
                                 </div>
                             </div>

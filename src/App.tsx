@@ -110,6 +110,8 @@ const queryClient = new QueryClient();
 
 import { ThemeProvider } from "./components/theme-provider";
 
+import BackButtonListener from "./components/BackButtonListener";
+
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
@@ -121,6 +123,7 @@ const App = () => (
                 <Toaster />
                 <Sonner />
                 <ScrollToTop />
+                <BackButtonListener />
                 <FloatingActionButtons />
                 <Routes>
                   <Route path="/" element={<Index />} />
