@@ -10,6 +10,14 @@ import jagannathImage from "@/assets/blogs/jagannath.jpg";
 
 const blogs = [
     {
+        title: "Vedic vs Western Astrology: Understanding the Real Difference",
+        excerpt: "Learn the real difference between Vedic and Western astrology including zodiac systems, prediction techniques, and accuracy comparison.",
+        image: "/assets/vedic-vs-western-astrology.jpg",
+        date: "27 February 2026",
+        link: "/blog/vedic-vs-western-astrology-difference",
+        readTime: "12 min read"
+    },
+    {
         title: "Sun Sign vs Moon Sign Explained — Powerful Personality Combination",
         excerpt: "Learn the real difference between Sun Sign and Moon Sign, how they shape your personality, and explore zodiac traits and powerful element combinations.",
         image: "/assets/sunSignvsMoonSign.jpg",
