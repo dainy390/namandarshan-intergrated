@@ -338,7 +338,7 @@ const HeroSection = () => {
               className="w-full h-full object-cover absolute inset-0 aspect-[16/9]"
               style={slide.style || {}}
               loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
+              fetchPriority={index === 0 ? "high" : "low"}
               width={1920}
               height={1080}
             />
