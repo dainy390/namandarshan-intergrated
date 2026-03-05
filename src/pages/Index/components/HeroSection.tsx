@@ -46,14 +46,13 @@ const heroSlides: HeroSlide[] = [
   // New: Banke Bihari Banner
   {
     image:
-      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto,w_1000/v1770900508/Textless_xjhkt4.jpg",
+      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_800/v1770900508/Textless_xjhkt4.jpg",
     tagline: (
       <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>
     ),
-    heading: <>Holi Rush at Banke Bihari Temple? </>,
+    heading: <>Holi Rush at Banke Bihari Temple?</>,
     cta: "Speak With Our Team",
     path: "/darshan/banke-bihari",
-    style: { backgroundPosition: "25% 15%" },
   },
   // New: International Temple Darshan Banner
   {
@@ -312,7 +311,7 @@ const HeroSection = () => {
         <link
           rel="preload"
           as="image"
-          href="https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto,w_1000/v1770900508/Textless_xjhkt4.jpg"
+          href="https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_800/v1770900508/Textless_xjhkt4.jpg"
           fetchPriority="high"
         />
       </Helmet>
