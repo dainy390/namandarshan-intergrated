@@ -46,7 +46,7 @@ const heroSlides: HeroSlide[] = [
   // New: Banke Bihari Banner
   {
     image:
-      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto,w_1600/v1770900508/Textless_xjhkt4.jpg",
+      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto,w_1200/v1770900508/Textless_xjhkt4.jpg",
     tagline: (
       <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>
     ),
@@ -67,7 +67,7 @@ const heroSlides: HeroSlide[] = [
   },
   // New: Prasadam Banner
   {
-    image: "/assets/Home_page_banner/prasadam_banner_hq.png",
+    image:"/assets/Home_page_banner/prasadam_banner_hq.webp" ,
     tagline: "Authentic Prasadam from India's sacred shrines at your doorstep",
     heading: "Divine Blessings , Delivered",
     cta: "Order Now",
@@ -75,7 +75,7 @@ const heroSlides: HeroSlide[] = [
   },
   // New: Yatra Packages Banner
   {
-    image: "/assets/Home_page_banner/yatra_banner_hq.png",
+    image: "/assets/Home_page_banner/yatra_banner_hq.webp",
     tagline:
       "Don't just travel pilgrimage. Walk the sacred paths that millions have walked before you",
     heading: "Answer the Divine Call",
@@ -84,7 +84,7 @@ const heroSlides: HeroSlide[] = [
   },
   // New: Temples Banner
   {
-    image: "/assets/Home_page_banner/temples_banner_hq.png",
+    image: "/assets/Home_page_banner/temples_banner_hq.webp",
     tagline:
       "Explore the rich history, sacred legends, and architectural marvels of India’s timeless temples.",
     heading: "Unveil the Stories of Divine",
@@ -220,7 +220,7 @@ const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [textVisible, setTextVisible] = useState(true);
   const [renderedSlides, setRenderedSlides] = useState<Set<number>>(
-    new Set([0, 1]),
+    new Set([0]),
   );
 
   // Ensure current and next slide are always rendered
@@ -238,7 +238,7 @@ const HeroSection = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       handleNext();
-    }, 5000);
+    }, 8000);
     return () => clearInterval(interval);
   }, [currentSlide]);
 
@@ -312,7 +312,7 @@ const HeroSection = () => {
         <link
           rel="preload"
           as="image"
-          href="https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto,w_1600/v1770900508/Textless_xjhkt4.jpg"
+          href="https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto,w_1200/v1770900508/Textless_xjhkt4.jpg"
           fetchPriority="high"
         />
       </Helmet>
@@ -324,9 +324,8 @@ const HeroSection = () => {
         return (
           <div
             key={`slide-bg-${index}`}
-            className={`absolute top-0 left-0 w-full h-full hero-bg-custom transition-opacity duration-1000 -z-10 ${
-              index === currentSlide ? "opacity-100" : "opacity-0"
-            } ${slide.className || ""}`}
+            className={`absolute top-0 left-0 w-full h-full hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
+              } ${slide.className || ""}`}
           >
             <img
               src={slide.image}
@@ -335,7 +334,8 @@ const HeroSection = () => {
                   ? slide.heading
                   : "Hero Section Background"
               }
-              className="w-full h-full object-cover absolute inset-0"
+              decoding="async"
+              className="w-full h-full object-cover absolute inset-0 aspect-[16/9]"
               style={slide.style || {}}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}
@@ -343,11 +343,10 @@ const HeroSection = () => {
               height={1080}
             />
             <div
-              className={`absolute inset-0 ${
-                slide.heading === "International Temple Darshan"
-                  ? "bg-black/10"
-                  : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"
-              }`}
+              className={`absolute inset-0 ${slide.heading === "International Temple Darshan"
+                ? "bg-black/10"
+                : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"
+                }`}
             />
           </div>
         );
@@ -422,24 +421,21 @@ const HeroSection = () => {
 
             {/* Text Content Wrapper with Min Height to prevent CTA jumps */}
             <div
-              className={`h-[250px] md:h-[300px] flex flex-col justify-center items-center ${
-                heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                  ? "relative top-8 md:top-14"
-                  : ""
-              }`}
+              className={`h-[250px] md:h-[300px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                ? "relative top-8 md:top-14"
+                : ""
+                }`}
             >
               {/* Tagline */}
               <p
                 key={`tagline-${currentSlide}`}
-                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal ${
-                  heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                    ? "md:whitespace-normal order-last"
-                    : "md:whitespace-nowrap"
-                } px-4 ${
-                  textVisible
+                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                  ? "md:whitespace-normal order-last"
+                  : "md:whitespace-nowrap"
+                  } px-4 ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
-                }`}
+                  }`}
               >
                 {heroSlides[currentSlide].tagline}
               </p>
@@ -447,15 +443,13 @@ const HeroSection = () => {
               {/* Main Heading */}
               <h1
                 key={`heading-${currentSlide}`}
-                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal ${
-                  heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                    ? "md:whitespace-normal"
-                    : "md:whitespace-nowrap"
-                } leading-tight px-2 ${
-                  textVisible
+                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                  ? "md:whitespace-normal"
+                  : "md:whitespace-nowrap"
+                  } leading-tight px-2 ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
-                }`}
+                  }`}
               >
                 {heroSlides[currentSlide].heading}
                 {!isInternational &&
@@ -513,11 +507,10 @@ const HeroSection = () => {
               <div
                 key={stat.label}
                 ref={ref}
-                className="stat-card bg-white/95 backdrop-blur-md rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 shadow-xl hover:scale-105 transition-transform cursor-pointer p-2 md:p-4"
+                className="stat-card bg-white/95 backdrop-blur-md rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 shadow-xl hover:scale-105 transition-transform cursor-pointer p-2 md:p-4 min-h-[60px]"
                 style={{
                   animationDelay: `${400 + index * 100}ms`,
-                }}
-              >
+                }}>
                 <div className="rounded-lg md:rounded-xl bg-primary/10 flex items-center justify-center w-8 h-8 md:w-12 md:h-12 flex-shrink-0">
                   <stat.icon className="text-primary w-4 h-4 md:w-5 md:h-5" />
                 </div>
@@ -539,9 +532,8 @@ const HeroSection = () => {
 
         {/* Live Booking Notification */}
         <div
-          className={`fixed bottom-4 left-4 md:left-8 z-50 transition-all duration-500 max-w-[85vw] md:max-w-none ${
-            isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-          }`}
+          className={`fixed bottom-4 left-4 md:left-8 z-50 transition-all duration-500 max-w-[85vw] md:max-w-none ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+            }`}
         >
           <div className="bg-white/95 backdrop-blur-md rounded-full px-3 py-1.5 md:px-4 md:py-2 shadow-lg flex items-center gap-2">
             <span className="text-base md:text-xl">🚩</span>
