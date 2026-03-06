@@ -44,16 +44,16 @@ const heroSlides: HeroSlide[] = [
   // },
 
   // New: Banke Bihari Banner
-  {
-    image:
-      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_1600/v1770900508/Textless_xjhkt4.jpg",
-    tagline: (
-      <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>
-    ),
-    heading: <>Holi Rush at Banke Bihari Temple?</>,
-    cta: "Speak With Our Team",
-    path: "/darshan/banke-bihari",
-  },
+  // {
+  //   image:
+  //     "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_1600/v1770900508/Textless_xjhkt4.jpg",
+  //   tagline: (
+  //     <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>
+  //   ),
+  //   heading: <>Holi Rush at Banke Bihari Temple?</>,
+  //   cta: "Speak With Our Team",
+  //   path: "/darshan/banke-bihari",
+  // },
   // New: International Temple Darshan Banner
   {
     image:
@@ -323,9 +323,8 @@ const HeroSection = () => {
         return (
           <div
             key={`slide-bg-${index}`}
-            className={`absolute top-0 left-0 w-full h-full hero-bg-custom transition-opacity duration-1000 -z-10 ${
-              index === currentSlide ? "opacity-100" : "opacity-0"
-            } ${slide.className || ""}`}
+            className={`absolute top-0 left-0 w-full h-full hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
+              } ${slide.className || ""}`}
           >
             <img
               src={slide.image}
@@ -343,11 +342,10 @@ const HeroSection = () => {
               height={1080}
             />
             <div
-              className={`absolute inset-0 ${
-                slide.heading === "International Temple Darshan"
+              className={`absolute inset-0 ${slide.heading === "International Temple Darshan"
                   ? "bg-black/10"
                   : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"
-              }`}
+                }`}
             />
           </div>
         );
@@ -422,24 +420,21 @@ const HeroSection = () => {
 
             {/* Text Content Wrapper with Min Height to prevent CTA jumps */}
             <div
-              className={`h-[250px] md:h-[300px] flex flex-col justify-center items-center ${
-                heroSlides[currentSlide].path === "/darshan/banke-bihari"
+              className={`h-[250px] md:h-[300px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
                   ? "relative top-8 md:top-14"
                   : ""
-              }`}
+                }`}
             >
               {/* Tagline */}
               <p
                 key={`tagline-${currentSlide}`}
-                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal ${
-                  heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
                     ? "md:whitespace-normal order-last"
                     : "md:whitespace-nowrap"
-                } px-4 ${
-                  textVisible
+                  } px-4 ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
-                }`}
+                  }`}
               >
                 {heroSlides[currentSlide].tagline}
               </p>
@@ -447,15 +442,13 @@ const HeroSection = () => {
               {/* Main Heading */}
               <h1
                 key={`heading-${currentSlide}`}
-                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal ${
-                  heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
                     ? "md:whitespace-normal"
                     : "md:whitespace-nowrap"
-                } leading-tight px-2 ${
-                  textVisible
+                  } leading-tight px-2 ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
-                }`}
+                  }`}
               >
                 {heroSlides[currentSlide].heading}
                 {!isInternational &&
@@ -502,7 +495,7 @@ const HeroSection = () => {
         )}
 
         {/* Stats Cards */}
-          <div className="absolute left-0 right-0 w-full bottom-10 md:bottom-12 px-4 md:px-0 z-20 grid grid-cols-2 gap-2 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400">
+        <div className="absolute left-0 right-0 w-full bottom-10 md:bottom-12 px-4 md:px-0 z-20 grid grid-cols-2 gap-2 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400">
           {stats.map((stat, index) => {
             const { count, ref, suffix } = useCountUp(
               stat.numValue,
@@ -539,9 +532,8 @@ const HeroSection = () => {
 
         {/* Live Booking Notification */}
         <div
-          className={`fixed bottom-4 left-4 md:left-8 z-50 transition-all duration-500 max-w-[85vw] md:max-w-none ${
-            isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-          }`}
+          className={`fixed bottom-4 left-4 md:left-8 z-50 transition-all duration-500 max-w-[85vw] md:max-w-none ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+            }`}
         >
           <div className="bg-white/95 backdrop-blur-md rounded-full px-3 py-1.5 md:px-4 md:py-2 shadow-lg flex items-center gap-2">
             <span className="text-base md:text-xl">🚩</span>
