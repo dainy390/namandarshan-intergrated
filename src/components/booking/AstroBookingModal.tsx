@@ -132,7 +132,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="sm:max-w-[600px] p-0 border-none bg-transparent shadow-none [&>button]:hidden">
-                <div className="bg-white rounded-3xl overflow-hidden shadow-2xl">
+                <div className="bg-white rounded-3xl overflow-hidden shadow-2xl notranslate" translate="no">
                     {/* Header */}
                     <div className="bg-white px-6 pt-6 pb-2 text-center relative border-b border-gray-100">
                         <DialogTitle className="text-xl font-bold text-gray-800 mb-1">
@@ -199,10 +199,10 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 <SelectTrigger className="h-11 bg-orange-50/50 border-orange-100 focus:ring-orange-500 rounded-lg">
                                     <SelectValue placeholder="Select Gender" />
                                 </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="male">Male</SelectItem>
-                                    <SelectItem value="female">Female</SelectItem>
-                                    <SelectItem value="other">Other</SelectItem>
+                                <SelectContent className="notranslate" translate="no">
+                                    <SelectItem className="notranslate" translate="no" value="male">Male</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="female">Female</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="other">Other</SelectItem>
                                 </SelectContent>
                             </Select>
 
@@ -213,12 +213,12 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                         <SelectValue placeholder="Select Topic" />
                                     </div>
                                 </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="love">Love & Relationships</SelectItem>
-                                    <SelectItem value="career">Career & Business</SelectItem>
-                                    <SelectItem value="health">Health & Wellness</SelectItem>
-                                    <SelectItem value="finance">Finance & Wealth</SelectItem>
-                                    <SelectItem value="marriage">Marriage</SelectItem>
+                                <SelectContent className="notranslate" translate="no">
+                                    <SelectItem className="notranslate" translate="no" value="love">Love & Relationships</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="career">Career & Business</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="health">Health & Wellness</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="finance">Finance & Wealth</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="marriage">Marriage</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>

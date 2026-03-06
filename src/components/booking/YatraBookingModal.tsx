@@ -166,20 +166,20 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                     required
                                 />
                             </div>
-                            <div className="relative">
-                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
-                                    <Calendar className="w-5 h-5" />
+                            <div className="space-y-1">
+                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Travel Date</label>
+                                <div className="relative">
+                                    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
+                                        <Calendar className="w-5 h-5" />
+                                    </div>
+                                    <Input
+                                        type="date"
+                                        value={formData.travelDate}
+                                        onChange={(e) => handleChange("travelDate", e.target.value)}
+                                        className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
+                                        required
+                                    />
                                 </div>
-                                <Input
-                                    type="text" // Changed to text to handle placeholder
-                                    placeholder="Travel Date"
-                                    onFocus={(e) => (e.target.type = "date")}
-                                    onBlur={(e) => (e.target.type = "text")}
-                                    value={formData.travelDate}
-                                    onChange={(e) => handleChange("travelDate", e.target.value)}
-                                    className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
-                                    required
-                                />
                             </div>
                         </div>
 

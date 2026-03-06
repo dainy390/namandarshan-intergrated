@@ -134,13 +134,11 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
                             className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base"
                             required
                         />
-                        <div className="relative">
+                        <div className="space-y-1">
+                            <label htmlFor="date" className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Date</label>
                             <Input
                                 id="date"
-                                type="text"
-                                placeholder="dd/mm/yyyy"
-                                onFocus={(e) => (e.target.type = "date")}
-                                onBlur={(e) => (e.target.type = "text")}
+                                type="date"
                                 value={formData.date}
                                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                                 className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base"
