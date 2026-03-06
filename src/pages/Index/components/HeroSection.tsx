@@ -46,7 +46,7 @@ const heroSlides: HeroSlide[] = [
   // New: Banke Bihari Banner
   {
     image:
-      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_800/v1770900508/Textless_xjhkt4.jpg",
+      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_1600/v1770900508/Textless_xjhkt4.jpg",
     tagline: (
       <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>
     ),
@@ -335,7 +335,7 @@ const HeroSection = () => {
                   : "Hero Section Background"
               }
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
+             
               style={slide.style || {}}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
