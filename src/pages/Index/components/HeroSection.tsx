@@ -30,6 +30,8 @@ interface HeroSlide {
   isExternal?: boolean;
   customButtonStyle?: React.CSSProperties;
   className?: string;
+  imageClassName?: string;
+  mobileImage?: string;
 }
 
 const heroSlides: HeroSlide[] = [
@@ -41,7 +43,8 @@ const heroSlides: HeroSlide[] = [
     cta: "Book Ram Lalla Darshan",
     path: "/darshan/ram-mandir-vipdarshan",
     hideOverlay: true,
-    style: { objectFit: "cover", objectPosition: "center 15%" }
+    mobileImage: "/assets/ram_navami_mobile_banner.png",
+    imageClassName: "object-cover object-[center_top] md:object-[center_15%]"
   },
   // // New: Mahashivratri Banner
   // {
@@ -336,21 +339,55 @@ const HeroSection = () => {
             className={`absolute top-0 left-0 w-full h-full hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
               } ${slide.className || ""}`}
           >
-            <img
-              src={slide.image}
-              alt={
-                typeof slide.heading === "string"
-                  ? slide.heading
-                  : "Hero Section Background"
-              }
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
-              style={slide.style || {}}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "low"}
-              width={1920}
-              height={1080}
-            />
+            {slide.mobileImage ? (
+              <>
+                <img
+                  src={slide.mobileImage}
+                  alt={
+                    typeof slide.heading === "string"
+                      ? slide.heading
+                      : "Hero Section Background Mobile"
+                  }
+                  decoding="async"
+                  className="block md:hidden absolute inset-0 w-full h-full object-cover object-top"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  width={768}
+                  height={1024}
+                />
+                <img
+                  src={slide.image}
+                  alt={
+                    typeof slide.heading === "string"
+                      ? slide.heading
+                      : "Hero Section Background"
+                  }
+                  decoding="async"
+                  className={`hidden md:block absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
+                  style={slide.style || {}}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  width={1920}
+                  height={1080}
+                />
+              </>
+            ) : (
+              <img
+                src={slide.image}
+                alt={
+                  typeof slide.heading === "string"
+                    ? slide.heading
+                    : "Hero Section Background"
+                }
+                decoding="async"
+                className={`absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
+                style={slide.style || {}}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "low"}
+                width={1920}
+                height={1080}
+              />
+            )}
             <div
               className={`absolute inset-0 ${slide.heading === "International Temple Darshan"
                 ? "bg-black/10"
