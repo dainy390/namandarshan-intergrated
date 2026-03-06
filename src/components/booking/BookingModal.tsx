@@ -139,6 +139,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
                             <Input
                                 id="date"
                                 type="date"
+                                placeholder="dd/mm/yyyy"
                                 value={formData.date}
                                 onPointerDown={(e) => e.stopPropagation()}
                                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
