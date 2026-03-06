@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield } from "lucide-react";
+import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning } from "lucide-react";
 
 interface CRMSidebarProps {
     user: any;
@@ -25,6 +25,7 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
         { path: "/crm/puja", icon: Package, label: "PUJA", emoji: "🔔" },
         { path: "/crm/prasadam", icon: Package, label: "PRASADAM", emoji: "🍜" },
         { path: "/crm/inquiry", icon: MessageSquare, label: "INQUIRY", emoji: "" },
+        { path: "/crm/form-dumps", icon: FileWarning, label: "FORM DUMPS", emoji: "📋" },
     ];
 
     const isActive = (path: string) => location.pathname === path;

@@ -107,6 +107,7 @@ const OpsLogin = React.lazy(() => import('./pages/CRM').then(module => ({ defaul
 const ChadhawaCRM = React.lazy(() => import('./pages/CRM/ChadhawaCRM'));
 const PujaCRM = React.lazy(() => import('./pages/CRM/PujaCRM'));
 const PrasadamCRM = React.lazy(() => import('./pages/CRM/PrasadamCRM'));
+const FormDumpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.FormDumpsCRM })));
 
 const queryClient = new QueryClient();
 
@@ -206,6 +207,7 @@ const App = () => (
                       <Route path="/crm/chadhawa" element={<ChadhawaCRM />} />
                       <Route path="/crm/puja" element={<PujaCRM />} />
                       <Route path="/crm/prasadam" element={<PrasadamCRM />} />
+                      <Route path="/crm/form-dumps" element={<FormDumpsCRM />} />
 
                       <Route path="/admin/prasadam/edit/:id" element={<PrasadamForm />} />
 
