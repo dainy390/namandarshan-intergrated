@@ -306,7 +306,7 @@ const HeroSection = () => {
     heroSlides[currentSlide].path === "/international-temples";
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden transition-all duration-500 h-[calc(100vh-7rem)] md:h-[calc(100vh-8rem)] mt-28 md:mt-32">
+    <section className="relative flex flex-col items-center transition-all duration-500 h-[calc(100vh-7rem)] md:h-[calc(100vh-8rem)] mt-28 md:mt-32">
       <Helmet>
         <link
           rel="preload"
@@ -502,7 +502,7 @@ const HeroSection = () => {
         )}
 
         {/* Stats Cards */}
-        <div className="absolute left-0 right-0 w-full top-auto bottom-6 md:bottom-12 px-4 md:px-0 z-20 grid grid-cols-2 gap-2 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400">
+        <div className="absolute left-0 right-0 w-full top-auto bottom-0 md:bottom-10 px-4 md:px-0 z-20 grid grid-cols-2 gap-2 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400">
           {stats.map((stat, index) => {
             const { count, ref, suffix } = useCountUp(
               stat.numValue,
