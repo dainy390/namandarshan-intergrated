@@ -43,7 +43,7 @@ const heroSlides: HeroSlide[] = [
     cta: "Book Ram Lalla Darshan",
     path: "/darshan/ram-mandir-vipdarshan",
     hideOverlay: true,
-    mobileImage: "/assets/ram_navami_mobile_banner.png",
+    mobileImage: "/public/assets/ram_navami_mobile_banner.webp",
     imageClassName: "object-cover object-[center_top] md:object-[center_15%]"
   },
   // // New: Mahashivratri Banner
