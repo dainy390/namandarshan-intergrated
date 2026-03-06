@@ -306,7 +306,7 @@ const HeroSection = () => {
     heroSlides[currentSlide].path === "/international-temples";
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden transition-all duration-500 h-[calc(100vh-7rem)] md:h-[calc(100vh-8rem)] mt-28 md:mt-32">
+    <section className="relative flex flex-col items-center overflow-hidden h-[calc(100vh-7rem)] md:h-[calc(100vh-8rem)] mt-28 md:mt-32">
       <Helmet>
         <link
           rel="preload"
@@ -335,7 +335,7 @@ const HeroSection = () => {
                   : "Hero Section Background"
               }
               decoding="async"
-             
+              className="absolute inset-0 w-full h-full object-cover object-[center_40%]"
               style={slide.style || {}}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
