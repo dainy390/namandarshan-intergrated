@@ -135,7 +135,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
                             required
                         />
                         <div className="space-y-1">
-                            <label htmlFor="date" className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Date</label>
+                            <label htmlFor="date" className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Date / तिथि चुनें *</label>
                             <Input
                                 id="date"
                                 type="date"
@@ -143,7 +143,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
                                 value={formData.date}
                                 onPointerDown={(e) => e.stopPropagation()}
                                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                                className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base"
+                                className={`h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base ${!formData.date ? 'text-gray-400' : 'text-gray-900'}`}
                                 required
                             />
                         </div>
