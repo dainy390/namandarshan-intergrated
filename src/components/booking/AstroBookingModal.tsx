@@ -230,6 +230,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 <Input
                                     type="date"
                                     value={formData.birthDate}
+                                    onPointerDown={(e) => e.stopPropagation()}
                                     onChange={(e) => handleChange("birthDate", e.target.value)}
                                     className="h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
@@ -240,6 +241,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 <Input
                                     type="time"
                                     value={formData.birthTime}
+                                    onPointerDown={(e) => e.stopPropagation()}
                                     onChange={(e) => handleChange("birthTime", e.target.value)}
                                     className="h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
@@ -271,6 +273,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 <Input
                                     type="date"
                                     value={formData.appointmentDate}
+                                    onPointerDown={(e) => e.stopPropagation()}
                                     onChange={(e) => handleChange("appointmentDate", e.target.value)}
                                     className="pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required

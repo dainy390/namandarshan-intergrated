@@ -174,6 +174,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }:
                                 type="date"
                                 required
                                 value={formData.date}
+                                onPointerDown={(e) => e.stopPropagation()}
                                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                                 className="h-10 border-stone-200 focus:ring-orange-500 rounded-xl bg-gray-50/50 text-stone-500"
                             />

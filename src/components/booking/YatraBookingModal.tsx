@@ -175,6 +175,7 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                     <Input
                                         type="date"
                                         value={formData.travelDate}
+                                        onPointerDown={(e) => e.stopPropagation()}
                                         onChange={(e) => handleChange("travelDate", e.target.value)}
                                         className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                         required
