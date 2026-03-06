@@ -15,6 +15,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { getApiUrl } from "@/utils/api";
 
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 const PrasadamDetails = () => {
     const { slug } = useParams();
@@ -41,6 +42,13 @@ const PrasadamDetails = () => {
             }));
         }
     }, [user]);
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen: true, // Always open because it's a page, not a modal
+        formType: "prasadam",
+        serviceName: prasadam?.title || "Prasadam Order",
+        formData,
+    });
 
     // Fetch Prasadam Details
     useEffect(() => {
@@ -137,6 +145,7 @@ const PrasadamDetails = () => {
                 const message = `Namaste 🙏\n\nI want to order Prasadam.\n\n*Name:* ${formData.name}\n*Prasadam:* ${prasadam.title}\n*Quantity:* ${quantity}\n*Address:* ${formData.address}\n\nPlease process my order.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
                 window.open(whatsappLink, "_blank");
+                markConverted();
                 setFormData({ name: "", mobile: "", email: "", whatsapp: "", address: "" });
                 setQuantity(1);
             } else {

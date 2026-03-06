@@ -33,6 +33,16 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
+  // New: Ram Janmbhoomi VIP Darshan Banner
+  {
+    image: "/assets/ram-mandir-banner.webp",
+    tagline: "",
+    heading: "",
+    cta: "Book Ram Lalla Darshan",
+    path: "/darshan/ram-mandir-vipdarshan",
+    hideOverlay: true,
+    style: { objectFit: "cover", objectPosition: "center 15%" }
+  },
   // // New: Mahashivratri Banner
   // {
   //   image: "/image1.jpg",
@@ -343,8 +353,8 @@ const HeroSection = () => {
             />
             <div
               className={`absolute inset-0 ${slide.heading === "International Temple Darshan"
-                  ? "bg-black/10"
-                  : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"
+                ? "bg-black/10"
+                : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"
                 }`}
             />
           </div>
@@ -421,16 +431,16 @@ const HeroSection = () => {
             {/* Text Content Wrapper with Min Height to prevent CTA jumps */}
             <div
               className={`h-[250px] md:h-[300px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                  ? "relative top-8 md:top-14"
-                  : ""
+                ? "relative top-8 md:top-14"
+                : ""
                 }`}
             >
               {/* Tagline */}
               <p
                 key={`tagline-${currentSlide}`}
                 className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                    ? "md:whitespace-normal order-last"
-                    : "md:whitespace-nowrap"
+                  ? "md:whitespace-normal order-last"
+                  : "md:whitespace-nowrap"
                   } px-4 ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
@@ -443,8 +453,8 @@ const HeroSection = () => {
               <h1
                 key={`heading-${currentSlide}`}
                 className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                    ? "md:whitespace-normal"
-                    : "md:whitespace-nowrap"
+                  ? "md:whitespace-normal"
+                  : "md:whitespace-nowrap"
                   } leading-tight px-2 ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
@@ -458,76 +468,73 @@ const HeroSection = () => {
               </h1>
             </div>
 
-            {/* Search Bar */}
-            <div className="max-w-2xl mx-auto mb-12 animate-fade-in-up delay-200">
+            <div className="max-w-2xl mx-auto mb-16 md:mb-24 animate-fade-in-up delay-200">
               <div className="relative"></div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div
-              className={`flex flex-wrap justify-center gap-4 mb-24 animate-fade-in-up delay-300`}
-            >
-              <Button
-                key={`cta-${currentSlide}`}
-                variant="hero"
-                size="lg"
-                className="min-w-[160px] hover:scale-105 transition-transform"
-                onClick={() => {
-                  if (
-                    heroSlides[currentSlide].path === "/international-temples"
-                  ) {
-                    openWhatsApp(
-                      "919311973199",
-                      "I am interested in International Temple",
-                    );
-                    navigate(
-                      "/darshan?category=international#available-darshans",
-                    );
-                  } else {
-                    navigate(heroSlides[currentSlide].path);
-                  }
-                }}
-              >
-                {heroSlides[currentSlide].cta}
-              </Button>
             </div>
           </div>
         )}
 
-        {/* Stats Cards */}
-        <div className="absolute left-0 right-0 w-full bottom-10 md:bottom-12 px-4 md:px-0 z-20 grid grid-cols-2 gap-2 md:flex md:w-full md:justify-center md:gap-8 animate-fade-in-up delay-400">
-          {stats.map((stat, index) => {
-            const { count, ref, suffix } = useCountUp(
-              stat.numValue,
-              2000,
-              stat.suffix,
-            );
-            return (
-              <div
-                key={stat.label}
-                ref={ref}
-                className="stat-card bg-white/95 backdrop-blur-md rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 shadow-xl hover:scale-105 transition-transform cursor-pointer p-2 md:p-4 min-h-[60px]"
-                style={{
-                  animationDelay: `${400 + index * 100}ms`,
-                }}
-              >
-                <div className="rounded-lg md:rounded-xl bg-primary/10 flex items-center justify-center w-8 h-8 md:w-12 md:h-12 flex-shrink-0">
-                  <stat.icon className="text-primary w-4 h-4 md:w-5 md:h-5" />
+        {/* Bottom Bar: CTA Button + Stats Cards */}
+        <div className="absolute left-0 right-0 w-full bottom-8 md:bottom-12 px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 animate-fade-in-up delay-400">
+
+          {/* Unified CTA Button */}
+          {heroSlides[currentSlide].cta && (
+            <Button
+              key={`cta-${currentSlide}`}
+              variant="hero"
+              size="lg"
+              className="w-full md:w-auto min-w-[180px] h-[60px] md:h-auto shadow-xl hover:scale-105 transition-transform"
+              onClick={() => {
+                const slidedata = heroSlides[currentSlide];
+                if (slidedata.path === "/international-temples") {
+                  openWhatsApp("919311973199", "I am interested in International Temple");
+                  navigate("/darshan?category=international#available-darshans");
+                } else if (slidedata.isExternal) {
+                  window.open(slidedata.path, "_blank");
+                } else {
+                  navigate(slidedata.path);
+                }
+              }}
+            >
+              <span className="text-lg font-bold">{heroSlides[currentSlide].cta}</span>
+            </Button>
+          )}
+
+          {/* Stats Cards */}
+          <div className="grid grid-cols-2 gap-2 md:flex md:gap-8 w-full md:w-auto">
+            {stats.map((stat, index) => {
+              const { count, ref, suffix } = useCountUp(
+                stat.numValue,
+                2000,
+                stat.suffix,
+              );
+              return (
+                <div
+                  key={stat.label}
+                  ref={ref}
+                  className="stat-card bg-white/95 backdrop-blur-md rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 shadow-xl hover:scale-105 transition-transform cursor-pointer p-2 md:p-4 min-h-[60px]"
+                  style={{
+                    animationDelay: `${400 + index * 100}ms`,
+                  }}
+                >
+                  <div className="rounded-lg md:rounded-xl bg-primary/10 flex items-center justify-center w-8 h-8 md:w-12 md:h-12 flex-shrink-0">
+                    <stat.icon className="text-primary w-4 h-4 md:w-5 md:h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-bold text-primary text-sm md:text-lg leading-tight truncate">
+                      <span className="notranslate">
+                        {count.toLocaleString("en-IN")}
+                      </span>
+                      {stat.suffix}
+                    </p>
+                    <p className="text-muted-foreground font-medium uppercase tracking-wide text-[9px] md:text-[11px] leading-tight truncate">
+                      {stat.label}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="font-bold text-primary text-sm md:text-lg leading-tight truncate">
-                    <span className="notranslate">
-                      {count.toLocaleString("en-IN")}
-                    </span>
-                    {stat.suffix}
-                  </p>
-                  <p className="text-muted-foreground font-medium uppercase tracking-wide text-[9px] md:text-[11px] leading-tight truncate">
-                    {stat.label}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Live Booking Notification */}
