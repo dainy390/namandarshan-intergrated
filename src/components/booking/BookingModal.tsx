@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface BookingModalProps {
     isOpen: boolean;
@@ -26,6 +27,13 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
         email: "",
         date: "",
         request: ""
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: type,
+        serviceName: serviceName || title,
+        formData,
     });
 
     useEffect(() => {
@@ -68,6 +76,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
             });
 
             if (res.ok) {
+                markConverted();
                 toast.success("Booking submitted successfully!", { description: "We will contact you shortly." });
                 const message = `Namaste 🙏\n\nI just booked a service using the form.\n\n*Name:* ${formData.name}\n*Service:* ${serviceName || title || "General Inquiry"}\n*Date:* ${formData.date}\n*Email:* ${formData.email}\n*Request:* ${formData.request}\n\nPlease confirm my booking.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;

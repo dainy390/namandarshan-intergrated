@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { User, Phone, Mail, Users, Calendar, MessageSquare } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface YatraBookingModalProps {
     isOpen: boolean;
@@ -23,6 +24,13 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
         people: "",
         travelDate: "",
         message: ""
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: "yatra",
+        serviceName,
+        formData,
     });
 
     // Sync form data with user context
@@ -65,6 +73,7 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
             });
 
             if (res.ok) {
+                markConverted();
                 toast.success("Yatra inquiry submitted!", { description: "Our travel expert will contact you shortly." });
                 const message = `Namaste 🙏\n\nI am interested in *${serviceName}*.\n\n*Name:* ${formData.name}\n*People:* ${formData.people}\n*Date:* ${formData.travelDate}\n*Email:* ${formData.email}\n*Request:* ${formData.message}\n\nPlease provide more details.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;

@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { User, Phone, Mail, MapPin, Calendar, Clock, Sparkles } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -27,6 +28,13 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
         birthTime: "",
         birthPlace: "",
         appointmentDate: "",
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: "astro",
+        serviceName: "Astro Consultation",
+        formData,
     });
 
     const isOpeningRef = useRef(false);
@@ -109,6 +117,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
             });
 
             if (res.ok) {
+                markConverted();
                 alert("Consultation request submitted!");
                 onClose();
                 setFormData({
