@@ -335,7 +335,7 @@ const HeroSection = () => {
                   : "Hero Section Background"
               }
               decoding="async"
-              className="w-full h-full object-cover absolute inset-0 aspect-[16/9]"
+              className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
               style={slide.style || {}}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
