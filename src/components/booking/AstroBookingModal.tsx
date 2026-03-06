@@ -131,10 +131,10 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[600px] p-0 border-none bg-transparent shadow-none [&>button]:hidden">
-                <div className="bg-white rounded-3xl overflow-hidden shadow-2xl notranslate" translate="no">
-                    {/* Header */}
-                    <div className="bg-white px-6 pt-6 pb-2 text-center relative border-b border-gray-100">
+            <DialogContent className="sm:max-w-[600px] p-0 border-none bg-transparent shadow-none [&>button]:hidden max-h-[95vh] flex flex-col">
+                <div className="bg-white rounded-3xl overflow-hidden shadow-2xl notranslate flex flex-col max-h-[95vh]" translate="no">
+                    {/* Header - always visible, never scrolls away */}
+                    <div className="bg-white px-6 pt-6 pb-2 text-center relative border-b border-gray-100 shrink-0">
                         <DialogTitle className="text-xl font-bold text-gray-800 mb-1">
                             Fill form to consult Pandit Ji
                         </DialogTitle>
@@ -147,8 +147,8 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                         </button>
                     </div>
 
-                    {/* Form */}
-                    <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                    {/* Form - scrollable */}
+                    <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto">
                         {/* Name - Full Width */}
                         <div className="relative">
                             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
@@ -223,10 +223,10 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                             </Select>
                         </div>
 
-                        {/* Birth Date & Time - Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {/* Birth Date & Time - single column on mobile */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1">
-                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Date</label>
+                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Date <span className="normal-case font-normal text-gray-400">(dd/mm/yyyy)</span></label>
                                 <Input
                                     type="date"
                                     value={formData.birthDate}
@@ -237,7 +237,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 />
                             </div>
                             <div className="space-y-1">
-                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Time</label>
+                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Time <span className="normal-case font-normal text-gray-400">(hh:mm)</span></label>
                                 <Input
                                     type="time"
                                     value={formData.birthTime}
@@ -265,7 +265,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
                         {/* Appointment Date - Full Width */}
                         <div className="space-y-1">
-                            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Appointment Date</label>
+                            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Appointment Date <span className="normal-case font-normal text-gray-400">(dd/mm/yyyy)</span></label>
                             <div className="relative">
                                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
                                     <Calendar className="w-5 h-5" />
