@@ -74,27 +74,7 @@ const DarshanBookingPage = () => {
                 }
                 setTemple(data);
                 setLoading(false);
-
-                // SEO Updates
-                if (data.seoTitle) document.title = data.seoTitle;
-                if (data.seoDescription) {
-                    let metaDescription = document.querySelector('meta[name="description"]');
-                    if (!metaDescription) {
-                        metaDescription = document.createElement('meta');
-                        metaDescription.setAttribute('name', 'description');
-                        document.head.appendChild(metaDescription);
-                    }
-                    metaDescription.setAttribute('content', data.seoDescription);
-                }
-                if (data.seoKeywords) {
-                    let metaKeywords = document.querySelector('meta[name="keywords"]');
-                    if (!metaKeywords) {
-                        metaKeywords = document.createElement('meta');
-                        metaKeywords.setAttribute('name', 'keywords');
-                        document.head.appendChild(metaKeywords);
-                    }
-                    metaKeywords.setAttribute('content', data.seoKeywords);
-                }
+                // Removed manual SEO Updates inside useEffect since the <SEO /> component handles it
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
@@ -113,11 +93,22 @@ const DarshanBookingPage = () => {
         return <InternationalTemple initialData={temple} />;
     }
 
+    // Helper to enforce Jyotirlinga capitalization (Case-insensitive catch)
+    const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
+
+    // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
+    let pageTitle = `${temple?.name || "Temple"} VIP Darshan Booking | Priority Entry`;
+    if (slug?.includes('ram-mandir')) {
+        pageTitle = "Ayodhya Ram Mandir VIP Darshan Booking | Priority Entry";
+    } else if (slug?.includes('somnath-jyotirlinga')) {
+        pageTitle = "Somnath Temple VIP Darshan Booking | Priority Entry Jyotirlinga";
+    }
+
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title={temple?.seoTitle || temple?.name || "Temple"}
-                description={temple?.seoDescription || `${(temple?.description || "").substring(0, 150)}...`}
+                title={pageTitle}
+                description={fixCase(temple?.seoDescription) || `${(fixCase(temple?.description) || "").substring(0, 150)}...`}
                 keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
                 image={temple?.image || ""}
             />
@@ -178,7 +169,7 @@ const DarshanBookingPage = () => {
                         </div>
 
                         <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                            {temple.name} VIP Darshan
+                            {pageTitle}
                         </h1>
 
                         {temple.subtitle && (
@@ -186,7 +177,7 @@ const DarshanBookingPage = () => {
                         )}
 
                         <LinkifiedText
-                            text={temple.description}
+                            text={fixCase(temple.description)}
                             className="text-lg text-muted-foreground leading-relaxed"
                         />
 
@@ -206,7 +197,7 @@ const DarshanBookingPage = () => {
                             <div className="flex items-center gap-1 text-orange-500 font-bold text-lg">
                                 <Star className="w-5 h-5 fill-current" />
                                 <span>4.7</span>
-                                <span className="text-muted-foreground font-normal text-base ml-1">(10k+ Successfull Temple Darshan)</span>
+                                <span className="text-muted-foreground font-normal text-base ml-1">(10k+ Successful Temple Darshan)</span>
                             </div>
                         </div>
 

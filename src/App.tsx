@@ -28,6 +28,9 @@ import FloatingActionButtons from "./components/layout/FloatingActionButtons";
 const MyTrips = React.lazy(() => import('./pages/MyTrips'));
 const Referral = React.lazy(() => import('./pages/Referral'));
 const AiYatraPlanner = React.lazy(() => import('./pages/AiYatraPlanner'));
+const DailyAarti = React.lazy(() => import('./pages/DailyAarti'));
+const AiKundali = React.lazy(() => import('./pages/AiKundali'));
+const KundaliReport = React.lazy(() => import('./pages/AiKundali/KundaliReport'));
 const Login = React.lazy(() => import('./pages/Login'));
 const AdminLogin = React.lazy(() => import('./pages/Admin/AdminLogin'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
@@ -45,6 +48,12 @@ const PujaForm = React.lazy(() => import('./pages/Admin/PujaForm'));
 const Game = React.lazy(() => import('./pages/Game'));
 
 const DarshanBookingPage = React.lazy(() => import('./pages/Darshan/DarshanBookingPage'));
+const DarshanNestedLayout = React.lazy(() => import('./pages/Darshan/NestedDarshan/DarshanNestedLayout'));
+const TempleSection = React.lazy(() => import('./pages/Darshan/NestedDarshan/sections/TempleSection'));
+const DarshanSection = React.lazy(() => import('./pages/Darshan/NestedDarshan/sections/DarshanSection'));
+const PujaSection = React.lazy(() => import('./pages/Darshan/NestedDarshan/sections/PujaSection'));
+const ChadhavaSection = React.lazy(() => import('./pages/Darshan/NestedDarshan/sections/ChadhavaSection'));
+const PrasadamSection = React.lazy(() => import('./pages/Darshan/NestedDarshan/sections/PrasadamSection'));
 
 const AboutUs = React.lazy(() => import('./pages/AboutUs'));
 const NewsEvents = React.lazy(() => import('./pages/NewsEvents'));
@@ -135,6 +144,10 @@ const App = () => (
                       <Route path="/exclusive-temple-darshan-packeges" element={<ExclusivePackages />} />
                       <Route path="/referral" element={<Referral />} />
                       <Route path="/ai-yatra-planner" element={<AiYatraPlanner />} />
+                      <Route path="/daily-aarti" element={<DailyAarti />} />
+                      <Route path="/ai-kundali" element={<AiKundali />} />
+                      <Route path="/AIkundali" element={<AiKundali />} />
+                      <Route path="/ai-kundali/report" element={<KundaliReport />} />
                       <Route path="/yatra" element={<Yatra />} />
                       <Route path="/shirdi-yatra" element={<ShirdiYatra />} />
                       <Route path="/char-dham-yatra" element={<CharDhamYatra />} />
@@ -146,6 +159,14 @@ const App = () => (
                       <Route path="/temples/:slug" element={<TempleDetails />} />
                       <Route path="/darshan" element={<Darshan />} />
                       <Route path="/darshan/:slug" element={<DarshanBookingPage />} />
+                      <Route path="/nested" element={<DarshanNestedLayout />}>
+                        <Route index element={<Navigate to="temple" replace />} />
+                        <Route path="temple" element={<TempleSection />} />
+                        <Route path="darshan" element={<DarshanSection />} />
+                        <Route path="puja" element={<PujaSection />} />
+                        <Route path="chadwa" element={<ChadhavaSection />} />
+                        <Route path="prasadam" element={<PrasadamSection />} />
+                      </Route>
                       <Route path="/puja" element={<Puja />} />
                       <Route path="/puja/:slug" element={<PujaDetails />} />
 

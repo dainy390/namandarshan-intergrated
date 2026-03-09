@@ -4,10 +4,12 @@ import SEO from "@/components/SEO";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "./components/HeroSection";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
+import AiYatraBanner from "./components/AiYatraBanner";
 
 const MissionSection = lazy(() => import("./components/MissionSection"));
 const PopularYatras = lazy(() => import("./components/PopularYatras"));
 const PremiumTemples = lazy(() => import("./components/PremiumTemples"));
+const DailyAartiSection = lazy(() => import("./components/DailyAartiSection"));
 const LiveDarshan = lazy(() => import("./components/LiveDarshan"));
 const PujaServices = lazy(() => import("./components/PujaServices"));
 const WhyChooseUs = lazy(() => import("./components/WhyChooseUs"));
@@ -15,6 +17,7 @@ const Testimonials = lazy(() => import("./components/Testimonials"));
 const CTASection = lazy(() => import("./components/CTASection"));
 const SpiritualReads = lazy(() => import("./components/SpiritualReads"));
 const FAQSection = lazy(() => import("./components/FAQSection"));
+const AiKundaliSection = lazy(() => import("./components/AiKundaliSection"));
 
 const schema = {
   "@context": "https://schema.org",
@@ -108,6 +111,10 @@ const Index = () => {
       <Header />
 
       <main>
+        {/* User Requested Sequence:
+           Hero -> Bridging Gap (Mission) -> AI Yatra Banner -> Premium Darshan ->
+           AI Kundli + Game -> Popular Packages (Yatras) -> Live Darshan -> Puja Services -> Rest 
+        */}
         <HeroSection />
 
         <Suspense fallback={<div className="min-h-[200px] flex items-center justify-center">Loading Data...</div>}>
@@ -117,11 +124,23 @@ const Index = () => {
           </RevealOnScroll>
 
           <RevealOnScroll>
-            <PopularYatras />
+            <AiYatraBanner />
           </RevealOnScroll>
 
           <RevealOnScroll>
             <PremiumTemples />
+          </RevealOnScroll>
+
+          <RevealOnScroll>
+            <DailyAartiSection />
+          </RevealOnScroll>
+
+          <RevealOnScroll>
+            <AiKundaliSection />
+          </RevealOnScroll>
+
+          <RevealOnScroll>
+            <PopularYatras />
           </RevealOnScroll>
 
           <RevealOnScroll>

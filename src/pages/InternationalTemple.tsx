@@ -198,11 +198,24 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
         ],
     };
 
+    // Helper to enforce Jyotirlinga capitalization (Case-insensitive catch)
+    const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
+
+    // Dynamic Title Logic based on user request
+    let pageTitle = `${temple?.name || "Temple"} VIP Darshan Booking | Priority Entry`;
+    if (slug?.includes('ram-mandir')) {
+        pageTitle = "Ayodhya Ram Mandir VIP Darshan Booking | Priority Entry";
+    } else if (slug?.includes('somnath-jyotirlinga')) {
+        pageTitle = "Somnath Temple VIP Darshan Booking | Priority Entry Jyotirlinga";
+    } else if (temple?.seoTitle && temple.seoTitle.includes("Booking | Priority Entry")) {
+        pageTitle = temple.seoTitle;
+    }
+
     return (
         <div className="min-h-screen bg-stone-50 pt-20 lg:pt-36">
             <SEO
-                title={temple.seoTitle || `International Temple Darshan | ${temple.name}`}
-                description={temple.seoDescription || temple.description}
+                title={pageTitle}
+                description={fixCase(temple.seoDescription || temple.description)}
                 keywords={temple.seoKeywords ? temple.seoKeywords.split(',') : [temple.name, "International Temple"]}
                 image={content.hero.image}
             />
@@ -226,10 +239,10 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                                 {content.hero.location}
                             </div>
                             <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-4 md:mb-6 leading-tight">
-                                {content.hero.title}
+                                {pageTitle}
                             </h1>
                             <p className="text-lg md:text-2xl text-stone-200 font-light max-w-3xl mx-auto mb-6 md:mb-8 px-4">
-                                {content.hero.subtitle}
+                                {fixCase(content.hero.subtitle)}
                             </p>
                             <Button
                                 onClick={() => setIsBookingModalOpen(true)}
