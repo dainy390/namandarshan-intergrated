@@ -177,6 +177,20 @@ export function useFormAbandonmentTracker({
         };
     }, [sendDump]);
 
+    // Handle page unload / tab close
+    useEffect(() => {
+        const handleBeforeUnload = () => {
+            if (sessionIdRef.current && !isConvertedRef.current && hasDirtyDataRef.current) {
+                sendDump("abandoned");
+            }
+        };
+
+        window.addEventListener("beforeunload", handleBeforeUnload);
+        return () => {
+            window.removeEventListener("beforeunload", handleBeforeUnload);
+        };
+    }, [sendDump]);
+
     // Expose markConverted for successful submit
     const markConverted = useCallback(() => {
         isConvertedRef.current = true;
