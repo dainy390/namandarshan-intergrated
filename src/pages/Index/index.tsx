@@ -131,9 +131,9 @@ const Index = () => {
             <PremiumTemples />
           </RevealOnScroll>
 
-          <RevealOnScroll>
+          {/* <RevealOnScroll>
             <DailyAartiSection />
-          </RevealOnScroll>
+          </RevealOnScroll> */}
 
           <RevealOnScroll>
             <AiKundaliSection />
