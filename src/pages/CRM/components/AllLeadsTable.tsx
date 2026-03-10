@@ -121,6 +121,7 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                 <TableHead className="w-[80px]">S.No.</TableHead>
                                 <TableHead>CREATED AT</TableHead>
                                 <TableHead>DEVOTEE INFO</TableHead>
+                                <TableHead>EMAIL</TableHead>
                                 <TableHead>MOBILE</TableHead>
                                 <TableHead>SERVICE ACQUIRED</TableHead>
                                 <TableHead>STATUS</TableHead>
@@ -143,10 +144,10 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                             {lead.createdAt ? new Date(lead.createdAt).toLocaleString("en-IN") : "-"}
                                         </TableCell>
                                         <TableCell>
-                                            <div className="flex flex-col">
-                                                <span className="font-semibold">{lead.userDetails?.name || "N/A"}</span>
-                                                <span className="text-xs text-gray-500">{lead.userDetails?.email || ""}</span>
-                                            </div>
+                                            <div className="font-semibold">{lead.userDetails?.name || "N/A"}</div>
+                                        </TableCell>
+                                        <TableCell>
+                                            <span className="text-sm">{lead.userDetails?.email || "N/A"}</span>
                                         </TableCell>
                                         <TableCell>
                                             <span className="text-sm">📱 {lead.userDetails?.mobile || lead.userDetails?.whatsapp || "N/A"}</span>

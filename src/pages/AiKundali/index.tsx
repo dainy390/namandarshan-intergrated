@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { getApiUrl } from "@/utils/api";
 import BirthDetailsForm from "@/components/kundali/BirthDetailsForm";
 import { generateKundali, BirthDetails } from "@/lib/kundali/kundali";
 import Header from "@/components/layout/Header";
@@ -15,8 +16,25 @@ const features = [
 const AiKundali = () => {
   const navigate = useNavigate();
 
-  const handleGenerate = (details: BirthDetails) => {
+  const handleGenerate = async (details: BirthDetails) => {
+    // 1. Generate Kundali data first
     const data = generateKundali(details);
+
+    // 2. Save lead info and trigger email via backend
+    try {
+      fetch(getApiUrl("/api/crm/bookings/ai-kundali"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          details: details,
+          report: data
+        }),
+      }).catch(err => console.error("Error saving Kundali lead:", err));
+    } catch (e) {
+      console.error("CRM save error:", e);
+    }
+
+    // 3. Navigate to results page
     navigate("/ai-kundali/report", { state: { kundaliData: data } });
   };
 

@@ -293,6 +293,7 @@ const AstroCRM = () => {
                                         <TableHead onClick={() => handleSort("leadId")} className="cursor-pointer hover:bg-gray-100">ID{renderSortIcon("leadId")}</TableHead>
                                         <TableHead onClick={() => handleSort("createdAt")} className="cursor-pointer hover:bg-gray-100">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                                         <TableHead onClick={() => handleSort("userDetails.name")} className="cursor-pointer hover:bg-gray-100">CLIENT NAME{renderSortIcon("userDetails.name")}</TableHead>
+                                        <TableHead onClick={() => handleSort("userDetails.email")} className="cursor-pointer hover:bg-gray-100">EMAIL{renderSortIcon("userDetails.email")}</TableHead>
                                         <TableHead>MOBILE</TableHead>
                                         <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">CONSULTATION TYPE{renderSortIcon("serviceName")}</TableHead>
                                         <TableHead onClick={() => handleSort("bookingDetails.date")} className="cursor-pointer hover:bg-gray-100">SCHEDULED DATE{renderSortIcon("bookingDetails.date")}</TableHead>
@@ -311,6 +312,7 @@ const AstroCRM = () => {
                                                 {item.createdAt ? new Date(item.createdAt).toLocaleString("en-IN") : "-"}
                                             </TableCell>
                                             <TableCell>{item.userDetails?.name || "-"}</TableCell>
+                                            <TableCell>{item.userDetails?.email || "-"}</TableCell>
                                             <TableCell>📱 {item.userDetails?.whatsapp || item.userDetails?.mobile || "-"}</TableCell>
                                             <TableCell>{item.serviceName || "Astro Consultation"}</TableCell>
                                             <TableCell>{item.bookingDetails?.date ? new Date(item.bookingDetails.date).toLocaleDateString("en-IN") : (item.createdAt ? new Date(item.createdAt).toLocaleDateString("en-IN") : "-")}</TableCell>

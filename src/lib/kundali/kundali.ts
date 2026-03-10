@@ -7,6 +7,8 @@ export interface BirthDetails {
   longitude: number;
   timezone: number; // offset in hours
   place: string;
+  email?: string;
+  phone?: string;
 }
 
 export const RASHIS = [
