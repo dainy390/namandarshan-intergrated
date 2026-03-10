@@ -109,7 +109,7 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>{pkg ? "Edit" : "New"} Package Booking</DialogTitle>
+                    <DialogTitle>{pkg ? "Edit" : "New"} Yatra Inquiry</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-4">
@@ -122,12 +122,12 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                     </div>
 
                     <div className="space-y-4">
-                        <h3 className="font-semibold text-sm">Package Details</h3>
+                        <h3 className="font-semibold text-sm">Yatra Details</h3>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label>Package *</Label>
+                                <Label>Select Yatra/Package *</Label>
                                 <Select value={formData.packageName} onValueChange={(val) => setFormData({ ...formData, packageName: val })}>
-                                    <SelectTrigger><SelectValue placeholder="Select package" /></SelectTrigger>
+                                    <SelectTrigger><SelectValue placeholder="Select yatra" /></SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="Char Dham Yatra">Char Dham Yatra</SelectItem>
                                         <SelectItem value="Shirdi Darshan">Shirdi Darshan</SelectItem>

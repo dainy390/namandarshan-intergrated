@@ -14,6 +14,9 @@ import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import { useSidebar } from "@/hooks/useSidebar";
 import { getApiUrl } from "@/utils/api";
+import AllLeadsTable from "./components/AllLeadsTable";
+import LeadFormModal from "./components/LeadFormModal";
+import LeadDetailsModal from "./components/LeadDetailsModal";
 
 const CRMDashboard = () => {
     const navigate = useNavigate();
@@ -26,6 +29,11 @@ const CRMDashboard = () => {
     const [analytics, setAnalytics] = useState<any>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [isDownloading, setIsDownloading] = useState(false);
+    const [dashboardLeads, setDashboardLeads] = useState<any[]>([]);
+    const [isFormOpen, setIsFormOpen] = useState(false);
+    const [selectedLead, setSelectedLead] = useState<any>(null);
+    const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+    const [viewLead, setViewLead] = useState<any>(null);
     const dashboardRef = useRef<HTMLDivElement>(null);
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
@@ -41,8 +49,49 @@ const CRMDashboard = () => {
     useEffect(() => {
         if (user) {
             fetchAnalytics();
+            fetchDashboardLeads();
         }
     }, [user, dateRange, crmType, selectedMonth, selectedYear]);
+
+    const fetchDashboardLeads = async () => {
+        try {
+            const params = new URLSearchParams();
+            if (crmType !== "all") params.append("type", crmType);
+            params.append("limit", "10"); // Show latest 10 on dashboard
+
+            const [bookingsRes, ordersRes] = await Promise.allSettled([
+                fetch(getApiUrl(`/api/crm/bookings?${params}`)),
+                fetch(getApiUrl(`/api/orders?${params}`))
+            ]);
+
+            let mergedData: any[] = [];
+            if (bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
+                const data = await bookingsRes.value.json();
+                if (data.success) mergedData = [...mergedData, ...data.data.map((item: any) => ({ ...item, source: 'booking' }))];
+            }
+            if (ordersRes.status === 'fulfilled' && ordersRes.value.ok) {
+                const data = await ordersRes.value.json();
+                if (data.success) mergedData = [...mergedData, ...data.data.map((item: any) => ({ ...item, source: 'order', type: item.type || 'prasadam' }))];
+            }
+
+            mergedData.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+            // Filter by type if specified (since backend orders might not filter by type)
+            const filteredData = crmType !== "all"
+                ? mergedData.filter(item => {
+                    const type = (item.type || '').toLowerCase();
+                    if (crmType === 'prasadam') return type === 'prasadam' || type === 'prasadam service request';
+                    if (crmType === 'yatra') return type === 'yatra' || type === 'yatra inquiry' || type === 'international_inquiry' || type === 'package';
+                    if (crmType === 'darshan') return type === 'darshan' || type === 'temple';
+                    return type === crmType;
+                })
+                : mergedData;
+
+            setDashboardLeads(filteredData.slice(0, 10));
+        } catch (error) {
+            console.error("Error fetching dashboard leads:", error);
+        }
+    };
 
     const fetchAnalytics = async () => {
         setIsLoading(true);
@@ -274,8 +323,8 @@ const CRMDashboard = () => {
                                             <SelectItem value="all">All CRMs</SelectItem>
                                             <SelectItem value="darshan">Darshan</SelectItem>
                                             <SelectItem value="astro">Astro</SelectItem>
-                                            <SelectItem value="package">Package</SelectItem>
-                                            <SelectItem value="inquiry">Inquiry</SelectItem>
+                                            <SelectItem value="prasadam">Prasadam</SelectItem>
+                                            <SelectItem value="yatra">Yatra</SelectItem>
                                             <SelectItem value="ops">OPS</SelectItem>
                                         </SelectContent>
                                     </Select>
@@ -305,7 +354,7 @@ const CRMDashboard = () => {
                     </div>
 
                     <div ref={dashboardRef}>
-                        {analytics && (
+                        {analytics ? (
                             <>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
                                     <DashboardMetricCard
@@ -373,13 +422,13 @@ const CRMDashboard = () => {
                                             <div className="text-xs font-medium text-purple-800 mb-1">ASTRO LEADS</div>
                                             <div className="text-3xl font-bold text-purple-900">{analytics.crmStats.astro}</div>
                                         </div>
-                                        <div className="bg-gradient-to-br from-teal-100 to-teal-200 p-4 rounded-lg">
-                                            <div className="text-xs font-medium text-teal-800 mb-1">PACKAGE LEADS</div>
-                                            <div className="text-3xl font-bold text-teal-900">{analytics.crmStats.package}</div>
-                                        </div>
                                         <div className="bg-gradient-to-br from-sky-100 to-sky-200 p-4 rounded-lg">
-                                            <div className="text-xs font-medium text-sky-800 mb-1">INQUIRIES</div>
-                                            <div className="text-3xl font-bold text-sky-900">{analytics.crmStats.inquiry}</div>
+                                            <div className="text-xs font-medium text-sky-800 mb-1">YATRA LEADS</div>
+                                            <div className="text-3xl font-bold text-sky-900">{analytics.crmStats.yatra || 0}</div>
+                                        </div>
+                                        <div className="bg-gradient-to-br from-gray-100 to-gray-200 p-4 rounded-lg">
+                                            <div className="text-xs font-medium text-gray-800 mb-1">GENERAL INQUIRIES</div>
+                                            <div className="text-3xl font-bold text-gray-900">{analytics.crmStats.inquiry || 0}</div>
                                         </div>
                                         <div className="bg-gradient-to-br from-pink-100 to-pink-200 p-4 rounded-lg">
                                             <div className="text-xs font-medium text-pink-800 mb-1">PUJA LEADS</div>
@@ -420,14 +469,50 @@ const CRMDashboard = () => {
                                     </Select>
                                 </div>
                             </>
-                        )}
-
-                        {!analytics && !isLoading && (
+                        ) : !isLoading && (
                             <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-12 text-center">
                                 <p className="text-gray-500 dark:text-gray-400">Loading analytics data...</p>
                             </div>
                         )}
                     </div>
+
+                    <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-lg font-semibold flex items-center gap-2 dark:text-white">
+                                📋 Recent Leads (All Services)
+                            </h3>
+                            <Button variant="outline" size="sm" onClick={() => navigate('/crm/all-leads')}>
+                                View All Leads
+                            </Button>
+                        </div>
+                        <AllLeadsTable
+                            leads={dashboardLeads}
+                            onRefresh={() => { fetchAnalytics(); fetchDashboardLeads(); }}
+                            onEdit={(lead) => { setSelectedLead(lead); setIsFormOpen(true); }}
+                            onView={(lead) => { setViewLead(lead); setIsDetailsOpen(true); }}
+                            user={user}
+                        />
+                    </div>
+
+                    {isFormOpen && (
+                        <LeadFormModal
+                            isOpen={isFormOpen}
+                            onClose={() => { setIsFormOpen(false); setSelectedLead(null); }}
+                            onSuccess={() => { setIsFormOpen(false); setSelectedLead(null); fetchAnalytics(); fetchDashboardLeads(); }}
+                            lead={selectedLead}
+                            serviceType={selectedLead?.type || "darshan"}
+                            endpoint={selectedLead?.source === 'order' ? '/api/orders' : '/api/crm/bookings'}
+                        />
+                    )}
+
+                    {isDetailsOpen && viewLead && (
+                        <LeadDetailsModal
+                            isOpen={isDetailsOpen}
+                            onClose={() => { setIsDetailsOpen(false); setViewLead(null); }}
+                            lead={viewLead}
+                            onUpdate={() => { fetchAnalytics(); fetchDashboardLeads(); setIsDetailsOpen(false); setViewLead(null); }}
+                        />
+                    )}
                 </div>
             </div>
         </div>

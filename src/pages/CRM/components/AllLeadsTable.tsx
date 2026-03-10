@@ -1,0 +1,222 @@
+import { getApiUrl } from "@/utils/api";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
+import { Pencil, Eye, Trash2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
+interface Lead {
+    _id: string;
+    type: string;
+    serviceName?: string;
+    prasadamTitle?: string;
+    userDetails: {
+        name: string;
+        email?: string;
+        mobile?: string;
+        whatsapp?: string;
+    };
+    status: string;
+    createdAt: string;
+    assignedTo?: string;
+    source: 'booking' | 'order';
+    bookingDetails?: any;
+    totalAmount?: number;
+}
+
+interface AllLeadsTableProps {
+    leads: Lead[];
+    onRefresh: () => void;
+    onEdit: (lead: Lead) => void;
+    onView: (lead: Lead) => void;
+    user: any;
+    pagination?: { total: number; page: number; limit: number; pages: number };
+}
+
+const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: AllLeadsTableProps) => {
+    const { toast } = useToast();
+    const [deletingId, setDeletingId] = useState<string | null>(null);
+
+    const getSerialNo = (index: number) => {
+        if (!pagination) return index + 1;
+        return ((pagination.page - 1) * pagination.limit) + index + 1;
+    };
+
+    const handleDelete = async (id: string) => {
+        const lead = leads.find(l => l._id === id);
+        if (!lead) return;
+
+        const endpoint = lead.source === 'order'
+            ? `/api/orders/${id}`
+            : `/api/crm/bookings/${id}`;
+
+        try {
+            const response = await fetch(getApiUrl(endpoint), {
+                method: "DELETE",
+                headers: {
+                    'x-user-id': user?.userId || ''
+                }
+            });
+            const data = await response.json();
+
+            if (data.success) {
+                toast({ title: "Success", description: "Lead deleted successfully" });
+                onRefresh();
+            } else {
+                toast({ variant: "destructive", title: "Error", description: data.message || "Failed to delete" });
+            }
+        } catch (error) {
+            toast({ variant: "destructive", title: "Error", description: "Failed to delete" });
+        } finally {
+            setDeletingId(null);
+        }
+    };
+
+    const getStatusColor = (status: string) => {
+        const s = (status || 'new').toLowerCase();
+        if (s.includes('new')) return "bg-blue-100 text-blue-800";
+        if (s.includes('contacted')) return "bg-yellow-100 text-yellow-800";
+        if (s.includes('converted') || s.includes('won') || s.includes('delivered')) return "bg-green-100 text-green-800";
+        if (s.includes('lost') || s.includes('cancelled')) return "bg-red-100 text-red-800";
+        return "bg-gray-100 text-gray-800";
+    };
+
+    const getServicePath = (type: string) => {
+        const t = (type || 'darshan').toLowerCase();
+        if (t === 'darshan') return '/crm/darshan';
+        if (t === 'puja') return '/crm/puja';
+        if (t === 'astro') return '/crm/astro';
+        if (t === 'prasadam' || t === 'prasad') return '/crm/prasadam';
+        if (t === 'chadhava' || t === 'chadhawa') return '/crm/chadhawa';
+        if (t === 'package' || t === 'yatra') return '/crm/yatra';
+        return `/crm/${t}`;
+    };
+
+    return (
+        <>
+            <div className="bg-white dark:bg-card rounded-lg shadow overflow-hidden">
+                <div className="overflow-x-auto">
+                    <Table>
+                        <TableHeader>
+                            <TableRow className="bg-gray-50 dark:bg-gray-900/50">
+                                <TableHead className="w-[80px]">S.No.</TableHead>
+                                <TableHead>CREATED AT</TableHead>
+                                <TableHead>DEVOTEE INFO</TableHead>
+                                <TableHead>MOBILE</TableHead>
+                                <TableHead>SERVICE ACQUIRED</TableHead>
+                                <TableHead>STATUS</TableHead>
+                                <TableHead>TAKE LEAD</TableHead>
+                                <TableHead className="text-right">ACTIONS</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {leads.length === 0 ? (
+                                <TableRow>
+                                    <TableCell colSpan={8} className="text-center py-8 text-gray-500">
+                                        No leads found across all services.
+                                    </TableCell>
+                                </TableRow>
+                            ) : (
+                                leads.map((lead, index) => (
+                                    <TableRow key={lead._id} className="hover:bg-gray-50 dark:hover:bg-gray-900/50">
+                                        <TableCell className="font-medium">{getSerialNo(index)}</TableCell>
+                                        <TableCell className="text-xs text-gray-500">
+                                            {lead.createdAt ? new Date(lead.createdAt).toLocaleString("en-IN") : "-"}
+                                        </TableCell>
+                                        <TableCell>
+                                            <div className="flex flex-col">
+                                                <span className="font-semibold">{lead.userDetails?.name || "N/A"}</span>
+                                                <span className="text-xs text-gray-500">{lead.userDetails?.email || ""}</span>
+                                            </div>
+                                        </TableCell>
+                                        <TableCell>
+                                            <span className="text-sm">📱 {lead.userDetails?.mobile || lead.userDetails?.whatsapp || "N/A"}</span>
+                                        </TableCell>
+                                        <TableCell>
+                                            <Link
+                                                to={getServicePath(lead.type)}
+                                                className="text-orange-600 hover:underline font-medium uppercase text-xs flex flex-col"
+                                            >
+                                                <span>{lead.type}</span>
+                                                <span className="text-[10px] text-gray-400 normal-case truncate max-w-[150px]">
+                                                    {lead.serviceName || lead.prasadamTitle || ""}
+                                                </span>
+                                            </Link>
+                                        </TableCell>
+                                        <TableCell>
+                                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${getStatusColor(lead.status)}`}>
+                                                {lead.status || "NEW"}
+                                            </span>
+                                        </TableCell>
+                                        <TableCell>
+                                            <TakeLeadCell
+                                                bookingId={lead._id}
+                                                assignedTo={lead.assignedTo}
+                                                onUpdate={onRefresh}
+                                                type="merged"
+                                                endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
+                                            />
+                                        </TableCell>
+                                        <TableCell className="text-right">
+                                            <div className="flex justify-end gap-1">
+                                                <Button variant="ghost" size="icon" onClick={() => onView(lead)}>
+                                                    <Eye className="w-4 h-4 text-purple-600" />
+                                                </Button>
+                                                <Button variant="ghost" size="icon" onClick={() => onEdit(lead)}>
+                                                    <Pencil className="w-4 h-4 text-blue-600" />
+                                                </Button>
+                                                {user?.role === 'master_admin' && (
+                                                    <Button variant="ghost" size="icon" onClick={() => setDeletingId(lead._id)}>
+                                                        <Trash2 className="w-4 h-4 text-red-600" />
+                                                    </Button>
+                                                )}
+                                            </div>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
+            </div>
+
+            <AlertDialog open={!!deletingId} onOpenChange={(open) => !open && setDeletingId(null)}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This will permanently delete this lead data. This action cannot be undone.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => deletingId && handleDelete(deletingId)} className="bg-red-600 hover:bg-red-700">
+                            Delete
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+        </>
+    );
+};
+
+export default AllLeadsTable;

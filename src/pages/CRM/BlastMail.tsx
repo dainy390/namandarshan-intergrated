@@ -228,7 +228,7 @@ const BlastMail = () => {
                                                             <SelectItem value="all">All Services</SelectItem>
                                                             <SelectItem value="darshan">Darshan</SelectItem>
                                                             <SelectItem value="astro">Astrology</SelectItem>
-                                                            <SelectItem value="package">Package Leads</SelectItem>
+                                                            <SelectItem value="yatra">Yatra Leads</SelectItem>
                                                             <SelectItem value="inquiry">Inquiries</SelectItem>
                                                             <SelectItem value="puja">Puja</SelectItem>
                                                             <SelectItem value="prasadam">Prasadam</SelectItem>

@@ -6,8 +6,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { FileText, Calendar, User, Phone, Mail, MapPin } from "lucide-react";
+import { FileText, Calendar, User, Phone, Mail, MapPin, Eye } from "lucide-react";
 import ActivityTimeline from "./ActivityTimeline";
+import DevoteeActivityTimeline from "./DevoteeActivityTimeline";
 import InvoiceGeneratorModal from "./InvoiceGeneratorModal";
 import ConversionDetailsModal from "./ConversionDetailsModal";
 
@@ -311,9 +312,20 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
 
                     <Separator />
 
+                    {/* Website Activity Timeline */}
+                    <div>
+                        <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-orange-600">
+                            <Eye className="w-5 h-5" />
+                            Website Activity (Devotee)
+                        </h3>
+                        <DevoteeActivityTimeline email={getEmail()} />
+                    </div>
+
+                    <Separator />
+
                     {/* Activity Timeline */}
                     <div>
-                        <h3 className="text-lg font-semibold mb-3">Activity Timeline</h3>
+                        <h3 className="text-lg font-semibold mb-3">CRM Activity Log (Internal)</h3>
                         <ActivityTimeline activities={lead.activityLog || []} />
                     </div>
 

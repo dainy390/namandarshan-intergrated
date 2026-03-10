@@ -38,7 +38,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
             const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), { method: "DELETE" });
             const data = await response.json();
             if (data.success) {
-                toast({ title: "Success", description: "Package booking deleted" });
+                toast({ title: "Success", description: "Yatra lead deleted" });
                 onRefresh();
             }
         } catch (error) {
@@ -72,8 +72,8 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
     if (packages.length === 0) {
         return (
             <div className="bg-white rounded-lg shadow p-12 text-center">
-                <p className="text-gray-500 text-lg">No package bookings found</p>
-                <p className="text-gray-400 text-sm mt-2">Click "Add Booking" to create a package booking</p>
+                <p className="text-gray-500 text-lg">No yatra leads found</p>
+                <p className="text-gray-400 text-sm mt-2">Click "Add Booking" to create a yatra inquiry</p>
             </div>
         );
     }
@@ -103,7 +103,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                             <TableHead onClick={() => handleSort("createdAt")} className="cursor-pointer hover:bg-gray-100">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                             <TableHead onClick={() => handleSort("userDetails.name")} className="cursor-pointer hover:bg-gray-100">LEAD NAME{renderSortIcon("userDetails.name")}</TableHead>
                             <TableHead>MOBILE</TableHead>
-                            <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">PACKAGE{renderSortIcon("serviceName")}</TableHead>
+                            <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">YATRA/PACKAGE{renderSortIcon("serviceName")}</TableHead>
                             <TableHead onClick={() => handleSort("bookingDetails.date")} className="cursor-pointer hover:bg-gray-100">TRAVEL DATE{renderSortIcon("bookingDetails.date")}</TableHead>
                             <TableHead onClick={() => handleSort("bookingDetails.numberOfPeople")} className="cursor-pointer hover:bg-gray-100">TRAVELERS{renderSortIcon("bookingDetails.numberOfPeople")}</TableHead>
                             <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
@@ -196,7 +196,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>This will permanently delete the package booking.</AlertDialogDescription>
+                        <AlertDialogDescription>This will permanently delete the yatra lead.</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
