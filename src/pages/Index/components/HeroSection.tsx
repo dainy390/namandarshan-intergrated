@@ -70,7 +70,7 @@ const heroSlides: HeroSlide[] = [
   // New: International Temple Darshan Banner
   {
     image:
-      "https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     tagline: "",
     heading: "",
     cta: "Explore Temples",
@@ -319,7 +319,7 @@ const HeroSection = () => {
     heroSlides[currentSlide].path === "/international-temples";
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden transition-all duration-500 min-h-[calc(100vh-6rem)] md:min-h-[calc(100vh-7rem)] mt-28 md:mt-32">
+    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100vh-6rem)] md:min-h-[calc(100vh-7rem)] mt-28 md:mt-32">
       <Helmet>
         {/* Preload first slide images (mobile and desktop) */}
         <link
@@ -354,39 +354,13 @@ const HeroSection = () => {
             className={`absolute top-0 left-0 w-full h-full hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
               } ${slide.className || ""}`}
           >
-            {slide.mobileImage ? (
-              <>
-                <img
-                  src={slide.mobileImage}
-                  alt={
-                    typeof slide.heading === "string"
-                      ? slide.heading
-                      : "Hero Section Background Mobile"
-                  }
-                  decoding="async"
-                  className="block md:hidden absolute inset-0 w-full h-full object-cover object-top"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "low"}
-                  width={768}
-                  height={1024}
+            <picture>
+              {slide.mobileImage && (
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={slide.mobileImage}
                 />
-                <img
-                  src={slide.image}
-                  alt={
-                    typeof slide.heading === "string"
-                      ? slide.heading
-                      : "Hero Section Background"
-                  }
-                  decoding="async"
-                  className={`hidden md:block absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
-                  style={slide.style || {}}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "low"}
-                  width={1920}
-                  height={1080}
-                />
-              </>
-            ) : (
+              )}
               <img
                 src={slide.image}
                 alt={
@@ -402,7 +376,7 @@ const HeroSection = () => {
                 width={1920}
                 height={1080}
               />
-            )}
+            </picture>
             <div
               className={`absolute inset-0 ${slide.heading === "International Temple Darshan"
                 ? "bg-black/10"
