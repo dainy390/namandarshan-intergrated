@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import CommentSection from "@/components/common/CommentSection";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 // Using the image URL directly as provided in the previous simple version
 const tirupatiImage = "https://res.cloudinary.com/dryickpre/image/upload/v1770198268/WhatsApp_Image_2026-02-04_at_15.13.27_dynuus.jpg";
 
@@ -67,7 +68,7 @@ const TirupatiBlog = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-amber-100">
-                                <h3 className="font-bold text-lg mb-4 text-amber-900 border-b border-amber-100 pb-3">Table of Contents</h3>
+                                                                <h3 className="font-bold text-lg mb-4 text-amber-900 border-b border-amber-100 pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -200,7 +201,9 @@ const TirupatiBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-amber-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-amber-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
                                 <h3 className="font-bold text-lg mb-4 text-amber-900 bg-amber-300 px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (
@@ -214,6 +217,7 @@ const TirupatiBlog = () => {
                                             </p>
                                         </Link>
                                     ))}
+                                </div>
                                 </div>
                             </div>
                         </aside>

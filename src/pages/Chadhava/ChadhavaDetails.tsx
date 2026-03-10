@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Check, Sparkles, UserCheck, Video, ShieldCheck, Star, Loader2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const ChadhavaDetails = () => {
     const { slug } = useParams();
@@ -131,7 +132,7 @@ const ChadhavaDetails = () => {
                     {/* Right Column: Title, Features, CTA */}
                     <div className="space-y-8 animate-slide-up">
                         <div>
-                            <h1 className="font-display text-4xl md:text-5xl font-bold text-[#1a365d] mb-6 leading-tight">
+                            <h1 className="font-display text-4xl md:text-5xl font-bold text-[#1a365d] leading-tight mb-6">
                                 {offering.name}
                             </h1>
                         </div>
@@ -205,6 +206,10 @@ const ChadhavaDetails = () => {
                                     <span className="text-xs md:text-sm font-bold text-gray-600">100% Authentic</span>
                                 </div>
                             </div>
+                        </div>
+
+                        <div className="mt-8">
+                            <ShareGuide />
                         </div>
                     </div>
                 </div>

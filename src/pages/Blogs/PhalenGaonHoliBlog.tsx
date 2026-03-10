@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 const PhalenGaonHoliBlog = () => {
     const schemas = [
         {
@@ -337,6 +338,8 @@ const PhalenGaonHoliBlog = () => {
                     {/* Sidebar / Sticky Menu */}
                     <div className="hidden lg:block lg:col-span-4">
                         <div className="sticky top-32 space-y-8">
+                            {/* Share Option */}
+                            <ShareGuide />
 
                             {/* Article Navigation */}
                             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
@@ -365,34 +368,6 @@ const PhalenGaonHoliBlog = () => {
                                     ))}
                                 </ul>
                             </div>
-
-                            {/* //Help CTA
-                            <div className="bg-stone-900 rounded-3xl p-8 text-white relative overflow-hidden group">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl transform group-hover:scale-150 transition-transform duration-1000"></div>
-                                <h3 className="font-bold text-2xl mb-3 font-serif relative z-10">Need Assistance?</h3>
-                                <p className="text-stone-400 mb-8 text-sm leading-relaxed relative z-10">
-                                    Navigating Phalen and Braj during Holika Dahan requires precise timing and transport. Let our experts arrange your darshan.
-                                </p>
-
-                                <form className="space-y-4 relative z-10">
-                                    <input
-                                        type="text"
-                                        placeholder="Full Name"
-                                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-orange-500/50 focus:bg-white/10 transition-all text-white placeholder-stone-500"
-                                    />
-                                    <input
-                                        type="tel"
-                                        placeholder="WhatsApp Number"
-                                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-orange-500/50 focus:bg-white/10 transition-all text-white placeholder-stone-500"
-                                    />
-                                    <button
-                                        type="button"
-                                        className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-orange-50 transition-colors shadow-lg mt-2"
-                                    >
-                                        Request Callback
-                                    </button>
-                                </form>
-                            </div> */}
                         </div>
                     </div>
 

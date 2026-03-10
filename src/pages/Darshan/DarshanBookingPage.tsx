@@ -16,6 +16,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import LinkifiedText from "@/components/common/LinkifiedText";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -168,9 +169,11 @@ const DarshanBookingPage = () => {
                             <span>{temple.location}</span>
                         </div>
 
-                        <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                            {pageTitle}
-                        </h1>
+                        <div>
+                            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+                                {pageTitle}
+                            </h1>
+                        </div>
 
                         {temple.subtitle && (
                             <p className="text-xl text-orange-600 font-medium">{temple.subtitle}</p>
@@ -211,6 +214,10 @@ const DarshanBookingPage = () => {
                         >
                             {temple.ctaText || "Book Now"}
                         </Button>
+
+                        <div className="pt-4">
+                            <ShareGuide />
+                        </div>
                     </div>
                 </div>
             </div>

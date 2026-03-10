@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 const GokulChhadimarHoliBlog = () => {
     const tableOfContents = [
         { id: "what-is-chhadimar", title: "What is Chhadimar Holi in Gokul?" },
@@ -396,18 +397,24 @@ const GokulChhadimarHoliBlog = () => {
 
                         {/* Right Sidebar */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Explore More</h3>
-                                <div className="space-y-4 mt-6">
-                                    <Link to="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
-                                        <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Mathura Janmabhoomi Huranga</p>
-                                    </Link>
-                                    <Link to="/blog/barsana-lathmar-holi-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
-                                        <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Barsana Lathmar Holi Complete Guide</p>
-                                    </Link>
-                                    <Link to="/blog/nandgaon-lathmar-holi-dates-history" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
-                                        <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Nandgaon Lathmar Holi: Dates & History</p>
-                                    </Link>
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                                {/* Share Option */}
+                                <ShareGuide />
+
+                                {/* Explore More */}
+                                <div>
+                                    <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Explore More</h3>
+                                    <div className="space-y-4 mt-6">
+                                        <Link to="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
+                                            <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Mathura Janmabhoomi Huranga</p>
+                                        </Link>
+                                        <Link to="/blog/barsana-lathmar-holi-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
+                                            <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Barsana Lathmar Holi Complete Guide</p>
+                                        </Link>
+                                        <Link to="/blog/nandgaon-lathmar-holi-dates-history" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
+                                            <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Nandgaon Lathmar Holi: Dates & History</p>
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </aside>
