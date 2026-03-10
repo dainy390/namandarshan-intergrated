@@ -90,7 +90,7 @@ const Index = () => {
 
       <SEO
         title="Temple Booking & VIP Darshan Services"
-        description="Experience the divine with Naman Darshan - India's most trusted platform for VIP Temple Darshan, Online Puja, and Priority Entry Passes."
+        description="Experience the divine with Naman Darshan - India's most trusted platform for VIP Temple Darshan, Online Puja, and Priority Entry Passes. Book certified services for Kashi Vishwanath, Mahakaleshwar Ujjain, Tirupati Balaji, Shirdi Sai Baba, and Ayodhya Ram Mandir. Avoid long queues with our special entry tickets, book authentic Vedic Pujas performed by verified Pandits, and get sacred Prasad delivered to your doorstep. Plan your spiritual Yatra to Char Dham, Vaishno Devi, and Vrindavan with our comprehensive travel packages. Your gateway to hassle-free and blessed pilgrimage starts here.to Book VIP Temple Darshan, Online Puja & Prasad delivery with Naman Darshan. Skip queues at Kashi Vishwanath, Tirupati Balaji, Mahakaleshwar & Ayodhya Ram Mandir."
         keywords={[
           "darshan",
           "vip darshan",
@@ -100,12 +100,7 @@ const Index = () => {
           "fast darshan",
           "temple entry pass"
         ]}
-      />
-
-      {/* JSON-LD Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        schemas={[schema]}
       />
 
       <Header />

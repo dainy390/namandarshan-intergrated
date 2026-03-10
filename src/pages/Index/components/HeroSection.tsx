@@ -321,11 +321,26 @@ const HeroSection = () => {
   return (
     <section className="relative flex flex-col items-center overflow-hidden transition-all duration-500 min-h-[calc(100vh-6rem)] md:min-h-[calc(100vh-7rem)] mt-28 md:mt-32">
       <Helmet>
+        {/* Preload first slide images (mobile and desktop) */}
         <link
           rel="preload"
           as="image"
-          href="https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_800/v1770900508/Textless_xjhkt4.jpg"
+          href="/assets/ram_navami_mobile_banner.webp"
+          media="(max-width: 767px)"
           fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/ram-mandir-banner.webp"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+        {/* Preload second slide image to ensure smooth transition */}
+        <link
+          rel="preload"
+          as="image"
+          href="https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
         />
       </Helmet>
 

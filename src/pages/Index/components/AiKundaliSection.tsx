@@ -78,7 +78,7 @@ const AiKundaliSection = () => {
                             <div className="flex flex-wrap gap-2">
                                 <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 backdrop-blur-md">Vimshottari Dasha</span>
                                 <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 backdrop-blur-md">Gemstone Remedies</span>
-                                <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-orange-300 border-orange-400/20 bg-orange-500/10">🤖 Live AI Chat</span>
+                                <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-orange-300 border border-orange-400/20 bg-orange-500/10">🤖 Live AI Chat</span>
                             </div>
                         </div>
 
@@ -136,7 +136,7 @@ const AiKundaliSection = () => {
                             <div className="flex flex-wrap gap-2">
                                 <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 backdrop-blur-md">Vedic Lore</span>
                                 <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-300 backdrop-blur-md">Dharmic Scenarios</span>
-                                <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-indigo-300 border-indigo-400/20 bg-indigo-500/10">🎮 Play Now</span>
+                                <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-300 border border-indigo-400/20 bg-indigo-500/10">🎮 Play Now</span>
                             </div>
                         </div>
 
