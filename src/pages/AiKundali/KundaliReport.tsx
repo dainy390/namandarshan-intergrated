@@ -57,6 +57,7 @@ import KundaliChart from '@/components/kundali/KundaliChart';
 import PlanetaryTable from '@/components/kundali/PlanetaryTable';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import { ShareGuide } from '@/components/common/ShareGuide';
 
 // ─── Components ───
 
@@ -705,6 +706,10 @@ const KundaliReport = () => {
                             </div>
                         </div>
                     </SectionWrapper>
+
+                    <div className="mt-8 mb-12">
+                        <ShareGuide />
+                    </div>
 
                     {/* Footer Branding */}
                     <footer className="mt-24 pt-16 border-t border-border text-center pb-12">

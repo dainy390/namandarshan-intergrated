@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Gift, ArrowRight, Share2, Wallet } from "lucide-react";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const Referral = () => {
     const [formData, setFormData] = useState({
@@ -185,6 +186,10 @@ const Referral = () => {
                                 </p>
                             </div>
                         </form>
+                    </div>
+
+                    <div className="mt-16 max-w-md mx-auto text-center">
+                        <ShareGuide />
                     </div>
                 </div>
             </main>

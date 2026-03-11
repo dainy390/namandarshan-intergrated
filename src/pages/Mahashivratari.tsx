@@ -20,6 +20,7 @@ import {
   Phone,
 } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 // Content extracted from docx
 const content = {
@@ -538,6 +539,10 @@ const Mahashivratri = () => {
                 Har Har Mahadev
               </p>
             </RevealOnScroll>
+
+            <div className="mt-16 max-w-md mx-auto">
+              <ShareGuide />
+            </div>
           </div>
         </section>
       </main>

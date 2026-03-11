@@ -4,6 +4,7 @@ import { generateKundali, BirthDetails } from "@/lib/kundali/kundali";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const features = [
   { sym: "🪐", title: "Planetary Positions", desc: "Full Graha analysis with Nakshatra & Pada" },
@@ -139,6 +140,10 @@ const AiKundali = () => {
               </p>
             </div>
 
+          </div>
+
+          <div className="mt-16 max-w-md mx-auto text-center">
+            <ShareGuide />
           </div>
         </div>
       </section>

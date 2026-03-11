@@ -2,6 +2,7 @@ import React from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const DailyAarti = () => {
     return (
@@ -23,6 +24,12 @@ const DailyAarti = () => {
                     loading="lazy"
                 ></iframe>
             </main>
+
+            <div className="bg-background py-8 border-t border-white/10">
+                <div className="container mx-auto px-4 text-center">
+                    <ShareGuide />
+                </div>
+            </div>
 
             <Footer />
         </div>

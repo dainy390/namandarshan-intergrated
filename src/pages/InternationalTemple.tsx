@@ -24,6 +24,7 @@ import {
     ArrowRight,
 } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 import { Darshan } from "../types/darshan";
 import { getApiUrl } from "@/utils/api";
 
@@ -523,6 +524,12 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                                 {temple.crowdFreeExperience?.ctaText || "Plan Your Visit Now"}
                             </Button>
                         </RevealOnScroll>
+                    </div>
+                </section>
+
+                <section className="py-12 bg-white">
+                    <div className="max-w-md mx-auto text-center">
+                        <ShareGuide />
                     </div>
                 </section>
 

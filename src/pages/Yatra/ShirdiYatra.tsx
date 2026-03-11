@@ -6,6 +6,7 @@ import { ArrowRight, Check, Star, Car, Hotel, Users, Plane, Phone, Sparkles, Map
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const ShirdiYatra = () => {
     const packages = [
@@ -223,6 +224,10 @@ const ShirdiYatra = () => {
                                 Start Your Yatra
                             </Button>
                         </div>
+                    </div>
+
+                    <div className="mt-12 max-w-md mx-auto text-center pb-12">
+                        <ShareGuide />
                     </div>
                 </div>
 
