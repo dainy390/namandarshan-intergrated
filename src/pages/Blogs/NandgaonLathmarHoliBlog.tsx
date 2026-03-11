@@ -6,9 +6,12 @@ import { ChevronRight, Home, Calendar, MapPin, CheckCircle, Smile, HeartHandshak
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
-import LeadForm from "@/components/common/LeadForm";
+import BookingModal from "@/components/booking/BookingModal";
+import { useState } from "react";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const NandgaonLathmarHoliBlog = () => {
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
     const festivalSchema = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -138,7 +141,7 @@ const NandgaonLathmarHoliBlog = () => {
                                         </div>
                                     </div>
                                     <h1 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-6 leading-tight">
-                                        4. Nandgaon Lathmar Holi Celebration
+                                        Nandgaon Lathmar Holi Celebration
                                     </h1>
                                     <div className="flex items-center gap-4 text-sm text-slate-500">
                                         <span>By Naman Darshan</span>
@@ -191,7 +194,7 @@ const NandgaonLathmarHoliBlog = () => {
                                     <hr className="my-8 border-slate-100" />
 
                                     <section id="where-it-centers">
-                                        <h2 className="text.3xl font-bold text-slate-900 mb-6 font-display flex items-center gap-3">
+                                        <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display flex items-center gap-3">
                                             <MapPin className="w-8 h-8 text-orange-500" /> Where the Celebration Centers
                                         </h2>
                                         <p className="mb-4">
@@ -252,7 +255,7 @@ const NandgaonLathmarHoliBlog = () => {
                                     <hr className="my-8 border-slate-100" />
 
                                     <section id="crowd-reality">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">Crowd & Movement Reality on 26 February</h2>
+                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">Crowd &amp; Movement Reality on 26 February</h2>
                                         <p className="mb-4"><strong>Nandgaon's</strong> streets are narrow and naturally congested.</p>
                                         <p className="mb-4">On Lathmar Holi day, expect:</p>
                                         <ul className="list-disc pl-5 space-y-2 mb-6">
@@ -289,9 +292,19 @@ const NandgaonLathmarHoliBlog = () => {
                                         <p className="text-lg mb-8 opacity-90 font-medium italic text-orange-200">
                                             The goal is simple: you focus on devotion, we help manage the structure around it.
                                         </p>
-                                        <LeadForm triggerText="Book Nandgaon Darshan" title="Nandgaon Holi Darshan" source="NandgaonHoliBlog" />
+                                        <BookingModal
+                                            isOpen={isBookingOpen}
+                                            onClose={() => setIsBookingOpen(false)}
+                                            type="darshan"
+                                            serviceName="Nandgaon Lathmar Holi 2026"
+                                        />
+                                        <button
+                                            onClick={() => setIsBookingOpen(true)}
+                                            className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
+                                        >
+                                            Book Darshan / Request Callback
+                                        </button>
                                     </section>
-
 
                                     <section id="travel-info">
                                         <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display flex items-center gap-3"><Navigation className="w-8 h-8 text-orange-500" /> Travel Information for Nandgaon</h2>
@@ -342,7 +355,6 @@ const NandgaonLathmarHoliBlog = () => {
                                                     <strong>Nandgaon</strong> Lathmar Holi will be celebrated on <strong>26 February 2026</strong>, the day after Barsana's Lathmar Holi, completing the traditional Braj celebration sequence.
                                                 </AccordionContent>
                                             </AccordionItem>
-
                                             <AccordionItem value="item-2" className="bg-white border text-slate-800 rounded-lg mb-4 px-4 shadow-sm hover:shadow transition-shadow">
                                                 <AccordionTrigger className="font-bold text-left hover:text-orange-600 hover:no-underline py-4">
                                                     2. What makes Nandgaon Lathmar Holi different from Barsana Holi?
@@ -351,7 +363,6 @@ const NandgaonLathmarHoliBlog = () => {
                                                     <strong>Nandgaon</strong> Holi is more temple-focused and devotional in atmosphere, with stronger Krishna-centric rituals and a more immersive village experience compared to Barsana's dramatic celebration.
                                                 </AccordionContent>
                                             </AccordionItem>
-
                                             <AccordionItem value="item-3" className="bg-white border text-slate-800 rounded-lg mb-4 px-4 shadow-sm hover:shadow transition-shadow">
                                                 <AccordionTrigger className="font-bold text-left hover:text-orange-600 hover:no-underline py-4">
                                                     3. Where does the main celebration take place in Nandgaon?
@@ -360,7 +371,6 @@ const NandgaonLathmarHoliBlog = () => {
                                                     The main festivities happen near the Krishna temple complex in <strong>Nandgaon</strong>, where devotees gather on temple steps, rooftops, and lanes to witness the rituals.
                                                 </AccordionContent>
                                             </AccordionItem>
-
                                             <AccordionItem value="item-4" className="bg-white border text-slate-800 rounded-lg mb-4 px-4 shadow-sm hover:shadow transition-shadow">
                                                 <AccordionTrigger className="font-bold text-left hover:text-orange-600 hover:no-underline py-4">
                                                     4. Is Nandgaon crowded during Lathmar Holi?
@@ -369,7 +379,6 @@ const NandgaonLathmarHoliBlog = () => {
                                                     Yes. Due to narrow village lanes and high turnout, the area becomes heavily crowded with regulated entry, limited vehicle movement, and long waiting times near temple zones.
                                                 </AccordionContent>
                                             </AccordionItem>
-
                                             <AccordionItem value="item-5" className="bg-white border text-slate-800 rounded-lg mb-4 px-4 shadow-sm hover:shadow transition-shadow">
                                                 <AccordionTrigger className="font-bold text-left hover:text-orange-600 hover:no-underline py-4">
                                                     5. How should devotees plan for Nandgaon Holi darshan?
@@ -387,22 +396,25 @@ const NandgaonLathmarHoliBlog = () => {
                             <CommentSection />
                         </article>
 
-                        {/* Right Sidebar - Recent Posts */}
+                        {/* Right Sidebar - Popular Guides */}
                         <aside className="lg:col-span-3 hidden lg:block">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Popular Guides</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-slate-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
+                                    <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Popular Guides</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-slate-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

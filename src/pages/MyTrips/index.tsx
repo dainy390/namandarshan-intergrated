@@ -59,6 +59,36 @@ const MyTrips = () => {
         });
     };
 
+    const getBookingStatusDetails = (booking: any) => {
+        if (booking.isTripCompleted) {
+            return {
+                label: "Completed",
+                style: "bg-green-100 text-green-800"
+            };
+        }
+
+        const status = (booking.status || '').toLowerCase();
+
+        if (['cancelled', 'lost', 'not interested'].includes(status)) {
+            return {
+                label: "Cancelled",
+                style: "bg-red-100 text-red-800"
+            };
+        }
+
+        if (['confirmed', 'completed', 'converted', 'won', 'converted/won', 'in-progress', 'paid'].includes(status)) {
+            return {
+                label: "Processing",
+                style: "bg-blue-100 text-blue-800"
+            };
+        }
+
+        return {
+            label: "Pending",
+            style: "bg-amber-100 text-amber-800"
+        };
+    };
+
     if (isLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
@@ -71,7 +101,7 @@ const MyTrips = () => {
 
     return (
         <div className="min-h-screen flex flex-col bg-slate-50">
-            <SEO title="My Trips" />
+            <SEO title="My Account" />
             <Header />
             <main className="flex-grow pt-28 container mx-auto px-4 pb-12">
                 <div className="flex justify-between items-center mb-8">
@@ -132,25 +162,69 @@ const MyTrips = () => {
                         <div className="space-y-4">
                             {bookings.map((booking) => {
                                 const Icon = getIcon(booking.type);
+                                const statusDetails = getBookingStatusDetails(booking);
+
+                                // Safely parse Ops CRM fulfillment details stored in `notes`
+                                let parsedNotes: any = {};
+                                try {
+                                    parsedNotes = typeof booking.notes === 'string' ? JSON.parse(booking.notes) : booking.notes || {};
+                                } catch (e) {
+                                    parsedNotes = {};
+                                }
+
+                                const panditName = parsedNotes.panditAssigned || parsedNotes.panditName;
+                                const rawHotel = parsedNotes.hotelTaxi?.hotel;
+                                const rawTaxi = parsedNotes.hotelTaxi?.taxi;
+
+                                const hotelText = rawHotel && rawHotel.toLowerCase() !== 'n/a' && rawHotel.toLowerCase() !== 'no' && rawHotel.toLowerCase() !== 'false' ? rawHotel : null;
+                                const taxiText = rawTaxi && rawTaxi.toLowerCase() !== 'n/a' && rawTaxi.toLowerCase() !== 'no' && rawTaxi.toLowerCase() !== 'false' ? rawTaxi : null;
+                                const extraServices = parsedNotes.extraServices && parsedNotes.extraServices.toLowerCase() !== 'n/a' ? parsedNotes.extraServices : null;
+
                                 return (
-                                    <div key={booking._id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition-colors">
-                                        <div className="flex items-center gap-4">
-                                            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                                    <div key={booking._id} className="flex flex-col md:flex-row md:items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition-colors gap-4">
+                                        <div className="flex items-start md:items-center gap-4">
+                                            <div className="w-10 h-10 rounded-full bg-primary/10 flex-shrink-0 flex items-center justify-center mt-1 md:mt-0">
                                                 <Icon className="w-5 h-5 text-primary" />
                                             </div>
-                                            <div>
+                                            <div className="space-y-1">
                                                 <h3 className="font-semibold text-foreground">{booking.serviceName || booking.title || booking.type}</h3>
-                                                <p className="text-sm text-muted-foreground capitalize">
-                                                    {booking.type} • {formatDate(booking.createdAt || booking.date)}
-                                                </p>
+                                                <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                                                    <span className="capitalize">{booking.type}</span>
+                                                    <span>•</span>
+                                                    <span>{formatDate(booking.createdAt || booking.date)}</span>
+                                                    {panditName && (
+                                                        <>
+                                                            <span>•</span>
+                                                            <span className="font-medium text-primary/80">Pandit: {panditName}</span>
+                                                        </>
+                                                    )}
+                                                </div>
+
+                                                {/* Extra Details */}
+                                                {(hotelText || taxiText || extraServices) && (
+                                                    <div className="flex flex-wrap gap-2 mt-2 pt-2 border-t border-slate-100">
+                                                        {hotelText && (
+                                                            <span className="inline-flex items-center text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                                                                🏨 {hotelText.length > 20 ? "Hotel Booked" : hotelText}
+                                                            </span>
+                                                        )}
+                                                        {taxiText && (
+                                                            <span className="inline-flex items-center text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                                                                🚖 {taxiText.length > 20 ? "Taxi Booked" : taxiText}
+                                                            </span>
+                                                        )}
+                                                        {extraServices && (
+                                                            <span className="inline-flex items-center text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                                                                ✨ {extraServices}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
-                                        <div>
-                                            <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${booking.status === "confirmed" || booking.status === "completed" ? "bg-green-100 text-green-800" :
-                                                booking.status === "pending" || booking.status === "new lead" ? "bg-amber-100 text-amber-800" :
-                                                    "bg-slate-100 text-slate-800"
-                                                }`}>
-                                                {booking.status === "new lead" ? "Pending" : booking.status || "Pending"}
+                                        <div className="flex items-center self-start md:self-auto">
+                                            <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusDetails.style}`}>
+                                                {statusDetails.label}
                                             </span>
                                         </div>
                                     </div>

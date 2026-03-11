@@ -7,6 +7,11 @@ import { ChevronRight, Home, Sparkles, Moon, Sun } from "lucide-react";
 import blogImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
 import CommentSection from "@/components/common/CommentSection";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
+import CommentSection from "@/components/common/CommentSection";
+
+const blogImage = "/assets/vedic-vs-western-astrology.jpg";
+
 const AstrologyComparisonBlog = () => {
     const tableOfContents = [
         { id: "intro", title: "Introduction" },
@@ -79,6 +84,7 @@ const AstrologyComparisonBlog = () => {
             <Header />
             <main className="pt-32 pb-16">
                 <div className="container mx-auto px-4">
+                    {/* Breadcrumbs */}
                     <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
                         <Link to="/" className="hover:text-primary flex items-center gap-1"><Home className="w-4 h-4" /> Home</Link>
                         <ChevronRight className="w-4 h-4" />
@@ -88,6 +94,7 @@ const AstrologyComparisonBlog = () => {
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        {/* Left Sidebar - Guide Content TOC */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3 text-primary">Guide Content</h3>
@@ -106,6 +113,7 @@ const AstrologyComparisonBlog = () => {
                             </div>
                         </aside>
 
+                        {/* Main Article */}
                         <article className="lg:col-span-6">
                             <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-100">
                                 <div className="p-8 md:p-10">
@@ -131,6 +139,7 @@ const AstrologyComparisonBlog = () => {
 
                                 <div className="w-full h-64 md:h-96 bg-slate-200">
                                     <img src={blogImage} alt="Vedic and Western Astrology Systems" className="w-full h-full object-cover" />
+                                    <img src={blogImage} alt="Vedic and Western Astrology Systems" className="w-full h-full object-top" />
                                 </div>
 
                                 <div className="p-8 md:p-10 space-y-8 text-lg leading-relaxed text-slate-700">
@@ -168,6 +177,7 @@ const AstrologyComparisonBlog = () => {
                                         <h2 className="text-3xl font-bold text-orange-900 mb-4 font-display">Sidereal vs Tropical Zodiac</h2>
                                         <p className="mb-4">
                                             This is the "technical rift." Because of the Earth’s axial precession (a slow wobble), the positions of the stars shift slightly relative to our seasons over thousands of years.
+                                            This is the "technical rift." Because of the Earth's axial precession (a slow wobble), the positions of the stars shift slightly relative to our seasons over thousands of years.
                                         </p>
                                         <ul className="space-y-4">
                                             <li className="flex gap-3">
@@ -270,6 +280,19 @@ const AstrologyComparisonBlog = () => {
                                             <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">{post.title}</p>
                                         </Link>
                                     ))}
+                        {/* Right Sidebar - Latest Insights */}
+                        <aside className="lg:col-span-3">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
+                                    <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Latest Insights</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link key={index} to={post.link} className="block p-3 hover:bg-orange-50 rounded-lg border-b last:border-0 border-slate-100 group transition-all">
+                                                <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">{post.title}</p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

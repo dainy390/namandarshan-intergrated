@@ -432,7 +432,7 @@ const DarshanForm = () => {
             const strData = typeof formData.structuredData === 'string' ? formData.structuredData.trim() : '';
 
             if (strData !== '') {
-                if (strData.startsWith('<script')) {
+                if (strData.includes('<script')) {
                     // It's a raw script tag, save as string
                     parsedStructuredData = strData;
                 } else {

@@ -15,6 +15,8 @@ import BookingModal from "@/components/booking/BookingModal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import LinkifiedText from "@/components/common/LinkifiedText";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -73,27 +75,7 @@ const DarshanBookingPage = () => {
                 }
                 setTemple(data);
                 setLoading(false);
-
-                // SEO Updates
-                if (data.seoTitle) document.title = data.seoTitle;
-                if (data.seoDescription) {
-                    let metaDescription = document.querySelector('meta[name="description"]');
-                    if (!metaDescription) {
-                        metaDescription = document.createElement('meta');
-                        metaDescription.setAttribute('name', 'description');
-                        document.head.appendChild(metaDescription);
-                    }
-                    metaDescription.setAttribute('content', data.seoDescription);
-                }
-                if (data.seoKeywords) {
-                    let metaKeywords = document.querySelector('meta[name="keywords"]');
-                    if (!metaKeywords) {
-                        metaKeywords = document.createElement('meta');
-                        metaKeywords.setAttribute('name', 'keywords');
-                        document.head.appendChild(metaKeywords);
-                    }
-                    metaKeywords.setAttribute('content', data.seoKeywords);
-                }
+                // Removed manual SEO Updates inside useEffect since the <SEO /> component handles it
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
@@ -112,22 +94,52 @@ const DarshanBookingPage = () => {
         return <InternationalTemple initialData={temple} />;
     }
 
+    // Helper to enforce Jyotirlinga capitalization (Case-insensitive catch)
+    const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
+
+    // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
+    let pageTitle = `${temple?.name || "Temple"} VIP Darshan Booking | Priority Entry`;
+    if (slug?.includes('ram-mandir')) {
+        pageTitle = "Ayodhya Ram Mandir VIP Darshan Booking | Priority Entry";
+    } else if (slug?.includes('somnath-jyotirlinga')) {
+        pageTitle = "Somnath Temple VIP Darshan Booking | Priority Entry Jyotirlinga";
+    }
+
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title={temple?.seoTitle || temple?.name || "Temple"}
-                description={temple?.seoDescription || `${(temple?.description || "").substring(0, 150)}...`}
+                title={pageTitle}
+                description={fixCase(temple?.seoDescription) || `${(fixCase(temple?.description) || "").substring(0, 150)}...`}
                 keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
                 image={temple?.image || ""}
             />
             {temple?.structuredData && (
                 <Helmet>
-                    <script type="application/ld+json">
-                        {typeof temple.structuredData === 'string'
-                            ? temple.structuredData
-                            : JSON.stringify(temple.structuredData)
+                    {(() => {
+                        const strData = typeof temple.structuredData === 'string' ? temple.structuredData : '';
+                        if (strData.includes('<script')) {
+                            const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+                            const scripts = [];
+                            let match;
+                            while ((match = regex.exec(strData)) !== null) {
+                                scripts.push(match[1]);
+                            }
+                            if (scripts.length > 0) {
+                                return scripts.map((scriptContent, idx) => (
+                                    <script key={idx} type="application/ld+json">
+                                        {scriptContent}
+                                    </script>
+                                ));
+                            }
                         }
-                    </script>
+                        return (
+                            <script type="application/ld+json">
+                                {typeof temple.structuredData === 'string'
+                                    ? temple.structuredData
+                                    : JSON.stringify(temple.structuredData)}
+                            </script>
+                        );
+                    })()}
                 </Helmet>
             )}
             <Header />
@@ -157,17 +169,20 @@ const DarshanBookingPage = () => {
                             <span>{temple.location}</span>
                         </div>
 
-                        <h4 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                            {temple.name} VIP Darshan
-                        </h4>
+                        <div>
+                            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+                                {pageTitle}
+                            </h1>
+                        </div>
 
                         {temple.subtitle && (
                             <p className="text-xl text-orange-600 font-medium">{temple.subtitle}</p>
                         )}
 
-                        <p className="text-lg text-muted-foreground leading-relaxed">
-                            {temple.description}
-                        </p>
+                        <LinkifiedText
+                            text={fixCase(temple.description)}
+                            className="text-lg text-muted-foreground leading-relaxed"
+                        />
 
                         {/* Social Proof */}
                         <div className="flex items-center gap-4 py-2">
@@ -176,7 +191,7 @@ const DarshanBookingPage = () => {
                                     <div key={i} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-gray-200">
                                         <img
                                             src={`https://i.pravatar.cc/100?img=${i + 10}`}
-                                            alt="User"
+                                            alt="Devotee sharing their darshan experience at the temple"
                                             className="w-full h-full object-cover"
                                         />
                                     </div>
@@ -185,7 +200,7 @@ const DarshanBookingPage = () => {
                             <div className="flex items-center gap-1 text-orange-500 font-bold text-lg">
                                 <Star className="w-5 h-5 fill-current" />
                                 <span>4.7</span>
-                                <span className="text-muted-foreground font-normal text-base ml-1">(10k+ Successfull Temple Darshan)</span>
+                                <span className="text-muted-foreground font-normal text-base ml-1">(10k+ Successful Temple Darshan)</span>
                             </div>
                         </div>
 
@@ -199,6 +214,10 @@ const DarshanBookingPage = () => {
                         >
                             {temple.ctaText || "Book Now"}
                         </Button>
+
+                        <div className="pt-4">
+                            <ShareGuide />
+                        </div>
                     </div>
                 </div>
             </div>
@@ -235,7 +254,7 @@ const DarshanBookingPage = () => {
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                         {/* <p className="whitespace-pre-line">{temple.description}</p> */}
                         {temple.historyArchitectureDesc && (
-                            <p className="whitespace-pre-line">{temple.historyArchitectureDesc}</p>
+                            <LinkifiedText text={temple.historyArchitectureDesc} className="whitespace-pre-line" />
                         )}
 
                     </div>
@@ -284,11 +303,11 @@ const DarshanBookingPage = () => {
                             {temple.significance.title || `Significance of ${temple.name}`}
                         </h2>
                         <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
-                            {temple.significance.description && <p>{temple.significance.description}</p>}
+                            {temple.significance.description && <LinkifiedText text={temple.significance.description} />}
                             {temple.significance.points && temple.significance.points.length > 0 && (
                                 <ul className="list-disc pl-6 space-y-2">
                                     {temple.significance.points.map((point: string, idx: number) => (
-                                        <li key={idx}>{point}</li>
+                                        <li key={idx}><LinkifiedText text={point} /></li>
                                     ))}
                                 </ul>
                             )}
@@ -305,9 +324,7 @@ const DarshanBookingPage = () => {
                     </h2>
 
                     {temple.scheduleDescription && (
-                        <p className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">
-                            {temple.scheduleDescription}
-                        </p>
+                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
                     )}
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -316,7 +333,7 @@ const DarshanBookingPage = () => {
                             {/* Default Schedule - Only show if no seasonal schedule exists */}
                             {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
                                 <>
-                                    <h3 className="font-bold text-xl text-gray-800 mb-6">Temple Schedule</h3>
+                                    <h3 className="font-bold text-xl text-gray-800 mb-6">{temple.name} Darshan Timing</h3>
                                     <div className="space-y-4 text-gray-700">
                                         {temple.schedule && temple.schedule.length > 0 ? (
                                             temple.schedule.map((slot: any, index: number) => (
@@ -378,7 +395,7 @@ const DarshanBookingPage = () => {
                             <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
                                 <img
                                     src={temple.mapImage || "https://t4.ftcdn.net/jpg/04/14/66/60/360_F_414666045_L7y5u0b1h1d3b0b1h1d3b0b1h1d3b0b1.jpg"} // Use dynamic or placeholder
-                                    alt="Temple Map"
+                                    alt={`${temple.name} Map Image`}
                                     className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
                                 />
                                 <div className="absolute top-2 right-2 pointer-events-none">
@@ -408,7 +425,7 @@ const DarshanBookingPage = () => {
                             {temple.darshanOptions.map((option: any, idx: number) => (
                                 <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
                                     <h3 className="font-bold text-xl text-gray-900 mb-3">{option.title}</h3>
-                                    <p className="text-gray-600 mb-4">{option.description}</p>
+                                    <LinkifiedText text={option.description} className="text-gray-600 mb-4" />
                                     {option.price && (
                                         <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
                                             {option.price}
@@ -483,7 +500,7 @@ const DarshanBookingPage = () => {
                                     <HandHeart className="w-8 h-8 text-orange-500" />
                                 </div>
                                 <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
-                                <p className="text-gray-600 leading-relaxed text-sm">{item.description}</p>
+                                <LinkifiedText text={item.description} className="text-gray-600 leading-relaxed text-sm" />
                             </div>
                         ))}
 
@@ -512,7 +529,7 @@ const DarshanBookingPage = () => {
                             className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
                             onClick={handleOpen}
                         >
-                            Book {temple.name} Darshan
+                            Book Darshan
                         </Button>
                     </div>
                 </section>
@@ -533,7 +550,7 @@ const DarshanBookingPage = () => {
                                         </div>
                                         <div className="pt-1">
                                             <h3 className="font-bold text-xl text-gray-900 mb-2">{step.step}</h3>
-                                            <p className="text-gray-600">{step.description}</p>
+                                            <LinkifiedText text={step.description} className="text-gray-600" />
                                         </div>
                                     </div>
                                 ))}
@@ -558,9 +575,7 @@ const DarshanBookingPage = () => {
                                         <span className="text-orange-500 mt-1">✓</span>
                                         {guide.title}
                                     </h3>
-                                    <p className="text-gray-600 text-sm leading-relaxed pl-6">
-                                        {guide.description}
-                                    </p>
+                                    <LinkifiedText text={guide.description} className="text-gray-600 text-sm leading-relaxed pl-6" />
                                 </div>
                             ))}
                         </div>
@@ -588,7 +603,7 @@ const DarshanBookingPage = () => {
                                 </p>
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
-                                        <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
+                                        <img src={testimonial.image} alt={`${testimonial.name} sharing their darshan experience at the temple`} className="w-full h-full object-cover" />
                                     </div>
                                     <div>
                                         <p className="font-bold text-sm text-gray-900">{testimonial.name}</p>
@@ -642,7 +657,7 @@ const DarshanBookingPage = () => {
                             )}
                             {temple.crowdFreeExperience.description && (
                                 <p className="text-lg text-gray-700 leading-relaxed">
-                                    {temple.crowdFreeExperience.description}
+                                    <LinkifiedText text={temple.crowdFreeExperience.description} />
                                 </p>
                             )}
 

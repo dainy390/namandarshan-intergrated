@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface BookingModalProps {
     isOpen: boolean;
@@ -28,12 +29,23 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
         request: ""
     });
 
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: type,
+        serviceName: serviceName || title,
+        formData,
+    });
+
     useEffect(() => {
-        if (isOpen && user) {
+        if (isOpen) {
             setFormData(prev => ({
                 ...prev,
-                name: user.name || "",
-                email: user.email || ""
+                name: user?.name || "",
+                email: user?.email || "",
+                // Pre-fill the specific request if a serviceName is provided, specifically for Vedic Consultants
+                request: serviceName && serviceName.startsWith("Consultation with")
+                    ? `I would like to book a ${serviceName}.`
+                    : ""
             }));
         }
     }, [isOpen, user]);
@@ -64,6 +76,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
             });
 
             if (res.ok) {
+                markConverted();
                 toast.success("Booking submitted successfully!", { description: "We will contact you shortly." });
                 const message = `Namaste 🙏\n\nI just booked a service using the form.\n\n*Name:* ${formData.name}\n*Service:* ${serviceName || title || "General Inquiry"}\n*Date:* ${formData.date}\n*Email:* ${formData.email}\n*Request:* ${formData.request}\n\nPlease confirm my booking.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
@@ -130,16 +143,16 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
                             className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base"
                             required
                         />
-                        <div className="relative">
+                        <div className="space-y-1">
+                            <label htmlFor="date" className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Date / तिथि चुनें *</label>
                             <Input
                                 id="date"
-                                type="text"
+                                type="date"
                                 placeholder="dd/mm/yyyy"
-                                onFocus={(e) => (e.target.type = "date")}
-                                onBlur={(e) => (e.target.type = "text")}
                                 value={formData.date}
+                                onPointerDown={(e) => e.stopPropagation()}
                                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                                className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base"
+                                className={`h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base ${!formData.date ? 'text-gray-400' : 'text-gray-900'}`}
                                 required
                             />
                         </div>

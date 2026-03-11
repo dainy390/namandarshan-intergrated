@@ -4,13 +4,14 @@ import { useNavigate } from "react-router-dom";
 
 interface PujaCardProps {
     id: string;
+    slug?: string;
     title: string;
     image: string;
     description: string;
     imageFit?: "contain" | "cover";
 }
 
-const PujaCard = ({ id, title, image, description, imageFit = "cover" }: PujaCardProps) => {
+const PujaCard = ({ id, slug, title, image, description, imageFit = "cover" }: PujaCardProps) => {
     const navigate = useNavigate();
 
     return (
@@ -37,7 +38,7 @@ const PujaCard = ({ id, title, image, description, imageFit = "cover" }: PujaCar
 
                 {/* Action */}
                 <Button
-                    onClick={() => navigate(`/puja/${id}`)}
+                    onClick={() => navigate(`/puja/${slug}`)}
                     className="w-full bg-orange-600 hover:bg-orange-700 text-white shadow-md font-semibold text-lg py-6"
                 >
                     View Details

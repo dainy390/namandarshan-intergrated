@@ -50,7 +50,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Varanasi, Uttar Pradesh",
         videoId: "80pL3f-HHlM",
         status: "Live Now",
-        customImage: "https://kashi.gov.in/cmsadmin/getApiFile/CMS/68c3e3daadb281757668314~jpg",
+        customImage: "/kashi-vishwanath.png",
         description: "Kashi Vishwanath Temple is one of the most famous Hindu temples dedicated to Lord Shiva. It is located in Varanasi, Uttar Pradesh, India. The temple stands on the western bank of the holy river Ganga, and is one of the twelve Jyotirlingas, the holiest of Shiva temples.",
         witnessPoints: [
             "Mangala Aarti & Rudrabhishek",
@@ -147,7 +147,7 @@ export const liveChannels: LiveChannel[] = [
         videoId: "9CdAndCm7j4",
         status: "Live Now",
         customImage: "https://www.shivkhori.in/wp-content/uploads/2025/08/somnath-jyotir-lingam-1024x1024.webp",
-        description: "The Somnath temple located in Prabhas Patan near Veraval in Saurashtra on the western coast of Gujarat, India is believed to be the first among the twelve jyotirlinga shrines of Shiva.",
+        description: "The Somnath temple located in Prabhas Patan near Veraval in Saurashtra on the western coast of Gujarat, India is believed to be the first among the twelve Jyotirlinga shrines of Shiva.",
         witnessPoints: [
             "Detailed Shringar Darshan",
             "Sound & Light Show insights",
@@ -218,7 +218,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Kedarnath, Uttarakhand",
         videoId: "H1OJ9l3x1EE",
         status: "Live Now",
-        customImage: "https://www.viacation.com/_next/image?url=https%3A%2F%2Fwp.viacation.com%2Fwp-content%2Fuploads%2F2025%2F02%2F442441.webp&w=2560&q=75",
+        customImage: "/assets/kedarnath.jpg",
         description: "Kedarnath Temple is a Hindu temple dedicated to the Hindu God Shiva. The temple is located on the Garhwal Himalayan range near the Mandakini river, in the state of Uttarakhand, India.",
         witnessPoints: [
             "Morning Shiva Puja",

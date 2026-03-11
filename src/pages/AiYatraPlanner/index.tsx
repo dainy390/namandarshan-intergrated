@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Send, Sparkles, Bot, User, Map, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 interface Message {
     role: "user" | "assistant";
@@ -180,6 +181,12 @@ const AiYatraPlanner = () => {
                                         "The journey to the divine is a journey to oneself." <br />
                                         <span className="font-semibold mt-1 block">- Ancient Wisdom</span>
                                     </p>
+                                </CardContent>
+                            </Card>
+
+                            <Card className="shadow-md bg-white border-primary/10">
+                                <CardContent className="p-4 text-center">
+                                    <ShareGuide />
                                 </CardContent>
                             </Card>
                         </div>

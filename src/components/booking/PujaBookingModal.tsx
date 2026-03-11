@@ -9,6 +9,7 @@ import { pujas } from "@/pages/Puja/data";
 import { Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface PujaBookingModalProps {
     isOpen: boolean;
@@ -28,6 +29,13 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }:
         date: "",
         persons: 1,
         message: ""
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: "puja",
+        serviceName: `${bookingType} Puja (${mode})`,
+        formData,
     });
 
     useEffect(() => {
@@ -86,6 +94,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }:
             });
 
             if (res.ok) {
+                markConverted();
                 toast.success("Puja Booking Submitted Successfully!");
                 const message = `Namaste 🙏\n\nI want to book a Puja.\n\n*Name:* ${bookingData.userDetails.name}\n*Puja:* ${bookingData.serviceName}\n*Date:* ${bookingData.bookingDetails.date}\n*Persons:* ${bookingData.bookingDetails.persons}\n*Email:* ${bookingData.userDetails.email}\n*Purpose:* ${bookingData.bookingDetails.message}\n\nPlease guide me further.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
@@ -174,6 +183,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }:
                                 type="date"
                                 required
                                 value={formData.date}
+                                onPointerDown={(e) => e.stopPropagation()}
                                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                                 className="h-10 border-stone-200 focus:ring-orange-500 rounded-xl bg-gray-50/50 text-stone-500"
                             />

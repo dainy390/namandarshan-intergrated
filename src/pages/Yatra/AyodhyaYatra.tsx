@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const AyodhyaYatra = () => {
     const packages = [
@@ -198,9 +199,13 @@ const AyodhyaYatra = () => {
                             Start Your Yatra
                         </Button>
                     </div>
+
+                    <div className="mt-12 max-w-md mx-auto text-center pb-12">
+                        <ShareGuide />
+                    </div>
                 </div>
 
-            </main >
+            </main>
             <Footer />
         </div >
     );

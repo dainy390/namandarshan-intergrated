@@ -2,13 +2,16 @@ import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Calendar, MapPin, CheckCircle, Smile, HeartHandshake, Navigation } from "lucide-react";
+import { ChevronRight, Home, Calendar, MapPin, HeartHandshake, Smile, CheckCircle, Clock, Info, Flower } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ShareGuide } from "@/components/common/ShareGuide";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
-import LeadForm from "@/components/common/LeadForm";
+import BookingModal from "@/components/booking/BookingModal";
+import { useState } from "react";
 
 const RangbharniEkadashiBlog = () => {
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
     const festivalSchema = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -138,7 +141,7 @@ const RangbharniEkadashiBlog = () => {
                                         </div>
                                     </div>
                                     <h1 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-4 leading-tight">
-                                        5. Rangbharni Ekadashi in Vrindavan
+                                        Rangbharni Ekadashi in Vrindavan
                                     </h1>
                                     <h2 className="text-xl md:text-2xl text-slate-600 mb-6 font-medium">
                                         The Day Krishna Steps Out to Play Holi – Temple Darshan & Festival Planning Guide
@@ -301,12 +304,23 @@ const RangbharniEkadashiBlog = () => {
                                         <p className="text-lg mb-8 opacity-90 font-medium italic text-orange-200">
                                             Our purpose is not just travel arrangement — it is to help you experience Rangbharni Ekadashi with clarity, comfort, and spiritual focus.
                                         </p>
-                                        <LeadForm triggerText="Book Vrindavan Darshan" title="Vrindavan Holi Darshan" source="RangbharniEkadashiBlog" />
+                                        <BookingModal
+                                            isOpen={isBookingOpen}
+                                            onClose={() => setIsBookingOpen(false)}
+                                            type="darshan"
+                                            serviceName="Rangbharni Ekadashi Vrindavan 2026"
+                                        />
+                                        <button
+                                            onClick={() => setIsBookingOpen(true)}
+                                            className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
+                                        >
+                                            Book Darshan / Request Callback
+                                        </button>
                                     </section>
 
 
                                     <section id="travel-info">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display flex items-center gap-3"><Navigation className="w-8 h-8 text-orange-500" /> Travel Information for Vrindavan</h2>
+                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display flex items-center gap-3"><MapPin className="w-8 h-8 text-orange-500" /> Travel Information for Vrindavan</h2>
                                         <ul className="list-disc pl-5 space-y-2 mb-6 text-slate-700">
                                             <li><strong>Location:</strong> Vrindavan, Mathura district, Uttar Pradesh</li>
                                             <li><strong>Nearest railway station:</strong> Mathura Junction</li>
@@ -401,20 +415,23 @@ const RangbharniEkadashiBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3 hidden lg:block">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Popular Guides</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-slate-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
+                                    <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Popular Guides</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-slate-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

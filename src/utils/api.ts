@@ -1,5 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://52.66.103.126:5001';
-//const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:5001' : 'http://52.66.103.126:5001');
 /**
  * Constructs a full API URL.
  * @param path - The API endpoint path (e.g., '/api/darshan')

@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 import AstroBookingModal from "@/components/booking/AstroBookingModal";
 import { ShieldCheck, UserCheck, FileText, Lock, ScrollText, Briefcase, Heart, Star, ChevronDown, ChevronUp } from "lucide-react";
@@ -387,7 +388,11 @@ const Astro = () => {
                     </div>
                 </div>
 
-
+                <div className="container mx-auto px-4 mb-20">
+                    <div className="max-w-md mx-auto text-center">
+                        <ShareGuide />
+                    </div>
+                </div>
 
             </main>
             <Footer />

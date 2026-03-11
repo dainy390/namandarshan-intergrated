@@ -19,6 +19,7 @@ import { offerings } from "@/pages/Chadhava/data";
 import { prasadams } from "@/pages/Prasadam/data";
 import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const TempleDetails = () => {
     const { slug } = useParams();
@@ -171,12 +172,31 @@ const TempleDetails = () => {
             />
             {temple.structuredData && (
                 <Helmet>
-                    <script type="application/ld+json">
-                        {typeof temple.structuredData === 'string'
-                            ? temple.structuredData
-                            : JSON.stringify(temple.structuredData)
+                    {(() => {
+                        const strData = typeof temple.structuredData === 'string' ? temple.structuredData : '';
+                        if (strData.includes('<script')) {
+                            const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+                            const scripts = [];
+                            let match;
+                            while ((match = regex.exec(strData)) !== null) {
+                                scripts.push(match[1]);
+                            }
+                            if (scripts.length > 0) {
+                                return scripts.map((scriptContent, idx) => (
+                                    <script key={idx} type="application/ld+json">
+                                        {scriptContent}
+                                    </script>
+                                ));
+                            }
                         }
-                    </script>
+                        return (
+                            <script type="application/ld+json">
+                                {typeof temple.structuredData === 'string'
+                                    ? temple.structuredData
+                                    : JSON.stringify(temple.structuredData)}
+                            </script>
+                        );
+                    })()}
                 </Helmet>
             )}
             <Header />
@@ -391,6 +411,9 @@ const TempleDetails = () => {
                                 </div>
                             )}
 
+                            <div className="mt-8 mb-12">
+                                <ShareGuide />
+                            </div>
                         </div>
                     </div>
 
@@ -399,7 +422,9 @@ const TempleDetails = () => {
                         <div
                             className="bg-card border rounded-xl p-6 shadow-sm sticky top-36"
                         >
-                            <h3 className="font-display text-2xl font-bold mb-6">Visitor Information</h3>
+                            <div className="flex justify-between items-start gap-4 mb-6">
+                                <h3 className="font-display text-2xl font-bold">Visitor Information</h3>
+                            </div>
 
                             {temple.liveDarshanUrl && (
                                 <a

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import CommentSection from "@/components/common/CommentSection";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 // Using the image URL directly as provided in the previous simple version
 const ramMandirImage = "https://res.cloudinary.com/dryickpre/image/upload/v1770198268/WhatsApp_Image_2026-02-04_at_15.12.54_uyqvre.jpg";
 
@@ -99,8 +100,8 @@ const RamMandirBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
-                                    <img src={ramMandirImage} alt="Ram Mandir Ayodhya" className="w-full h-full object-cover" />
+                                <div className="w-full mb-8">
+                                    <img src={ramMandirImage} alt="Ram Mandir Ayodhya" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}
@@ -201,20 +202,23 @@ const RamMandirBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-stone-100">
-                                <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-stone-50 rounded-lg transition-colors border-b last:border-0 border-stone-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-stone-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-stone-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
+                                    <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-stone-50 rounded-lg transition-colors border-b last:border-0 border-stone-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-stone-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

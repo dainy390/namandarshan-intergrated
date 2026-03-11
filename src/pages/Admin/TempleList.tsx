@@ -72,6 +72,11 @@ const TempleList = () => {
                             Manage Chadhava
                         </Button>
                     </Link>
+                    <Link to="/admin/puja">
+                        <Button variant="outline">
+                            Manage Puja
+                        </Button>
+                    </Link>
                     <Link to="/admin/temples/new">
                         <Button>
                             <Plus className="w-4 h-4 mr-2" /> Add Temple

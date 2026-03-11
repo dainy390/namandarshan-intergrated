@@ -8,6 +8,7 @@ export { default as AstroCRM } from "./AstroCRM";
 export { default as PackageCRM } from "./PackageCRM";
 export { default as InquiryCRM } from "./InquiryCRM";
 export { default as OpsCRM } from "./OpsCRM";
+export { default as FormDumpsCRM } from "./FormDumpsCRM";
 import OpsLogin from "./OpsLogin";
 export { OpsLogin };
 

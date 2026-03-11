@@ -6,9 +6,12 @@ import { ChevronRight, Home, Calendar, MapPin, HeartHandshake, Smile, CheckCircl
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
-import LeadForm from "@/components/common/LeadForm";
+import BookingModal from "@/components/booking/BookingModal";
+import { useState } from "react";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const LadduMarHoliBlog = () => {
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
     const festivalSchema = {
         "@context": "https://schema.org",
         "@type": "Event",
@@ -123,11 +126,11 @@ const LadduMarHoliBlog = () => {
                                     </div>
                                 </div>
 
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img
                                         src="/assets/blog3.jpg"
                                         alt="Laddu Mar Holi celebrations at Shriji Temple Barsana"
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-auto"
                                     />
                                 </div>
 
@@ -197,7 +200,18 @@ const LadduMarHoliBlog = () => {
                                         <p className="text-lg mb-8 opacity-80 max-w-2xl mx-auto">
                                             Celebrate this Holi in the divine land of Radha Krishna with devotion, tradition, and well-planned darshan. Due to massive crowds, advance booking is strictly recommended.
                                         </p>
-                                        <LeadForm triggerText="Book VIP Darshan" title="Barsana Holi Darshan" source="LadduHoliBlog" />
+                                        <BookingModal
+                                            isOpen={isBookingOpen}
+                                            onClose={() => setIsBookingOpen(false)}
+                                            type="darshan"
+                                            serviceName="Laddu Mar Holi Barsana"
+                                        />
+                                        <button
+                                            onClick={() => setIsBookingOpen(true)}
+                                            className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
+                                        >
+                                            Book Darshan / Request Callback
+                                        </button>
                                     </section>
 
                                     <hr className="my-8 border-slate-100" />
@@ -275,20 +289,23 @@ const LadduMarHoliBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3 hidden lg:block">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Popular Guides</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-slate-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
+                                    <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Popular Guides</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-slate-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

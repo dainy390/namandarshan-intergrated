@@ -60,6 +60,8 @@ interface Booking {
     createdAt: string;
     leadInformation?: any;
     maybeLaterDate?: string;
+    source?: string;
+    referredBy?: string;
 }
 
 interface CRMDataTableProps {
@@ -217,7 +219,7 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                 <TableHead onClick={() => handleSort("createdAt")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                                 <TableHead className="font-semibold">CONTACT DETAILS</TableHead>
                                 <TableHead onClick={() => handleSort("bookingDetails.date")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">TEMPLE & DATE{renderSortIcon("bookingDetails.date")}</TableHead>
-                                <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">CURRENT STAGE{renderSortIcon("status")}</TableHead>
+                                <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">CURRENT STAGE / SOURCE{renderSortIcon("status")}</TableHead>
                                 <TableHead className="font-semibold">ASSIGNED TO</TableHead>
                                 <TableHead onClick={() => handleSort("nextAction.actionDate")} className="font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
                                 <TableHead className="font-semibold">ACTIONS</TableHead>
@@ -274,22 +276,27 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                         </div>
                                     </TableCell>
                                     <TableCell>
-                                        {lead.status === 'maybe later' && lead.maybeLaterDate ? (
-                                            <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center ${getStageColor(lead.status)}`}>
-                                                <span className="uppercase leading-tight">{lead.status}</span>
-                                                <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
-                                                    {new Date(lead.maybeLaterDate).toLocaleDateString("en-IN")}
+                                        <div className="flex flex-col gap-1 items-start">
+                                            {lead.status === 'maybe later' && lead.maybeLaterDate ? (
+                                                <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center flex flex-col gap-1 items-start ${getStageColor(lead.status)}`}>
+                                                    <span className="uppercase leading-tight">{lead.status}</span>
+                                                    <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
+                                                        {new Date(lead.maybeLaterDate).toLocaleDateString("en-IN")}
+                                                    </span>
+                                                </div>
+                                            ) : (
+                                                <span
+                                                    className={`px-3 py-1 rounded-full text-xs font-medium ${getStageColor(
+                                                        lead.status
+                                                    )}`}
+                                                >
+                                                    {(lead.status || 'pending').toUpperCase()}
                                                 </span>
-                                            </div>
-                                        ) : (
-                                            <span
-                                                className={`px-3 py-1 rounded-full text-xs font-medium ${getStageColor(
-                                                    lead.status
-                                                )}`}
-                                            >
-                                                {(lead.status || 'pending').toUpperCase()}
+                                            )}
+                                            <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold ml-1">
+                                                {lead.source || lead.leadInformation?.source || "WEBSITE"}
                                             </span>
-                                        )}
+                                        </div>
                                     </TableCell>
                                     <TableCell>
                                         <div className="text-sm text-gray-700">

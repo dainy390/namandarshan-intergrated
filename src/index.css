@@ -399,3 +399,16 @@ body {
   top: 0px !important;
   position: static !important;
 }
+
+/* Make date input placeholder visible on mobile */
+input[type="date"]:not(:valid)::-webkit-datetime-edit {
+  color: #9ca3af; /* gray-400 */
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  opacity: 1;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+}

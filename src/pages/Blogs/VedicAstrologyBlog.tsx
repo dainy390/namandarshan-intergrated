@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home, Star, Sun, Moon, Briefcase, Heart, Shield } from "lucide-react";
 import CommentSection from "@/components/common/CommentSection";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 // Placeholder image since uploads were not found
 const heroImage = "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.png";
 
@@ -68,7 +69,7 @@ const VedicAstrologyBlog = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-44 border border-stone-100">
-                                <h3 className="font-bold text-lg mb-4 text-stone-900 border-b pb-3">Table of Contents</h3>
+                                                                <h3 className="font-bold text-lg mb-4 text-stone-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -100,8 +101,8 @@ const VedicAstrologyBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
-                                    <img src={heroImage} alt="Vedic Astrology" className="w-full h-full object-cover" />
+                                <div className="w-full mb-8">
+                                    <img src={heroImage} alt="Vedic Astrology" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}
@@ -566,7 +567,9 @@ const VedicAstrologyBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-44 border border-stone-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-44 border border-stone-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
                                 <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (
@@ -580,6 +583,7 @@ const VedicAstrologyBlog = () => {
                                             </p>
                                         </Link>
                                     ))}
+                                </div>
                                 </div>
                             </div>
                         </aside>

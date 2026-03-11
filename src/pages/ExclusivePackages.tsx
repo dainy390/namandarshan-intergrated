@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import YatraPackageCard from "./Yatra/components/YatraPackageCard";
 import FilterBar from "@/components/common/FilterBar";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const yatraPackages = [
     {
@@ -127,6 +128,10 @@ const ExclusivePackages = () => {
                                 <span className="text-xl">📞 +91 93119 73199</span>
                             </a>
                         </div>
+                    </div>
+
+                    <div className="mt-16 max-w-md mx-auto text-center">
+                        <ShareGuide />
                     </div>
                 </div>
             </main>

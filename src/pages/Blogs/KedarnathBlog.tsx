@@ -7,6 +7,7 @@ import { ChevronRight, Home } from "lucide-react";
 import blogImage from "@/assets/blogs/kedarnath.jpg";
 import CommentSection from "@/components/common/CommentSection";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 const KedarnathBlog = () => {
     const tableOfContents = [
         { id: "intro", title: "Introduction" },
@@ -66,7 +67,7 @@ const KedarnathBlog = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
+                                                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -98,8 +99,8 @@ const KedarnathBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
-                                    <img src={blogImage} alt="Kedarnath Temple" className="w-full h-full object-cover" />
+                                <div className="w-full mb-8">
+                                    <img src={blogImage} alt="Kedarnath Temple" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}
@@ -201,14 +202,14 @@ const KedarnathBlog = () => {
                                         <p className="text-lg mb-6 opacity-90">
                                             Don't let logistics hinder your devotion. At Naman Darshan, we ensure your journey to the abode of Shiva is comfortable and memorable. From Helicopter tickets to VIP Darshan assistance, we handle it all.
                                         </p>
-                                        <div className="flex flex-col sm:flex-row gap-4">
-                                            <Link to="/kedarnath-yatra">
-                                                <Button size="lg" className="w-full sm:w-auto bg-white text-orange-700 hover:bg-orange-50 font-bold text-lg h-12">
+                                        <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
+                                            <Link to="/kedarnath-yatra" className="flex-1">
+                                                <Button size="lg" className="w-full bg-white text-orange-700 hover:bg-orange-50 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
                                                     View Kedarnath Packages
                                                 </Button>
                                             </Link>
-                                            <Link to="/darshan">
-                                                <Button size="lg" className="w-full sm:w-auto bg-stone-900 text-white hover:bg-stone-800 font-bold text-lg h-12">
+                                            <Link to="/darshan/kedarnath-dham-vipdarshan" className="flex-1">
+                                                <Button size="lg" className="w-full bg-stone-900 text-white hover:bg-stone-800 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
                                                     Book Helicopter / VIP
                                                 </Button>
                                             </Link>
@@ -222,8 +223,10 @@ const KedarnathBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 text-slate-900 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                                <ShareGuide />
+                                <div>
+                                <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (
                                         <Link
@@ -236,6 +239,7 @@ const KedarnathBlog = () => {
                                             </p>
                                         </Link>
                                     ))}
+                                </div>
                                 </div>
                             </div>
                         </aside>

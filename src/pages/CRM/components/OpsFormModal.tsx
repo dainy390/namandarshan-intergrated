@@ -24,6 +24,8 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
         name: "",
         email: "",
         mobile: "",
+        source: "website",
+        referredBy: "",
         // Payment
         paymentDate: "",
         amountReceived: "",
@@ -61,6 +63,8 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
                     name: item.userDetails?.name || "",
                     email: item.userDetails?.email || "",
                     mobile: item.userDetails?.mobile || "",
+                    source: item.source || item.leadInformation?.source || "website",
+                    referredBy: item.referredBy || item.leadInformation?.referredBy || "",
                     paymentDate: parsedNotes.paymentDate?.split("T")[0] || "",
                     amountReceived: parsedNotes.amountReceived || "",
                     serviceDetails: parsedNotes.serviceDetails || item.serviceName || "",
@@ -79,6 +83,8 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
                     name: item.leadInformation?.name || "",
                     email: item.leadInformation?.email || "",
                     mobile: item.contactDetails?.mobile || "",
+                    source: item.source || item.leadInformation?.source || "website",
+                    referredBy: item.referredBy || item.leadInformation?.referredBy || "",
                     paymentDate: parsedNotes.paymentDate?.split("T")[0] || "",
                     amountReceived: parsedNotes.amountReceived || "",
                     serviceDetails: parsedNotes.serviceDetails || item.templeAndDate?.serviceType || "",
@@ -144,12 +150,15 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
                     mobile: formData.mobile,
                     whatsapp: formData.mobile,
                 },
+                source: formData.source,
+                referredBy: formData.referredBy,
                 bookingDetails: {
                     ...item.bookingDetails,
                     // Ops might not change core booking details but adds notes/status/assignedTo
                 },
                 status: formData.status,
-                assignedTo: formData.panditAssigned, // Ops uses pandit as assigned?
+                // Do not overwrite assignedTo (which tracks the CRM Agent) with the Pandit Name.
+                // The Pandit name is already correctly saved inside the JSON `notes` below.
                 notes: notes, // Store fulfillment details in notes
                 maybeLaterDate: formData.status === 'maybe later' ? formData.maybeLaterDate : undefined
             };
@@ -162,7 +171,8 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
                 leadInformation: {
                     name: formData.name,
                     email: formData.email,
-                    source: "crm",
+                    source: formData.source,
+                    referredBy: formData.referredBy,
                 },
                 contactDetails: {
                     mobile: formData.mobile,
@@ -187,7 +197,8 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
                 leadInformation: {
                     name: formData.name,
                     email: formData.email,
-                    source: "crm",
+                    source: formData.source,
+                    referredBy: formData.referredBy,
                 },
                 contactDetails: {
                     mobile: formData.mobile,
@@ -206,9 +217,25 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
         }
 
         try {
+            const token = localStorage.getItem('opsToken') || localStorage.getItem('crmToken');
+            const crmUserStr = localStorage.getItem('crmUser');
+            let userId = "";
+            if (crmUserStr) {
+                try {
+                    const parsedUser = JSON.parse(crmUserStr);
+                    userId = parsedUser.userId || parsedUser._id || "";
+                } catch (e) {
+                    // Ignore parse error
+                }
+            }
+
             const response = await fetch(getApiUrl(url), {
                 method,
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-id": userId,
+                    "Authorization": `Bearer ${token}`
+                },
                 body: JSON.stringify(payload),
             });
             const data = await response.json();
@@ -266,6 +293,42 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                 />
                             </div>
+                        </div>
+                    </div>
+
+                    {/* Source Information */}
+                    <div className="space-y-4">
+                        <h3 className="font-semibold text-sm border-b pb-2">Source Information</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <Label htmlFor="source">Lead Source</Label>
+                                <Select value={formData.source} onValueChange={(val) => setFormData({ ...formData, source: val })}>
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="website">Website</SelectItem>
+                                        <SelectItem value="call">Call</SelectItem>
+                                        <SelectItem value="whatsapp">WhatsApp</SelectItem>
+                                        <SelectItem value="referral">Referral</SelectItem>
+                                        <SelectItem value="travel agent">Travel Agent</SelectItem>
+                                        <SelectItem value="social media">Social Media</SelectItem>
+                                        <SelectItem value="direct">Direct</SelectItem>
+                                        <SelectItem value="other">Other</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            {formData.source === 'referral' && (
+                                <div>
+                                    <Label htmlFor="referredBy">Referred By</Label>
+                                    <Input
+                                        id="referredBy"
+                                        value={formData.referredBy}
+                                        onChange={(e) => setFormData({ ...formData, referredBy: e.target.value })}
+                                        placeholder="Name of referrer"
+                                    />
+                                </div>
+                            )}
                         </div>
                     </div>
 

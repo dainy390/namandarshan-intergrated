@@ -4,7 +4,8 @@ import SEO from "@/components/SEO";
 import PujaCard from "./components/PujaCard";
 
 
-import { pujas } from "./data";
+import { useEffect, useState } from "react";
+import { getApiUrl } from "@/utils/api";
 
 
 
@@ -21,13 +22,20 @@ import {
     AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 import FilterBar from "@/components/common/FilterBar";
 
 const Puja = () => {
     const navigate = useNavigate();
+    const [pujas, setPujas] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedState, setSelectedState] = useState("all");
+
+    useEffect(() => {
+        fetch(getApiUrl("/api/pujas"))
+            .then(res => res.json())
+            .then(data => setPujas(data))
+            .catch(err => console.error(err));
+    }, []);
 
     // Extract unique locations/states
     // Since location can be "Online / Temple" or "Kashi / Kedarnath / Home", we might want to just list them as is or split.

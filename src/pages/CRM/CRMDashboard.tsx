@@ -113,7 +113,7 @@ const CRMDashboard = () => {
             yPos += 8;
 
             pdf.setFontSize(10);
-            pdf.text(`Total Revenue: ₹${analytics.totalRevenue?.toFixed(2) || '0.00'}`, 15, yPos);
+            pdf.text(`Total Revenue: ₹${(Number(analytics.totalRevenue) || 0).toFixed(2)}`, 15, yPos);
             pdf.text(`Total Leads: ${analytics.totalLeads || 0}`, 75, yPos);
             yPos += 6;
             pdf.text(`Conversions: ${analytics.conversions || 0}`, 15, yPos);
