@@ -25,6 +25,60 @@ const LiveDarshan = React.lazy(() => import('./pages/LiveDarshan'));
 const LiveDarshanDetail = React.lazy(() => import('./pages/LiveDarshan/LiveDarshanDetail'));
 import ScrollToTop from "./components/ScrollToTop";
 import FloatingActionButtons from "./components/layout/FloatingActionButtons";
+import MyTrips from "./pages/MyTrips";
+import Referral from "./pages/Referral";
+import AiYatraPlanner from "./pages/AiYatraPlanner";
+import Login from "./pages/Login";
+import AdminLogin from "./pages/Admin/AdminLogin";
+import NotFound from "./pages/NotFound";
+import TempleList from "./pages/Admin/TempleList";
+import TempleForm from "./pages/Admin/TempleForm";
+import TempleDetails from "./pages/Temples/TempleDetails";
+import DarshanList from "./pages/Admin/DarshanList";
+import DarshanForm from "./pages/Admin/DarshanForm";
+import PrasadamList from "./pages/Admin/PrasadamList";
+import PrasadamForm from "./pages/Admin/PrasadamForm";
+import ChadhavaList from "./pages/Admin/ChadhavaList";
+import ChadhavaForm from "./pages/Admin/ChadhavaForm";
+import Game from "./pages/Game";
+
+import DarshanBookingPage from "./pages/Darshan/DarshanBookingPage";
+
+import AboutUs from "./pages/AboutUs";
+import NewsEvents from "./pages/NewsEvents";
+import NewsDetail from "./pages/NewsEvents/NewsDetail";
+import Gallery from "./pages/Gallery";
+import TermsConditions from "./pages/TermsConditions";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+
+import KedarnathBlog from "./pages/Blogs/KedarnathBlog";
+import RamMandirBlog from "./pages/Blogs/RamMandirBlog";
+import TirupatiBlog from "./pages/Blogs/TirupatiBlog";
+import ShirdiYatra from "./pages/Yatra/ShirdiYatra";
+import CharDhamYatra from "./pages/Yatra/CharDhamYatra";
+import KedarnathYatra from "./pages/Yatra/KedarnathYatra";
+import AyodhyaYatra from "./pages/Yatra/AyodhyaYatra";
+import VrindavanYatra from "./pages/Yatra/VrindavanYatra";
+import JagannathYatra from "./pages/Yatra/JagannathYatra";
+import KedarnathLegend from "./pages/Blogs/KedarnathLegend";
+import JagannathMystery from "./pages/Blogs/JagannathMystery";
+import GoldenTempleBlog from "./pages/Blogs/GoldenTempleBlog";
+import ChardhamBlog from "./pages/Blogs/ChardhamBlog";
+import KashiBlog from "./pages/Blogs/KashiBlog";
+import MahakaleshwarBlog from "./pages/Blogs/MahakaleshwarBlog";
+import VedicAstrologyBlog from "./pages/Blogs/VedicAstrologyBlog";
+import ShirdiPromisesBlog from "./pages/Blogs/ShirdiPromisesBlog";
+import Holi2026Blog from "./pages/Blogs/Holi2026Blog";
+import MathuraJanmabhoomiHuranga from "./pages/Blogs/MathuraHurangaBlog";
+import GokulHoliBlog from "./pages/Blogs/GokulHoliBlog";
+import PhalenHoliBlog from "./pages/Blogs/PhalenHoliBlog";
+import DaujiHurangaBlog from "./pages/Blogs/DaujiHurangaBlog";
+import PhagNimantranBlog from "./pages/Blogs/PhagNimantranBlog";
+import LadduMarHoliBlog from "./pages/Blogs/LadduMarHoliBlog";
+import LathmarHoliBlog from "./pages/Blogs/LathmarHoliBlog";
+import NandgaonLathmarHoliBlog from "./pages/Blogs/NandgaonLathmarHoliBlog";
+import RangbharniEkadashiBlog from "./pages/Blogs/RangbharniEkadashiBlog";
+import AstrologyComparisonBlog from "./pages/Blogs/AstrologyComparisonBlog";
 const MyTrips = React.lazy(() => import('./pages/MyTrips'));
 const Referral = React.lazy(() => import('./pages/Referral'));
 const AiYatraPlanner = React.lazy(() => import('./pages/AiYatraPlanner'));
@@ -127,6 +181,138 @@ import BackButtonListener from "./components/BackButtonListener";
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <SocketProvider>
+          <BrowserRouter>
+            <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
+              <TooltipProvider>
+                <Toaster />
+                <Sonner />
+                <ScrollToTop />
+                <FloatingActionButtons />
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/exclusive-temple-darshan-packeges" element={<ExclusivePackages />} />
+                  <Route path="/referral" element={<Referral />} />
+                  <Route path="/ai-yatra-planner" element={<AiYatraPlanner />} />
+                  <Route path="/yatra" element={<Yatra />} />
+                  <Route path="/shirdi-yatra" element={<ShirdiYatra />} />
+                  <Route path="/char-dham-yatra" element={<CharDhamYatra />} />
+                  <Route path="/kedarnath-yatra" element={<KedarnathYatra />} />
+                  <Route path="/ayodhya-yatra" element={<AyodhyaYatra />} />
+                  <Route path="/vrindavan-yatra" element={<VrindavanYatra />} />
+                  <Route path="/jagannath-yatra" element={<JagannathYatra />} />
+                  <Route path="/temples" element={<Temples />} />
+                  <Route path="/temples/:slug" element={<TempleDetails />} />
+                  <Route path="/darshan" element={<Darshan />} />
+                  <Route path="/darshan/:slug" element={<DarshanBookingPage />} />
+                  <Route path="/puja" element={<Puja />} />
+                  <Route path="/puja/:slug" element={<PujaDetails />} />
+
+                  <Route path="/puja/booking" element={<PujaBooking />} />
+                  <Route path="/prasadam" element={<Prasadam />} />
+                  <Route path="/prasadam/:slug" element={<PrasadamDetails />} />
+                  <Route path="/chadhava" element={<Chadhava />} />
+                  <Route path="/chadhava/:slug" element={<ChadhavaDetails />} />
+
+                  <Route path="/astro-naman" element={<Astro />} />
+                  <Route path="/live-darshan" element={<LiveDarshan />} />
+                  <Route path="/live-darshan/:slug" element={<LiveDarshanDetail />} />
+                  <Route path="/my-trips" element={<MyTrips />} />
+                  <Route path="/login" element={<Login />} />
+                  {/* Blog Routes */}
+                  <Route path="/blogs" element={<Blogs />} />
+                  <Route path="/blog" element={<Blogs />} />
+                  <Route path="/blog/shirdi-yatra" element={<ShirdiYatra />} />
+                  <Route path="/blogs/legend-of-kedarnath" element={<KedarnathLegend />} />
+                  <Route path="/blogs/mysteries-of-jagannath-puri" element={<JagannathMystery />} />
+                  <Route path="/blog/kedarnath-temple-yatra-history-legend" element={<KedarnathBlog />} />
+                  <Route path="/blog/ram-mandir-ayodhya-history-darshan-guide" element={<RamMandirBlog />} />
+                  <Route path="/blog/tirupati-balaji-darshan-booking-laddu-mystery" element={<TirupatiBlog />} />
+                  {/* New Blogs */}
+                  <Route path="/blog/golden-temple-amritsar-history-langar-guide" element={<GoldenTempleBlog />} />
+                  <Route path="/blog/chardham-yatra-medical-tips-packing-guide" element={<ChardhamBlog />} />
+                  <Route path="/blog/kashi-vishwanath-moksha-ganga-aarti-guide" element={<KashiBlog />} />
+                  <Route path="/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti" element={<MahakaleshwarBlog />} />
+                  <Route path="/blog/shirdi-sai-baba-11-vachan-promises-meaning" element={<ShirdiPromisesBlog />} />
+                  <Route path="/blog/vedic-astrology-temple-remedies" element={<VedicAstrologyBlog />} />
+                  <Route path="/blog/holi-2026-history-significance-rituals" element={<Holi2026Blog />} />
+                  <Route path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" element={<MathuraJanmabhoomiHuranga />} />
+                  <Route path="/blog/gokul-chhadimar-holi-2026-darshan-guide" element={<GokulHoliBlog />} />
+                  <Route path="/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide" element={<PhalenHoliBlog />} />
+                  <Route path="/blog/dauji-huranga-baldeo-2026-darshan-guide" element={<DaujiHurangaBlog />} />
+                  <Route path="/blog/phag-nimantran-barsana-holi-guide" element={<PhagNimantranBlog />} />
+                  <Route path="/blog/laddu-mar-holi-barsana-guide" element={<LadduMarHoliBlog />} />
+                  <Route path="/blog/lathmar-holi-barsana-2026-darshan-guide" element={<LathmarHoliBlog />} />
+                  <Route path="/blog/nandgaon-lathmar-holi-2026-darshan-guide" element={<NandgaonLathmarHoliBlog />} />
+                  <Route path="/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide" element={<RangbharniEkadashiBlog />} />
+                  <Route path="/blog/vedic-vs-western-astrology-difference" element={<AstrologyComparisonBlog />} />
+                  {/* CRM Routes */}
+                  <Route path="/crm" element={<CRMLogin />} />
+                  <Route path="/crm/dashboard" element={<CRMDashboard />} />
+                  <Route path="/crm/admin" element={<AdminPanel />} />
+                  <Route path="/crm/team-stats" element={<TeamStats />} />
+                  <Route path="/crm/blast-mail" element={<BlastMail />} />
+                  <Route path="/crm/darshan" element={<DarshanCRM />} />
+                  <Route path="/crm/astro" element={<AstroCRM />} />
+                  <Route path="/crm/package" element={<PackageCRM />} />
+                  <Route path="/crm/inquiry" element={<InquiryCRM />} />
+                  {/* Ops Routes */}
+                  <Route path="/ops" element={<Navigate to="/ops/login" replace />} />
+                  <Route path="/ops/login" element={<OpsLogin />} />
+                  <Route path="/ops/dashboard" element={<OpsCRM />} />
+                  <Route path="/crm/chadhawa" element={<ChadhawaCRM />} />
+                  <Route path="/crm/puja" element={<PujaCRM />} />
+                  <Route path="/crm/prasadam" element={<PrasadamCRM />} />
+
+                  <Route path="/admin/prasadam/edit/:id" element={<PrasadamForm />} />
+
+                  <Route path="/admin/chadhava" element={<ChadhavaList />} />
+                  <Route path="/admin/chadhava/new" element={<ChadhavaForm />} />
+                  <Route path="/admin/chadhava/edit/:id" element={<ChadhavaForm />} />
+
+
+                  <Route path="/admin/login" element={<AdminLogin />} />
+
+                  {/* Admin Routes - Protected */}
+                  <Route path="/game" element={<Game />} />
+                  <Route element={<ProtectedRoute authType="admin" redirectPath="/admin/login" />}>
+                    <Route path="/admin" element={<TempleList />} />
+                    <Route path="/admin/temples" element={<TempleList />} />
+                    <Route path="/admin/temples/new" element={<TempleForm />} />
+                    <Route path="/admin/temples/edit/:id" element={<TempleForm />} />
+
+                    <Route path="/admin/darshan" element={<DarshanList />} />
+                    <Route path="/admin/darshan/new" element={<DarshanForm />} />
+                    <Route path="/admin/darshan/edit/:id" element={<DarshanForm />} />
+
+                    <Route path="/admin/prasadam" element={<PrasadamList />} />
+                    <Route path="/admin/prasadam/new" element={<PrasadamForm />} />
+                    <Route path="/admin/prasadam/edit/:id" element={<PrasadamForm />} />
+
+                    <Route path="/admin/chadhava" element={<ChadhavaList />} />
+                    <Route path="/admin/chadhava/new" element={<ChadhavaForm />} />
+                    <Route path="/admin/chadhava/edit/:id" element={<ChadhavaForm />} />
+                  </Route>
+                  <Route path="/mahashivratari" element={<Mahashivratri />} />
+                  <Route path="/international-temples" element={<InternationalTemple />} />
+                  <Route path="/international-temples/:slug" element={<InternationalTemple />} />
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="/about-us" element={<AboutUs />} />
+                  <Route path="/news-events" element={<NewsEvents />} />
+                  <Route path="/news-events/:slug" element={<NewsDetail />} />
+                  <Route path="/gallery" element={<Gallery />} />
+                  <Route path="/terms-conditions" element={<TermsConditions />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes >
+              </TooltipProvider >
+            </ThemeProvider >
+          </BrowserRouter >
+        </SocketProvider >
+      </AuthProvider >
+    </QueryClientProvider >
+  </HelmetProvider >
       <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'dummy_client_id_please_configure'}>
         <AuthProvider>
           <SocketProvider>
