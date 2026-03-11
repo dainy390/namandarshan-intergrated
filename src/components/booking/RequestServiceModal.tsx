@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { X, Lock, Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface RequestServiceModalProps {
     isOpen: boolean;
@@ -21,6 +22,13 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
         name: "",
         phone: "",
         email: ""
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: serviceType.toLowerCase(),
+        serviceName: `${serviceType} at ${templeName}`,
+        formData,
     });
     const [isLoading, setIsLoading] = useState(false);
 
@@ -61,6 +69,7 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
             });
 
             if (res.ok) {
+                markConverted();
                 toast({
                     title: "Request Received! 🙏",
                     description: `We have noted your interest for ${serviceType} at ${templeName}. We will notify you soon.`,

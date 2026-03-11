@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, Share2 } from "lucide-react";
 import { newsData } from "@/data/newsData";
+import { ShareGuide } from "@/components/common/ShareGuide";
 import { Helmet } from "react-helmet-async";
 
 const NewsDetail = () => {
@@ -46,11 +47,6 @@ const NewsDetail = () => {
                             <Calendar className="w-4 h-4" />
                             {newsItem.date}
                         </div>
-                        {/* Placeholder for Share functionality */}
-                        <button className="flex items-center gap-2 hover:text-orange-600 transition-colors">
-                            <Share2 className="w-4 h-4" />
-                            Share
-                        </button>
                     </div>
 
                     <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-lg mb-10">
@@ -66,7 +62,9 @@ const NewsDetail = () => {
                         dangerouslySetInnerHTML={{ __html: newsItem.content }}
                     />
 
-
+                    <div className="mt-16 pt-8 border-t border-stone-200 text-center">
+                        <ShareGuide />
+                    </div>
                 </Container>
             </article>
         </Layout>

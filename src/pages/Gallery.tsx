@@ -1,6 +1,7 @@
 import React from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const GALLERY_IMAGES = [
     { url: "https://res.cloudinary.com/dryickpre/image/upload/v1770115968/neelkanth-3_gg9djt.jpg", alt: "Neelkanth Mahadev" },
@@ -41,6 +42,12 @@ const Gallery = () => {
                             </div>
                         </div>
                     ))}
+                </div>
+
+                <div className="mt-20 border-t border-stone-100 pt-12 text-center">
+                    <div className="max-w-md mx-auto">
+                        <ShareGuide />
+                    </div>
                 </div>
             </Container>
         </Layout>

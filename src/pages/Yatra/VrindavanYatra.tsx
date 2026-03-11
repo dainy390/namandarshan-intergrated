@@ -6,6 +6,7 @@ import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, C
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const VrindavanYatra = () => {
     const packages = [
@@ -191,6 +192,10 @@ const VrindavanYatra = () => {
                         <Button onClick={() => handleBooking("Vrindavan General")} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
                             Start Your Yatra
                         </Button>
+                    </div>
+
+                    <div className="mt-12 max-w-md mx-auto text-center pb-12">
+                        <ShareGuide />
                     </div>
                 </div>
 

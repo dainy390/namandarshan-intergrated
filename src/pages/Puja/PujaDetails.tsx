@@ -9,6 +9,7 @@ import SacredRitualProcess from "./components/SacredRitualProcess";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PujaBookingModal from "@/components/booking/PujaBookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const PujaDetails = () => {
     const { slug } = useParams();
@@ -313,6 +314,10 @@ const PujaDetails = () => {
                             </div>
                         </section>
                     )}
+
+                    <div className="mt-8 mb-12">
+                        <ShareGuide />
+                    </div>
 
                 </div>
             </main>

@@ -11,6 +11,7 @@ import { getApiUrl } from "@/utils/api";
 
 import { useAuth } from "@/context/AuthContext";
 import { useEffect } from "react";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface BookingModalProps {
     isOpen: boolean;
@@ -26,6 +27,13 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
         email: "",
         gotra: "",
         message: ""
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: "chadhava",
+        serviceName: selectedOffering?.name || "Chadhava Offering",
+        formData,
     });
 
     useEffect(() => {
@@ -74,6 +82,7 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
                 const message = `Namaste 🙏\n\nI want to offer Chadhava.\n\n*Name:* ${formData.name}\n*Seva:* ${selectedOffering?.name}\n*Gotra:* ${formData.gotra}\n*Message:* ${formData.message}\n\nPlease confirm.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
                 window.open(whatsappLink, "_blank");
+                markConverted();
                 onClose();
                 setFormData({ name: "", whatsapp: "", email: "", gotra: "", message: "" });
             } else {

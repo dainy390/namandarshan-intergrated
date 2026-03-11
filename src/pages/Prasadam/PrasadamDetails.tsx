@@ -13,8 +13,10 @@ import { Loader2 } from "lucide-react";
 import PrasadamCard from "./components/PrasadamCard";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 const PrasadamDetails = () => {
     const { slug } = useParams();
@@ -41,6 +43,13 @@ const PrasadamDetails = () => {
             }));
         }
     }, [user]);
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen: true, // Always open because it's a page, not a modal
+        formType: "prasadam",
+        serviceName: prasadam?.title || "Prasadam Order",
+        formData,
+    });
 
     // Fetch Prasadam Details
     useEffect(() => {
@@ -137,6 +146,7 @@ const PrasadamDetails = () => {
                 const message = `Namaste 🙏\n\nI want to order Prasadam.\n\n*Name:* ${formData.name}\n*Prasadam:* ${prasadam.title}\n*Quantity:* ${quantity}\n*Address:* ${formData.address}\n\nPlease process my order.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
                 window.open(whatsappLink, "_blank");
+                markConverted();
                 setFormData({ name: "", mobile: "", email: "", whatsapp: "", address: "" });
                 setQuantity(1);
             } else {
@@ -183,7 +193,9 @@ const PrasadamDetails = () => {
 
                             {/* Description */}
                             <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
-                                <h1 className="font-display text-4xl font-bold text-stone-900 mb-2">{prasadam.title}</h1>
+                                <div>
+                                    <h1 className="font-display text-4xl font-bold text-stone-900 mb-2">{prasadam.title}</h1>
+                                </div>
                                 <p className="text-lg text-orange-600 font-medium mb-6">{prasadam.templeName}</p>
                                 <p className="text-stone-700 text-lg leading-relaxed mb-6">
                                     {prasadam.description}
@@ -230,6 +242,10 @@ const PrasadamDetails = () => {
                                     </div>
                                 </div>
                             )}
+
+                            <div className="mt-4">
+                                <ShareGuide />
+                            </div>
                         </div>
 
                         {/* Right Column: Order Form */}

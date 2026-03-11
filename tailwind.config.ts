@@ -125,6 +125,7 @@ export default {
         shimmer: "shimmer 2s infinite linear",
         glow: "glow 2s ease-in-out infinite",
         "gradient-xy": "gradient-xy 15s ease infinite",
+        "spin-slow": "spin 20s linear infinite",
       },
       backgroundImage: {
         'gradient-sacred': 'linear-gradient(135deg, hsl(18, 100%, 60%) 0%, hsl(43, 96%, 56%) 100%)',

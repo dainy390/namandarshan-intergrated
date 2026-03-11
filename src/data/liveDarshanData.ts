@@ -147,7 +147,7 @@ export const liveChannels: LiveChannel[] = [
         videoId: "9CdAndCm7j4",
         status: "Live Now",
         customImage: "https://www.shivkhori.in/wp-content/uploads/2025/08/somnath-jyotir-lingam-1024x1024.webp",
-        description: "The Somnath temple located in Prabhas Patan near Veraval in Saurashtra on the western coast of Gujarat, India is believed to be the first among the twelve jyotirlinga shrines of Shiva.",
+        description: "The Somnath temple located in Prabhas Patan near Veraval in Saurashtra on the western coast of Gujarat, India is believed to be the first among the twelve Jyotirlinga shrines of Shiva.",
         witnessPoints: [
             "Detailed Shringar Darshan",
             "Sound & Light Show insights",

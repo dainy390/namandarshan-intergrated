@@ -8,6 +8,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 const blogs = [
     {
         title: "Vedic vs Western Astrology: Understanding the Real Difference",

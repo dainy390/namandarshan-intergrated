@@ -32,6 +32,23 @@ const SEO = ({
             <meta name="description" content={metaDescription} />
             <meta name="keywords" content={metaKeywords} />
 
+            {/* Performance Optimizations */}
+            <link rel="preconnect" href="https://fonts.googleapis.com" />
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+            {/* Preload critical fonts from Google Fonts */}
+            <link
+                rel="preload"
+                as="style"
+                href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
+            />
+            <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
+                media="print"
+                onLoad={(e: any) => { e.target.media = 'all'; }}
+            />
+
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="website" />
             <meta property="og:url" content={url} />

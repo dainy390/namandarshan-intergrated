@@ -6,6 +6,7 @@ import { ChevronRight, Home, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldC
 import { useState } from "react";
 import BookingModal from "@/components/booking/BookingModal";
 
+import { ShareGuide } from "@/components/common/ShareGuide";
 const DaujiHurangaBlog = () => {
     const schemas = [
         {
@@ -386,6 +387,8 @@ const DaujiHurangaBlog = () => {
                     {/* Sidebar / Sticky Menu */}
                     <div className="hidden lg:block lg:col-span-4">
                         <div className="sticky top-32 space-y-8">
+                            {/* Share Option */}
+                            <ShareGuide />
 
                             {/* Article Navigation */}
                             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">

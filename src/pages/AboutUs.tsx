@@ -6,6 +6,7 @@ import prayerHands from "@/assets/about/prayer-hands.png";
 import templeBg from "@/assets/about/temple-bg.jpg";
 import missionIllustration from "@/assets/about/mission-illustration.png";
 import { Phone, Mail, Banknote } from "lucide-react";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const AboutUs = () => {
     return (
@@ -158,9 +159,13 @@ const AboutUs = () => {
                             <img src={missionIllustration} alt="Mission" className="max-w-xs md:max-w-sm w-full object-contain" />
                         </div>
                     </div>
-                    {/* Decorative circles */}
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                     <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+                </div>
+            </Container>
+
+            <Container className="py-20">
+                <div className="max-w-md mx-auto text-center">
+                    <ShareGuide />
                 </div>
             </Container>
         </Layout>

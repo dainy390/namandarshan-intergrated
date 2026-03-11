@@ -1,23 +1,30 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { getApiUrl } from '@/utils/api';
 
 interface User {
+    _id?: string;
     email: string;
     name?: string;
     role?: 'admin' | 'user';
-    password?: string; // For mock auth only
+    password?: string;
+    authProvider?: string;
 }
 
 interface AuthContextType {
     isUserAuthenticated: boolean;
     isAdminAuthenticated: boolean;
-    user: User | null; // Public user
-    admin: User | null; // Admin user
+    user: User | null;
+    admin: User | null;
     isLoading: boolean;
-    loginUser: (email: string, password?: string) => boolean;
-    signupUser: (email: string, password?: string, name?: string) => boolean;
-    loginAdmin: (email: string, password?: string) => boolean;
+    loginUser: (email: string, password?: string) => Promise<{ success: boolean, message?: string }>;
+    signupUser: (email: string, password?: string, name?: string) => Promise<{ success: boolean, message?: string }>;
+    loginAdmin: (email: string, password?: string) => boolean; // Keeping mock admin for now or adjust later
     logoutUser: () => void;
     logoutAdmin: () => void;
+    // New Advanced Auth Methods
+    sendOtp: (email: string) => Promise<{ success: boolean, message?: string }>;
+    verifyOtp: (email: string, otp: string) => Promise<{ success: boolean, message?: string }>;
+    socialLogin: (provider: string, email: string, name: string, socialId: string) => Promise<{ success: boolean, message?: string }>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -27,86 +34,134 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false);
     const [user, setUser] = useState<User | null>(null);
     const [admin, setAdmin] = useState<User | null>(null);
-
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
-    // Initialize registered users from localStorage
-    const getRegisteredUsers = (): User[] => {
-        const users = localStorage.getItem('registeredUsers');
-        return users ? JSON.parse(users) : [];
-    };
-
     useEffect(() => {
-        // Check User localStorage on mount
-        const storedUserAuth = localStorage.getItem('isUserAuthenticated');
-        const storedUser = localStorage.getItem('user');
-
-        if (storedUserAuth === 'true' && storedUser) {
-            setIsUserAuthenticated(true);
-            setUser(JSON.parse(storedUser));
+        // App Load: Check Tokens
+        const userToken = localStorage.getItem('userToken');
+        if (userToken) {
+            fetchUserFromToken(userToken);
+        } else {
+            setIsLoading(false);
         }
 
-        // Check Admin localStorage on mount
+        // Keep Admin mock state check
         const storedAdminAuth = localStorage.getItem('isAdminAuthenticated');
         const storedAdmin = localStorage.getItem('admin');
-
         if (storedAdminAuth === 'true' && storedAdmin) {
             setIsAdminAuthenticated(true);
             setAdmin(JSON.parse(storedAdmin));
         }
-
-        setIsLoading(false);
     }, []);
 
-    const signupUser = (email: string, password?: string, name?: string): boolean => {
-        if (email.toLowerCase().includes('admin@namandarshan.com')) return false; // Block admin email from user signup
-
-        const users = getRegisteredUsers();
-        if (users.find(u => u.email === email)) {
-            return false; // User already exists
+    const fetchUserFromToken = async (token: string) => {
+        try {
+            const res = await fetch(getApiUrl('/api/auth/me'), {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const data = await res.json();
+            if (data.success) {
+                setUser(data.user);
+                setIsUserAuthenticated(true);
+            } else {
+                logoutUser();
+            }
+        } catch (error) {
+            console.error(error);
+            logoutUser();
+        } finally {
+            setIsLoading(false);
         }
-
-        const newUser: User = {
-            email,
-            name: name || email.split('@')[0],
-            role: 'user',
-            password
-        };
-
-        const updatedUsers = [...users, newUser];
-        localStorage.setItem('registeredUsers', JSON.stringify(updatedUsers));
-
-        // Auto login after signup
-        loginUser(email, password);
-        return true;
     };
 
-    const loginUser = (email: string, password?: string): boolean => {
-        if (email.toLowerCase() === 'admin@namandarshan.com') return false; // Block admin email from user login
-
-        const users = getRegisteredUsers();
-        const foundUser = users.find(u => u.email === email);
-
-        if (foundUser && foundUser.password === password) {
-            const { password: _, ...safeUser } = foundUser;
-            setUser(safeUser);
+    const handleAuthSuccess = (data: any) => {
+        if (data.success && data.token) {
+            localStorage.setItem('userToken', data.token);
+            setUser(data.user);
             setIsUserAuthenticated(true);
-            localStorage.setItem('isUserAuthenticated', 'true');
-            localStorage.setItem('user', JSON.stringify(safeUser));
-            return true;
+            return { success: true, message: data.message || "Success" };
         }
-        return false;
+        return { success: false, message: data.message || "Authentication failed" };
+    };
+
+    const signupUser = async (email: string, password?: string, name?: string): Promise<{ success: boolean, message?: string }> => {
+        try {
+            const res = await fetch(getApiUrl('/api/auth/signup'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, name, phone: '' })
+            });
+            const data = await res.json();
+            return handleAuthSuccess(data);
+        } catch (err: any) {
+            console.error(err);
+            return { success: false, message: "Network error occurred." };
+        }
+    };
+
+    const loginUser = async (email: string, password?: string): Promise<{ success: boolean, message?: string }> => {
+        try {
+            const res = await fetch(getApiUrl('/api/auth/login'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            return handleAuthSuccess(data);
+        } catch (err: any) {
+            console.error(err);
+            return { success: false, message: "Network error occurred." };
+        }
+    };
+
+    const sendOtp = async (email: string): Promise<{ success: boolean, message?: string }> => {
+        try {
+            const res = await fetch(getApiUrl('/api/auth/send-otp'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+            return { success: data.success, message: data.message };
+        } catch (err: any) {
+            console.error(err);
+            return { success: false, message: "Network error occurred." };
+        }
+    };
+
+    const verifyOtp = async (email: string, otp: string): Promise<{ success: boolean, message?: string }> => {
+        try {
+            const res = await fetch(getApiUrl('/api/auth/verify-otp'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, otp })
+            });
+            const data = await res.json();
+            return handleAuthSuccess(data);
+        } catch (err: any) {
+            console.error(err);
+            return { success: false, message: "Network error occurred." };
+        }
+    };
+
+    const socialLogin = async (provider: string, email: string, name: string, socialId: string): Promise<{ success: boolean, message?: string }> => {
+        try {
+            const res = await fetch(getApiUrl('/api/auth/social-login'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ provider, email, name, socialId })
+            });
+            const data = await res.json();
+            return handleAuthSuccess(data);
+        } catch (err: any) {
+            console.error(err);
+            return { success: false, message: "Network error occurred." };
+        }
     };
 
     const loginAdmin = (email: string, password?: string): boolean => {
-        if (email.toLowerCase() === 'admin@namandarshan.com') {
-            if (password !== 'admin123') return false;
-
-            const adminUser: User = {
-                email,
-                name: 'Admin',
-                role: 'admin'
-            };
+        if (email.toLowerCase() === 'admin@namandarshan.com' && password === 'admin123') {
+            const adminUser: User = { email, name: 'Admin', role: 'admin' };
             setAdmin(adminUser);
             setIsAdminAuthenticated(true);
             localStorage.setItem('isAdminAuthenticated', 'true');
@@ -119,8 +174,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const logoutUser = () => {
         setIsUserAuthenticated(false);
         setUser(null);
-        localStorage.removeItem('isUserAuthenticated');
-        localStorage.removeItem('user');
+        localStorage.removeItem('userToken');
     };
 
     const logoutAdmin = () => {
@@ -132,16 +186,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return (
         <AuthContext.Provider value={{
-            isUserAuthenticated,
-            isAdminAuthenticated,
-            user,
-            admin,
-            isLoading,
-            loginUser,
-            signupUser,
-            loginAdmin,
-            logoutUser,
-            logoutAdmin
+            isUserAuthenticated, isAdminAuthenticated, user, admin, isLoading,
+            loginUser, signupUser, loginAdmin, logoutUser, logoutAdmin,
+            sendOtp, verifyOtp, socialLogin
         }}>
             {children}
         </AuthContext.Provider>
