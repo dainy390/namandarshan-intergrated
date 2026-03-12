@@ -6,4 +6,6 @@ import { initializeNativeApp } from "./services/native";
 // Initialize native Capacitor plugins (Status bar, Splash screen)
 initializeNativeApp();
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <App />
+);
