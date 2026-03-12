@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { FileText, Calendar, User, Phone, Mail, MapPin, Eye } from "lucide-react";
+import { FileText, Calendar, User, Phone, Mail, MapPin, Eye, MessageSquare } from "lucide-react";
 import ActivityTimeline from "./ActivityTimeline";
 import DevoteeActivityTimeline from "./DevoteeActivityTimeline";
 import InvoiceGeneratorModal from "./InvoiceGeneratorModal";
@@ -281,6 +281,21 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
                                 </div>
                             </div>
                         </div>
+
+                        {/* AI Chat History for Yatra Planner */}
+                        {lead.serviceName === 'AI Custom Yatra' && getSpecificService() !== 'N/A' && (
+                            <div>
+                                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-orange-600">
+                                    <MessageSquare className="w-5 h-5" />
+                                    AI Chat History
+                                </h3>
+                                <div className="bg-stone-50 border border-stone-200 p-4 rounded-lg overflow-x-auto">
+                                    <pre className="text-sm text-stone-800 whitespace-pre-wrap font-sans leading-relaxed">
+                                        {getSpecificService()}
+                                    </pre>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Pricing */}
                         <div>

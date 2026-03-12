@@ -107,8 +107,8 @@ const AiYatraPlanner = () => {
     const getFormattedChatHistory = () => {
         return messages
             .filter(msg => msg.role !== "assistant" || msg.content !== messages[0].content) // Skip first assistant greeting
-            .map(msg => `${msg.role === "user" ? "User" : "Assistant"}: ${msg.content}`)
-            .join("\n\n");
+            .map(msg => `${msg.role === "user" ? "USER" : "AI ASSISTANT"}:\n${msg.content}`)
+            .join("\n\n\n");
     };
 
     const handleBookingSubmit = (e: React.FormEvent) => {

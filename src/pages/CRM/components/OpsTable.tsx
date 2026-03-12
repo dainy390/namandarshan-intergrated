@@ -286,6 +286,9 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex items-center gap-2">
+                                                <Button variant="ghost" size="sm" onClick={() => onView?.(item)}>
+                                                    <Eye className="w-4 h-4 text-purple-600" />
+                                                </Button>
                                                 <Button variant="ghost" size="sm" onClick={() => onEdit(item)}>
                                                     <Pencil className="w-4 h-4 text-blue-600" />
                                                 </Button>
