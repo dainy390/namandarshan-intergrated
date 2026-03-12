@@ -79,7 +79,7 @@ const Header = () => {
                   <Link to="/my-trips">
                     <Button variant="outline" size="sm" className="rounded-full gap-2">
                       <User className="w-4 h-4" />
-                      My Account
+                      {user?.name || "My Account"}
                     </Button>
                   </Link>
                   <Button
@@ -298,7 +298,7 @@ const Header = () => {
                     className="px-4 py-3 rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    My Account
+                    {user?.name || "My Account"}
                   </Link>
                   <button
                     onClick={() => {
