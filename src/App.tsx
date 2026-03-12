@@ -240,12 +240,6 @@ const App = () => (
                       <Route path="/crm/prasadam" element={<PrasadamCRM />} />
                       <Route path="/crm/form-dumps" element={<FormDumpsCRM />} />
 
-                      <Route path="/admin/prasadam/edit/:id" element={<PrasadamForm />} />
-
-                      <Route path="/admin/chadhava" element={<ChadhavaList />} />
-                      <Route path="/admin/chadhava/new" element={<ChadhavaForm />} />
-                      <Route path="/admin/chadhava/edit/:id" element={<ChadhavaForm />} />
-
                       <Route path="/admin/login" element={<AdminLogin />} />
 
                       {/* Admin Routes - Protected */}

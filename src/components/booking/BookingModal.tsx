@@ -17,9 +17,10 @@ interface BookingModalProps {
     title?: string;
     type?: string; // 'general', 'yatra', 'darshan', 'temple', etc.
     serviceName?: string;
+    initialRequest?: string;
 }
 
-const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }: BookingModalProps) => {
+const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, initialRequest }: BookingModalProps) => {
     const { user } = useAuth();
     const [searchParams, setSearchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -45,13 +46,17 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
                 ...prev,
                 name: user?.name || "",
                 email: user?.email || "",
-                // Pre-fill the specific request if a serviceName is provided, specifically for Vedic Consultants
-                request: serviceName && serviceName.startsWith("Consultation with")
-                    ? `I would like to book a ${serviceName}.`
-                    : ""
+                // Pre-fill the specific request:
+                // 1. Priority to initialRequest (from AI Yatra Planner)
+                // 2. Default for Vedic Consultants
+                request: initialRequest 
+                    ? initialRequest
+                    : (serviceName && serviceName.startsWith("Consultation with")
+                        ? `I would like to book a ${serviceName}.`
+                        : "")
             }));
         }
-    }, [isOpen, user]);
+    }, [isOpen, user, initialRequest]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();

@@ -11,6 +11,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import heroImage from "@/assets/hero-aarti.jpg";
 import { useGoogleLogin } from "@react-oauth/google";
+import FacebookLogin from '@greatsumini/react-facebook-login';
+import AppleLogin from 'react-apple-login';
 import { AtSign, Smartphone, Github, Mail } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { toast } from "sonner";
@@ -79,6 +81,10 @@ const Login = () => {
 
     const googleLogin = useGoogleLogin({
         onSuccess: async (tokenResponse) => {
+            if (!import.meta.env.VITE_GOOGLE_CLIENT_ID) {
+                toast.error("Google Client ID not configured. Please check .env file.");
+                return;
+            }
             try {
                 const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
                     headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
@@ -94,12 +100,28 @@ const Login = () => {
         onError: () => toast.error("Google Login Failed"),
     });
 
-    const handleFacebookLogin = () => {
-        toast.info("Facebook Login requires App ID configuration.");
+    const handleFacebookLoginSuccess = async (response: any) => {
+        try {
+            // response usually contains accessToken and profile if onProfileSuccess is used
+            // But with socialLogin generic endpoint, we just need email, name, socialId
+            const socialRes = await socialLogin('facebook', response.email || '', response.name || '', response.id);
+            if (socialRes.success) navigate("/my-trips");
+            else toast.error(socialRes.message || "Facebook Login failed on server.");
+        } catch (error) {
+            toast.error("Failed to process Facebook Login");
+        }
     };
 
-    const handleAppleLogin = () => {
-        toast.info("Apple Login requires Service ID configuration.");
+    const handleAppleLoginSuccess = async (response: any) => {
+        try {
+            // Apple response contains user object on first login only
+            const user = response.user || {};
+            const socialRes = await socialLogin('apple', user.email || '', `${user.name?.firstName || ''} ${user.name?.lastName || ''}`.trim() || 'Apple User', response.authorization.id_token);
+            if (socialRes.success) navigate("/my-trips");
+            else toast.error(socialRes.message || "Apple Login failed on server.");
+        } catch (error) {
+            toast.error("Failed to process Apple Login");
+        }
     };
 
     // Render forms based on state
@@ -256,16 +278,30 @@ const Login = () => {
                                                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                                             </svg>
                                         </Button>
-                                        <Button variant="outline" className="w-full" onClick={handleFacebookLogin}>
-                                            <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                                            </svg>
-                                        </Button>
-                                        <Button variant="outline" className="w-full" onClick={handleAppleLogin}>
-                                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                                <path d="M17.05 20.28c-.98.95-2.05 1.8-3.08 1.8-1.09 0-1.44-.65-2.67-.65-1.25 0-1.64.65-2.67.65-1.01 0-2.12-.89-3.11-1.89C3.47 18.17 1.9 14.16 2.95 11.23c.53-1.46 1.87-2.4 3.31-2.42 1.04-.02 2.02.69 2.67.69.64 0 1.84-.85 3.1-.73 1.33.05 2.54.54 3.42 1.41-2.06 1.22-1.74 3.84.27 4.98-.44 1.13-.98 2.21-1.67 3.12zM15.13 5.3c-.56.68-1.39 1.13-2.26 1.08-.1-1.02.37-2.01.95-2.68.56-.67 1.45-1.12 2.28-1.1.1 1.04-.39 2.01-.97 2.7z" />
-                                            </svg>
-                                        </Button>
+                                        <FacebookLogin
+                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || "dummy_id"}
+                                            onProfileSuccess={handleFacebookLoginSuccess}
+                                            onFail={(error) => console.log('FB Login Failed:', error)}
+                                            render={({ onClick }) => (
+                                                <Button variant="outline" type="button" className="w-full" onClick={onClick}>
+                                                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                                    </svg>
+                                                </Button>
+                                            )}
+                                        />
+                                        <AppleLogin
+                                            clientId={import.meta.env.VITE_APPLE_CLIENT_ID || "dummy_id"}
+                                            redirectURI={import.meta.env.VITE_APPLE_REDIRECT_URI || window.location.origin}
+                                            callback={handleAppleLoginSuccess}
+                                            render={(props) => (
+                                                <Button variant="outline" type="button" className="w-full" onClick={props.onClick}>
+                                                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                                        <path d="M17.05 20.28c-.98.95-2.05 1.8-3.08 1.8-1.09 0-1.44-.65-2.67-.65-1.25 0-1.64.65-2.67.65-1.01 0-2.12-.89-3.11-1.89C3.47 18.17 1.9 14.16 2.95 11.23c.53-1.46 1.87-2.4 3.31-2.42 1.04-.02 2.02.69 2.67.69.64 0 1.84-.85 3.1-.73 1.33.05 2.54.54 3.42 1.41-2.06 1.22-1.74 3.84.27 4.98-.44 1.13-.98 2.21-1.67 3.12zM15.13 5.3c-.56.68-1.39 1.13-2.26 1.08-.1-1.02.37-2.01.95-2.68.56-.67 1.45-1.12 2.28-1.1.1 1.04-.39 2.01-.97 2.7z" />
+                                                    </svg>
+                                                </Button>
+                                            )}
+                                        />
                                     </div>
                                 </div>
                             </TabsContent>
@@ -331,16 +367,30 @@ const Login = () => {
                                                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                                             </svg>
                                         </Button>
-                                        <Button variant="outline" className="w-full" onClick={handleFacebookLogin}>
-                                            <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                                            </svg>
-                                        </Button>
-                                        <Button variant="outline" className="w-full" onClick={handleAppleLogin}>
-                                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                                <path d="M17.05 20.28c-.98.95-2.05 1.8-3.08 1.8-1.09 0-1.44-.65-2.67-.65-1.25 0-1.64.65-2.67.65-1.01 0-2.12-.89-3.11-1.89C3.47 18.17 1.9 14.16 2.95 11.23c.53-1.46 1.87-2.4 3.31-2.42 1.04-.02 2.02.69 2.67.69.64 0 1.84-.85 3.1-.73 1.33.05 2.54.54 3.42 1.41-2.06 1.22-1.74 3.84.27 4.98-.44 1.13-.98 2.21-1.67 3.12zM15.13 5.3c-.56.68-1.39 1.13-2.26 1.08-.1-1.02.37-2.01.95-2.68.56-.67 1.45-1.12 2.28-1.1.1 1.04-.39 2.01-.97 2.7z" />
-                                            </svg>
-                                        </Button>
+                                        <FacebookLogin
+                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || "dummy_id"}
+                                            onProfileSuccess={handleFacebookLoginSuccess}
+                                            onFail={(error) => console.log('FB Login Failed:', error)}
+                                            render={({ onClick }) => (
+                                                <Button variant="outline" type="button" className="w-full" onClick={onClick}>
+                                                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                                    </svg>
+                                                </Button>
+                                            )}
+                                        />
+                                        <AppleLogin
+                                            clientId={import.meta.env.VITE_APPLE_CLIENT_ID || "dummy_id"}
+                                            redirectURI={import.meta.env.VITE_APPLE_REDIRECT_URI || window.location.origin}
+                                            callback={handleAppleLoginSuccess}
+                                            render={(props) => (
+                                                <Button variant="outline" type="button" className="w-full" onClick={props.onClick}>
+                                                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                                        <path d="M17.05 20.28c-.98.95-2.05 1.8-3.08 1.8-1.09 0-1.44-.65-2.67-.65-1.25 0-1.64.65-2.67.65-1.01 0-2.12-.89-3.11-1.89C3.47 18.17 1.9 14.16 2.95 11.23c.53-1.46 1.87-2.4 3.31-2.42 1.04-.02 2.02.69 2.67.69.64 0 1.84-.85 3.1-.73 1.33.05 2.54.54 3.42 1.41-2.06 1.22-1.74 3.84.27 4.98-.44 1.13-.98 2.21-1.67 3.12zM15.13 5.3c-.56.68-1.39 1.13-2.26 1.08-.1-1.02.37-2.01.95-2.68.56-.67 1.45-1.12 2.28-1.1.1 1.04-.39 2.01-.97 2.7z" />
+                                                    </svg>
+                                                </Button>
+                                            )}
+                                        />
                                     </div>
                                 </div>
                             </TabsContent>
