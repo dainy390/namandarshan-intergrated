@@ -169,36 +169,8 @@ const PrasadamDetails = () => {
                 description={prasadam.seoDescription || `Order ${prasadam.title} from ${prasadam.templeName}. ${prasadam.description}`}
                 keywords={prasadam.seoKeywords || ["Prasadam", prasadam.title, prasadam.templeName, "Online Prasadam", "Home Delivery"]}
                 image={prasadam.image}
+                structuredData={prasadam.structuredData}
             />
-            {prasadam.structuredData && (
-                <Helmet>
-                    {(() => {
-                        const strData = typeof prasadam.structuredData === 'string' ? prasadam.structuredData : '';
-                        if (strData.includes('<script')) {
-                            const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
-                            const scripts = [];
-                            let match;
-                            while ((match = regex.exec(strData)) !== null) {
-                                scripts.push(match[1]);
-                            }
-                            if (scripts.length > 0) {
-                                return scripts.map((scriptContent, idx) => (
-                                    <script key={idx} type="application/ld+json">
-                                        {scriptContent}
-                                    </script>
-                                ));
-                            }
-                        }
-                        return (
-                            <script type="application/ld+json">
-                                {typeof prasadam.structuredData === 'string'
-                                    ? prasadam.structuredData
-                                    : JSON.stringify(prasadam.structuredData, null, 2)}
-                            </script>
-                        );
-                    })()}
-                </Helmet>
-            )}
             <Header />
             <main className="flex-grow pt-52 pb-16">
                 <div className="container mx-auto px-4 max-w-6xl">
