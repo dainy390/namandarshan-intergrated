@@ -130,27 +130,6 @@ const TempleDetails = () => {
             .then(data => {
                 setTemple(data);
                 setLoading(false);
-
-                // SEO Updates
-                if (data.seoTitle) document.title = data.seoTitle;
-                if (data.seoDescription) {
-                    let metaDescription = document.querySelector('meta[name="description"]');
-                    if (!metaDescription) {
-                        metaDescription = document.createElement('meta');
-                        metaDescription.setAttribute('name', 'description');
-                        document.head.appendChild(metaDescription);
-                    }
-                    metaDescription.setAttribute('content', data.seoDescription);
-                }
-                if (data.seoKeywords) {
-                    let metaKeywords = document.querySelector('meta[name="keywords"]');
-                    if (!metaKeywords) {
-                        metaKeywords = document.createElement('meta');
-                        metaKeywords.setAttribute('name', 'keywords');
-                        document.head.appendChild(metaKeywords);
-                    }
-                    metaKeywords.setAttribute('content', data.seoKeywords);
-                }
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
