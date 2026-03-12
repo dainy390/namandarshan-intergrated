@@ -413,22 +413,9 @@ const HeroSection = () => {
               // Special case for International Temple Darshan: Dual Action
               // Special case for International Temple Darshan: Manual WhatsApp Redirect
               if (
-                heroSlides[currentSlide].heading === "" &&
                 heroSlides[currentSlide].path === "/international-temples"
               ) {
-                openWhatsApp(
-                  "919311973199",
-                  "I am interested in International Temple",
-                );
                 navigate("/darshan?category=international#available-darshans");
-              } else if (
-                heroSlides[currentSlide].heading ===
-                "International Temple Darshan"
-              ) {
-                openWhatsApp(
-                  "919311973199",
-                  "I am interested in International Temple",
-                );
               } else if (heroSlides[currentSlide].isExternal) {
                 window.open(heroSlides[currentSlide].path, "_blank");
               } else {
@@ -513,7 +500,6 @@ const HeroSection = () => {
               onClick={() => {
                 const slidedata = heroSlides[currentSlide];
                 if (slidedata.path === "/international-temples") {
-                  openWhatsApp("919311973199", "I am interested in International Temple");
                   navigate("/darshan?category=international#available-darshans");
                 } else if (slidedata.isExternal) {
                   window.open(slidedata.path, "_blank");

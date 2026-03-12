@@ -110,7 +110,6 @@ const Footer = () => {
                   {link.name === "International Temple" ? (
                     <button
                       onClick={() => {
-                        openWhatsApp("919311973199", "I am interested in International Temple Darshan");
                         navigate('/darshan?category=international#available-darshans');
                       }}
                       className="text-white/70 hover:text-primary transition-colors text-left"

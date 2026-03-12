@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,8 @@ interface BookingModalProps {
 
 const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }: BookingModalProps) => {
     const { user } = useAuth();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
@@ -80,8 +83,9 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName }:
                 toast.success("Booking submitted successfully!", { description: "We will contact you shortly." });
                 const message = `Namaste 🙏\n\nI just booked a service using the form.\n\n*Name:* ${formData.name}\n*Service:* ${serviceName || title || "General Inquiry"}\n*Date:* ${formData.date}\n*Email:* ${formData.email}\n*Request:* ${formData.request}\n\nPlease confirm my booking.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                window.open(whatsappLink, "_blank");
+                
                 onClose();
+                navigate("/thank-you", { state: { whatsappLink, returnUrl: window.location.pathname } });
                 setFormData({ name: "", whatsapp: "", email: "", date: "", request: "" });
             } else {
                 toast.error("Failed to submit booking.", { description: "Please try again." });

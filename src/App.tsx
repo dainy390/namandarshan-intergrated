@@ -33,6 +33,7 @@ const AiKundali = React.lazy(() => import('./pages/AiKundali'));
 const KundaliReport = React.lazy(() => import('./pages/AiKundali/KundaliReport'));
 const Login = React.lazy(() => import('./pages/Login'));
 const AdminLogin = React.lazy(() => import('./pages/Admin/AdminLogin'));
+const ThankYou = React.lazy(() => import('./pages/ThankYou'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
 const TempleList = React.lazy(() => import('./pages/Admin/TempleList'));
 const TempleForm = React.lazy(() => import('./pages/Admin/TempleForm'));
@@ -181,7 +182,9 @@ const App = () => (
                       <Route path="/chadhava/:slug" element={<ChadhavaDetails />} />
 
                       <Route path="/astro-naman" element={<Astro />} />
+                      <Route path="/astro/:tab?" element={<VedicConsultants />} />
                       <Route path="/vedic-consultants" element={<VedicConsultants />} />
+                      <Route path="/thank-you" element={<ThankYou />} />
                       <Route path="/live-darshan" element={<LiveDarshan />} />
                       <Route path="/live-darshan/:slug" element={<LiveDarshanDetail />} />
                       <Route path="/my-trips" element={<MyTrips />} />
