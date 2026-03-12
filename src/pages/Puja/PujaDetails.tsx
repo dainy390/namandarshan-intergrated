@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { Helmet } from 'react-helmet-async';
 import { getApiUrl } from "@/utils/api";
 import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft } from "lucide-react";
 import SacredRitualProcess from "./components/SacredRitualProcess";
@@ -114,6 +115,35 @@ const PujaDetails = () => {
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
                 image={puja.image}
             />
+            {puja.structuredData && (
+                <Helmet>
+                    {(() => {
+                        const strData = typeof puja.structuredData === 'string' ? puja.structuredData : '';
+                        if (strData.includes('<script')) {
+                            const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+                            const scripts = [];
+                            let match;
+                            while ((match = regex.exec(strData)) !== null) {
+                                scripts.push(match[1]);
+                            }
+                            if (scripts.length > 0) {
+                                return scripts.map((scriptContent, idx) => (
+                                    <script key={idx} type="application/ld+json">
+                                        {scriptContent}
+                                    </script>
+                                ));
+                            }
+                        }
+                        return (
+                            <script type="application/ld+json">
+                                {typeof puja.structuredData === 'string'
+                                    ? puja.structuredData
+                                    : JSON.stringify(puja.structuredData, null, 2)}
+                            </script>
+                        );
+                    })()}
+                </Helmet>
+            )}
             <Header />
             <main className="flex-grow pt-24 md:pt-32">
                 {/* 1. Hero Section (Split Layout) */}

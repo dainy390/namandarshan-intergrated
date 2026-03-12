@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Helmet } from 'react-helmet-async';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -93,6 +94,35 @@ const ChadhavaDetails = () => {
                 description={offering.seoDescription || `Offer ${offering.name} at ${offering.templeName}. ${offering.description}`}
                 image={offering.image}
             />
+            {offering.structuredData && (
+                <Helmet>
+                    {(() => {
+                        const strData = typeof offering.structuredData === 'string' ? offering.structuredData : '';
+                        if (strData.includes('<script')) {
+                            const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+                            const scripts = [];
+                            let match;
+                            while ((match = regex.exec(strData)) !== null) {
+                                scripts.push(match[1]);
+                            }
+                            if (scripts.length > 0) {
+                                return scripts.map((scriptContent, idx) => (
+                                    <script key={idx} type="application/ld+json">
+                                        {scriptContent}
+                                    </script>
+                                ));
+                            }
+                        }
+                        return (
+                            <script type="application/ld+json">
+                                {typeof offering.structuredData === 'string'
+                                    ? offering.structuredData
+                                    : JSON.stringify(offering.structuredData, null, 2)}
+                            </script>
+                        );
+                    })()}
+                </Helmet>
+            )}
             <Header />
 
             <div className="flex-grow container mx-auto px-4 md:px-8 py-8 mt-20 md:mt-24">
