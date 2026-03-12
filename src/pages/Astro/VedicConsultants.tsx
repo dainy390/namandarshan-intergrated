@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { ShareGuide } from "@/components/common/ShareGuide";
 import BookingModal from "@/components/booking/BookingModal";
 import { Star, MapPin, Clock, Languages, Award, ChevronRight } from "lucide-react";
 
@@ -162,6 +163,20 @@ const VedicConsultants = () => {
                     type="astro"
                     serviceName={selectedService}
                 />
+
+                {/* Breadcrumbs and Share */}
+                <div className="container mx-auto px-4 mb-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <a href="/astro-naman" className="hover:text-primary transition-colors">Astro</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">Vedic Consultants</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
 
                 {/* Hero Header */}
                 <div className="container mx-auto px-4 mb-12">

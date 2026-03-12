@@ -35,14 +35,17 @@ const KedarnathLegend = () => {
             <main className="pt-32 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb */}
-                    <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
-                        <Link to="/" className="hover:text-primary flex items-center gap-1">
-                            <Home className="w-4 h-4" /> Home
-                        </Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <Link to="/#spiritual-reads" className="hover:text-primary">Blog</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <span className="text-primary font-medium">The Legend of Kedarnath</span>
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div className="flex items-center gap-2 text-sm text-slate-600">
+                            <Link to="/" className="hover:text-primary flex items-center gap-1">
+                                <Home className="w-4 h-4" /> Home
+                            </Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/#spiritual-reads" className="hover:text-primary">Blog</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-primary font-medium">The Legend of Kedarnath</span>
+                        </div>
+                        <ShareGuide />
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -150,7 +153,6 @@ const KedarnathLegend = () => {
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
-                                <ShareGuide />
                                 <div>
                                 <h3 className="font-bold text-lg mb-4 text-white bg-primary px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">

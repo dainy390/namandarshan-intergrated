@@ -89,14 +89,17 @@ const GokulChhadimarHoliBlog = () => {
             <main className="pt-32 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb */}
-                    <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
-                        <Link to="/" className="hover:text-primary flex items-center gap-1">
-                            <Home className="w-4 h-4" /> Home
-                        </Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <Link to="/blogs" className="hover:text-primary">Blog</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <span className="text-primary font-medium">Chhadimar Holi in Gokul</span>
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div className="flex items-center gap-2 text-sm text-slate-600">
+                            <Link to="/" className="hover:text-primary flex items-center gap-1">
+                                <Home className="w-4 h-4" /> Home
+                            </Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/blogs" className="hover:text-primary">Blog</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-primary font-medium">Chhadimar Holi in Gokul</span>
+                        </div>
+                        <ShareGuide />
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -399,7 +402,7 @@ const GokulChhadimarHoliBlog = () => {
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
                                 {/* Share Option */}
-                                <ShareGuide />
+                                {/* Share Option removed from here */}
 
                                 {/* Explore More */}
                                 <div>

@@ -23,6 +23,18 @@ const AboutUs = () => {
                 </Container>
             </div>
 
+            {/* Breadcrumbs and Share */}
+            <Container className="py-8">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                    <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                        <a href="/" className="hover:text-primary transition-colors">Home</a>
+                        <span>/</span>
+                        <span className="text-primary font-medium">About Us</span>
+                    </nav>
+                    <ShareGuide />
+                </div>
+            </Container>
+
             {/* Intro Section */}
             <Container className="py-12 md:py-20">
                 <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -163,11 +175,6 @@ const AboutUs = () => {
                 </div>
             </Container>
 
-            <Container className="py-20">
-                <div className="max-w-md mx-auto text-center">
-                    <ShareGuide />
-                </div>
-            </Container>
         </Layout>
     );
 };

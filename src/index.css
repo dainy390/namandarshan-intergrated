@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap');
 
 @import "tailwindcss/base";
@@ -398,17 +399,4 @@ iframe[title="Language Translate Widget"],
 body {
   top: 0px !important;
   position: static !important;
-}
-
-/* Make date input placeholder visible on mobile */
-input[type="date"]:not(:valid)::-webkit-datetime-edit {
-  color: #9ca3af; /* gray-400 */
-}
-
-input[type="date"]::-webkit-datetime-edit-fields-wrapper {
-  opacity: 1;
-}
-
-input[type="date"]::-webkit-calendar-picker-indicator {
-  opacity: 0.6;
 }

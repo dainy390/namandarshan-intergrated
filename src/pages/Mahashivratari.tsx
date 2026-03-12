@@ -239,6 +239,18 @@ const Mahashivratri = () => {
           </div>
         </section>
 
+        {/* Breadcrumbs and Share */}
+        <div className="container mx-auto px-4 py-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-[#2a1205] p-4 rounded-2xl border border-[#d68c45]/20 shadow-lg">
+                <nav className="flex items-center space-x-2 text-sm text-[#deb887]/70">
+                    <a href="/" className="hover:text-[#d68c45] transition-colors">Home</a>
+                    <span>/</span>
+                    <span className="text-[#d68c45] font-medium">Mahashivratri</span>
+                </nav>
+                <ShareGuide />
+            </div>
+        </div>
+
         {/* Intro Section */}
         <section className="py-10 md:py-16 container mx-auto px-4">
           <RevealOnScroll>
@@ -540,9 +552,6 @@ const Mahashivratri = () => {
               </p>
             </RevealOnScroll>
 
-            <div className="mt-16 max-w-md mx-auto">
-              <ShareGuide />
-            </div>
           </div>
         </section>
       </main>

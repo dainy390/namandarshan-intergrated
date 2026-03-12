@@ -127,6 +127,17 @@ const AiYatraPlanner = () => {
 
             {/* Changed pt-20 to pt-36 for Header Collision Fix */}
             <main className="flex-grow pt-36 pb-10 container mx-auto px-4">
+                {/* Breadcrumbs and Share */}
+                <div className="max-w-7xl mx-auto mb-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">AI Yatra Planner</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
 
                 <div className="max-w-7xl mx-auto">
                     {/* Header */}
@@ -184,11 +195,6 @@ const AiYatraPlanner = () => {
                                 </CardContent>
                             </Card>
 
-                            <Card className="shadow-md bg-white border-primary/10">
-                                <CardContent className="p-4 text-center">
-                                    <ShareGuide />
-                                </CardContent>
-                            </Card>
                         </div>
 
                         {/* Chat Area - 2 Columns - Height adjusted for mobile */}

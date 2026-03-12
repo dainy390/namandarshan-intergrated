@@ -40,7 +40,16 @@ const AiKundali = () => {
           <span className="text-[28rem] leading-none text-primary animate-spin-slow">ॐ</span>
         </div>
 
-        <div className="relative z-10 container max-w-6xl mx-auto px-4 py-12 md:py-16">
+        <div className="relative z-10 container max-w-6xl mx-auto px-4 py-12 md:py-8">
+          {/* Breadcrumbs and Share */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/50 backdrop-blur-sm p-4 rounded-2xl border border-primary/10 mb-8">
+            <nav className="flex items-center space-x-2 text-sm text-muted-foreground">
+              <a href="/" className="hover:text-primary transition-colors">Home</a>
+              <span>/</span>
+              <span className="text-primary font-medium">Ai Kundali</span>
+            </nav>
+            <ShareGuide />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
             {/* ── LEFT: Text content ── */}
@@ -142,9 +151,6 @@ const AiKundali = () => {
 
           </div>
 
-          <div className="mt-16 max-w-md mx-auto text-center">
-            <ShareGuide />
-          </div>
         </div>
       </section>
 

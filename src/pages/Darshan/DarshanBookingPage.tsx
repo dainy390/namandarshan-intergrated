@@ -152,6 +152,18 @@ const DarshanBookingPage = () => {
 
             {/* New Hero Section */}
             <div className="container mx-auto px-6 md:px-16 pt-32 md:pt-48 pb-8">
+                {/* Breadcrumb and Share */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+                        <ChevronRight className="w-4 h-4" />
+                        <Link to="/darshan" className="hover:text-primary transition-colors">Darshan</Link>
+                        <ChevronRight className="w-4 h-4" />
+                        <span className="text-foreground font-medium">{temple.name}</span>
+                    </div>
+                    <ShareGuide />
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                     {/* Left Column - Image */}
                     <div className="relative h-[300px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
@@ -214,10 +226,6 @@ const DarshanBookingPage = () => {
                         >
                             {temple.ctaText || "Book Now"}
                         </Button>
-
-                        <div className="pt-4">
-                            <ShareGuide />
-                        </div>
                     </div>
                 </div>
             </div>

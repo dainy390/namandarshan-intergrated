@@ -85,6 +85,18 @@ const Astro = () => {
                     onClose={handleClose}
                 />
 
+                {/* Breadcrumbs and Share */}
+                <div className="container mx-auto px-4 mb-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-orange-100">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">Astro</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
+
                 {/* Hero Section */}
                 <div className="container mx-auto px-4 mb-16">
                     <div className="bg-orange-600 rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl">
@@ -388,11 +400,6 @@ const Astro = () => {
                     </div>
                 </div>
 
-                <div className="container mx-auto px-4 mb-20">
-                    <div className="max-w-md mx-auto text-center">
-                        <ShareGuide />
-                    </div>
-                </div>
 
             </main>
             <Footer />

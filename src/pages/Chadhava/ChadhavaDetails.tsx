@@ -6,7 +6,8 @@ import SEO from "@/components/SEO";
 import { Offering } from "./data";
 import BookingModal from "./components/BookingModal";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Check, Sparkles, UserCheck, Video, ShieldCheck, Star, Loader2 } from "lucide-react";
+import { ArrowLeft, Check, Sparkles, UserCheck, Video, ShieldCheck, Star, Loader2, Home, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
@@ -97,14 +98,17 @@ const ChadhavaDetails = () => {
             <Header />
 
             <div className="flex-grow container mx-auto px-4 md:px-8 py-8 mt-20 md:mt-24">
-                {/* Back Button */}
-                <button
-                    onClick={() => navigate(-1)}
-                    className="flex items-center text-muted-foreground hover:text-orange-600 mb-8 transition-colors group"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform" />
-                    Back
-                </button>
+                {/* Breadcrumb and Share */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
+                        <ChevronRight className="w-4 h-4" />
+                        <Link to="/chadhava" className="hover:text-orange-600 transition-colors">Chadhava</Link>
+                        <ChevronRight className="w-4 h-4" />
+                        <span className="text-[#1a365d] font-medium">{offering.name}</span>
+                    </div>
+                    <ShareGuide />
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-16">
 
@@ -206,10 +210,6 @@ const ChadhavaDetails = () => {
                                     <span className="text-xs md:text-sm font-bold text-gray-600">100% Authentic</span>
                                 </div>
                             </div>
-                        </div>
-
-                        <div className="mt-8">
-                            <ShareGuide />
                         </div>
                     </div>
                 </div>

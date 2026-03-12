@@ -2,9 +2,9 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, Star, Car, Hotel, Users, Plane, Phone, Sparkles, MapPin, Calendar, Camera, Clock, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Check, Star, Car, Hotel, Users, Plane, Phone, Sparkles, MapPin, Calendar, Camera, Clock, CheckCircle2, Home, ChevronRight } from "lucide-react";
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
@@ -104,8 +104,21 @@ const ShirdiYatra = () => {
                     </div>
                 </div>
 
+                <div className="container mx-auto px-4 pt-8 max-w-5xl">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div className="flex items-center gap-2 text-sm text-slate-600">
+                            <Link to="/" className="hover:text-orange-600 flex items-center gap-1">
+                                <Home className="w-4 h-4" /> Home
+                            </Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-orange-600 font-medium">Shirdi Yatra</span>
+                        </div>
+                        <ShareGuide />
+                    </div>
+                </div>
+
                 {/* Introduction / Overview */}
-                <div className="container mx-auto px-4 py-16 max-w-5xl">
+                <div className="container mx-auto px-4 py-8 max-w-5xl">
                     <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-orange-100">
                         <h2 className="font-display text-3xl font-bold text-orange-900 mb-6">Overview</h2>
                         <p className="text-gray-700 leading-relaxed text-lg mb-6">
@@ -226,9 +239,6 @@ const ShirdiYatra = () => {
                         </div>
                     </div>
 
-                    <div className="mt-12 max-w-md mx-auto text-center pb-12">
-                        <ShareGuide />
-                    </div>
                 </div>
 
             </main>

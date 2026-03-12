@@ -223,6 +223,18 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
             <Header />
 
             <main>
+                {/* Breadcrumbs and Share */}
+                <div className="container mx-auto px-4 mb-4">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">International Temple</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
+
                 {/* Hero Section */}
                 <section className="relative h-[50vh] md:h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900">
                     <div className="absolute inset-0">
@@ -527,11 +539,6 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                     </div>
                 </section>
 
-                <section className="py-12 bg-white">
-                    <div className="max-w-md mx-auto text-center">
-                        <ShareGuide />
-                    </div>
-                </section>
 
             </main>
 

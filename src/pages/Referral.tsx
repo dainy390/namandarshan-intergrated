@@ -47,7 +47,18 @@ const Referral = () => {
         <div className="min-h-screen bg-background flex flex-col">
             <Header />
 
-            <main className="flex-grow pt-20 md:pt-24 pb-16">
+            <main className="flex-grow pt-20 md:pt-36 pb-16">
+                {/* Breadcrumbs and Share */}
+                <div className="container mx-auto px-4 mb-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-primary/10">
+                        <nav className="flex items-center space-x-2 text-sm text-muted-foreground">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">Referral</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
                 {/* Hero Section */}
                 <div className="bg-secondary/30 py-12 mb-12">
                     <div className="container mx-auto px-4 text-center">
@@ -188,9 +199,6 @@ const Referral = () => {
                         </form>
                     </div>
 
-                    <div className="mt-16 max-w-md mx-auto text-center">
-                        <ShareGuide />
-                    </div>
                 </div>
             </main>
 

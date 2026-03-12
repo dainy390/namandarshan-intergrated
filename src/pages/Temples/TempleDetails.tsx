@@ -274,15 +274,18 @@ const TempleDetails = () => {
                 </div>
             </div>
 
-            {/* Breadcrumb */}
+            {/* Breadcrumb and Share */}
             <div className="bg-muted py-4 border-b">
                 <div className="container mx-auto px-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <Link to="/temples" className="hover:text-primary transition-colors">Temples</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <span className="text-foreground font-medium">{temple.name}</span>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/temples" className="hover:text-primary transition-colors">Temples</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-foreground font-medium">{temple.name}</span>
+                        </div>
+                        <ShareGuide />
                     </div>
                 </div>
             </div>
@@ -411,9 +414,6 @@ const TempleDetails = () => {
                                 </div>
                             )}
 
-                            <div className="mt-8 mb-12">
-                                <ShareGuide />
-                            </div>
                         </div>
                     </div>
 

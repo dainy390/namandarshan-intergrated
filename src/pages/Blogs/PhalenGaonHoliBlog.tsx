@@ -98,14 +98,17 @@ const PhalenGaonHoliBlog = () => {
                 </div>
 
                 <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="inline-flex items-center gap-2 text-white/70 text-sm mb-8 overflow-x-auto whitespace-nowrap pb-2 backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
-                        <Link to="/" className="hover:text-amber-400 transition-colors flex items-center gap-1">
-                            <Home className="w-4 h-4" /> Home
-                        </Link>
-                        <ChevronRight className="w-3 h-3 text-white/40" />
-                        <Link to="/blogs" className="hover:text-amber-400 transition-colors">Blog</Link>
-                        <ChevronRight className="w-3 h-3 text-white/40" />
-                        <span className="text-white font-medium">Phalen Gaon Ki Holi 2026</span>
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                        <div className="inline-flex items-center gap-2 text-white/70 text-sm overflow-x-auto whitespace-nowrap pb-2 backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
+                            <Link to="/" className="hover:text-amber-400 transition-colors flex items-center gap-1">
+                                <Home className="w-4 h-4" /> Home
+                            </Link>
+                            <ChevronRight className="w-3 h-3 text-white/40" />
+                            <Link to="/blogs" className="hover:text-amber-400 transition-colors">Blog</Link>
+                            <ChevronRight className="w-3 h-3 text-white/40" />
+                            <span className="text-white font-medium">Phalen Gaon Ki Holi 2026</span>
+                        </div>
+                        <ShareGuide />
                     </div>
 
                     <div className="max-w-lg lg:max-w-4xl mx-auto text-center animate-fade-in-up">
@@ -338,9 +341,6 @@ const PhalenGaonHoliBlog = () => {
                     {/* Sidebar / Sticky Menu */}
                     <div className="hidden lg:block lg:col-span-4">
                         <div className="sticky top-32 space-y-8">
-                            {/* Share Option */}
-                            <ShareGuide />
-
                             {/* Article Navigation */}
                             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                                 <h3 className="font-bold text-xl text-stone-900 mb-6 font-serif flex items-center gap-2">

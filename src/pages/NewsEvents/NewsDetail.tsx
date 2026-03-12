@@ -33,10 +33,13 @@ const NewsDetail = () => {
             </Helmet>
             <article className="min-h-screen bg-stone-50 pt-24 pb-16">
                 <Container className="max-w-4xl">
-                    <Link to="/news-events" className="inline-flex items-center text-stone-600 hover:text-orange-600 mb-8 transition-colors">
-                        <ArrowLeft className="w-4 h-4 mr-2" />
-                        Back to News
-                    </Link>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                        <Link to="/news-events" className="inline-flex items-center text-stone-600 hover:text-orange-600 transition-colors">
+                            <ArrowLeft className="w-4 h-4 mr-2" />
+                            Back to News
+                        </Link>
+                        <ShareGuide />
+                    </div>
 
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 leading-tight">
                         {newsItem.title}
@@ -62,9 +65,6 @@ const NewsDetail = () => {
                         dangerouslySetInnerHTML={{ __html: newsItem.content }}
                     />
 
-                    <div className="mt-16 pt-8 border-t border-stone-200 text-center">
-                        <ShareGuide />
-                    </div>
                 </Container>
             </article>
         </Layout>

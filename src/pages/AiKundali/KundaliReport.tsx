@@ -368,6 +368,10 @@ const KundaliReport = () => {
                                 <span>{data.birthDetails.place}</span>
                             </div>
                         </div>
+
+                        <div className="mt-8 flex justify-center">
+                            <ShareGuide />
+                        </div>
                     </div>
 
                     {/* Section 1: Birth Details */}
@@ -707,9 +711,6 @@ const KundaliReport = () => {
                         </div>
                     </SectionWrapper>
 
-                    <div className="mt-8 mb-12">
-                        <ShareGuide />
-                    </div>
 
                     {/* Footer Branding */}
                     <footer className="mt-24 pt-16 border-t border-border text-center pb-12">

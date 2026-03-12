@@ -22,6 +22,15 @@ const Gallery = () => {
     return (
         <Layout>
             <Container className="py-12 md:py-20">
+                {/* Breadcrumbs and Share */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100 mb-12">
+                    <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                        <a href="/" className="hover:text-primary transition-colors">Home</a>
+                        <span>/</span>
+                        <span className="text-primary font-medium">Gallery</span>
+                    </nav>
+                    <ShareGuide />
+                </div>
                 <div className="text-center mb-12">
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">Gallery</h1>
                     <p className="text-xl text-stone-600">Glimpses of spiritual journeys with Naman</p>
@@ -44,11 +53,6 @@ const Gallery = () => {
                     ))}
                 </div>
 
-                <div className="mt-20 border-t border-stone-100 pt-12 text-center">
-                    <div className="max-w-md mx-auto">
-                        <ShareGuide />
-                    </div>
-                </div>
             </Container>
         </Layout>
     );

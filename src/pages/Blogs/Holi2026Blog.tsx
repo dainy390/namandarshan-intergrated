@@ -152,9 +152,12 @@ const Holi2026Blog = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end">
                         <div className="w-full px-6 md:px-12 pb-12 text-white">
                             <div className="max-w-4xl">
-                                <span className="inline-block px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full mb-4 uppercase tracking-wider">
-                                    Festivals of India
-                                </span>
+                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                                    <span className="inline-block w-fit px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full uppercase tracking-wider">
+                                        Festivals of India
+                                    </span>
+                                    <ShareGuide />
+                                </div>
                                 <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
                                     Holi Festival 2026: History, Significance, Rituals & Celebration Guide
                                 </h1>
@@ -374,9 +377,7 @@ const Holi2026Blog = () => {
                     <div className="lg:col-span-4 space-y-8">
                         {/* Share */}
                         <div className="sticky top-28">
-                            <ShareGuide />
-
-                            <div className="mt-8 space-y-8">
+                            <div className="space-y-8">
                                 {/* Quick Facts */}
                                 <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                                     <h3 className="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">

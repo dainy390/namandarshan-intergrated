@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Loader2 } from "lucide-react";
+import { Loader2, Home, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import PrasadamCard from "./components/PrasadamCard";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
@@ -173,6 +174,18 @@ const PrasadamDetails = () => {
             <Header />
             <main className="flex-grow pt-52 pb-16">
                 <div className="container mx-auto px-4 max-w-6xl">
+                    {/* Breadcrumb and Share */}
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
+                        <div className="flex items-center gap-2 text-sm text-stone-500">
+                            <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/prasadam" className="hover:text-orange-600 transition-colors">Prasadam</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-stone-900 font-medium">{prasadam.title}</span>
+                        </div>
+                        <ShareGuide />
+                    </div>
+
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                         {/* Left Column: Image and Details */}
                         <div className="space-y-8">
@@ -242,10 +255,6 @@ const PrasadamDetails = () => {
                                     </div>
                                 </div>
                             )}
-
-                            <div className="mt-4">
-                                <ShareGuide />
-                            </div>
                         </div>
 
                         {/* Right Column: Order Form */}
