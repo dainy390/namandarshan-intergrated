@@ -116,14 +116,20 @@ test.describe('Form Submissions', () => {
     await page.fill('#date', '2026-12-25');
     await page.fill('#request', 'This is a test request');
     
-    // Intercept WhatsApp link opening
+    // Submit
+    await page.getByRole('button', { name: /Confirm Booking/i }).click();
+
+    // Verify Thank You page
+    await expect(page).toHaveURL(/\/thank-you/);
+    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+
+    // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
       page.context().waitForEvent('page'),
-      page.getByRole('button', { name: /Confirm Booking/i }).click()
+      page.getByRole('button', { name: /Chat Now/i }).click()
     ]);
     
     expect(newPage.url()).toContain('whatsapp.com');
-    await expect(page.getByText(/Booking submitted successfully/i)).toBeVisible();
   });
 
   test('Puja Booking Submission', async ({ page }) => {
@@ -144,13 +150,19 @@ test.describe('Form Submissions', () => {
     await page.fill('#purpose', 'Test Purpose');
     
     // Submit
+    await page.getByRole('button', { name: /Confirm Booking|Submit Puja Request/i }).click();
+
+    // Verify Thank You page
+    await expect(page).toHaveURL(/\/thank-you/);
+    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+
+    // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
-        page.context().waitForEvent('page'),
-        page.getByRole('button', { name: /Confirm Booking|Submit Puja Request/i }).click()
+      page.context().waitForEvent('page'),
+      page.getByRole('button', { name: /Chat Now/i }).click()
     ]);
     
     expect(newPage.url()).toContain('whatsapp.com');
-    await expect(page.getByText(/submitted successfully/i).first()).toBeVisible();
   });
 
   test('Prasadam Order Submission', async ({ page }) => {
@@ -166,13 +178,20 @@ test.describe('Form Submissions', () => {
     await page.fill('#whatsapp', '9876543210');
     await page.locator('#address').fill('123 Test Street, Ayodhya, PIN 123456');
     
+    // Submit
+    await page.getByRole('button', { name: /Place Order Now/i }).click();
+
+    // Verify Thank You page
+    await expect(page).toHaveURL(/\/thank-you/);
+    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+
+    // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
-        page.context().waitForEvent('page'),
-        page.getByRole('button', { name: /Place Order Now/i }).click()
+      page.context().waitForEvent('page'),
+      page.getByRole('button', { name: /Chat Now/i }).click()
     ]);
     
     expect(newPage.url()).toContain('whatsapp.com');
-    await expect(page.getByText(/placed successfully/i).first()).toBeVisible();
   });
 
   test('Chadhawa Submission', async ({ page }) => {
@@ -191,12 +210,19 @@ test.describe('Form Submissions', () => {
     await page.fill('#gotra', 'Test Gotra');
     await page.locator('#message').fill('Test Chadhawa Message');
     
+    // Submit
+    await page.getByRole('button', { name: /CONFIRM BOOKING/i }).click();
+
+    // Verify Thank You page
+    await expect(page).toHaveURL(/\/thank-you/);
+    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+
+    // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
-        page.context().waitForEvent('page'),
-        page.getByRole('button', { name: /CONFIRM BOOKING/i }).click()
+      page.context().waitForEvent('page'),
+      page.getByRole('button', { name: /Chat Now/i }).click()
     ]);
     
     expect(newPage.url()).toContain('whatsapp.com');
-    await expect(page.getByText(/Offering Confirmed|submitted/i).first()).toBeVisible();
   });
 });
