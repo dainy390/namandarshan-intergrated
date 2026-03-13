@@ -9,10 +9,13 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Loader2 } from "lucide-react";
+import { Loader2, Home, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import PrasadamCard from "./components/PrasadamCard";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
+import { ShareGuide } from "@/components/common/ShareGuide";
+
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
@@ -144,7 +147,7 @@ const PrasadamDetails = () => {
                 toast.success(`Order for ${quantity} packs of ${prasadam.title} placed successfully!`);
                 const message = `Namaste 🙏\n\nI want to order Prasadam.\n\n*Name:* ${formData.name}\n*Prasadam:* ${prasadam.title}\n*Quantity:* ${quantity}\n*Address:* ${formData.address}\n\nPlease process my order.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                
+
                 markConverted();
                 navigate("/thank-you", { state: { whatsappLink, returnUrl: window.location.pathname } });
                 setFormData({ name: "", mobile: "", email: "", whatsapp: "", address: "" });
@@ -172,8 +175,20 @@ const PrasadamDetails = () => {
                 structuredData={prasadam.structuredData}
             />
             <Header />
-            <main className="flex-grow pt-52 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4 max-w-6xl">
+                    {/* Breadcrumb and Share */}
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
+                        <div className="flex items-center gap-2 text-sm text-stone-500">
+                            <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/prasadam" className="hover:text-orange-600 transition-colors">Prasadam</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-stone-900 font-medium">{prasadam.title}</span>
+                        </div>
+                        <ShareGuide />
+                    </div>
+
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                         {/* Left Column: Image and Details */}
                         <div className="space-y-8">
@@ -194,7 +209,9 @@ const PrasadamDetails = () => {
 
                             {/* Description */}
                             <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
-                                <h1 className="font-display text-4xl font-bold text-stone-900 mb-2">{prasadam.title}</h1>
+                                <div>
+                                    <h1 className="font-display text-4xl font-bold text-stone-900 mb-2">{prasadam.title}</h1>
+                                </div>
                                 <p className="text-lg text-orange-600 font-medium mb-6">{prasadam.templeName}</p>
                                 <p className="text-stone-700 text-lg leading-relaxed mb-6">
                                     {prasadam.description}

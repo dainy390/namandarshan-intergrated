@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 import AstroBookingModal from "@/components/booking/AstroBookingModal";
 import { ShieldCheck, UserCheck, FileText, Lock, ScrollText, Briefcase, Heart, Star, ChevronDown, ChevronUp } from "lucide-react";
@@ -78,11 +79,23 @@ const Astro = () => {
                 description="Get accurate daily horoscope and personalized Vedic astrology consultations. Talk to verified astrologers for career, marriage, and life guidance."
             />
             <Header />
-            <main className="flex-grow pt-44 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <AstroBookingModal
                     isOpen={isBookingOpen}
                     onClose={handleClose}
                 />
+
+                {/* Breadcrumbs and Share */}
+                <div className="container mx-auto px-4 mb-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-orange-100">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">Astro</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
 
                 {/* Hero Section */}
                 <div className="container mx-auto px-4 mb-16">
@@ -386,7 +399,6 @@ const Astro = () => {
                         </div>
                     </div>
                 </div>
-
 
 
             </main>

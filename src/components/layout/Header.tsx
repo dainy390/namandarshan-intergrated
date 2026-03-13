@@ -69,7 +69,7 @@ const Header = () => {
                 href="https://chat.whatsapp.com/D0jvm94aVqU9rnj0EgVSVI"
                 target="_blank"
                 rel="noreferrer"
-                className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
+                className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
               >
                 Join Naman Parivaar
               </a>
@@ -171,6 +171,13 @@ const Header = () => {
                     Kundli
                   </Link>
                   <Link
+                    to="/ai-kundli"
+                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
+                    onClick={() => setIsAstroDropdownOpen(false)}
+                  >
+                    AI Kundli
+                  </Link>
+                  <Link
                     to="/vedic-consultants"
                     className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
                     onClick={() => setIsAstroDropdownOpen(false)}
@@ -185,9 +192,9 @@ const Header = () => {
       </div>
 
       {/* Payment Gateway Banner */}
-      <div className="hidden lg:block bg-accent/10 border-t border-accent/20">
+      <div className="hidden lg:block bg-primary/10 border-t border-primary/20">
         <div className="container mx-auto px-4 overflow-hidden">
-          <div className="flex items-center h-8 text-accent animate-marquee-continuous w-max">
+          <div className="flex items-center h-8 text-primary animate-marquee-continuous w-max">
             {/* Set 1 */}
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
@@ -279,6 +286,13 @@ const Header = () => {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Kundli
+                  </Link>
+                  <Link
+                    to="/ai-kundli"
+                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    AI Kundli
                   </Link>
                   <Link
                     to="/vedic-consultants"

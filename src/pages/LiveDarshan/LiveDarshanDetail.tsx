@@ -5,7 +5,8 @@ import SEO from "@/components/SEO";
 import { useParams, Link } from "react-router-dom";
 import { liveChannels } from "@/data/liveDarshanData";
 import { Button } from "@/components/ui/button";
-import { MapPin, ArrowLeft } from "lucide-react";
+import { MapPin, ArrowLeft, Home, ChevronRight } from "lucide-react";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const LiveDarshanDetail = () => {
     const { slug } = useParams();
@@ -43,6 +44,19 @@ const LiveDarshanDetail = () => {
             />
             <Header />
             <main className="flex-grow pt-32 pb-16">
+                {/* Breadcrumb and Share */}
+                <div className="container mx-auto px-4 mb-4">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div className="flex items-center gap-2 text-sm text-stone-500">
+                            <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/live-darshan" className="hover:text-orange-600 transition-colors">Live Darshan</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-stone-900 font-medium">{channel.name}</span>
+                        </div>
+                        <ShareGuide />
+                    </div>
+                </div>
 
                 {/* Hero Section */}
                 <div className="relative h-[50vh] w-full bg-orange-50 flex flex-col items-center justify-center">

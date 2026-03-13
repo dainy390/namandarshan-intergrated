@@ -1,6 +1,7 @@
 import React from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const GALLERY_IMAGES = [
     { url: "https://res.cloudinary.com/dryickpre/image/upload/v1770115968/neelkanth-3_gg9djt.jpg", alt: "Neelkanth Mahadev" },
@@ -21,6 +22,15 @@ const Gallery = () => {
     return (
         <Layout>
             <Container className="py-12 md:py-20">
+                {/* Breadcrumbs and Share */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100 mb-12">
+                    <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                        <a href="/" className="hover:text-primary transition-colors">Home</a>
+                        <span>/</span>
+                        <span className="text-primary font-medium">Gallery</span>
+                    </nav>
+                    <ShareGuide />
+                </div>
                 <div className="text-center mb-12">
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">Gallery</h1>
                     <p className="text-xl text-stone-600">Glimpses of spiritual journeys with Naman</p>
@@ -42,6 +52,7 @@ const Gallery = () => {
                         </div>
                     ))}
                 </div>
+
             </Container>
         </Layout>
     );

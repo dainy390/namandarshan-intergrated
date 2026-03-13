@@ -5,11 +5,13 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Helmet } from 'react-helmet-async';
 import { getApiUrl } from "@/utils/api";
-import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft } from "lucide-react";
+import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import SacredRitualProcess from "./components/SacredRitualProcess";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PujaBookingModal from "@/components/booking/PujaBookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const PujaDetails = () => {
     const { slug } = useParams();
@@ -117,16 +119,20 @@ const PujaDetails = () => {
                 structuredData={puja.structuredData}
             />
             <Header />
-            <main className="flex-grow pt-24 md:pt-32">
+            <main className="flex-grow pt-32 md:pt-44 lg:pt-48">
                 {/* 1. Hero Section (Split Layout) */}
                 <section className="container mx-auto px-4 mb-16">
-                    {/* Back Button */}
-                    <button
-                        onClick={() => navigate("/puja")}
-                        className="flex items-center text-stone-500 font-medium hover:text-orange-600 gap-2 mb-8 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" /> Back to All Pujas
-                    </button>
+                    {/* Breadcrumb and Share */}
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                        <div className="flex items-center gap-2 text-sm text-stone-500">
+                            <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/puja" className="hover:text-orange-600 transition-colors">Puja</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-stone-900 font-medium">{puja.title}</span>
+                        </div>
+                        <ShareGuide />
+                    </div>
 
                     <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
                         {/* Text Content */}

@@ -19,6 +19,7 @@ import { offerings } from "@/pages/Chadhava/data";
 import { prasadams } from "@/pages/Prasadam/data";
 import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const TempleDetails = () => {
     const { slug } = useParams();
@@ -164,7 +165,7 @@ const TempleDetails = () => {
             />
 
             {/* Hero Section */}
-            <div className="relative h-[60vh] w-full mt-28 md:mt-32">
+            <div className="relative h-[60vh] w-full mt-40 md:mt-44 lg:mt-48">
                 <img
                     src={temple.image}
                     alt={temple.name}
@@ -224,15 +225,18 @@ const TempleDetails = () => {
                 </div>
             </div>
 
-            {/* Breadcrumb */}
+            {/* Breadcrumb and Share */}
             <div className="bg-muted py-4 border-b">
                 <div className="container mx-auto px-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <Link to="/temples" className="hover:text-primary transition-colors">Temples</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <span className="text-foreground font-medium">{temple.name}</span>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/temples" className="hover:text-primary transition-colors">Temples</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-foreground font-medium">{temple.name}</span>
+                        </div>
+                        <ShareGuide />
                     </div>
                 </div>
             </div>
@@ -369,7 +373,9 @@ const TempleDetails = () => {
                         <div
                             className="bg-card border rounded-xl p-6 shadow-sm sticky top-36"
                         >
-                            <h3 className="font-display text-2xl font-bold mb-6">Visitor Information</h3>
+                            <div className="flex justify-between items-start gap-4 mb-6">
+                                <h3 className="font-display text-2xl font-bold">Visitor Information</h3>
+                            </div>
 
                             {temple.liveDarshanUrl && (
                                 <a

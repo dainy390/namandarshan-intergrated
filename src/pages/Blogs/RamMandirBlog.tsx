@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import CommentSection from "@/components/common/CommentSection";
 
+
 // Using the image URL directly as provided in the previous simple version
 const ramMandirImage = "https://res.cloudinary.com/dryickpre/image/upload/v1770198268/WhatsApp_Image_2026-02-04_at_15.12.54_uyqvre.jpg";
 
@@ -50,23 +51,26 @@ const RamMandirBlog = () => {
                 description="Explore the intricate history of Ram Mandir in Ayodhya, tracing its journey from ancient beliefs about Lord Rama's birthplace through centuries of dispute, legal battles, and the landmark Supreme Court verdict. Delve into the architectural marvel of the new temple and its profound cultural significance."
             />
             <Header />
-            <main className="pt-32 pb-16">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb */}
-                    <div className="flex items-center gap-2 text-sm text-stone-600 mb-6">
-                        <Link to="/" className="hover:text-orange-600 flex items-center gap-1">
-                            <Home className="w-4 h-4" /> Home
-                        </Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <Link to="/#spiritual-reads" className="hover:text-orange-600">Blog</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <span className="text-orange-600 font-medium">Ram Mandir: A Victory of Faith</span>
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div className="flex items-center gap-2 text-sm text-stone-600">
+                            <Link to="/" className="hover:text-orange-600 flex items-center gap-1">
+                                <Home className="w-4 h-4" /> Home
+                            </Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/#spiritual-reads" className="hover:text-orange-600">Blog</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-orange-600 font-medium">Ram Mandir: A Victory of Faith</span>
+                        </div>
+
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-stone-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-stone-100">
                                 <h3 className="font-bold text-lg mb-4 text-stone-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -99,7 +103,7 @@ const RamMandirBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full mb-8">
+                                <div className="sticky top-40 md:top-48 lg:top-52">
                                     <img src={ramMandirImage} alt="Ram Mandir Ayodhya" className="w-full h-auto" />
                                 </div>
 
@@ -201,20 +205,22 @@ const RamMandirBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-stone-100">
-                                <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-stone-50 rounded-lg transition-colors border-b last:border-0 border-stone-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-stone-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-stone-100 flex flex-col gap-8">
+                                <div>
+                                    <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-stone-50 rounded-lg transition-colors border-b last:border-0 border-stone-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-stone-800 group-hover:text-orange-600 line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

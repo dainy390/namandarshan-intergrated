@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
 
+
 const PhalenGaonHoliBlog = () => {
     const schemas = [
         {
@@ -97,14 +98,17 @@ const PhalenGaonHoliBlog = () => {
                 </div>
 
                 <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="inline-flex items-center gap-2 text-white/70 text-sm mb-8 overflow-x-auto whitespace-nowrap pb-2 backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
-                        <Link to="/" className="hover:text-amber-400 transition-colors flex items-center gap-1">
-                            <Home className="w-4 h-4" /> Home
-                        </Link>
-                        <ChevronRight className="w-3 h-3 text-white/40" />
-                        <Link to="/blogs" className="hover:text-amber-400 transition-colors">Blog</Link>
-                        <ChevronRight className="w-3 h-3 text-white/40" />
-                        <span className="text-white font-medium">Phalen Gaon Ki Holi 2026</span>
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                        <div className="inline-flex items-center gap-2 text-white/70 text-sm overflow-x-auto whitespace-nowrap pb-2 backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
+                            <Link to="/" className="hover:text-amber-400 transition-colors flex items-center gap-1">
+                                <Home className="w-4 h-4" /> Home
+                            </Link>
+                            <ChevronRight className="w-3 h-3 text-white/40" />
+                            <Link to="/blogs" className="hover:text-amber-400 transition-colors">Blog</Link>
+                            <ChevronRight className="w-3 h-3 text-white/40" />
+                            <span className="text-white font-medium">Phalen Gaon Ki Holi 2026</span>
+                        </div>
+
                     </div>
 
                     <div className="max-w-lg lg:max-w-4xl mx-auto text-center animate-fade-in-up">
@@ -226,7 +230,7 @@ const PhalenGaonHoliBlog = () => {
                         <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                             <h2 className="text-3xl font-bold text-stone-900 mb-8 font-serif">Practical Guide: Visiting Phalen</h2>
 
-                            <div className="space-y-10">
+                            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                                 <div id="travel-guide">
                                     <h3 className="text-xl font-bold text-stone-800 flex items-center gap-3 mb-5">
                                         <Map className="text-orange-500" /> Reaching Phalen Village
@@ -271,7 +275,7 @@ const PhalenGaonHoliBlog = () => {
                                         </ul>
                                     </div>
                                 </div>
-                            </div>
+                            </main>
                         </div>
 
                         {/* Naman Darshan Promo */}
@@ -336,8 +340,7 @@ const PhalenGaonHoliBlog = () => {
 
                     {/* Sidebar / Sticky Menu */}
                     <div className="hidden lg:block lg:col-span-4">
-                        <div className="sticky top-32 space-y-8">
-
+                        <div className="sticky top-40 md:top-48 lg:top-52 space-y-8">
                             {/* Article Navigation */}
                             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                                 <h3 className="font-bold text-xl text-stone-900 mb-6 font-serif flex items-center gap-2">
@@ -365,34 +368,6 @@ const PhalenGaonHoliBlog = () => {
                                     ))}
                                 </ul>
                             </div>
-
-                            {/* //Help CTA
-                            <div className="bg-stone-900 rounded-3xl p-8 text-white relative overflow-hidden group">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl transform group-hover:scale-150 transition-transform duration-1000"></div>
-                                <h3 className="font-bold text-2xl mb-3 font-serif relative z-10">Need Assistance?</h3>
-                                <p className="text-stone-400 mb-8 text-sm leading-relaxed relative z-10">
-                                    Navigating Phalen and Braj during Holika Dahan requires precise timing and transport. Let our experts arrange your darshan.
-                                </p>
-
-                                <form className="space-y-4 relative z-10">
-                                    <input
-                                        type="text"
-                                        placeholder="Full Name"
-                                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-orange-500/50 focus:bg-white/10 transition-all text-white placeholder-stone-500"
-                                    />
-                                    <input
-                                        type="tel"
-                                        placeholder="WhatsApp Number"
-                                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-orange-500/50 focus:bg-white/10 transition-all text-white placeholder-stone-500"
-                                    />
-                                    <button
-                                        type="button"
-                                        className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-orange-50 transition-colors shadow-lg mt-2"
-                                    >
-                                        Request Callback
-                                    </button>
-                                </form>
-                            </div> */}
                         </div>
                     </div>
 

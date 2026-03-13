@@ -69,6 +69,16 @@ const heroSlides: HeroSlide[] = [
   // },
   // New: International Temple Darshan Banner
   {
+    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770900508/Textless_xjhkt4.jpg",
+    tagline: <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>,
+    heading: <>Holi Rush at Banke Bihari Temple? </>,
+    cta: "Speak With Our Team",
+    path: "/darshan/banke-bihari",
+    style: { backgroundPosition: "25% 15%" }
+  },
+  // New: International Temple Darshan Banner 
+  {
+    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     image:
       "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     tagline: "",
@@ -345,6 +355,26 @@ const HeroSection = () => {
       </Helmet>
 
       {/* Background Images with Rotation */}
+      {heroSlides.map((slide, index) => (
+        <div
+          key={index}
+          className={`absolute top-0 left-0 right-0 bottom-0 hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
+            } ${slide.className || ""}`}
+        >
+          <img
+            src={slide.image}
+            alt="Hero Background"
+            width={1920}
+            height={1080}
+            loading={index === 0 ? "eager" : "lazy"}
+            className="w-full h-full object-cover"
+            style={{
+              objectPosition: (slide.style as any)?.backgroundPosition || "center",
+            }}
+          />
+          <div className={`absolute inset-0 ${slide.heading === "International Temple Darshan" ? "bg-black/10" : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"}`} />
+        </div>
+      ))}
       {heroSlides.map((slide, index) => {
         if (!renderedSlides.has(index)) return null;
 

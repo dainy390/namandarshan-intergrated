@@ -1,0 +1,336 @@
+﻿{
+  "config": {
+    "configFile": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\playwright.config.ts",
+    "rootDir": "C:/Users/roya6/OneDrive/Desktop/Naman-newfront/namandarshan/tests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/roya6/OneDrive/Desktop/Naman-newfront/namandarshan/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/roya6/OneDrive/Desktop/Naman-newfront/namandarshan/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/roya6/OneDrive/Desktop/Naman-newfront/namandarshan/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/roya6/OneDrive/Desktop/Naman-newfront/namandarshan/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/roya6/OneDrive/Desktop/Naman-newfront/namandarshan/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/roya6/OneDrive/Desktop/Naman-newfront/namandarshan/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 6,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://127.0.0.1:8080",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "forms.spec.ts",
+      "file": "forms.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Form Submissions",
+          "file": "forms.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Darshan Booking Submission",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 55732,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-12T07:33:57.143Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3d495e9d89fc3701f213-19fc57812850a1e54c7c",
+              "file": "forms.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "Puja Booking Submission",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 60467,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\tests\\forms.spec.ts",
+                            "column": 16,
+                            "line": 32
+                          },
+                          "message": "Error: page.goto: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:8080/puja\", waiting until \"load\"\u001b[22m\n\n\n  30 |   test('Puja Booking Submission', async ({ page }) => {\n  31 |     await setupAnomalyDetection(page);\n> 32 |     await page.goto('/puja');\n     |                ^\n  33 |     \n  34 |     // Open a booking modal\n  35 |     await page.getByRole('button', { name: /Book Now|Inquiry/i }).first().click();\n    at C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\tests\\forms.spec.ts:32:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-12T07:33:57.083Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\test-results\\forms-Form-Submissions-Puja-Booking-Submission-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\test-results\\forms-Form-Submissions-Puja-Booking-Submission-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3d495e9d89fc3701f213-5eea37388a43b0dd3a2c",
+              "file": "forms.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "Prasadam Order Submission",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "timedOut",
+                      "duration": 60194,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\tests\\forms.spec.ts",
+                            "column": 16,
+                            "line": 59
+                          },
+                          "message": "Error: page.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#name')\u001b[22m\n\n\n  57 |     await page.goto('/prasadam/ayodhya-laddu'); \n  58 |     \n> 59 |     await page.fill('#name', 'Test User');\n     |                ^\n  60 |     await page.fill('#mobile', '9876543210');\n  61 |     await page.fill('#email', 'test@example.com');\n  62 |     await page.fill('#whatsapp', '9876543210');\n    at C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\tests\\forms.spec.ts:59:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-12T07:33:57.209Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\test-results\\forms-Form-Submissions-Prasadam-Order-Submission-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\test-results\\forms-Form-Submissions-Prasadam-Order-Submission-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3d495e9d89fc3701f213-3f5d5e3499e9ba28a047",
+              "file": "forms.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "Chadhawa Submission",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 60389,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\tests\\forms.spec.ts",
+                            "column": 16,
+                            "line": 76
+                          },
+                          "message": "Error: page.goto: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:8080/chadhava/vastra-seva\", waiting until \"load\"\u001b[22m\n\n\n  74 |   test('Chadhawa Submission', async ({ page }) => {\n  75 |     await setupAnomalyDetection(page);\n> 76 |     await page.goto('/chadhava/vastra-seva');\n     |                ^\n  77 |     \n  78 |     await page.getByRole('button', { name: /Book Seva Now/i }).click();\n  79 |     \n    at C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\tests\\forms.spec.ts:76:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-12T07:33:57.178Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\test-results\\forms-Form-Submissions-Chadhawa-Submission-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\roya6\\OneDrive\\Desktop\\Naman-newfront\\namandarshan\\test-results\\forms-Form-Submissions-Chadhawa-Submission-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3d495e9d89fc3701f213-ab7225507cc05f3900f6",
+              "file": "forms.spec.ts",
+              "line": 74,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-03-12T07:33:48.918Z",
+    "duration": 69681.054,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

@@ -92,7 +92,7 @@ const Puja = () => {
                 description="Book authentic online puja rituals performed by qualified pandits. Get video recording and prasad delivered to your home."
             />
             <Header />
-            <main className="flex-grow pt-28 lg:pt-36 pb-16"> {/* Adjusted padding to match fixed header height (10rem on desktop) */}
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16"> {/* Adjusted padding to match fixed header height */}
 
                 {/* Hero Carousel Section */}
                 <div className="relative w-full h-[80vh] mb-16 bg-black">

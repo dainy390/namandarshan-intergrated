@@ -24,6 +24,7 @@ import {
     ArrowRight,
 } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 import { Darshan } from "../types/darshan";
 import { getApiUrl } from "@/utils/api";
 
@@ -212,7 +213,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
     }
 
     return (
-        <div className="min-h-screen bg-stone-50 pt-20 lg:pt-36">
+        <div className="min-h-screen bg-stone-50 pt-36 md:pt-48 lg:pt-52">
             <SEO
                 title={pageTitle}
                 description={fixCase(temple.seoDescription || temple.description)}
@@ -222,6 +223,18 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
             <Header />
 
             <main>
+                {/* Breadcrumbs and Share */}
+                <div className="container mx-auto px-4 mb-4">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">International Temple</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
+
                 {/* Hero Section */}
                 <section className="relative h-[50vh] md:h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900">
                     <div className="absolute inset-0">
@@ -232,7 +245,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
                     </div>
-                    <div className="relative z-10 container mx-auto px-4 text-center mt-20">
+                    <div className="relative z-10 container mx-auto px-4 text-center mt-28 md:mt-32">
                         <RevealOnScroll>
                             <div className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-white/90 text-sm mb-6 border border-white/20">
                                 <MapPin className="w-4 h-4" />
@@ -525,6 +538,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                         </RevealOnScroll>
                     </div>
                 </section>
+
 
             </main>
 
