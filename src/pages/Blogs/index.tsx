@@ -232,7 +232,6 @@ const blogs = [
         link: "/blog/holi-2026-history-significance-rituals",
         readTime: "5 min read"
     }
-
 ];
 
 const sidebarLinks = [
