@@ -52,7 +52,7 @@ const Astro = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 

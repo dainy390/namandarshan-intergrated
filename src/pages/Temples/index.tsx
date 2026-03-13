@@ -33,7 +33,7 @@ const Temples = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     useEffect(() => {
@@ -143,7 +143,7 @@ const Temples = () => {
                     {/* Page Title */}
                     <div className="text-center mb-12">
                         <h1 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4 italic">
-                            Temples in India
+                            Sacred Temples Worldwide
                         </h1>
                         <p className="max-w-4xl mx-auto mt-6" style={{
                             fontFamily: '"Tangerine", Sans-serif',
@@ -152,7 +152,7 @@ const Temples = () => {
                             color: 'var(--e-global-color-0467c4d)',
                             lineHeight: '1.2'
                         }}>
-                            Discover and book divine experiences at the most sacred sites across the country.
+                            Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world.
                         </p>
                     </div>
 

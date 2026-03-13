@@ -25,7 +25,7 @@ const ThankYou = () => {
 
     useEffect(() => {
         if (!whatsappLink) {
-            navigate("/");
+            navigate("/", { replace: true });
             return;
         }
 
@@ -47,11 +47,14 @@ const ThankYou = () => {
         if (whatsappLink) {
             window.open(whatsappLink, "_blank");
         }
-        if (returnUrl) {
-            navigate(returnUrl);
-        } else {
-            navigate(-1);
-        }
+        // Use a small timeout to let the window.open finish before navigating the current tab
+        setTimeout(() => {
+            if (returnUrl) {
+                navigate(returnUrl, { replace: true });
+            } else {
+                navigate(-1);
+            }
+        }, 100);
     };
 
     return (
@@ -116,7 +119,7 @@ const ThankYou = () => {
                             </Button>
                             <Button
                                 variant="outline"
-                                onClick={() => navigate(returnUrl || "/")}
+                                onClick={() => navigate(returnUrl || "/", { replace: true })}
                                 className="border-stone-200 text-stone-600 hover:bg-stone-50 font-bold h-10 md:h-12 px-4 md:px-6 rounded-lg md:rounded-xl flex items-center justify-center gap-2 text-xs md:text-sm"
                             >
                                 <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
@@ -134,6 +137,7 @@ const ThankYou = () => {
                                     <Link 
                                         key={item.title} 
                                         to={item.path}
+                                        replace={true}
                                         className="group p-2 md:p-3 bg-white border border-stone-50 shadow-sm rounded-lg md:rounded-xl hover:border-orange-200 transition-all hover:shadow-md text-center flex flex-col items-center justify-center"
                                     >
                                         <div className={`w-7 h-7 md:w-10 md:h-10 ${item.bg} ${item.color} rounded-md md:rounded-lg flex items-center justify-center mb-1 md:mb-2 group-hover:scale-110 transition-transform`}>
