@@ -421,7 +421,7 @@ const MathuraJanmabhoomiBlog = () => {
                                 <div>
                                     <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Explore More</h3>
                                     <div className="space-y-4 mt-6">
-                                        <Link to="/blog/barsana-lathmar-holi-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
+                                        <Link to="/blog/lathmar-holi-barsana-2026-darshan-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
                                             <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Barsana Lathmar Holi Complete Guide</p>
                                         </Link>
                                         <Link to="/blog/nandgaon-lathmar-holi-dates-history" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">

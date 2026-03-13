@@ -380,44 +380,14 @@ const KrishnaJanmashtami2026Blog = () => {
                                             </div>
                                         </div>
                                     </section>
-
+ 
                                     <section id="maharashtra-fame">
                                         <h2 className="text-2xl font-bold text-slate-900 mb-4">Dahi Handi in Maharashtra</h2>
                                         <p>
                                             In Maharashtra, Dahi Handi is celebrated on a grand scale in cities like Mumbai and Pune. Streets echo with the joyful chant of <span className="font-bold text-amber-600">"Ala Re Ala, Govinda Ala!"</span> as Govinda Pathaks (teams) attempt to reach pots hung 30-40 feet high.
                                         </p>
                                     </section>
-
-                                    <hr className="my-8" />
-
-                                    <section id="shakti-peethas">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display flex items-center gap-2">
-                                            <MapPin className="w-8 h-8 text-amber-500" /> Pilgrimage to Krishna's Land
-                                        </h2>
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                            <div className="p-6 bg-amber-600 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">Mathura Janmabhoomi</h3>
-                                                <p className="text-xs mb-4 opacity-90">Visit the divine birthplace of Lord Krishna.</p>
-                                                <Link to="/darshan/mathura" className="mt-4 bg-white text-amber-600 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Book Darshan</Link>
-                                            </div>
-                                            <div className="p-6 bg-slate-900 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">Vrindavan Guide</h3>
-                                                <p className="text-xs mb-4 opacity-90">Experience Banke Bihari's Janmashtami festivities.</p>
-                                                <Link to="/darshan/vrindavan" className="mt-4 bg-white text-slate-900 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Explore Vrindavan</Link>
-                                            </div>
-                                            <div className="p-6 bg-blue-600 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">Dwarka Kingdom</h3>
-                                                <p className="text-xs mb-4 opacity-90">Darshan at the kingdom established by Krishna.</p>
-                                                <Link to="/darshan/dwarka" className="mt-4 bg-white text-blue-600 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Book Dwarka</Link>
-                                            </div>
-                                            <div className="p-6 bg-orange-600 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">ISKCON Temples</h3>
-                                                <p className="text-xs mb-4 opacity-90">Grand Janmashtami kirtans and celebrations.</p>
-                                                <Link to="/darshan/iskcon" className="mt-4 bg-white text-orange-600 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Find Near You</Link>
-                                            </div>
-                                        </div>
-                                    </section>
-
+ 
                                     <section id="faqs">
                                         <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display flex items-center gap-2">
                                             <HelpCircle className="w-8 h-8 text-amber-500" /> Frequently Asked Questions
@@ -436,7 +406,7 @@ const KrishnaJanmashtami2026Blog = () => {
                                             ))}
                                         </div>
                                     </section>
-
+ 
                                     <section className="bg-gradient-to-br from-amber-600 to-orange-700 rounded-3xl p-8 text-white shadow-xl text-center">
                                         <h3 className="text-3xl font-bold mb-4 font-display">Shubh Janmashtami!</h3>
                                         <p className="text-lg mb-8 opacity-90 max-w-xl mx-auto italic">
@@ -446,19 +416,19 @@ const KrishnaJanmashtami2026Blog = () => {
                                             <Link to="/darshan" className="inline-block bg-white text-amber-600 font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-slate-100 transition-all transform hover:-translate-y-1">
                                                 Plan Your Pilgrimage
                                             </Link>
-                                            <a href="https://wa.me/917300620809" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:-translate-y-1">
+                                            <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:-translate-y-1">
                                                 WhatsApp Support
                                             </a>
                                         </div>
                                     </section>
-
+ 
                                     <p className="text-center font-bold text-amber-600 mt-8 mb-8 bg-amber-50 py-4 rounded-xl border border-amber-100 flex items-center justify-center gap-2 italic">
                                         Jai Shree Krishna! 🙏💙 हर हर महादेव!
                                     </p>
                                 </div>
                             </div>
                         </article>
-
+ 
                         {/* Right Sidebar */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
@@ -479,7 +449,7 @@ const KrishnaJanmashtami2026Blog = () => {
                                         </div>
                                     </div>
                                 </div>
-
+ 
                                 <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-6 text-white text-center shadow-lg">
                                     <h4 className="font-bold text-xl mb-2 italic">Mathura Visit?</h4>
                                     <p className="text-xs text-slate-300 mb-4 leading-relaxed">Book your Janmabhoomi darshan and celebrate at the birthplace of Lord Krishna.</p>
@@ -489,7 +459,7 @@ const KrishnaJanmashtami2026Blog = () => {
                                         </button>
                                     </Link>
                                 </div>
-
+ 
                                 <div>
                                     <h3 className="font-bold text-lg mb-4 border-b pb-2 text-slate-800">Latest Blogs</h3>
                                     <div className="space-y-4 text-xs font-medium">
@@ -506,5 +476,5 @@ const KrishnaJanmashtami2026Blog = () => {
         </div>
     );
 };
-
+ 
 export default KrishnaJanmashtami2026Blog;

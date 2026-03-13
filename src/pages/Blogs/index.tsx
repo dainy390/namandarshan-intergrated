@@ -304,11 +304,11 @@ const Blogs = () => {
                                 className="group block bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden border border-stone-100"
                             >
                                 <div className="grid md:grid-cols-3 gap-0">
-                                    <div className="h-48 md:h-full w-full overflow-hidden">
+                                    <div className={`h-48 md:h-full w-full overflow-hidden ${/(hanuman|krishna-janmashtami|chaitra-navratri)/.test(blog.link) ? 'bg-[#FFF8F0] flex items-center justify-center p-4' : ''}`}>
                                         <img
                                             src={blog.image}
                                             alt={blog.title}
-                                            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                                            className={`w-full h-full transform group-hover:scale-105 transition-transform duration-500 rounded-xl ${/(hanuman|krishna-janmashtami|chaitra-navratri)/.test(blog.link) ? 'object-contain shadow-sm' : 'object-cover'}`}
                                         />
                                     </div>
                                     <div className="p-6 md:p-8 md:col-span-2 flex flex-col justify-center">
@@ -349,35 +349,27 @@ const Blogs = () => {
                                             <div className="bg-white p-2 rounded-lg shadow-sm group-hover:scale-110 transition-transform">
                                                 {item.icon}
                                             </div>
-                                            <div>
-                                                <h4 className="font-bold text-stone-900 group-hover:text-primary transition-colors">
-                                                    {item.title}
-                                                </h4>
-                                                <p className="text-xs text-stone-500 font-medium">
-                                                    {item.description}
-                                                </p>
+                                            <div className="flex flex-col">
+                                                <span className="font-bold text-stone-900 group-hover:text-stone-700 transition-colors">{item.title}</span>
+                                                <span className="text-xs text-stone-600">{item.description}</span>
                                             </div>
-                                            <ChevronRight className="w-4 h-4 ml-auto opacity-50 group-hover:opacity-100 transition-opacity" />
+                                            <ChevronRight className="w-4 h-4 ml-auto text-stone-400 group-hover:translate-x-1 transition-transform" />
                                         </Link>
                                     ))}
                                 </div>
                             </div>
 
-                            {/* Newsletter/Promo Box can go here */}
-                            <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl p-8 text-white text-center shadow-lg relative overflow-hidden">
-                                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-                                <div className="relative z-10">
-                                    <h3 className="font-display text-2xl font-bold mb-3">Custom Yatra?</h3>
-                                    <p className="text-orange-100 mb-6 text-sm">
-                                        Let us plan your perfect spiritual journey customized to your needs.
-                                    </p>
-                                    <Button
-                                        className="bg-white text-orange-600 hover:bg-orange-50 w-full font-bold"
-                                        onClick={() => setIsBookingModalOpen(true)}
-                                    >
-                                        Contact Us
+                            <div className="bg-gradient-to-br from-orange-600 to-red-700 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden group">
+                                <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white opacity-10 rounded-full transform rotate-12 transition-transform group-hover:scale-150 duration-700" />
+                                <h3 className="font-display text-2xl font-bold mb-4 relative z-10 italic">Personalized Consultation</h3>
+                                <p className="text-orange-50 mb-6 relative z-10 text-sm leading-relaxed">
+                                    Connect with our expert consultants for a detailed analysis of your spiritual journey.
+                                </p>
+                                <Link to="/contact">
+                                    <Button className="w-full bg-white text-orange-600 hover:bg-orange-50 font-bold py-6 rounded-xl shadow-lg transition-all relative z-10">
+                                        Book Consultation
                                     </Button>
-                                </div>
+                                </Link>
                             </div>
                         </div>
                     </aside>
