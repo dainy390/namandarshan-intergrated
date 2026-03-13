@@ -1,12 +1,62 @@
 import Layout from "@/components/layout/Layout";
 import { Container } from "@/components/ui/container";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "lucide-react";
+import BookingModal from "@/components/booking/BookingModal";
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 
 const blogs = [
+    {
+        title: "Vedic vs Western Astrology: Understanding the Real Difference",
+        excerpt: "Learn the real difference between Vedic and Western astrology including zodiac systems, prediction techniques, and accuracy comparison.",
+        image: "/assets/vedic-vs-western-astrology.jpg",
+        date: "27 February 2026",
+        link: "/blog/vedic-vs-western-astrology-difference",
+        readTime: "12 min read"
+    },
+    {
+        title: "Sun Sign vs Moon Sign Explained — Powerful Personality Combination",
+        excerpt: "Learn the real difference between Sun Sign and Moon Sign, how they shape your personality, and explore zodiac traits and powerful element combinations.",
+        image: "/assets/sunSignvsMoonSign.jpg",
+        date: "27 February 2026",
+        link: "/blog/sun-sign-vs-moon-sign-difference",
+        readTime: "6 min read"
+    },
+    {
+        title: "Dauji Huranga 2026 in Baldeo",
+        excerpt: "Plan your visit to Dauji Huranga 2026 in Baldeo with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Dauji Temple Holi smoothly.",
+        image: "/assets/blog14.jpg",
+        date: "25 February 2026",
+        link: "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+        readTime: "7 min read"
+    },
+    {
+        title: "Phalen Gaon Ki Holi (Near Kosi Kalan)",
+        excerpt: "Plan your visit to Phalen Gaon Holi 2026 with this complete travel guide. Learn fire ritual timings, crowd tips, routes, and planning advice...",
+        image: "/assets/blog13.jpg",
+        date: "01 March 2026",
+        link: "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+        readTime: "6 min read"
+    },
+    {
+        title: "Chhadimar Holi Celebration in Gokul",
+        excerpt: "Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Bal Krishna Holi celebrations...",
+        image: "/assets/blog12.jpg",
+        date: "01 March 2026",
+        link: "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+        readTime: "8 min read"
+    },
+    {
+        title: "Mathura Janmabhoomi Huranga 2026: Darshan Guide",
+        excerpt: "Plan your visit to Mathura Janmabhoomi Huranga 2026 with this complete darshan and travel guide. Learn entry rules, temple tips, security checks, and crowd planning.",
+        image: "/assets/blog11.jpg",
+        date: "28 February 2026",
+        link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+        readTime: "7 min read"
+    },
     {
         title: "Kedarnath Temple: The Eternal Abode of Lord Shiva",
         excerpt: "Standing tall amidst the majestic Garhwal Himalayas, Kedarnath is more than just a temple—it is a testament to faith, resilience, and the eternal power of Lord Shiva.",
@@ -66,7 +116,7 @@ const blogs = [
     {
         title: "Kashi: The City of Light & Moksha",
         excerpt: "Kashi is older than history. Discover the spiritual significance of Varanasi, the Ganga Aarti, and the new Kashi Vishwanath Corridor.",
-        image: "https://iskconmumbaipull-21250.kxcdn.com/web/image/2664-430d01b4/rathyatra.webp",
+        image: "/kashi-vishwanath.png",
         date: "31 January 2026",
         link: "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
         readTime: "7 min read"
@@ -201,6 +251,8 @@ const sidebarLinks = [
 ];
 
 const Blogs = () => {
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
     // Sort blogs by date (latest first)
     const sortedBlogs = [...blogs].sort((a, b) => {
         return new Date(b.date).getTime() - new Date(a.date).getTime();
@@ -222,7 +274,7 @@ const Blogs = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     {/* Main Content - Blog List */}
-                    <div className="lg:col-span-8 space-y-8">
+                    <div className="lg:col-span-8 flex flex-col gap-8">
                         {sortedBlogs.map((blog, index) => (
                             <Link
                                 to={blog.link}
@@ -297,17 +349,25 @@ const Blogs = () => {
                                     <p className="text-orange-100 mb-6 text-sm">
                                         Let us plan your perfect spiritual journey customized to your needs.
                                     </p>
-                                    <Link to="/contact">
-                                        <Button className="bg-white text-orange-600 hover:bg-orange-50 w-full font-bold">
-                                            Contact Us
-                                        </Button>
-                                    </Link>
+                                    <Button
+                                        className="bg-white text-orange-600 hover:bg-orange-50 w-full font-bold"
+                                        onClick={() => setIsBookingModalOpen(true)}
+                                    >
+                                        Contact Us
+                                    </Button>
                                 </div>
                             </div>
                         </div>
                     </aside>
                 </div>
             </Container>
+
+            <BookingModal
+                isOpen={isBookingModalOpen}
+                onClose={() => setIsBookingModalOpen(false)}
+                title="Custom Yatra Request"
+                type="yatra"
+            />
         </Layout>
     );
 };

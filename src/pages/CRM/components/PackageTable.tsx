@@ -38,7 +38,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
             const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), { method: "DELETE" });
             const data = await response.json();
             if (data.success) {
-                toast({ title: "Success", description: "Package booking deleted" });
+                toast({ title: "Success", description: "Yatra lead deleted" });
                 onRefresh();
             }
         } catch (error) {
@@ -72,8 +72,8 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
     if (packages.length === 0) {
         return (
             <div className="bg-white rounded-lg shadow p-12 text-center">
-                <p className="text-gray-500 text-lg">No package bookings found</p>
-                <p className="text-gray-400 text-sm mt-2">Click "Add Booking" to create a package booking</p>
+                <p className="text-gray-500 text-lg">No yatra leads found</p>
+                <p className="text-gray-400 text-sm mt-2">Click "Add Booking" to create a yatra inquiry</p>
             </div>
         );
     }
@@ -103,11 +103,11 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                             <TableHead onClick={() => handleSort("createdAt")} className="cursor-pointer hover:bg-gray-100">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                             <TableHead onClick={() => handleSort("userDetails.name")} className="cursor-pointer hover:bg-gray-100">LEAD NAME{renderSortIcon("userDetails.name")}</TableHead>
                             <TableHead>MOBILE</TableHead>
-                            <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">PACKAGE{renderSortIcon("serviceName")}</TableHead>
+                            <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">YATRA/PACKAGE{renderSortIcon("serviceName")}</TableHead>
                             <TableHead onClick={() => handleSort("bookingDetails.date")} className="cursor-pointer hover:bg-gray-100">TRAVEL DATE{renderSortIcon("bookingDetails.date")}</TableHead>
                             <TableHead onClick={() => handleSort("bookingDetails.numberOfPeople")} className="cursor-pointer hover:bg-gray-100">TRAVELERS{renderSortIcon("bookingDetails.numberOfPeople")}</TableHead>
                             <TableHead onClick={() => handleSort("nextAction.actionDate")} className="cursor-pointer hover:bg-gray-100">NEXT ACTION{renderSortIcon("nextAction.actionDate")}</TableHead>
-                            <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS{renderSortIcon("status")}</TableHead>
+                            <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">STATUS / SOURCE{renderSortIcon("status")}</TableHead>
                             <TableHead onClick={() => handleSort("assignedTo")} className="cursor-pointer hover:bg-gray-100">TAKE LEAD / ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
 
                             <TableHead>ACTIONS</TableHead>
@@ -147,18 +147,23 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                     )}
                                 </TableCell>
                                 <TableCell>
-                                    {pkg.status === 'maybe later' && pkg.maybeLaterDate ? (
-                                        <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center bg-pink-100 text-pink-800`}>
-                                            <span className="uppercase leading-tight">{pkg.status}</span>
-                                            <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
-                                                {new Date(pkg.maybeLaterDate).toLocaleDateString("en-IN")}
+                                    <div className="flex flex-col gap-1 items-start">
+                                        {pkg.status === 'maybe later' && pkg.maybeLaterDate ? (
+                                            <div className={`px-2 py-1 rounded-md text-xs font-medium text-center inline-flex flex-col items-center bg-pink-100 text-pink-800`}>
+                                                <span className="uppercase leading-tight">{pkg.status}</span>
+                                                <span className="text-[10px] mt-0.5 border-t border-pink-200 pt-0.5 w-full">
+                                                    {new Date(pkg.maybeLaterDate).toLocaleDateString("en-IN")}
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            <span className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(pkg.status)}`}>
+                                                {(pkg.status || 'pending').toUpperCase()}
                                             </span>
-                                        </div>
-                                    ) : (
-                                        <span className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(pkg.status)}`}>
-                                            {(pkg.status || 'pending').toUpperCase()}
+                                        )}
+                                        <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold ml-1">
+                                            {pkg.source || pkg.leadInformation?.source || "WEBSITE"}
                                         </span>
-                                    )}
+                                    </div>
                                 </TableCell>
                                 <TableCell>
                                     <TakeLeadCell
@@ -171,6 +176,9 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
 
                                 <TableCell>
                                     <div className="flex gap-2">
+                                        <Button variant="ghost" size="sm" onClick={() => onView?.(pkg)}>
+                                            <Eye className="w-4 h-4 text-purple-600" />
+                                        </Button>
                                         <Button variant="ghost" size="sm" onClick={() => onEdit(pkg)}>
                                             <Pencil className="w-4 h-4 text-blue-600" />
                                         </Button>
@@ -191,7 +199,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>This will permanently delete the package booking.</AlertDialogDescription>
+                        <AlertDialogDescription>This will permanently delete the yatra lead.</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>

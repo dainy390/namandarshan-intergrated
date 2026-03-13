@@ -48,16 +48,18 @@ const TempleSearch = ({ temples }: TempleSearchProps) => {
                     <h3 className="text-center font-display text-2xl md:text-3xl text-primary mb-6">Find Your Sacred Destination</h3>
 
                     <form onSubmit={handleSearch} className="relative max-w-2xl mx-auto">
-                        <div className="relative flex items-center">
-                            <Search className="absolute left-4 w-5 h-5 text-muted-foreground" />
-                            <Input
-                                type="text"
-                                placeholder="Search for a temple (e.g., Kedarnath, Somnath)..."
-                                className="pl-12 pr-4 h-14 text-lg rounded-full border-primary/20 focus:border-primary focus:ring-primary shadow-inner bg-stone-50"
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                            />
-                            <Button type="submit" className="absolute right-2 rounded-full h-10 px-6 bg-primary hover:bg-primary/90">
+                        <div className="relative flex flex-col sm:flex-row items-center gap-2 sm:gap-0">
+                            <div className="relative w-full">
+                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                                <Input
+                                    type="text"
+                                    placeholder="Search for a temple (e.g., Kedarnath)..."
+                                    className="pl-12 pr-4 h-14 text-base sm:text-lg rounded-full border-primary/20 focus:border-primary focus:ring-primary shadow-inner bg-stone-50 w-full"
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                />
+                            </div>
+                            <Button type="submit" className="w-full sm:w-auto sm:absolute sm:right-2 rounded-full h-12 sm:h-10 px-8 bg-primary hover:bg-primary/90 mt-2 sm:mt-0">
                                 Search
                             </Button>
                         </div>

@@ -130,27 +130,6 @@ const TempleDetails = () => {
             .then(data => {
                 setTemple(data);
                 setLoading(false);
-
-                // SEO Updates
-                if (data.seoTitle) document.title = data.seoTitle;
-                if (data.seoDescription) {
-                    let metaDescription = document.querySelector('meta[name="description"]');
-                    if (!metaDescription) {
-                        metaDescription = document.createElement('meta');
-                        metaDescription.setAttribute('name', 'description');
-                        document.head.appendChild(metaDescription);
-                    }
-                    metaDescription.setAttribute('content', data.seoDescription);
-                }
-                if (data.seoKeywords) {
-                    let metaKeywords = document.querySelector('meta[name="keywords"]');
-                    if (!metaKeywords) {
-                        metaKeywords = document.createElement('meta');
-                        metaKeywords.setAttribute('name', 'keywords');
-                        document.head.appendChild(metaKeywords);
-                    }
-                    metaKeywords.setAttribute('content', data.seoKeywords);
-                }
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
@@ -168,17 +147,8 @@ const TempleDetails = () => {
                 description={temple.seoDescription || `Complete guide to ${temple.name}, ${temple.location}. Timings, History, and Online Darshan Booking.`}
                 keywords={temple.seoKeywords || [temple.name, "Temple Darshan", "Online Booking", temple.location]}
                 image={temple.image}
+                structuredData={temple.structuredData}
             />
-            {temple.structuredData && (
-                <Helmet>
-                    <script type="application/ld+json">
-                        {typeof temple.structuredData === 'string'
-                            ? temple.structuredData
-                            : JSON.stringify(temple.structuredData)
-                        }
-                    </script>
-                </Helmet>
-            )}
             <Header />
             <BookingModal
                 isOpen={isBookingOpen}

@@ -78,8 +78,8 @@ const KedarnathLegend = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
-                                    <img src={blogImage} alt="Kedarnath Temple" className="w-full h-full object-cover" />
+                                <div className="w-full mb-8">
+                                    <img src={blogImage} alt="Kedarnath Temple" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}
@@ -128,14 +128,14 @@ const KedarnathLegend = () => {
                                     <section id="plan-yatra" className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white">
                                         <h3 className="text-3xl font-bold mb-4">🙏 Plan Your Kedarnath Yatra</h3>
                                         <p className="text-lg mb-6 opacity-90">Skip the queues. We handle VIP Darshan, Helicopter bookings, and Premium stays.</p>
-                                        <div className="flex flex-col sm:flex-row gap-4">
-                                            <Link to="/darshan">
-                                                <Button size="lg" className="w-full sm:w-auto bg-white text-orange-600 hover:bg-slate-100 font-bold">
+                                        <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
+                                            <Link to="/darshan/kedarnath-dham-vipdarshan" className="flex-1">
+                                                <Button size="lg" className="w-full bg-white text-orange-700 hover:bg-orange-50 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
                                                     Book VIP Darshan
                                                 </Button>
                                             </Link>
-                                            <Link to="/yatra">
-                                                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white text-white hover:bg-white/10 font-bold">
+                                            <Link to="/kedarnath-yatra" className="flex-1">
+                                                <Button size="lg" variant="outline" className="w-full border-white text-orange-700 hover:bg-white/10 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
                                                     View Packages
                                                 </Button>
                                             </Link>
@@ -149,7 +149,7 @@ const KedarnathLegend = () => {
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 text-slate-900 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                <h3 className="font-bold text-lg mb-4 text-white bg-primary px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (
                                         <Link

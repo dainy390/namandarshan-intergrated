@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, Menu, X, User, CreditCard, LogOut } from "lucide-react";
+import { Search, Menu, X, User, CreditCard, LogOut, ChevronDown } from "lucide-react";
 import namanLogo from "@/assets/naman.webp";
 import { useAuth } from "@/context/AuthContext";
 
@@ -14,6 +14,7 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
+  const [isAstroDropdownOpen, setIsAstroDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -78,7 +79,7 @@ const Header = () => {
                   <Link to="/my-trips">
                     <Button variant="outline" size="sm" className="rounded-full gap-2">
                       <User className="w-4 h-4" />
-                      My Trips
+                      {user?.name || "My Account"}
                     </Button>
                   </Link>
                   <Button
@@ -137,17 +138,48 @@ const Header = () => {
                 {link.name}
               </Link>
             ))}
-            <Link
-              to="/astro-naman"
-              className={`font-medium transition-colors ${isAtTop
-                  ? (location.pathname === "/astro-naman"
+            {/* Astro Dropdown */}
+            <div
+              className="relative group"
+              onMouseEnter={() => setIsAstroDropdownOpen(true)}
+              onMouseLeave={() => setIsAstroDropdownOpen(false)}
+            >
+              <Link
+                to="/astro-naman"
+                className={`font-medium transition-colors flex items-center gap-1 ${isAtTop
+                  ? (location.pathname === "/astro-naman" || location.pathname.startsWith("/astro-naman/")
                     ? "text-divine-blue font-semibold"
                     : "text-primary-foreground hover:text-divine-blue")
                   : "text-primary-foreground/90 hover:text-primary-foreground"
-                }`}
-            >
-              Astro
-            </Link>
+                  }`}
+              >
+                Astro
+                <ChevronDown className="w-4 h-4" />
+              </Link>
+
+              {/* Dropdown Menu */}
+              <div
+                className={`absolute z-50 top-full left-1/2 -translate-x-1/2 pt-2 w-48 transition-all origin-top flex flex-col ${isAstroDropdownOpen ? "opacity-100 scale-100 visible" : "opacity-0 scale-95 invisible"
+                  }`}
+              >
+                <div className="bg-white rounded-xl shadow-xl border border-border py-2 px-1">
+                  <Link
+                    to="/astro-naman?service=kundli"
+                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
+                    onClick={() => setIsAstroDropdownOpen(false)}
+                  >
+                    Kundli
+                  </Link>
+                  <Link
+                    to="/vedic-consultants"
+                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
+                    onClick={() => setIsAstroDropdownOpen(false)}
+                  >
+                    Vedic Consultant
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -231,6 +263,33 @@ const Header = () => {
                 </Link>
               ))}
 
+              {/* Mobile Astro Links */}
+              <div className="flex flex-col gap-1 border-t border-b border-border py-2 my-1">
+                <Link
+                  to="/astro-naman"
+                  className="px-4 py-2 rounded-lg text-foreground font-semibold hover:bg-secondary transition-colors"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Astro Services
+                </Link>
+                <div className="pl-8 flex flex-col gap-1">
+                  <Link
+                    to="/astro-naman?service=kundli"
+                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Kundli
+                  </Link>
+                  <Link
+                    to="/vedic-consultants"
+                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Vedic Consultant
+                  </Link>
+                </div>
+              </div>
+
               <hr className="my-2 border-border" />
               {isUserAuthenticated ? (
                 <>
@@ -239,7 +298,7 @@ const Header = () => {
                     className="px-4 py-3 rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    My Trips
+                    {user?.name || "My Account"}
                   </Link>
                   <button
                     onClick={() => {

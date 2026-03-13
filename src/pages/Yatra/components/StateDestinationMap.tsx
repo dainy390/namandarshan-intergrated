@@ -54,7 +54,7 @@ const StateDestinationMap = ({ temples }: StateDestinationMapProps) => {
 
             <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-stone-100 flex flex-col md:flex-row min-h-[500px]">
                 {/* Left Column: State List */}
-                <div className="w-full md:w-1/3 lg:w-1/4 border-r border-stone-100 bg-stone-50/50 flex flex-col">
+                <div className="w-full md:w-1/3 lg:w-1/4 border-b md:border-b-0 md:border-r border-stone-100 bg-stone-50/50 flex flex-col">
                     <div className="p-4 bg-white border-b border-stone-100 font-semibold text-lg text-primary">
                         Select State/UT
                         <div className="relative mt-2">
@@ -68,7 +68,7 @@ const StateDestinationMap = ({ temples }: StateDestinationMapProps) => {
                             />
                         </div>
                     </div>
-                    <ScrollArea className="h-[400px] md:h-[500px] flex-grow">
+                    <ScrollArea className="h-[250px] md:h-[500px] flex-grow">
                         <div className="p-3 space-y-2">
                             {filteredStates.length > 0 ? (
                                 filteredStates.map((state) => (
@@ -76,8 +76,8 @@ const StateDestinationMap = ({ temples }: StateDestinationMapProps) => {
                                         key={state}
                                         onClick={() => setSelectedState(state)}
                                         className={`w-full text-left px-4 py-3 rounded-xl transition-all font-medium text-sm flex items-center justify-between ${selectedState === state
-                                                ? "bg-primary text-white shadow-md transform scale-[1.02]"
-                                                : "bg-white text-stone-600 hover:bg-stone-100 border border-transparent hover:border-stone-200"
+                                            ? "bg-primary text-white shadow-md transform scale-[1.02]"
+                                            : "bg-white text-stone-600 hover:bg-stone-100 border border-transparent hover:border-stone-200"
                                             }`}
                                     >
                                         {state}
@@ -94,7 +94,7 @@ const StateDestinationMap = ({ temples }: StateDestinationMapProps) => {
                 </div>
 
                 {/* Right Column: Visual Map Area (Placeholder) & Results */}
-                <div className="w-full md:w-2/3 lg:w-3/4 p-6 md:p-8 relative bg-stone-50 bg-opacity-30">
+                <div className="w-full md:w-2/3 lg:w-3/4 p-4 md:p-8 relative bg-stone-50 bg-opacity-30 min-h-[400px]">
                     {/* Background Map Graphic (Placeholder) */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
                         <img src="/assets/india_map_placeholder.svg" className="w-3/4 h-3/4 object-contain" alt="India Map" onError={(e) => e.currentTarget.style.display = 'none'} />

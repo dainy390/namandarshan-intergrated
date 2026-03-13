@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { User, Phone, Mail, MapPin, Calendar, Clock, Sparkles } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -27,6 +28,13 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
         birthTime: "",
         birthPlace: "",
         appointmentDate: "",
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: "astro",
+        serviceName: "Astro Consultation",
+        formData,
     });
 
     const isOpeningRef = useRef(false);
@@ -109,6 +117,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
             });
 
             if (res.ok) {
+                markConverted();
                 alert("Consultation request submitted!");
                 onClose();
                 setFormData({
@@ -131,10 +140,10 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[600px] p-0 border-none bg-transparent shadow-none [&>button]:hidden">
-                <div className="bg-white rounded-3xl overflow-hidden shadow-2xl">
-                    {/* Header */}
-                    <div className="bg-white px-6 pt-6 pb-2 text-center relative border-b border-gray-100">
+            <DialogContent className="sm:max-w-[600px] p-0 border-none bg-transparent shadow-none [&>button]:hidden max-h-[95vh] flex flex-col">
+                <div className="bg-white rounded-3xl overflow-hidden shadow-2xl notranslate flex flex-col max-h-[95vh]" translate="no">
+                    {/* Header - always visible, never scrolls away */}
+                    <div className="bg-white px-6 pt-6 pb-2 text-center relative border-b border-gray-100 shrink-0">
                         <DialogTitle className="text-xl font-bold text-gray-800 mb-1">
                             Fill form to consult Pandit Ji
                         </DialogTitle>
@@ -147,8 +156,8 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                         </button>
                     </div>
 
-                    {/* Form */}
-                    <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                    {/* Form - scrollable */}
+                    <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto">
                         {/* Name - Full Width */}
                         <div className="relative">
                             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
@@ -199,10 +208,10 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 <SelectTrigger className="h-11 bg-orange-50/50 border-orange-100 focus:ring-orange-500 rounded-lg">
                                     <SelectValue placeholder="Select Gender" />
                                 </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="male">Male</SelectItem>
-                                    <SelectItem value="female">Female</SelectItem>
-                                    <SelectItem value="other">Other</SelectItem>
+                                <SelectContent className="notranslate" translate="no">
+                                    <SelectItem className="notranslate" translate="no" value="male">Male</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="female">Female</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="other">Other</SelectItem>
                                 </SelectContent>
                             </Select>
 
@@ -213,33 +222,37 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                         <SelectValue placeholder="Select Topic" />
                                     </div>
                                 </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="love">Love & Relationships</SelectItem>
-                                    <SelectItem value="career">Career & Business</SelectItem>
-                                    <SelectItem value="health">Health & Wellness</SelectItem>
-                                    <SelectItem value="finance">Finance & Wealth</SelectItem>
-                                    <SelectItem value="marriage">Marriage</SelectItem>
+                                <SelectContent className="notranslate" translate="no">
+                                    <SelectItem className="notranslate" translate="no" value="love">Love & Relationships</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="career">Career & Business</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="health">Health & Wellness</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="finance">Finance & Wealth</SelectItem>
+                                    <SelectItem className="notranslate" translate="no" value="marriage">Marriage</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
 
-                        {/* Birth Date & Time - Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {/* Birth Date & Time - single column on mobile */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1">
-                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Date</label>
+                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Date <span className="normal-case font-normal text-gray-400">(dd/mm/yyyy)</span></label>
                                 <Input
                                     type="date"
                                     value={formData.birthDate}
+                                    placeholder="dd/mm/yyyy"
+                                    onPointerDown={(e) => e.stopPropagation()}
                                     onChange={(e) => handleChange("birthDate", e.target.value)}
                                     className="h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
                                 />
                             </div>
                             <div className="space-y-1">
-                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Time</label>
+                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Time <span className="normal-case font-normal text-gray-400">(hh:mm)</span></label>
                                 <Input
                                     type="time"
                                     value={formData.birthTime}
+                                    placeholder="hh:mm"
+                                    onPointerDown={(e) => e.stopPropagation()}
                                     onChange={(e) => handleChange("birthTime", e.target.value)}
                                     className="h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
@@ -263,7 +276,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
                         {/* Appointment Date - Full Width */}
                         <div className="space-y-1">
-                            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Appointment Date</label>
+                            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Preferred Appointment Date <span className="normal-case font-normal text-gray-400">(dd/mm/yyyy)</span></label>
                             <div className="relative">
                                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
                                     <Calendar className="w-5 h-5" />
@@ -271,6 +284,8 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 <Input
                                     type="date"
                                     value={formData.appointmentDate}
+                                    onPointerDown={(e) => e.stopPropagation()}
+                                    placeholder="dd/mm/yyyy"
                                     onChange={(e) => handleChange("appointmentDate", e.target.value)}
                                     className="pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required

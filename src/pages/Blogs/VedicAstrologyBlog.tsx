@@ -100,8 +100,8 @@ const VedicAstrologyBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full h-64 md:h-96">
-                                    <img src={heroImage} alt="Vedic Astrology" className="w-full h-full object-cover" />
+                                <div className="w-full mb-8">
+                                    <img src={heroImage} alt="Vedic Astrology" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}

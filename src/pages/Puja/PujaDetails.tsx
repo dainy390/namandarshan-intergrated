@@ -3,7 +3,8 @@ import { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { pujas } from "./data";
+import { Helmet } from 'react-helmet-async';
+import { getApiUrl } from "@/utils/api";
 import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft } from "lucide-react";
 import SacredRitualProcess from "./components/SacredRitualProcess";
 import { Button } from "@/components/ui/button";
@@ -13,13 +14,8 @@ import PujaBookingModal from "@/components/booking/PujaBookingModal";
 const PujaDetails = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
-    const puja = pujas.find((p) => {
-        if (p.id === slug) return true;
-        // Try with/without suffix
-        if (slug && slug.endsWith("-puja") && p.id === slug.replace(/-puja$/, "")) return true;
-        if (slug && !slug.endsWith("-puja") && p.id === `${slug}-puja`) return true;
-        return false;
-    });
+    const [puja, setPuja] = useState<any | null>(null);
+    const [loading, setLoading] = useState(true);
     const [searchParams, setSearchParams] = useSearchParams();
     const formId = "puja-booking";
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(searchParams.get("form") === formId);
@@ -27,6 +23,36 @@ const PujaDetails = () => {
     useEffect(() => {
         setIsBookingModalOpen(searchParams.get("form") === formId);
     }, [searchParams]);
+
+    useEffect(() => {
+        if (!slug) return;
+        setLoading(true);
+        fetch(getApiUrl(`/api/pujas/${slug}`))
+            .then(res => {
+                if (!res.ok) throw new Error("Not found");
+                return res.json();
+            })
+            .then(data => {
+                setPuja(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error(err);
+
+                // Final fallback check with -puja suffix just in case the backend exact match fails, 
+                // though the backend should handle this ideally
+                fetch(getApiUrl(`/api/pujas/${slug}-puja`))
+                    .then(res2 => res2.json())
+                    .then(data2 => {
+                        setPuja(data2);
+                        setLoading(false);
+                    })
+                    .catch(() => {
+                        setPuja(null);
+                        setLoading(false);
+                    });
+            });
+    }, [slug]);
 
     const handleOpen = () => {
         setSearchParams(prev => {
@@ -56,6 +82,18 @@ const PujaDetails = () => {
         window.scrollTo(0, 0);
     }, [slug]);
 
+    if (loading) {
+        return (
+            <div className="min-h-screen flex flex-col items-center justify-center bg-stone-50">
+                <Header />
+                <div className="flex-grow flex flex-col items-center justify-center">
+                    <p className="text-xl text-stone-600">Loading Puja Details...</p>
+                </div>
+                <Footer />
+            </div>
+        );
+    }
+
     if (!puja) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center bg-stone-50">
@@ -76,6 +114,7 @@ const PujaDetails = () => {
                 description={puja.seoDescription || puja.description}
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
                 image={puja.image}
+                structuredData={puja.structuredData}
             />
             <Header />
             <main className="flex-grow pt-24 md:pt-32">

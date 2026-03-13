@@ -159,10 +159,10 @@ const Yatra = () => {
                 isOpen={isAstroBookingOpen}
                 onClose={handleAstroClose}
             />
-            <main className="flex-grow pt-48 pb-16">
+            <main className="flex-grow pt-24 md:pt-48 pb-16">
 
                 {/* New Hero Section */}
-                <div className="relative h-[450px] w-full mt-20 md:mt-0 flex items-center justify-center overflow-hidden">
+                <div className="relative h-[450px] w-full mt-0 md:mt-0 flex items-center justify-center overflow-hidden">
                     <div className="absolute inset-0">
                         <img
                             src="/assets/hero-aarti.jpg"
@@ -242,19 +242,21 @@ const Yatra = () => {
                                 delay: 3000,
                             }),
                         ]}
-                        className="w-full max-w-6xl mx-auto"
+                        className="w-full max-w-6xl mx-auto relative"
                     >
                         <CarouselContent>
                             {yatraPackages.map((pkg, index) => (
-                                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                                    <div className="h-full p-2">
+                                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                                    <div className="h-full py-2">
                                         <YatraPackageCard {...pkg} />
                                     </div>
                                 </CarouselItem>
                             ))}
                         </CarouselContent>
-                        <CarouselPrevious />
-                        <CarouselNext />
+                        <div className="hidden md:block">
+                            <CarouselPrevious className="-left-4 lg:-left-12" />
+                            <CarouselNext className="-right-4 lg:-right-12" />
+                        </div>
                     </Carousel>
                 </div>
 
@@ -264,7 +266,7 @@ const Yatra = () => {
                 </div>
 
                 {/* Sacred Temple Network */}
-                <div className="container mx-auto px-4 mt-20 mb-20">
+                <div className="container mx-auto px-4 mt-20 mb-20 relative">
                     <div className="text-center mb-10">
                         <h2 className="font-display text-3xl font-bold text-primary">Sacred Temple Network</h2>
                         <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-4 rounded-full" />
@@ -287,23 +289,25 @@ const Yatra = () => {
                         >
                             <CarouselContent>
                                 {temples.map((temple: any, index) => (
-                                    <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                                        <div className="h-full p-2">
+                                    <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                                        <div className="h-full py-2">
                                             <TempleNetworkCard {...temple} />
                                         </div>
                                     </CarouselItem>
                                 ))}
                             </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
+                            <div className="hidden md:block">
+                                <CarouselPrevious className="-left-4 lg:-left-12" />
+                                <CarouselNext className="-right-4 lg:-right-12" />
+                            </div>
                         </Carousel>
                     )}
                 </div>
 
                 {/* Masked Text Naman Darshan */}
-                <div className="container mx-auto px-4 mb-32 flex justify-center">
+                <div className="container mx-auto px-4 mb-32 flex justify-center w-full overflow-hidden">
                     <h1
-                        className="text-[80px] md:text-[150px] font-black tracking-tighter uppercase leading-none bg-center bg-cover bg-clip-text text-transparent select-none drop-shadow-sm"
+                        className="text-[12vw] sm:text-[10vw] md:text-[120px] lg:text-[150px] font-black tracking-tighter uppercase leading-none bg-center bg-cover bg-clip-text text-transparent select-none drop-shadow-sm whitespace-nowrap"
                         style={{ backgroundImage: "url('/assets/kedarnath.jpg')" }}
                     >
                         नमन<span className="font-sans">DARSHAN</span>
@@ -317,11 +321,11 @@ const Yatra = () => {
 
                 {/* Mantra Banner */}
                 <div className="container mx-auto px-4 mb-12">
-                    <div className="bg-gradient-to-r from-orange-50 via-orange-100 to-orange-50 py-4 rounded-full border border-orange-200 shadow-sm mx-auto max-w-4xl">
-                        <h2 className="text-orange-600 flex items-center justify-center gap-4 drop-shadow-sm leading-none pt-2" style={{ fontFamily: '"Tangerine", cursive', fontSize: '56px', fontWeight: 'bold' }}>
-                            <span className="text-yellow-500 text-3xl">✨</span>
-                            "Dharam Ki Yatra, Naman Ke Saath"
-                            <span className="text-yellow-500 text-3xl">✨</span>
+                    <div className="bg-gradient-to-r from-orange-50 via-orange-100 to-orange-50 py-4 px-4 sm:py-6 rounded-3xl sm:rounded-full border border-orange-200 shadow-sm mx-auto max-w-4xl flex items-center justify-center">
+                        <h2 className="text-orange-600 flex flex-wrap items-center justify-center gap-2 sm:gap-4 drop-shadow-sm leading-tight pt-2 text-center w-full" style={{ fontFamily: '"Tangerine", cursive', fontWeight: 'bold' }}>
+                            <span className="text-yellow-500 text-3xl sm:text-4xl">✨</span>
+                            <span className="text-4xl sm:text-5xl md:text-[56px] px-2">"Dharam Ki Yatra, Naman Ke Saath"</span>
+                            <span className="text-yellow-500 text-3xl sm:text-4xl hidden sm:inline">✨</span>
                         </h2>
                     </div>
                 </div>

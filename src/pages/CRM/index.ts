@@ -5,9 +5,13 @@ export { default as TeamStats } from "./TeamStats";
 export { default as BlastMail } from "./BlastMail";
 export { default as DarshanCRM } from "./DarshanCRM";
 export { default as AstroCRM } from "./AstroCRM";
-export { default as PackageCRM } from "./PackageCRM";
+export { default as YatraCRM } from "./PackageCRM";
 export { default as InquiryCRM } from "./InquiryCRM";
 export { default as OpsCRM } from "./OpsCRM";
-import OpsLogin from "./OpsLogin";
-export { OpsLogin };
-
+export { default as FormDumpsCRM } from "./FormDumpsCRM";
+export { default as AllLeadsCRM } from "./AllLeadsCRM";
+export { default as DevoteeTrackingCRM } from "./DevoteeTrackingCRM";
+export { default as ChadhawaCRM } from "./ChadhawaCRM";
+export { default as PujaCRM } from "./PujaCRM";
+export { default as PrasadamCRM } from "./PrasadamCRM";
+export { default as OpsLogin } from "./OpsLogin";

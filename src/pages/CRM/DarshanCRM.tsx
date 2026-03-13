@@ -162,7 +162,7 @@ const DarshanCRM = () => {
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
                 headers: {
-                    'x-user-id': user?._id || ''
+                    'x-user-id': user?.userId || user?._id || ''
                 }
             });
 

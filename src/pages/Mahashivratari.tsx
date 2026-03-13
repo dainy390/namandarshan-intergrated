@@ -180,7 +180,7 @@ const Mahashivratri = () => {
         keywords={[
           "mahashivratri 2026",
           "mahashivratri darshan booking",
-          "jyotirlinga darshan",
+          "Jyotirlinga darshan",
           "priority darshan",
           "naman darshan",
         ]}

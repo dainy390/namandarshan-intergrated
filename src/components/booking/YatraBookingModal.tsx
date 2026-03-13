@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { User, Phone, Mail, Users, Calendar, MessageSquare } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
+import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface YatraBookingModalProps {
     isOpen: boolean;
@@ -16,6 +18,7 @@ interface YatraBookingModalProps {
 
 const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalProps) => {
     const { user } = useAuth();
+    const navigate = useNavigate();
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -23,6 +26,13 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
         people: "",
         travelDate: "",
         message: ""
+    });
+
+    const { markConverted } = useFormAbandonmentTracker({
+        isOpen,
+        formType: "yatra",
+        serviceName,
+        formData,
     });
 
     // Sync form data with user context
@@ -65,11 +75,13 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
             });
 
             if (res.ok) {
+                markConverted();
                 toast.success("Yatra inquiry submitted!", { description: "Our travel expert will contact you shortly." });
                 const message = `Namaste 🙏\n\nI am interested in *${serviceName}*.\n\n*Name:* ${formData.name}\n*People:* ${formData.people}\n*Date:* ${formData.travelDate}\n*Email:* ${formData.email}\n*Request:* ${formData.message}\n\nPlease provide more details.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                window.open(whatsappLink, "_blank");
+                
                 onClose();
+                navigate("/thank-you", { state: { whatsappLink, returnUrl: window.location.pathname } });
                 setFormData({ name: "", phone: "", email: "", people: "", travelDate: "", message: "" });
             } else {
                 toast.error("Failed to submit inquiry.", { description: "Please try again." });
@@ -166,20 +178,21 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                     required
                                 />
                             </div>
-                            <div className="relative">
-                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
-                                    <Calendar className="w-5 h-5" />
+                            <div className="space-y-1">
+                                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Travel Date</label>
+                                <div className="relative">
+                                    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
+                                        <Calendar className="w-5 h-5" />
+                                    </div>
+                                    <Input
+                                        type="date"
+                                        value={formData.travelDate}
+                                        onPointerDown={(e) => e.stopPropagation()}
+                                        onChange={(e) => handleChange("travelDate", e.target.value)}
+                                        className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
+                                        required
+                                    />
                                 </div>
-                                <Input
-                                    type="text" // Changed to text to handle placeholder
-                                    placeholder="Travel Date"
-                                    onFocus={(e) => (e.target.type = "date")}
-                                    onBlur={(e) => (e.target.type = "text")}
-                                    value={formData.travelDate}
-                                    onChange={(e) => handleChange("travelDate", e.target.value)}
-                                    className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
-                                    required
-                                />
                             </div>
                         </div>
 

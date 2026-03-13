@@ -40,6 +40,40 @@ const InquiryCRM = () => {
         setUser(JSON.parse(crmUser));
     }, []);
 
+    const handleExportCSV = async () => {
+        try {
+            const params = new URLSearchParams();
+            params.append("type", "general");
+            if (searchTerm) params.append("search", searchTerm);
+            if (categoryFilter !== "all") params.append("category", categoryFilter);
+
+            const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
+                headers: {
+                    "x-user-id": user.userId || user.id || user._id
+                }
+            });
+
+            if (!response.ok) throw new Error('Export failed');
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `inquiry-leads-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('Export error:', error);
+            toast({
+                variant: "destructive",
+                title: "Export Failed",
+                description: "Could not download CSV file"
+            });
+        }
+    };
+
     const handleLogout = () => {
         localStorage.removeItem("crmUser");
         navigate("/crm");
@@ -110,6 +144,10 @@ const InquiryCRM = () => {
                                 </Select>
                             </div>
                             <Button onClick={fetchData} className="bg-teal-600 hover:bg-teal-700 w-full"><Search className="w-4 h-4 mr-2" />Filter</Button>
+                            <Button variant="outline" onClick={handleExportCSV} className="w-full">
+                                <Download className="w-4 h-4 mr-2" />
+                                Export CSV
+                            </Button>
                             <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full"><Plus className="w-4 h-4 mr-2" />Add Inquiry</Button>
                         </div>
                     </div>

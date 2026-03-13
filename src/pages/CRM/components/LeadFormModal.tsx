@@ -42,11 +42,13 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             name: "",
             email: "",
             source: "website",
+            referredBy: "",
         },
         contactDetails: {
             mobile: "",
             whatsapp: "",
             alternatePhone: "",
+            address: "",
         },
         templeAndDate: {
             temple: "",
@@ -82,12 +84,14 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     leadInformation: {
                         name: lead.userDetails?.name || "",
                         email: lead.userDetails?.email || "",
-                        source: lead.leadInformation?.source || "website", // Fallback or keep existing
+                        source: lead.leadInformation?.source || (lead.source && lead.source !== 'booking' && lead.source !== 'order' ? lead.source : "website"),
+                        referredBy: lead.leadInformation?.referredBy || lead.referredBy || "",
                     },
                     contactDetails: {
                         mobile: lead.userDetails?.mobile || "",
                         whatsapp: lead.userDetails?.whatsapp || lead.userDetails?.mobile || "",
                         alternatePhone: lead.contactDetails?.alternatePhone || "",
+                        address: lead.userDetails?.address || "",
                     },
                     templeAndDate: {
                         temple: lead.serviceName || "",
@@ -117,12 +121,14 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     leadInformation: {
                         name: lead.leadInformation?.name || "",
                         email: lead.leadInformation?.email || "",
-                        source: lead.leadInformation?.source || "website",
+                        source: lead.leadInformation?.source || lead.source || "website",
+                        referredBy: lead.leadInformation?.referredBy || lead.referredBy || "",
                     },
                     contactDetails: {
                         mobile: lead.contactDetails?.mobile || "",
                         whatsapp: lead.contactDetails?.whatsapp || "",
                         alternatePhone: lead.contactDetails?.alternatePhone || "",
+                        address: lead.contactDetails?.address || lead.userDetails?.address || "",
                     },
                     templeAndDate: {
                         temple: lead.templeAndDate?.temple || "",
@@ -155,11 +161,13 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     name: "",
                     email: "",
                     source: "website",
+                    referredBy: "",
                 },
                 contactDetails: {
                     mobile: "",
                     whatsapp: "",
                     alternatePhone: "",
+                    address: "",
                 },
                 templeAndDate: {
                     temple: "",
@@ -226,10 +234,13 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                 serviceName: formData.templeAndDate.temple,
                 userDetails: {
                     name: formData.leadInformation.name,
-                    email: formData.leadInformation.email,
+                    email: formData.leadInformation.email || "N/A",
                     mobile: formData.contactDetails.mobile,
                     whatsapp: formData.contactDetails.whatsapp,
+                    address: formData.contactDetails.address || "N/A",
                 },
+                source: formData.leadInformation.source,
+                referredBy: formData.leadInformation.referredBy,
                 bookingDetails: {
                     date: formData.templeAndDate.preferredDate,
                     darshanType: formData.templeAndDate.serviceType,
@@ -361,13 +372,36 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                                         </SelectTrigger>
                                         <SelectContent className="dark:bg-card dark:border-border">
                                             <SelectItem value="website">Website</SelectItem>
+                                            <SelectItem value="call">Call</SelectItem>
+                                            <SelectItem value="whatsapp">WhatsApp</SelectItem>
                                             <SelectItem value="referral">Referral</SelectItem>
+                                            <SelectItem value="travel agent">Travel Agent</SelectItem>
                                             <SelectItem value="social_media">Social Media</SelectItem>
                                             <SelectItem value="direct">Direct</SelectItem>
                                             <SelectItem value="other">Other</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
+                                {formData.leadInformation.source === 'referral' && (
+                                    <div>
+                                        <Label htmlFor="referredBy">Referred By</Label>
+                                        <Input
+                                            id="referredBy"
+                                            value={formData.leadInformation.referredBy}
+                                            onChange={(e) =>
+                                                setFormData({
+                                                    ...formData,
+                                                    leadInformation: {
+                                                        ...formData.leadInformation,
+                                                        referredBy: e.target.value,
+                                                    },
+                                                })
+                                            }
+                                            placeholder="Name of referrer"
+                                            className="dark:bg-background dark:border-input"
+                                        />
+                                    </div>
+                                )}
                             </div>
                         </div>
 
@@ -424,6 +458,25 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                                                 },
                                             })
                                         }
+                                    />
+                                </div>
+                                <div className="col-span-2">
+                                    <Label htmlFor="address">Address</Label>
+                                    <Textarea
+                                        id="address"
+                                        value={formData.contactDetails.address}
+                                        onChange={(e) =>
+                                            setFormData({
+                                                ...formData,
+                                                contactDetails: {
+                                                    ...formData.contactDetails,
+                                                    address: e.target.value,
+                                                },
+                                            })
+                                        }
+                                        className="dark:bg-background dark:border-input"
+                                        rows={2}
+                                        placeholder="Full address (required for Prasadam orders)"
                                     />
                                 </div>
                             </div>

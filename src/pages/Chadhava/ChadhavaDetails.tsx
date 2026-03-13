@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Helmet } from 'react-helmet-async';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -92,6 +93,7 @@ const ChadhavaDetails = () => {
                 keywords={offering.seoKeywords || ["Chadhava", "Temple Offering", "Online Donation", "Hindu Rituals", offering.name, offering.templeName]}
                 description={offering.seoDescription || `Offer ${offering.name} at ${offering.templeName}. ${offering.description}`}
                 image={offering.image}
+                structuredData={offering.structuredData}
             />
             <Header />
 

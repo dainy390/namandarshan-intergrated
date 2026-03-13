@@ -9,6 +9,7 @@ import {
   Linkedin
 } from "lucide-react";
 import namanLogo from "@/assets/naman.webp";
+import { openWhatsApp } from "@/services/native";
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ const Footer = () => {
     { name: "Chadhava Seva", href: "/chadhava" },
     { name: "Prasadam Seva", href: "/prasadam" },
     { name: "Astro Services", href: "/astro-naman" },
-    { name: "International Temple", href: "https://wa.me/919311973199?text=I%20am%20interested%20in%20International%20Temple%20Darshan" },
+    { name: "International Temple", href: "international_temple_action" },
   ];
 
   const support = [
@@ -109,7 +110,6 @@ const Footer = () => {
                   {link.name === "International Temple" ? (
                     <button
                       onClick={() => {
-                        window.open(link.href, "_blank");
                         navigate('/darshan?category=international#available-darshans');
                       }}
                       className="text-white/70 hover:text-primary transition-colors text-left"

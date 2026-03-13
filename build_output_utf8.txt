@@ -1,0 +1,346 @@
+﻿[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 4 modules transformed.
+node.exe : 
+[31mx[39m 
+Build failed in 
+1.75s
+At C:\Program Fi
+les\nodejs\npx.p
+s1:29 char:3
++   & $NODE_EXE 
+$NPX_CLI_JS 
+$args
++   ~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~
+~
+    + CategoryI 
+   nfo          
+    : NotSpec   
+ ified: ([3    
+1mx[39m Bu    
+ild failed     
+in 1.75s:St    
+ring) [], R    
+emoteExcept    
+ion
+    + FullyQual 
+   ifiedErrorI  
+  d : NativeC   
+ ommandError
+ 
+[31merror 
+during build:
+[31m[vite:esbui
+ld] Transform 
+failed with 8 
+errors:
+C:/Users/roya6/O
+neDrive/Desktop/
+Naman-Front/nama
+ndarshan/src/App
+.tsx:252:16: 
+ERROR: 
+Unexpected 
+closing "Tooltip
+Provider" tag 
+does not match 
+opening 
+"Suspense" tag
+C:/Users/roya6/O
+neDrive/Desktop/
+Naman-Front/nama
+ndarshan/src/App
+.tsx:253:14: 
+ERROR: 
+Unexpected 
+closing 
+"ThemeProvider" 
+tag does not 
+match opening "T
+ooltipProvider" 
+tag
+C:/Users/roya6/O
+neDrive/Desktop/
+Naman-Front/nama
+ndarshan/src/App
+.tsx:254:12: 
+ERROR: 
+Unexpected 
+closing 
+"BrowserRouter" 
+tag does not 
+match opening 
+"ThemeProvider" 
+tag
+C:/Users/roya6/O
+neDrive/Desktop/
+Naman-Front/nama
+ndarshan/src/App
+.tsx:255:10: 
+ERROR: 
+Unexpected 
+closing "SocketP
+rovider" tag 
+does not match 
+opening 
+"BrowserRouter" 
+tag
+C:/Users/roya6/O
+neDrive/Desktop/
+Naman-Front/nama
+ndarshan/src/App
+.tsx:256:8: 
+ERROR: 
+Unexpected 
+closing 
+"AuthProvider" 
+tag does not 
+match opening "S
+ocketProvider" 
+tag
+...[31m
+file: [36mC:/Us
+ers/roya6/OneDri
+ve/Desktop/Naman
+-Front/namandars
+han/src/App.tsx:
+252:16[31m
+[33m
+[33mUnexpected 
+closing "Tooltip
+Provider" tag 
+does not match 
+opening 
+"Suspense" 
+tag[33m
+250|            
+        <Route 
+path="*" element
+={<NotFound />} 
+/>
+251|            
+      </Routes >
+252|            
+    </TooltipPro
+vider >
+   |            
+      ^
+253|            
+  
+</ThemeProvider 
+>
+254|            
+</BrowserRouter 
+>
+
+[33mUnexpected 
+closing 
+"ThemeProvider" 
+tag does not 
+match opening "T
+ooltipProvider" 
+tag[33m
+251|            
+      </Routes >
+252|            
+    </TooltipPro
+vider >
+253|            
+  
+</ThemeProvider 
+>
+   |            
+    ^
+254|            
+</BrowserRouter 
+>
+255|          </
+SocketProvider >
+
+[33mUnexpected 
+closing 
+"BrowserRouter" 
+tag does not 
+match opening 
+"ThemeProvider" 
+tag[33m
+252|            
+    </TooltipPro
+vider >
+253|            
+  
+</ThemeProvider 
+>
+254|            
+</BrowserRouter 
+>
+   |            
+  ^
+255|          </
+SocketProvider >
+256|        
+</AuthProvider >
+
+[33mUnexpected 
+closing "SocketP
+rovider" tag 
+does not match 
+opening 
+"BrowserRouter" 
+tag[33m
+253|            
+  
+</ThemeProvider 
+>
+254|            
+</BrowserRouter 
+>
+255|          </
+SocketProvider >
+   |            
+^
+256|        
+</AuthProvider >
+257|      </Quer
+yClientProvider 
+>
+
+[33mUnexpected 
+closing 
+"AuthProvider" 
+tag does not 
+match opening "S
+ocketProvider" 
+tag[33m
+254|            
+</BrowserRouter 
+>
+255|          </
+SocketProvider >
+256|        
+</AuthProvider >
+   |          ^
+257|      </Quer
+yClientProvider 
+>
+258|    </Helmet
+Provider >
+
+[33mUnexpected 
+closing "QueryCl
+ientProvider" 
+tag does not 
+match opening 
+"AuthProvider" 
+tag[33m
+255|          </
+SocketProvider >
+256|        
+</AuthProvider >
+257|      </Quer
+yClientProvider 
+>
+   |        ^
+258|    </Helmet
+Provider >
+259|  );
+
+[33mUnexpected 
+closing "HelmetP
+rovider" tag 
+does not match 
+opening "QueryCl
+ientProvider" 
+tag[33m
+256|        
+</AuthProvider >
+257|      </Quer
+yClientProvider 
+>
+258|    </Helmet
+Provider >
+   |      ^
+259|  );
+260|  export 
+default App;
+
+[33mUnexpected 
+end of file 
+before a 
+closing "HelmetP
+rovider" 
+tag[33m
+259|  );
+260|  export 
+default App;
+261|  
+   |  ^
+[31m
+    at failureEr
+rorWithLog (C:\U
+sers\roya6\OneDr
+ive\Desktop\Nama
+n-Front\namandar
+shan\node_module
+s\vite\node_modu
+les\esbuild\lib\
+main.js:1472:15)
+    at C:\Users\
+roya6\OneDrive\D
+esktop\Naman-Fro
+nt\namandarshan\
+node_modules\vit
+e\node_modules\e
+sbuild\lib\main.
+js:755:50
+    at responseC
+allbacks.<comput
+ed> (C:\Users\ro
+ya6\OneDrive\Des
+ktop\Naman-Front
+\namandarshan\no
+de_modules\vite\
+node_modules\esb
+uild\lib\main.js
+:622:9)
+    at handleInc
+omingPacket (C:\
+Users\roya6\OneD
+rive\Desktop\Nam
+an-Front\namanda
+rshan\node_modul
+es\vite\node_mod
+ules\esbuild\lib
+\main.js:677:12)
+    at Socket.re
+adFromStdout (C:
+\Users\roya6\One
+Drive\Desktop\Na
+man-Front\namand
+arshan\node_modu
+les\vite\node_mo
+dules\esbuild\li
+b\main.js:600:7)
+    at 
+Socket.emit (nod
+e:events:518:28)
+    at addChunk 
+(node:internal/s
+treams/readable:
+561:12)
+    at readableA
+ddChunkPushByteM
+ode (node:intern
+al/streams/reada
+ble:512:3)
+    at 
+Readable.push (n
+ode:internal/str
+eams/readable:39
+2:5)
+    at Pipe.onSt
+reamRead (node:i
+nternal/stream_b
+ase_commons:189:
+23)[39m

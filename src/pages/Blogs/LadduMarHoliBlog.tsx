@@ -6,9 +6,11 @@ import { ChevronRight, Home, Calendar, MapPin, HeartHandshake, Smile, CheckCircl
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
-import LeadForm from "@/components/common/LeadForm";
+import BookingModal from "@/components/booking/BookingModal";
+import { useState } from "react";
 
 const LadduMarHoliBlog = () => {
+    const [isBookingOpen, setIsBookingOpen] = useState(false);
     const festivalSchema = {
         "@context": "https://schema.org",
         "@type": "Event",
@@ -123,11 +125,11 @@ const LadduMarHoliBlog = () => {
                                     </div>
                                 </div>
 
-                                <div className="w-full h-64 md:h-96">
+                                <div className="w-full mb-8">
                                     <img
                                         src="/assets/blog3.jpg"
                                         alt="Laddu Mar Holi celebrations at Shriji Temple Barsana"
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-auto"
                                     />
                                 </div>
 
@@ -197,7 +199,18 @@ const LadduMarHoliBlog = () => {
                                         <p className="text-lg mb-8 opacity-80 max-w-2xl mx-auto">
                                             Celebrate this Holi in the divine land of Radha Krishna with devotion, tradition, and well-planned darshan. Due to massive crowds, advance booking is strictly recommended.
                                         </p>
-                                        <LeadForm triggerText="Book VIP Darshan" title="Barsana Holi Darshan" source="LadduHoliBlog" />
+                                        <BookingModal
+                                            isOpen={isBookingOpen}
+                                            onClose={() => setIsBookingOpen(false)}
+                                            type="darshan"
+                                            serviceName="Laddu Mar Holi Barsana"
+                                        />
+                                        <button
+                                            onClick={() => setIsBookingOpen(true)}
+                                            className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
+                                        >
+                                            Book Darshan / Request Callback
+                                        </button>
                                     </section>
 
                                     <hr className="my-8 border-slate-100" />
