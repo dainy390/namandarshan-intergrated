@@ -85,7 +85,10 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
                 
                 markConverted();
                 onClose();
-                navigate("/thank-you", { state: { whatsappLink, returnUrl: window.location.pathname } });
+                navigate("/thank-you", { 
+                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    replace: true 
+                });
                 setFormData({ name: "", whatsapp: "", email: "", gotra: "", message: "" });
             } else {
                 toast({ title: "Booking Failed", description: "Please try again.", variant: "destructive" });

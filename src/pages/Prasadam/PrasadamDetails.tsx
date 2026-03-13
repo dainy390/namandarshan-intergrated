@@ -149,7 +149,10 @@ const PrasadamDetails = () => {
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
                 markConverted();
-                navigate("/thank-you", { state: { whatsappLink, returnUrl: window.location.pathname } });
+                navigate("/thank-you", { 
+                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    replace: true 
+                });
                 setFormData({ name: "", mobile: "", email: "", whatsapp: "", address: "" });
                 setQuantity(1);
             } else {

@@ -46,7 +46,7 @@ const AiYatraPlanner = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     const [bookingData, setBookingData] = useState({

@@ -81,7 +81,10 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
                 
                 onClose();
-                navigate("/thank-you", { state: { whatsappLink, returnUrl: window.location.pathname } });
+                navigate("/thank-you", { 
+                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    replace: true 
+                });
                 setFormData({ name: "", phone: "", email: "", people: "", travelDate: "", message: "" });
             } else {
                 toast.error("Failed to submit inquiry.", { description: "Please try again." });

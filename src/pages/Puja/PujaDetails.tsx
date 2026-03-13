@@ -69,7 +69,7 @@ const PujaDetails = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
     const [bookingMode, setBookingMode] = useState<"online" | "offline">("online");
     const [bookingType, setBookingType] = useState<"Individual" | "Family">("Individual");

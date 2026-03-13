@@ -63,7 +63,7 @@ const ShirdiYatra = () => {
             newParams.delete("form");
             newParams.delete("package");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     return (

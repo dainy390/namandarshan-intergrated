@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ interface AstroBookingModalProps {
 const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
     const { user } = useAuth();
     const [searchParams, setSearchParams] = useSearchParams();
+    const navigate = useNavigate();
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -57,7 +58,7 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                     const newParams = new URLSearchParams(prev);
                     newParams.delete("form");
                     return newParams;
-                }, { replace: false });
+                }, { replace: true });
             }
         }
     }, [isOpen, searchParams, setSearchParams]);
@@ -118,11 +119,13 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
             if (res.ok) {
                 markConverted();
-                alert("Consultation request submitted!");
+                const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(`Namaste 🙏\n\nI want to book an Astro Consultation for ${formData.topic}.\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Phone:* ${formData.phone}\n\nPlease confirm my appointment.`)}&type=phone_number&app_absent=0`;
+                
                 onClose();
-                setFormData({
-                    name: "", phone: "", email: "", gender: "", topic: "",
-                    birthDate: "", birthTime: "", birthPlace: "", appointmentDate: ""
+
+                navigate("/thank-you", { 
+                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    replace: true 
                 });
             } else {
                 alert("Failed to submit request.");

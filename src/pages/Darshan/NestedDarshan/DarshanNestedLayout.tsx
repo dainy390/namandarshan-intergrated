@@ -38,7 +38,7 @@ const DarshanNestedLayout = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     useEffect(() => {

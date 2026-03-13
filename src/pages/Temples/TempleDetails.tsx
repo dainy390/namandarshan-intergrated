@@ -49,7 +49,7 @@ const TempleDetails = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     // Request Modal State (Derived from URL)
@@ -62,7 +62,7 @@ const TempleDetails = () => {
             const newParams = new URLSearchParams(prev);
             newParams.set("form", `book-${type.toLowerCase()}-${slug}`);
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     const handleRequestClose = () => {
@@ -70,7 +70,7 @@ const TempleDetails = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     const handleChadhavaClick = () => {

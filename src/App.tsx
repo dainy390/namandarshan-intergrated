@@ -102,7 +102,12 @@ const PhalenGaonHoliBlog = React.lazy(() => import('@/pages/Blogs/PhalenGaonHoli
 const DaujiHurangaBlog = React.lazy(() => import('@/pages/Blogs/DaujiHurangaBlog'));
 const SunMoonSignBlog = React.lazy(() => import('@/pages/Blogs/SunMoonSignBlog'));
 const AstrologyComparisonBlog = React.lazy(() => import('./pages/Blogs/AstrologyComparisonBlog'));
+const HanumanJayanti2026Blog = React.lazy(() => import('./pages/Blogs/HanumanJayanti2026Blog'));
+const ChaitraNavratri2026Blog = React.lazy(() => import('./pages/Blogs/ChaitraNavratri2026Blog'));
+const KrishnaJanmashtami2026Blog = React.lazy(() => import('./pages/Blogs/KrishnaJanmashtami2026Blog'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
+
+
 
 // CRM Pages
 const CRMLogin = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.CRMLogin })));
@@ -204,6 +209,10 @@ const App = () => (
                       <Route path="/blog/shirdi-sai-baba-11-vachan-promises-meaning" element={<ShirdiPromisesBlog />} />
                       <Route path="/blog/vedic-astrology-temple-remedies" element={<VedicAstrologyBlog />} />
                       <Route path="/blog/holi-2026-history-significance-rituals" element={<Holi2026Blog />} />
+                                             <Route path="/blog/hanuman-jayanti-2026-date-puja-rituals" element={<HanumanJayanti2026Blog />} />
+                       <Route path="/blog/chaitra-navratri-2026-dates-muhurat-rituals" element={<ChaitraNavratri2026Blog />} />
+                       <Route path="/blog/krishna-janmashtami-2026-date-puja-rituals" element={<KrishnaJanmashtami2026Blog />} />
+
                       <Route path="/blog/phag-nimantran-barsana-holi-guide" element={<PhagNimantranBlog />} />
                       <Route path="/blog/laddu-mar-holi-barsana-guide" element={<LadduMarHoliBlog />} />
                       <Route path="/blog/lathmar-holi-barsana-2026-darshan-guide" element={<LathmarHoliBlog />} />

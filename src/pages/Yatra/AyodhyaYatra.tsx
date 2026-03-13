@@ -52,7 +52,7 @@ const AyodhyaYatra = () => {
             newParams.delete("form");
             newParams.delete("package"); // Clear package too?
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     return (
