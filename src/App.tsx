@@ -54,7 +54,7 @@ const PujaForm = React.lazy(() => import('./pages/Admin/PujaForm'));
 const Game = React.lazy(() => import('./pages/Game'));
 const DailyAarti = React.lazy(() => import('./pages/DailyAarti'));
 const AiKundali = React.lazy(() => import('./pages/AiKundali'));
-const KundaliReport = React.lazy(() => import('./pages/AiKundali/KundaliReport'));
+const KundaliReport = React.lazy(() => import('./pages/AiKundali/KundaliReport').then(m => ({ default: m.default })));
 const ResetPassword = React.lazy(() => import("./pages/Login/ResetPassword"));
 
 const DarshanBookingPage = React.lazy(() => import('./pages/Darshan/DarshanBookingPage'));
