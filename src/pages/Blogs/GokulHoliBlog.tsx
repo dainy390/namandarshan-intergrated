@@ -22,9 +22,9 @@ const GokulHoliBlog = () => {
     ];
 
     const recentPosts = [
-        { title: "Mathura Janmabhoomi Huranga Guide", link: "/blog/mathura-janmabhoomi-huranga" },
-        { title: "Vrindavan Phoolwali Holi Secrets", link: "/blog/vrindavan-phoolwali-holi" },
-        { title: "Barsana Lathmar Holi Guide", link: "/blog/barsana-lathmar-holi-guide" }
+        { title: "Mathura Janmabhoomi Huranga Guide", link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" },
+        { title: "Vrindavan Holi Experience", link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide" },
+        { title: "Barsana Lathmar Holi Guide", link: "/blog/lathmar-holi-barsana-2026-darshan-guide" }
     ];
 
     const scrollToSection = (id: string) => {

@@ -167,10 +167,10 @@ const HanumanJayanti2026Blog = () => {
 
                                 {/* Hero Image */}
                                 <div className="relative">
-                                    <img 
-                                        src="/assets/HanumanJayanti2026_v2.png" 
-                                        alt="Hanuman Jayanti 2026 Celebration" 
-                                        className="w-full h-auto" 
+                                    <img
+                                        src="/assets/HanumanJayanti2026_v2.png"
+                                        alt="Hanuman Jayanti 2026 Celebration"
+                                        className="w-full h-auto"
                                     />
                                     <div className="absolute top-4 left-4">
                                         <span className="bg-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
@@ -479,7 +479,7 @@ const HanumanJayanti2026Blog = () => {
                                             <Link to="/darshan" className="inline-block bg-white text-orange-600 font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-orange-50 transition-all transform hover:-translate-y-1">
                                                 Plan a Darshan
                                             </Link>
-                                            <a href="https://wa.me/917300620809" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:-translate-y-1">
+                                            <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:-translate-y-1">
                                                 WhatsApp Support
                                             </a>
                                         </div>
@@ -501,10 +501,10 @@ const HanumanJayanti2026Blog = () => {
                                         <Link to="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
                                             <p className="font-medium text-slate-800 group-hover:text-primary transition-colors">Mathura Janmabhoomi Guide</p>
                                         </Link>
-                                        <Link to="/blog/vrindavan-holi-tour" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
+                                        <Link to="/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
                                             <p className="font-medium text-slate-800 group-hover:text-primary transition-colors">Vrindavan Holi Experience</p>
                                         </Link>
-                                        <Link to="/blog/ayodhya-ram-mandir-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
+                                        <Link to="/blog/ram-mandir-ayodhya-history-darshan-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
                                             <p className="font-medium text-slate-800 group-hover:text-primary transition-colors">Ayodhya Darshan Planning</p>
                                         </Link>
                                     </div>

@@ -14,7 +14,6 @@ const ChaitraNavratri2026Blog = () => {
         { id: "fasting-rules", title: "Navratri Fasting Rules & Diet" },
         { id: "mantra-meditation", title: "Power of Mantra & Meditation" },
         { id: "kanya-puja", title: "Kanya Puja & Parana" },
-        { id: "shakti-peethas", title: "Famous Shakti Temples" },
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
@@ -456,32 +455,6 @@ const ChaitraNavratri2026Blog = () => {
                                         </div>
                                     </section>
 
-                                    <section id="shakti-peethas">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display flex items-center gap-2">
-                                            <MapPin className="w-8 h-8 text-red-500" /> Visit Shakti Peethas this Navratri
-                                        </h2>
-                                        <p className="mb-6">
-                                            During the sacred festival of Chaitra Navratri, many devotees visit powerful Shakti temples across India to seek blessings of Maa Durga.
-                                        </p>
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                            <div className="p-6 bg-red-600 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">Vaishno Devi Darshan</h3>
-                                                <Link to="/darshan/vaishno-devi" className="mt-4 bg-white text-red-600 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Book Now</Link>
-                                            </div>
-                                            <div className="p-6 bg-orange-600 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">Vindhyachal Temple</h3>
-                                                <Link to="/darshan/vindhyachal" className="mt-4 bg-white text-orange-600 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Book Now</Link>
-                                            </div>
-                                            <div className="p-6 bg-pink-600 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">Kamakhya Pilgrimage</h3>
-                                                <Link to="/darshan/kamakhya" className="mt-4 bg-white text-pink-600 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Book Now</Link>
-                                            </div>
-                                            <div className="p-6 bg-amber-600 text-white rounded-3xl shadow-xl flex flex-col justify-between">
-                                                <h3 className="text-xl font-bold mb-2">Ayodhya Ram Mandir</h3>
-                                                <Link to="/darshan/ram-mandir" className="mt-4 bg-white text-amber-600 font-bold px-4 py-2 rounded-full text-center hover:bg-slate-100 transition-all shadow-md">Book Now</Link>
-                                            </div>
-                                        </div>
-                                    </section>
 
                                     <section id="faqs">
                                         <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display flex items-center gap-2">
@@ -511,7 +484,7 @@ const ChaitraNavratri2026Blog = () => {
                                             <Link to="/darshan" className="inline-block bg-white text-red-600 font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-slate-100 transition-all transform hover:-translate-y-1">
                                                 Plan Your Pilgrimage
                                             </Link>
-                                            <a href="https://wa.me/917300620809" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:-translate-y-1">
+                                            <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:-translate-y-1">
                                                 WhatsApp Support
                                             </a>
                                         </div>
