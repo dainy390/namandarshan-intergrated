@@ -121,7 +121,7 @@ test.describe('Form Submissions', () => {
 
     // Verify Thank You page
     await expect(page).toHaveURL(/\/thank-you/);
-    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+    await expect(page.getByText(/Dhanyawad|received with devotion/i).first()).toBeVisible();
 
     // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
@@ -154,7 +154,7 @@ test.describe('Form Submissions', () => {
 
     // Verify Thank You page
     await expect(page).toHaveURL(/\/thank-you/);
-    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+    await expect(page.getByText(/Dhanyawad|received with devotion/i).first()).toBeVisible();
 
     // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
@@ -183,7 +183,7 @@ test.describe('Form Submissions', () => {
 
     // Verify Thank You page
     await expect(page).toHaveURL(/\/thank-you/);
-    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+    await expect(page.getByText(/Dhanyawad|received with devotion/i).first()).toBeVisible();
 
     // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
@@ -215,7 +215,7 @@ test.describe('Form Submissions', () => {
 
     // Verify Thank You page
     await expect(page).toHaveURL(/\/thank-you/);
-    await expect(page.getByText(/Dhanyawad|received with devotion/i)).toBeVisible();
+    await expect(page.getByText(/Dhanyawad|received with devotion/i).first()).toBeVisible();
 
     // Click 'Chat Now' to trigger WhatsApp
     const [newPage] = await Promise.all([
