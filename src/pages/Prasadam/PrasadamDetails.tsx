@@ -175,7 +175,7 @@ const PrasadamDetails = () => {
                 structuredData={prasadam.structuredData}
             />
             <Header />
-            <main className="flex-grow pt-52 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4 max-w-6xl">
                     {/* Breadcrumb and Share */}
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">

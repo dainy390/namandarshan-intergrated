@@ -99,7 +99,7 @@ const ChadhavaDetails = () => {
             />
             <Header />
 
-            <div className="flex-grow container mx-auto px-4 md:px-8 py-8 mt-20 md:mt-24">
+            <div className="flex-grow container mx-auto px-4 md:px-8 py-8 mt-32 md:mt-44 lg:mt-48">
                 {/* Breadcrumb and Share */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">

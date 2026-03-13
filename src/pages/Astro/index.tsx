@@ -79,7 +79,7 @@ const Astro = () => {
                 description="Get accurate daily horoscope and personalized Vedic astrology consultations. Talk to verified astrologers for career, marriage, and life guidance."
             />
             <Header />
-            <main className="flex-grow pt-44 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <AstroBookingModal
                     isOpen={isBookingOpen}
                     onClose={handleClose}

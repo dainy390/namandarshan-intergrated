@@ -133,7 +133,7 @@ const Temples = () => {
                 description="Explore the most sacred temples in India. Book darshan, puja, and offerings at verified holy sites."
             />
             <Header />
-            <main className="flex-grow pt-48 pb-16">
+            <main className="flex-grow pt-52 md:pt-56 lg:pt-60 pb-16">
                 <BookingModal
                     isOpen={isBookingOpen}
                     onClose={handleClose}

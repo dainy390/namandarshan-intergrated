@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home, Star, Sun, Moon, Briefcase, Heart, Shield } from "lucide-react";
 import CommentSection from "@/components/common/CommentSection";
 
-import { ShareGuide } from "@/components/common/ShareGuide";
 // Placeholder image since uploads were not found
 const heroImage = "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.png";
 
@@ -52,7 +51,7 @@ const VedicAstrologyBlog = () => {
                 description="Connect with divine energies through Vedic astrology and sacred temple remedies. Discover how temple darshan, rituals, and mantras can balance planetary influences for marriage, career, and health."
             />
             <Header />
-            <main className="pt-32 pb-16">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb */}
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -65,13 +64,13 @@ const VedicAstrologyBlog = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-orange-600 font-medium">Vedic Astrology & Temple Remedies</span>
                         </div>
-                        <ShareGuide />
+
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-44 border border-stone-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-stone-100">
                                                                 <h3 className="font-bold text-lg mb-4 text-stone-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -570,7 +569,7 @@ const VedicAstrologyBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-44 border border-stone-100 flex flex-col gap-8">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-stone-100 flex flex-col gap-8">
                                 <div>
                                 <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">

@@ -69,7 +69,7 @@ const Header = () => {
                 href="https://chat.whatsapp.com/D0jvm94aVqU9rnj0EgVSVI"
                 target="_blank"
                 rel="noreferrer"
-                className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
+                className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
               >
                 Join Naman Parivaar
               </a>
@@ -192,9 +192,9 @@ const Header = () => {
       </div>
 
       {/* Payment Gateway Banner */}
-      <div className="hidden lg:block bg-accent/10 border-t border-accent/20">
+      <div className="hidden lg:block bg-primary/10 border-t border-primary/20">
         <div className="container mx-auto px-4 overflow-hidden">
-          <div className="flex items-center h-8 text-accent animate-marquee-continuous w-max">
+          <div className="flex items-center h-8 text-primary animate-marquee-continuous w-max">
             {/* Set 1 */}
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />

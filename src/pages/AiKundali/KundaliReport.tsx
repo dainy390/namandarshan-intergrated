@@ -404,6 +404,7 @@ const KundaliReport = () => {
     };
 
     return (
+    return (
         <>
             {/* Full-screen loader while PDF is being generated for email */}
             {isGeneratingEmailPDF && (

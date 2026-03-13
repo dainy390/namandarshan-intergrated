@@ -92,7 +92,7 @@ const PhalenHoliBlog = () => {
                 description="Plan your visit to Phalen Gaon Holi 2026 with this complete travel guide. witness the famous Holika Dahan priest fire walk near Kosi Kalan safely."
             />
             <Header />
-            <main className="pt-32 pb-16">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
                         <Link to="/" className="hover:text-primary flex items-center gap-1"><Home className="w-4 h-4" /> Home</Link>
@@ -104,7 +104,7 @@ const PhalenHoliBlog = () => {
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Guide Chapters</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -210,13 +210,9 @@ const PhalenHoliBlog = () => {
                                     <section id="faq">
                                         <h2 className="text-3xl font-bold text-gray-900 mb-6 font-display">Frequently Asked Questions</h2>
                                         <div className="space-y-6">
-                                            <div>
-                                                <h3 className="font-bold text-lg text-slate-800">When is Phalen Gaon Ki Holi celebrated in 2026?</h3>
-                                                <p className="text-slate-600">It will be celebrated on 4 March 2026 on the night of Holika Dahan.</p>
-                                            </div>
-                                            <div>
-                                                <h3 className="font-bold text-lg text-slate-800">Can Phalen Holi be combined with other visits?</h3>
-                                                <p className="text-slate-600">Yes, it is often combined with visits to Mathura, Vrindavan, and Barsana.</p>
+                                            <div className="bg-white rounded-2xl p-6 shadow-sm border border-stone-100 hover:border-stone-200 transition-colors">
+                                                <h3 className="font-bold text-lg text-stone-800 mb-3">Can Phalen Holi be combined with other Braj visits?</h3>
+                                                <p className="text-slate-600">Yes, it is often combined with visits to Mathura, Vrindavan, and Barsana for a complete Braj Holi spiritual itinerary.</p>
                                             </div>
                                         </div>
                                     </section>
@@ -238,7 +234,7 @@ const PhalenHoliBlog = () => {
                         </article>
 
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 bg-red-600 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Related Rituals</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (

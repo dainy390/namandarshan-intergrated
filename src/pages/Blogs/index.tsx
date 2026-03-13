@@ -14,7 +14,7 @@ import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
 import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
 
 
-import { ShareGuide } from "@/components/common/ShareGuide";
+
 const blogs = [
     {
         title: "Vedic vs Western Astrology: Understanding the Real Difference",

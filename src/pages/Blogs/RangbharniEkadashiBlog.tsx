@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Calendar, MapPin, HeartHandshake, Smile, CheckCircle, Clock, Info, Flower } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ShareGuide } from "@/components/common/ShareGuide";
+
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
 import BookingModal from "@/components/booking/BookingModal";
@@ -93,7 +93,7 @@ const RangbharniEkadashiBlog = () => {
             </Helmet>
             <Header />
 
-            <main className="flex-grow pt-32 pb-16">
+            <main className="flex-grow pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumbs */}
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -106,13 +106,13 @@ const RangbharniEkadashiBlog = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-primary font-medium">Rangbharni Ekadashi Vrindavan</span>
                         </div>
-                        <ShareGuide />
+
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3 hidden lg:block">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -418,7 +418,7 @@ const RangbharniEkadashiBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3 hidden lg:block">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
                                 <div>
                                     <h3 className="font-bold text-lg mb-4 bg-orange-500 text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Popular Guides</h3>
                                     <div className="space-y-4 mt-6">

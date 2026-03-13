@@ -165,7 +165,7 @@ const TempleDetails = () => {
             />
 
             {/* Hero Section */}
-            <div className="relative h-[60vh] w-full mt-28 md:mt-32">
+            <div className="relative h-[60vh] w-full mt-40 md:mt-44 lg:mt-48">
                 <img
                     src={temple.image}
                     alt={temple.name}

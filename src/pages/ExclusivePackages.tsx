@@ -74,7 +74,7 @@ const ExclusivePackages = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <Header />
-            <main className="flex-grow pt-48 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumbs and Share */}
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100 mb-8">

@@ -119,7 +119,7 @@ const PujaDetails = () => {
                 structuredData={puja.structuredData}
             />
             <Header />
-            <main className="flex-grow pt-24 md:pt-32">
+            <main className="flex-grow pt-32 md:pt-44 lg:pt-48">
                 {/* 1. Hero Section (Split Layout) */}
                 <section className="container mx-auto px-4 mb-16">
                     {/* Breadcrumb and Share */}

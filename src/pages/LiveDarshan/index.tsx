@@ -24,7 +24,7 @@ const LiveDarshan = () => {
                 description="Watch live darshan and aarti from famous temples across India. Connect with the divine from the comfort of your home."
             />
             <Header />
-            <main className="flex-grow pt-48 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
 
                 {/* Hero / Title Section */}
                 <div className="container mx-auto px-4 text-center mb-12">

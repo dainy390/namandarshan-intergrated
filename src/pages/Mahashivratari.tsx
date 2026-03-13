@@ -192,7 +192,7 @@ const Mahashivratri = () => {
         {/* Hero Section - Full Screen */}
         <section className="relative w-full h-[65vh] md:h-screen bg-[#1a0b00] overflow-hidden">
           {/* Background Image */}
-          <div className="absolute left-0 right-0 bottom-0 top-32 md:top-36 lg:top-52">
+          <div className="absolute left-0 right-0 bottom-0 top-40 md:top-48 lg:top-52">
             <img
               src="/image1.jpg"
               alt="Happy Maha Shivratri - Shiva & 12 Jyotirlingas"
@@ -203,7 +203,7 @@ const Mahashivratri = () => {
           </div>
 
           {/* Text Content */}
-          <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-20 md:pt-36">
+          <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-40 md:pt-48">
             <p className="text-[#deb887] text-xl md:text-3xl font-serif mb-6 tracking-wide drop-shadow-md animate-fade-in-up">
               एक रात, एक नमन, और महादेव का आशीर्वाद ।
             </p>

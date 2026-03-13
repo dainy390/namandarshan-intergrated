@@ -1,10 +1,11 @@
 import React from 'react';
-import { Share2, Facebook, Twitter, Link as LinkIcon, MessageCircle } from 'lucide-react';
+import { Facebook, Link as LinkIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
 interface ShareGuideProps {
     title?: string;
+    pageTitle?: string;
     className?: string;
 }
 
@@ -20,14 +21,16 @@ const XIcon = () => (
     </svg>
 );
 
-export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", className = "" }) => {
+export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTitle, className = "" }) => {
     const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
-    const encodedUrl = encodeURIComponent(currentUrl);
-
+    const displayTitle = pageTitle || (typeof document !== 'undefined' ? document.title.split('|')[0].trim() : '');
+    
+    const whatsappMessage = `Namaste \uD83D\uDE4F\n\nI found this on *Namandarshan* and thought you might like it.\n\n\uD83D\uDED5 ${displayTitle}\n\nExplore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place.\n\nRead more here:\n${currentUrl}`;
+    
     const shareLinks = {
-        whatsapp: `https://wa.me/?text=${encodedUrl}`,
-        facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-        twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}`
+        whatsapp: `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`,
+        facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`,
+        twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`\uD83D\uDED5 ${displayTitle}`)}&url=${encodeURIComponent(currentUrl)}`
     };
 
     const handleCopyLink = async () => {
@@ -40,36 +43,40 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", classNa
     };
 
     return (
-        <div className={`flex items-center gap-3 bg-white/80 backdrop-blur-sm p-2 px-4 rounded-full border border-gray-100 shadow-sm ${className}`}>
-            <span className="text-sm font-bold text-gray-500 mr-1">{title}</span>
+        <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 py-3 px-8 rounded-full bg-gradient-to-r from-[#ff9248] to-[#ff7033] text-white shadow-xl border border-white/20 ${className}`}>
+            <span className="text-xs font-black uppercase tracking-[0.2em] text-white/90 drop-shadow-sm">{title}</span>
             
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-4">
+                {/* WhatsApp */}
                 <button
-                    className="p-2 rounded-full text-green-600 hover:bg-green-50 transition-colors"
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-[#25D366] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#25D366] hover:text-white hover:shadow-[0_0_20px_rgba(37,211,102,0.6)]"
                     onClick={() => window.open(shareLinks.whatsapp, '_blank')}
                     title="Share on WhatsApp"
                 >
                     <WhatsAppIcon />
                 </button>
                 
+                {/* Facebook */}
                 <button
-                    className="p-2 rounded-full text-blue-600 hover:bg-blue-50 transition-colors"
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-[#1877F2] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-[0_0_20px_rgba(24,119,242,0.6)]"
                     onClick={() => window.open(shareLinks.facebook, '_blank')}
                     title="Share on Facebook"
                 >
-                    <Facebook className="w-5 h-5" />
+                    <Facebook className="w-5 h-5 fill-current" />
                 </button>
                 
+                {/* Twitter / X */}
                 <button
-                    className="p-2 rounded-full text-black hover:bg-gray-100 transition-colors"
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-black shadow-md transition-all duration-300 hover:scale-110 hover:bg-black hover:text-white hover:shadow-[0_0_20px_rgba(0,0,0,0.3)]"
                     onClick={() => window.open(shareLinks.twitter, '_blank')}
                     title="Share on X"
                 >
                     <XIcon />
                 </button>
                 
+                {/* Copy Link */}
                 <button
-                    className="p-2 rounded-full text-gray-600 hover:bg-gray-100 transition-colors"
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-slate-500 shadow-md transition-all duration-300 hover:scale-110 hover:bg-slate-500 hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
                     onClick={handleCopyLink}
                     title="Copy Link"
                 >

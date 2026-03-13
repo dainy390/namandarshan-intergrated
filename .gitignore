@@ -33,7 +33,6 @@ dist
 dist-ssr
 *.local
 .vercel
-<<<<<<< HEAD
-.env*.local
-=======
->>>>>>> 50c3a7a313e2274d3e30fee3663f281239eda844
+# Playwright
+playwright-report
+test-results

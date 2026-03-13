@@ -4,8 +4,8 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, MapPin, Share2, Facebook, Twitter, Linkedin, Flame, Droplets, Music, Heart, Sun, Clock, BookOpen, AlertCircle, History } from "lucide-react";
-import { ShareGuide } from "@/components/common/ShareGuide";
 import { Button } from "@/components/ui/button";
+
 const Holi2026Blog = () => {
     // Scroll to top on mount
     useEffect(() => {
@@ -141,7 +141,7 @@ const Holi2026Blog = () => {
 
             <Header />
 
-            <main className="pt-24 pb-12">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 {/* Hero Section */}
                 <div className="relative h-[60vh] min-h-[400px] w-full bg-orange-100 overflow-hidden">
                     <img
@@ -156,7 +156,7 @@ const Holi2026Blog = () => {
                                     <span className="inline-block w-fit px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full uppercase tracking-wider">
                                         Festivals of India
                                     </span>
-                                    <ShareGuide />
+
                                 </div>
                                 <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
                                     Holi Festival 2026: History, Significance, Rituals & Celebration Guide
@@ -376,7 +376,7 @@ const Holi2026Blog = () => {
                     {/* Sidebar */}
                     <div className="lg:col-span-4 space-y-8">
                         {/* Share */}
-                        <div className="sticky top-28">
+                        <div className="sticky top-40 md:top-48 lg:top-52">
                             <div className="space-y-8">
                                 {/* Quick Facts */}
                                 <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">

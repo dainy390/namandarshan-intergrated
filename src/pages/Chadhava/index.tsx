@@ -85,7 +85,7 @@ const Chadhava = () => {
             <Header />
 
             {/* Hero Section */}
-            <div className="container mx-auto px-8 md:px-24 pt-32 pb-24 md:pt-48 md:pb-32 mt-16">
+            <div className="container mx-auto px-8 md:px-24 pt-32 pb-24 md:pt-48 md:pb-32 mt-28 md:mt-32">
                 <div className="flex flex-col md:flex-row items-center gap-12">
 
                     {/* Left Content */}

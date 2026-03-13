@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import CommentSection from "@/components/common/CommentSection";
 
-import { ShareGuide } from "@/components/common/ShareGuide";
+
 // Using the image URL directly as provided in the previous simple version
 const tirupatiImage = "https://res.cloudinary.com/dryickpre/image/upload/v1770198268/WhatsApp_Image_2026-02-04_at_15.13.27_dynuus.jpg";
 
@@ -51,7 +51,7 @@ const TirupatiBlog = () => {
                 description="Plan your spiritual journey to Tirupati Balaji with this comprehensive darshan guide. Learn about online ticket booking, different types of darshan, essential dress code requirements, and the best time to visit for a hassle-free experience. Get practical tips on accommodation and local cuisine."
             />
             <Header />
-            <main className="pt-32 pb-16">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb */}
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -64,13 +64,13 @@ const TirupatiBlog = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-amber-700 font-medium">Tirupati: The Kaliyuga Vaikuntha</span>
                         </div>
-                        <ShareGuide />
+
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-amber-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-amber-100">
                                                                 <h3 className="font-bold text-lg mb-4 text-amber-900 border-b border-amber-100 pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -204,7 +204,7 @@ const TirupatiBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-amber-100 flex flex-col gap-8">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-amber-100 flex flex-col gap-8">
                                 <div>
                                 <h3 className="font-bold text-lg mb-4 text-amber-900 bg-amber-300 px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">

@@ -10,7 +10,7 @@ const Layout = ({ children }: LayoutProps) => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <Header />
-            <main className="flex-grow pt-36 md:pt-40">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52">
                 {children}
             </main>
             <Footer />

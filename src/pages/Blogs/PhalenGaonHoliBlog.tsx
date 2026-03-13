@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
 
-import { ShareGuide } from "@/components/common/ShareGuide";
+
 const PhalenGaonHoliBlog = () => {
     const schemas = [
         {
@@ -108,7 +108,7 @@ const PhalenGaonHoliBlog = () => {
                             <ChevronRight className="w-3 h-3 text-white/40" />
                             <span className="text-white font-medium">Phalen Gaon Ki Holi 2026</span>
                         </div>
-                        <ShareGuide />
+
                     </div>
 
                     <div className="max-w-lg lg:max-w-4xl mx-auto text-center animate-fade-in-up">
@@ -230,7 +230,7 @@ const PhalenGaonHoliBlog = () => {
                         <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                             <h2 className="text-3xl font-bold text-stone-900 mb-8 font-serif">Practical Guide: Visiting Phalen</h2>
 
-                            <div className="space-y-10">
+                            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                                 <div id="travel-guide">
                                     <h3 className="text-xl font-bold text-stone-800 flex items-center gap-3 mb-5">
                                         <Map className="text-orange-500" /> Reaching Phalen Village
@@ -275,7 +275,7 @@ const PhalenGaonHoliBlog = () => {
                                         </ul>
                                     </div>
                                 </div>
-                            </div>
+                            </main>
                         </div>
 
                         {/* Naman Darshan Promo */}
@@ -340,7 +340,7 @@ const PhalenGaonHoliBlog = () => {
 
                     {/* Sidebar / Sticky Menu */}
                     <div className="hidden lg:block lg:col-span-4">
-                        <div className="sticky top-32 space-y-8">
+                        <div className="sticky top-40 md:top-48 lg:top-52 space-y-8">
                             {/* Article Navigation */}
                             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                                 <h3 className="font-bold text-xl text-stone-900 mb-6 font-serif flex items-center gap-2">

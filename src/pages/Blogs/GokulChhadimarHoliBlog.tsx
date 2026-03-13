@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 
-import { ShareGuide } from "@/components/common/ShareGuide";
+
 const GokulChhadimarHoliBlog = () => {
     const tableOfContents = [
         { id: "what-is-chhadimar", title: "What is Chhadimar Holi in Gokul?" },
@@ -86,7 +86,7 @@ const GokulChhadimarHoliBlog = () => {
                 schemas={schemas}
             />
             <Header />
-            <main className="pt-32 pb-16">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb */}
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -99,13 +99,13 @@ const GokulChhadimarHoliBlog = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-primary font-medium">Chhadimar Holi in Gokul</span>
                         </div>
-                        <ShareGuide />
+
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -141,7 +141,7 @@ const GokulChhadimarHoliBlog = () => {
                                 </div>
 
                                 {/* Hero Image */}
-                                <div className="w-full mb-8">
+                                <div className="sticky top-40 md:top-48 lg:top-52">
                                     <img src="/assets/blog12.jpg" alt="Chhadimar Holi Celebration in Gokul" className="w-full h-auto" />
                                 </div>
 
@@ -400,7 +400,7 @@ const GokulChhadimarHoliBlog = () => {
 
                         {/* Right Sidebar */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100 flex flex-col gap-8">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
                                 {/* Share Option */}
                                 {/* Share Option removed from here */}
 

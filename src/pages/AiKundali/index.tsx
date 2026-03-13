@@ -50,7 +50,7 @@ const AiKundali = () => {
       <Header />
 
       {/* ─── Two-column hero + form ─── */}
-      <section className="relative overflow-hidden pt-24 lg:pt-32">
+      <section className="relative overflow-hidden pt-36 md:pt-48 lg:pt-52">
         {/* Subtle saffron gradient background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/5 pointer-events-none" />
         {/* Faint ॐ watermark */}

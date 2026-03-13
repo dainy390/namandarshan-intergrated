@@ -102,7 +102,7 @@ const GokulHoliBlog = () => {
                 description="Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide. Learn temple entry tips, crowd advice, and timing for Bal Krishna Holi."
             />
             <Header />
-            <main className="pt-32 pb-16">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
                         <Link to="/" className="hover:text-primary flex items-center gap-1"><Home className="w-4 h-4" /> Home</Link>
@@ -114,7 +114,7 @@ const GokulHoliBlog = () => {
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">On This Page</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -223,7 +223,7 @@ const GokulHoliBlog = () => {
 
                                     <section id="faq">
                                         <h2 className="text-3xl font-bold text-gray-900 mb-6 font-display">Frequently Asked Questions</h2>
-                                        <div className="space-y-6">
+                                        <div className="sticky top-40 md:top-48 lg:top-52">
                                             <div>
                                                 <h3 className="font-bold text-lg text-slate-800">1. When is Chhadimar Holi celebrated in Gokul 2026?</h3>
                                                 <p className="text-slate-600">It will be celebrated on 1 March 2026.</p>
@@ -254,7 +254,7 @@ const GokulHoliBlog = () => {
                         </article>
 
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Related Guides</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (

@@ -213,7 +213,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
     }
 
     return (
-        <div className="min-h-screen bg-stone-50 pt-20 lg:pt-36">
+        <div className="min-h-screen bg-stone-50 pt-36 md:pt-48 lg:pt-52">
             <SEO
                 title={pageTitle}
                 description={fixCase(temple.seoDescription || temple.description)}
@@ -245,7 +245,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
                     </div>
-                    <div className="relative z-10 container mx-auto px-4 text-center mt-20">
+                    <div className="relative z-10 container mx-auto px-4 text-center mt-28 md:mt-32">
                         <RevealOnScroll>
                             <div className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-white/90 text-sm mb-6 border border-white/20">
                                 <MapPin className="w-4 h-4" />
