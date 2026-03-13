@@ -17,6 +17,30 @@ import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
 
 const blogs = [
     {
+        title: "Krishna Janmashtami 2026 – Date, Puja Vidhi, Significance, Rituals",
+        excerpt: "Celebrate Krishna Janmashtami 2026 with our complete guide. Find dates, auspicious midnight puja timings, fasting rules, Dahi Handi rituals, and Krishna's birth story.",
+        image: "/assets/KrishnaJanmashtami2026.png",
+        date: "04 September 2026",
+        link: "/blog/krishna-janmashtami-2026-date-puja-rituals",
+        readTime: "20 min read"
+    },
+    {
+        title: "Chaitra Navratri 2026: Dates, Muhurat Timings & Fasting Rituals",
+        excerpt: "Celebrate Chaitra Navratri 2026 with our complete guide. Find dates, auspicious muhurat timings, daily goddess rituals, fasting rules, and Shakti temple darshan guides.",
+        image: "/assets/ChaitraNavratri2026.png",
+        date: "19 March 2026",
+        link: "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
+        readTime: "15 min read"
+    },
+    {
+        title: "Hanuman Jayanti 2026: Date, Puja Timings, Rituals & Temple Celebrations",
+        excerpt: "Celebrate Hanuman Jayanti 2026 with our complete guide. Find dates, auspicious puja timings, rituals, fasting rules, and famous Hanuman temples in Mathura and Vrindavan.",
+        image: "/assets/HanumanJayanti2026_v2.png",
+        date: "02 April 2026",
+        link: "/blog/hanuman-jayanti-2026-date-puja-rituals",
+        readTime: "10 min read"
+    },
+    {
         title: "Vedic vs Western Astrology: Understanding the Real Difference",
         excerpt: "Learn the real difference between Vedic and Western astrology including zodiac systems, prediction techniques, and accuracy comparison.",
         image: "/assets/vedic-vs-western-astrology.jpg",
@@ -63,6 +87,46 @@ const blogs = [
         date: "28 February 2026",
         link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
         readTime: "7 min read"
+    },
+    {
+        title: "Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide",
+        excerpt: "Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights.",
+        image: "/assets/blog9.jpg",
+        date: "27 February 2026",
+        link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Nandgaon Lathmar Holi 2026 Darshan Travel Guide",
+        excerpt: "Attend Nandgaon Lathmar Holi 2026 with a complete travel and darshan planning guide. Learn temple access tips, crowd advice, routes, and timing.",
+        image: "/assets/blog7.jpg",
+        date: "26 February 2026",
+        link: "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Lathmar Holi Celebration in Barsana 2026 Darshan Guide",
+        excerpt: "Discover what makes Lathmar Holi in Barsana unique with this complete guide. Learn temple darshan tips, crowd insights, travel routes, and planning advice.",
+        image: "/assets/blog4.jpg",
+        date: "25 February 2026",
+        link: "/blog/lathmar-holi-barsana-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Laddu Mar Holi at Shriji Temple, Barsana Darshan Guide",
+        excerpt: "Experience Laddu Mar Holi at Shriji Temple Barsana with darshan planning tips, travel info, crowd guide, and Phag Nimantran festival details.",
+        image: "/assets/blog3.jpg",
+        date: "24 February 2026",
+        link: "/blog/laddu-mar-holi-barsana-guide",
+        readTime: "10 min read"
+    },
+    {
+        title: "Phag Nimantran in Nandgaon & Laddu Mar Holi in Barsana",
+        excerpt: "Plan Shriji Temple Barsana Holi darshan for Phag Nimantran and Laddu Mar Holi 2026 with travel tips, crowd guide, timings and booking advice.",
+        image: "/assets/blog1.jpg",
+        date: "24 February 2026",
+        link: "/blog/phag-nimantran-barsana-holi-guide",
+        readTime: "12 min read"
     },
     {
         title: "Kedarnath Temple: The Eternal Abode of Lord Shiva",
@@ -167,46 +231,6 @@ const blogs = [
         date: "03 March 2026",
         link: "/blog/holi-2026-history-significance-rituals",
         readTime: "5 min read"
-    },
-    {
-        title: "Mathura Janmabhoomi Huranga 2026 Darshan Travel Guide",
-        excerpt: "Complete guide for Mathura Janmabhoomi Huranga including temple darshan tips, travel planning, entry rules, timing, and crowd advice for a smooth Braj Holi experience.",
-        image: mathuraHurangaImage,
-        date: "01 January 2026",
-        link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
-        readTime: "10 min read"
-    },
-    {
-        title: "Vedic vs Western Astrology: Which System is More Accurate?",
-        excerpt: "Compare the two most prominent astrological systems in the world. Understand the differences between the Sidereal and Tropical zodiacs, and how each system approaches fate and psychology.",
-        image: astrologyComparisonImage,
-        date: "27 February 2026",
-        link: "/blog/vedic-vs-western-astrology-difference",
-        readTime: "12 min read"
-    },
-    {
-        title: "Dauji Huranga 2026 in Baldeo: The Most Powerful Holi Experience",
-        excerpt: "Complete guide for Dauji Huranga in Baldeo including temple darshan tips, travel planning, routes, timing, and crowd advice for a smooth Braj Holi experience.",
-        image: daujiHurangaImage,
-        date: "01 March 2026",
-        link: "/blog/dauji-huranga-baldeo-2026-darshan-guide",
-        readTime: "10 min read"
-    },
-    {
-        title: "Phalen Gaon Ki Holi: The Extraordinary Fire Walking Ritual of Braj",
-        excerpt: "Complete guide for Phalen Gaon Holi including fire ritual details, travel planning, routes, timing, and crowd tips to witness the Holika Dahan tradition safely.",
-        image: phalenHoliImage,
-        date: "04 March 2026",
-        link: "/blog/phalen-gaon-holi-2026-fire-ritual-travel-guide",
-        readTime: "12 min read"
-    },
-    {
-        title: "Chhadimar Holi Celebration in Gokul: Temple Darshan & Travel Guide",
-        excerpt: "Complete guide for Chhadimar Holi in Gokul including temple darshan tips, travel planning, routes, timing, and crowd advice for a peaceful Braj Holi experience.",
-        image: gokulHoliImage,
-        date: "01 March 2026",
-        link: "/blog/gokul-chhadimar-holi-2026-darshan-guide",
-        readTime: "8 min read"
     }
 
 ];
