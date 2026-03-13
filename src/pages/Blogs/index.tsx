@@ -201,12 +201,20 @@ const blogs = [
         readTime: "12 min read"
     },
     {
-        title: "Chhadimar Holi Celebration in Gokul: Temple Darshan & Travel Guide",
-        excerpt: "Complete guide for Chhadimar Holi in Gokul including temple darshan tips, travel planning, routes, timing, and crowd advice for a peaceful Braj Holi experience.",
-        image: gokulHoliImage,
-        date: "01 March 2026",
-        link: "/blog/gokul-chhadimar-holi-2026-darshan-guide",
-        readTime: "8 min read"
+        title: "Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide",
+        excerpt: "Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights.",
+        image: "/assets/blog9.jpg",
+        date: "27 February 2026",
+        link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Vedic vs Western Astrology: Understanding the Real Difference",
+        excerpt: "Learn the real difference between Vedic and Western astrology including zodiac systems, prediction techniques, and accuracy comparison.",
+        image: "/assets/blogs/vedic-vs-western-astrology.jpg",
+        date: "27 February 2026",
+        link: "/blog/vedic-vs-western-astrology-difference",
+        readTime: "12 min read"
     }
 
 ];
