@@ -43,44 +43,48 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
     };
 
     return (
-        <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 py-3 px-8 rounded-full bg-gradient-to-r from-[#ff9248] to-[#ff7033] text-white shadow-xl border border-white/20 ${className}`}>
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-white/90 drop-shadow-sm">{title}</span>
+        <div className={`flex items-center justify-center gap-2 sm:gap-4 py-2 px-3 sm:py-3 sm:px-8 rounded-full bg-gradient-to-r from-[#ff9248] to-[#ff7033] text-white shadow-xl border border-white/20 ${className}`}>
+            <span className="hidden min-[400px]:inline-block text-[10px] sm:text-xs font-black uppercase tracking-[0.1em] sm:tracking-[0.2em] text-white/90 drop-shadow-sm">{title}</span>
             
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
                 {/* WhatsApp */}
                 <button
-                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-[#25D366] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#25D366] hover:text-white hover:shadow-[0_0_20px_rgba(37,211,102,0.6)]"
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#25D366] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#25D366] hover:text-white hover:shadow-[0_0_20px_rgba(37,211,102,0.6)]"
                     onClick={() => window.open(shareLinks.whatsapp, '_blank')}
                     title="Share on WhatsApp"
                 >
-                    <WhatsAppIcon />
+                    <div className="scale-75 sm:scale-100">
+                        <WhatsAppIcon />
+                    </div>
                 </button>
                 
                 {/* Facebook */}
                 <button
-                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-[#1877F2] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-[0_0_20px_rgba(24,119,242,0.6)]"
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#1877F2] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-[0_0_20px_rgba(24,119,242,0.6)]"
                     onClick={() => window.open(shareLinks.facebook, '_blank')}
                     title="Share on Facebook"
                 >
-                    <Facebook className="w-5 h-5 fill-current" />
+                    <Facebook className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                 </button>
                 
                 {/* Twitter / X */}
                 <button
-                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-black shadow-md transition-all duration-300 hover:scale-110 hover:bg-black hover:text-white hover:shadow-[0_0_20px_rgba(0,0,0,0.3)]"
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-black shadow-md transition-all duration-300 hover:scale-110 hover:bg-black hover:text-white hover:shadow-[0_0_20px_rgba(0,0,0,0.3)]"
                     onClick={() => window.open(shareLinks.twitter, '_blank')}
                     title="Share on X"
                 >
-                    <XIcon />
+                    <div className="scale-75 sm:scale-100">
+                        <XIcon />
+                    </div>
                 </button>
                 
                 {/* Copy Link */}
                 <button
-                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-slate-500 shadow-md transition-all duration-300 hover:scale-110 hover:bg-slate-500 hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-slate-500 shadow-md transition-all duration-300 hover:scale-110 hover:bg-slate-500 hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
                     onClick={handleCopyLink}
                     title="Copy Link"
                 >
-                    <LinkIcon className="w-5 h-5" />
+                    <LinkIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
             </div>
         </div>
