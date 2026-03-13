@@ -23,7 +23,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
 
-const PackageCRM = () => {
+const YatraCRM = () => {
     const navigate = useNavigate();
     const { toast } = useToast();
     const [user, setUser] = useState<any>(null);
@@ -89,7 +89,7 @@ const PackageCRM = () => {
             toast({
                 variant: "destructive",
                 title: "Error",
-                description: "Failed to fetch package bookings",
+                description: "Failed to fetch yatra leads",
             });
         } finally {
             setIsLoading(false);
@@ -121,26 +121,41 @@ const PackageCRM = () => {
         });
     };
 
-    const handleExportCSV = () => {
-        const csvData = packages.map((pkg) => ({
-            "Booking ID": pkg.leadId,
-            Name: pkg.leadInformation?.name || "",
-            Mobile: pkg.contactDetails?.mobile || "",
-            Package: pkg.templeAndDate?.temple || pkg.templeAndDate?.serviceType || "",
-            "Travel Date": pkg.templeAndDate?.preferredDate || "",
-            Travelers: pkg.notes?.travelers || "1",
-            Status: pkg.currentStage,
-            "Assigned To": pkg.assignedTo || "",
-        }));
+    const handleExportCSV = async () => {
+        try {
+            const params = new URLSearchParams();
+            params.append("type", "yatra");
+            if (searchTerm) params.append("search", searchTerm);
+            if (statusFilter !== "all") params.append("status", statusFilter);
+            if (sortConfig) {
+                params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
+            }
 
-        const headers = Object.keys(csvData[0] || {});
-        const csv = [headers.join(","), ...csvData.map((r) => headers.map((h) => r[h]).join(","))].join("\n");
-        const blob = new Blob([csv], { type: "text/csv" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `package-bookings-${new Date().toISOString().split("T")[0]}.csv`;
-        a.click();
+            const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
+                headers: {
+                    'x-user-id': user?.userId || user?._id || ''
+                }
+            });
+
+            if (!response.ok) throw new Error('Export failed');
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `yatra-leads-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('Export error:', error);
+            toast({
+                variant: "destructive",
+                title: "Export Failed",
+                description: "Could not download CSV file"
+            });
+        }
     };
 
     return (
@@ -158,8 +173,8 @@ const PackageCRM = () => {
                 <CRMHeader toggleSidebar={toggleSidebar} user={user} />
                 <div className="bg-gradient-to-r from-green-600 to-green-500 text-white p-6">
                     <div>
-                        <h1 className="text-3xl font-bold">🌄 Package CRM</h1>
-                        <p className="text-green-100">Manage yatra package bookings</p>
+                        <h1 className="text-3xl font-bold">🌄 Yatra CRM</h1>
+                        <p className="text-green-100">Manage yatra inquiries and packages</p>
                     </div>
                 </div>
 
@@ -214,7 +229,7 @@ const PackageCRM = () => {
                                 </Button>
                                 <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full md:w-auto">
                                     <Plus className="w-4 h-4 mr-2" />
-                                    Add Booking
+                                    Add Inquiry
                                 </Button>
                             </div>
                         </div>
@@ -341,4 +356,4 @@ const PackageCRM = () => {
     );
 };
 
-export default PackageCRM;
+export default YatraCRM;

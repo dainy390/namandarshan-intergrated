@@ -102,6 +102,8 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
   const [lat, setLat] = useState("");
   const [lng, setLng] = useState("");
   const [tz, setTz] = useState("5.5");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [citySearch, setCitySearch] = useState("");
   const [regionFilter, setRegionFilter] = useState("All");
 
@@ -129,6 +131,8 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
       longitude: parseFloat(lng),
       timezone: parseFloat(tz),
       place,
+      email,
+      phone,
     });
   };
 
@@ -197,8 +201,8 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
               type="button"
               onClick={() => setRegionFilter(r)}
               className={`px-2.5 py-0.5 rounded-full text-xs font-medium transition-all border ${regionFilter === r
-                  ? "gold-gradient text-white border-transparent shadow-sm"
-                  : "bg-secondary border-border text-muted-foreground hover:border-primary/50"
+                ? "gold-gradient text-white border-transparent shadow-sm"
+                : "bg-secondary border-border text-muted-foreground hover:border-primary/50"
                 }`}
             >
               {r}
@@ -213,8 +217,8 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
               type="button"
               onClick={() => handleCitySelect(city)}
               className={`px-3 py-1.5 rounded-full text-sm transition-all border ${place === city.name
-                  ? "bg-primary/20 border-primary text-primary font-medium"
-                  : "bg-secondary border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                ? "bg-primary/20 border-primary text-primary font-medium"
+                : "bg-secondary border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
                 }`}
             >
               {city.name}
@@ -278,6 +282,37 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
             value={tz}
             onChange={e => setTz(e.target.value)}
             placeholder="5.5"
+            required
+            className="bg-secondary border-border focus:border-primary focus:ring-primary/20"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="email" className="text-sm font-display tracking-wider uppercase text-muted-foreground">
+            Email Address <span className="font-devanagari text-primary/60 normal-case tracking-normal">· ईमेल</span>
+          </Label>
+          <Input
+            id="email"
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            placeholder="For receiving report"
+            required
+            className="bg-secondary border-border focus:border-primary focus:ring-primary/20"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="phone" className="text-sm font-display tracking-wider uppercase text-muted-foreground">
+            WhatsApp Number <span className="font-devanagari text-primary/60 normal-case tracking-normal">· मोबाइल</span>
+          </Label>
+          <Input
+            id="phone"
+            type="tel"
+            value={phone}
+            onChange={e => setPhone(e.target.value)}
+            placeholder="For WhatsApp report"
             required
             className="bg-secondary border-border focus:border-primary focus:ring-primary/20"
           />

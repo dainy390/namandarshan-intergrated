@@ -87,6 +87,7 @@ const AiKundali = React.lazy(() => import('./pages/AiKundali'));
 const KundaliReport = React.lazy(() => import('./pages/AiKundali/KundaliReport'));
 const Login = React.lazy(() => import('./pages/Login'));
 const AdminLogin = React.lazy(() => import('./pages/Admin/AdminLogin'));
+const ThankYou = React.lazy(() => import('./pages/ThankYou'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
 const TempleList = React.lazy(() => import('./pages/Admin/TempleList'));
 const TempleForm = React.lazy(() => import('./pages/Admin/TempleForm'));
@@ -163,20 +164,23 @@ const TeamStats = React.lazy(() => import('./pages/CRM').then(module => ({ defau
 const BlastMail = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.BlastMail })));
 const DarshanCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DarshanCRM })));
 const AstroCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AstroCRM })));
-const PackageCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.PackageCRM })));
+const YatraCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.YatraCRM })));
 const InquiryCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.InquiryCRM })));
 const OpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.OpsCRM })));
 const OpsLogin = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.OpsLogin })));
-const ChadhawaCRM = React.lazy(() => import('./pages/CRM/ChadhawaCRM'));
-const PujaCRM = React.lazy(() => import('./pages/CRM/PujaCRM'));
-const PrasadamCRM = React.lazy(() => import('./pages/CRM/PrasadamCRM'));
+const ChadhawaCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.ChadhawaCRM })));
+const PujaCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.PujaCRM })));
+const PrasadamCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.PrasadamCRM })));
 const FormDumpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.FormDumpsCRM })));
+const AllLeadsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AllLeadsCRM })));
+const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DevoteeTrackingCRM })));
 
 const queryClient = new QueryClient();
 
 import { ThemeProvider } from "./components/theme-provider";
 
 import BackButtonListener from "./components/BackButtonListener";
+import UserActivityTracker from "./components/common/UserActivityTracker";
 
 const App = () => (
   <HelmetProvider>
@@ -317,6 +321,7 @@ const App = () => (
         <AuthProvider>
           <SocketProvider>
             <BrowserRouter>
+              <UserActivityTracker />
               <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
                 <TooltipProvider>
                   <Toaster />
@@ -364,7 +369,9 @@ const App = () => (
                       <Route path="/chadhava/:slug" element={<ChadhavaDetails />} />
 
                       <Route path="/astro-naman" element={<Astro />} />
+                      <Route path="/astro/:tab?" element={<VedicConsultants />} />
                       <Route path="/vedic-consultants" element={<VedicConsultants />} />
+                      <Route path="/thank-you" element={<ThankYou />} />
                       <Route path="/live-darshan" element={<LiveDarshan />} />
                       <Route path="/live-darshan/:slug" element={<LiveDarshanDetail />} />
                       <Route path="/my-trips" element={<MyTrips />} />
@@ -406,8 +413,11 @@ const App = () => (
                       <Route path="/crm/blast-mail" element={<BlastMail />} />
                       <Route path="/crm/darshan" element={<DarshanCRM />} />
                       <Route path="/crm/astro" element={<AstroCRM />} />
-                      <Route path="/crm/package" element={<PackageCRM />} />
+                      <Route path="/crm/yatra" element={<YatraCRM />} />
+                      <Route path="/crm/package" element={<YatraCRM />} />
                       <Route path="/crm/inquiry" element={<InquiryCRM />} />
+                      <Route path="/crm/all-leads" element={<AllLeadsCRM />} />
+                      <Route path="/crm/tracking" element={<DevoteeTrackingCRM />} />
                       {/* Ops Routes */}
                       <Route path="/ops" element={<Navigate to="/ops/login" replace />} />
                       <Route path="/ops/login" element={<OpsLogin />} />
@@ -416,12 +426,6 @@ const App = () => (
                       <Route path="/crm/puja" element={<PujaCRM />} />
                       <Route path="/crm/prasadam" element={<PrasadamCRM />} />
                       <Route path="/crm/form-dumps" element={<FormDumpsCRM />} />
-
-                      <Route path="/admin/prasadam/edit/:id" element={<PrasadamForm />} />
-
-                      <Route path="/admin/chadhava" element={<ChadhavaList />} />
-                      <Route path="/admin/chadhava/new" element={<ChadhavaForm />} />
-                      <Route path="/admin/chadhava/edit/:id" element={<ChadhavaForm />} />
 
                       <Route path="/admin/login" element={<AdminLogin />} />
 

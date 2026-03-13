@@ -16,6 +16,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
+import { Helmet } from 'react-helmet-async';
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
@@ -146,8 +147,9 @@ const PrasadamDetails = () => {
                 toast.success(`Order for ${quantity} packs of ${prasadam.title} placed successfully!`);
                 const message = `Namaste 🙏\n\nI want to order Prasadam.\n\n*Name:* ${formData.name}\n*Prasadam:* ${prasadam.title}\n*Quantity:* ${quantity}\n*Address:* ${formData.address}\n\nPlease process my order.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                window.open(whatsappLink, "_blank");
+
                 markConverted();
+                navigate("/thank-you", { state: { whatsappLink, returnUrl: window.location.pathname } });
                 setFormData({ name: "", mobile: "", email: "", whatsapp: "", address: "" });
                 setQuantity(1);
             } else {
@@ -170,6 +172,7 @@ const PrasadamDetails = () => {
                 description={prasadam.seoDescription || `Order ${prasadam.title} from ${prasadam.templeName}. ${prasadam.description}`}
                 keywords={prasadam.seoKeywords || ["Prasadam", prasadam.title, prasadam.templeName, "Online Prasadam", "Home Delivery"]}
                 image={prasadam.image}
+                structuredData={prasadam.structuredData}
             />
             <Header />
             <main className="flex-grow pt-52 pb-16">

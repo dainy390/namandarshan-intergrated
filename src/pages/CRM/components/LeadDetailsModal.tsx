@@ -6,8 +6,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { FileText, Calendar, User, Phone, Mail, MapPin } from "lucide-react";
+import { FileText, Calendar, User, Phone, Mail, MapPin, Eye, MessageSquare } from "lucide-react";
 import ActivityTimeline from "./ActivityTimeline";
+import DevoteeActivityTimeline from "./DevoteeActivityTimeline";
 import InvoiceGeneratorModal from "./InvoiceGeneratorModal";
 import ConversionDetailsModal from "./ConversionDetailsModal";
 
@@ -218,37 +219,60 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
                         <div>
                             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                                 <MapPin className="w-5 h-5" />
-                                Service Details
+                                {lead.serviceName === 'AI Kundali Generation' ? 'AI Kundali Birth Details' : 'Service Details'}
                             </h3>
                             <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
-                                <div>
-                                    <p className="text-sm text-gray-500">Temple/Service</p>
-                                    <p className="font-medium">{getTemple()}</p>
-                                </div>
-                                <div>
-                                    <p className="text-sm text-gray-500">Service Type</p>
-                                    <p className="font-medium capitalize">{getServiceType()}</p>
-                                </div>
-                                <div>
-                                    <p className="text-sm text-gray-500 flex items-center gap-1">
-                                        <Calendar className="w-3 h-3" /> Preferred Date
-                                    </p>
-                                    <p className="font-medium">{getDate()}</p>
-                                </div>
-                                {lead.maybeLaterDate && status === 'maybe later' && (
-                                    <div>
-                                        <p className="text-sm text-gray-500 flex items-center gap-1">
-                                            <Calendar className="w-3 h-3 text-pink-500" /> Follow-up Date
-                                        </p>
-                                        <p className="font-medium text-pink-700">
-                                            {new Date(lead.maybeLaterDate).toLocaleDateString('en-IN')}
-                                        </p>
-                                    </div>
+                                {lead.serviceName === 'AI Kundali Generation' ? (
+                                    <>
+                                        <div>
+                                            <p className="text-sm text-gray-500">Birth Date</p>
+                                            <p className="font-medium">{lead.bookingDetails?.birthDate || 'N/A'}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-sm text-gray-500">Birth Time</p>
+                                            <p className="font-medium">{lead.bookingDetails?.birthTime || 'N/A'}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-sm text-gray-500">Birth Place</p>
+                                            <p className="font-medium">{lead.bookingDetails?.birthPlace || 'N/A'}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-sm text-gray-500">Coordinates</p>
+                                            <p className="font-medium">Lat: {lead.bookingDetails?.latitude}, Lng: {lead.bookingDetails?.longitude}</p>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <>
+                                        <div>
+                                            <p className="text-sm text-gray-500">Temple/Service</p>
+                                            <p className="font-medium">{getTemple()}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-sm text-gray-500">Service Type</p>
+                                            <p className="font-medium capitalize">{getServiceType()}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-sm text-gray-500 flex items-center gap-1">
+                                                <Calendar className="w-3 h-3" /> Preferred Date
+                                            </p>
+                                            <p className="font-medium">{getDate()}</p>
+                                        </div>
+                                        {lead.maybeLaterDate && status === 'maybe later' && (
+                                            <div>
+                                                <p className="text-sm text-gray-500 flex items-center gap-1">
+                                                    <Calendar className="w-3 h-3 text-pink-500" /> Follow-up Date
+                                                </p>
+                                                <p className="font-medium text-pink-700">
+                                                    {new Date(lead.maybeLaterDate).toLocaleDateString('en-IN')}
+                                                </p>
+                                            </div>
+                                        )}
+                                        <div>
+                                            <p className="text-sm text-gray-500">Specific Details</p>
+                                            <p className="font-medium">{getSpecificService()}</p>
+                                        </div>
+                                    </>
                                 )}
-                                <div>
-                                    <p className="text-sm text-gray-500">Specific Details</p>
-                                    <p className="font-medium">{getSpecificService()}</p>
-                                </div>
                                 <div>
                                     <p className="text-sm text-gray-500 flex items-center gap-1">
                                         <User className="w-3 h-3" /> Assigned To
@@ -257,6 +281,21 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
                                 </div>
                             </div>
                         </div>
+
+                        {/* AI Chat History for Yatra Planner */}
+                        {lead.serviceName === 'AI Custom Yatra' && getSpecificService() !== 'N/A' && (
+                            <div>
+                                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-orange-600">
+                                    <MessageSquare className="w-5 h-5" />
+                                    AI Chat History
+                                </h3>
+                                <div className="bg-stone-50 border border-stone-200 p-4 rounded-lg overflow-x-auto">
+                                    <pre className="text-sm text-stone-800 whitespace-pre-wrap font-sans leading-relaxed">
+                                        {getSpecificService()}
+                                    </pre>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Pricing */}
                         <div>
@@ -311,9 +350,20 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
 
                     <Separator />
 
+                    {/* Website Activity Timeline */}
+                    <div>
+                        <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-orange-600">
+                            <Eye className="w-5 h-5" />
+                            Website Activity (Devotee)
+                        </h3>
+                        <DevoteeActivityTimeline email={getEmail()} />
+                    </div>
+
+                    <Separator />
+
                     {/* Activity Timeline */}
                     <div>
-                        <h3 className="text-lg font-semibold mb-3">Activity Timeline</h3>
+                        <h3 className="text-lg font-semibold mb-3">CRM Activity Log (Internal)</h3>
                         <ActivityTimeline activities={lead.activityLog || []} />
                     </div>
 

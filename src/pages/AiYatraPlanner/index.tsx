@@ -28,6 +28,7 @@ const AiYatraPlanner = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [searchParams, setSearchParams] = useSearchParams();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
+    const messagesEndRef = useRef<HTMLDivElement>(null);
 
     const formId = "ai-yatra-booking";
     const isBookingOpen = searchParams.get("form") === formId;
@@ -57,9 +58,7 @@ const AiYatraPlanner = () => {
     });
 
     useEffect(() => {
-        if (scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
-        }
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages]);
 
     const handleSendMessage = async () => {
@@ -104,6 +103,13 @@ const AiYatraPlanner = () => {
         } finally {
             setIsLoading(false);
         }
+    };
+
+    const getFormattedChatHistory = () => {
+        return messages
+            .filter(msg => msg.role !== "assistant" || msg.content !== messages[0].content) // Skip first assistant greeting
+            .map(msg => `${msg.role === "user" ? "USER" : "AI ASSISTANT"}:\n${msg.content}`)
+            .join("\n\n\n");
     };
 
     const handleBookingSubmit = (e: React.FormEvent) => {
@@ -204,8 +210,13 @@ const AiYatraPlanner = () => {
                                 <span className="font-semibold text-primary">Naman AI Assistant</span>
                             </div>
 
-                            <ScrollArea className="flex-grow p-4 space-y-4 bg-white/50" ref={scrollAreaRef} >
-                                <div className="flex flex-col gap-4 pb-4">
+                            <ScrollArea className="flex-grow p-4 space-y-4 bg-stone-100/80 rounded-2xl shadow-inner border border-stone-200" ref={scrollAreaRef} >
+                                <div className="flex flex-col gap-4 pb-4 min-h-[400px]">
+                                    {messages.length <= 1 && (
+                                        <div className="flex flex-col items-center justify-center h-full text-stone-400 py-10">
+                                            <p>Our AI is ready to plan your divine journey.</p>
+                                        </div>
+                                    )}
                                     {messages.map((msg, index) => (
                                         <div
                                             key={index}
@@ -233,6 +244,7 @@ const AiYatraPlanner = () => {
                                             </div>
                                         </div>
                                     )}
+                                    <div ref={messagesEndRef} />
                                 </div>
                             </ScrollArea>
 
@@ -279,6 +291,7 @@ const AiYatraPlanner = () => {
                                         onClose={handleClose}
                                         type="yatra"
                                         serviceName="AI Custom Yatra"
+                                        initialRequest={getFormattedChatHistory()}
                                     />
                                 </CardContent>
                             </Card>

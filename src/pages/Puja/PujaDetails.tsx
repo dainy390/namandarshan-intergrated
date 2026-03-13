@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { Helmet } from 'react-helmet-async';
 import { getApiUrl } from "@/utils/api";
 import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -115,6 +116,7 @@ const PujaDetails = () => {
                 description={puja.seoDescription || puja.description}
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
                 image={puja.image}
+                structuredData={puja.structuredData}
             />
             <Header />
             <main className="flex-grow pt-24 md:pt-32">

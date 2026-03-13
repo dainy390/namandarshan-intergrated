@@ -16,6 +16,7 @@ export interface Offering {
     seoTitle?: string;
     seoDescription?: string;
     seoKeywords?: string[];
+    structuredData?: any;
 }
 
 export const offerings: Offering[] = [

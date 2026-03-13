@@ -1,7 +1,7 @@
 import { getApiUrl } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, RefreshCw, FileWarning, CheckCircle2, Clock } from "lucide-react";
+import { Search, RefreshCw, FileWarning, CheckCircle2, Clock, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -45,6 +45,38 @@ const FormDumpsCRM = () => {
         }
         setUser(JSON.parse(crmUser));
     }, []);
+
+    const handleExportCSV = async () => {
+        try {
+            const params = new URLSearchParams();
+            params.append("status", activeTab === "abandoned" ? "abandoned" : "converted");
+            if (typeFilter !== "all") params.append("formType", typeFilter);
+
+            const response = await fetch(getApiUrl(`/api/form-dumps/export?${params}`), {
+                headers: {
+                    "x-user-id": user?.userId || user?._id || ""
+                }
+            });
+            if (!response.ok) throw new Error('Export failed');
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `form-dumps-${activeTab}-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('Export error:', error);
+            toast({
+                variant: "destructive",
+                title: "Export Failed",
+                description: "Could not download CSV file"
+            });
+        }
+    };
 
     const handleLogout = () => {
         localStorage.removeItem("crmUser");
@@ -181,6 +213,13 @@ const FormDumpsCRM = () => {
                         >
                             <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
                             Refresh
+                        </Button>
+                        <Button
+                            onClick={handleExportCSV}
+                            className="bg-white/20 hover:bg-white/30 text-white border-0 ml-2"
+                        >
+                            <Download className="w-4 h-4 mr-2" />
+                            Export CSV
                         </Button>
                     </div>
                 </div>

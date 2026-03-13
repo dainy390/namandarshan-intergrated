@@ -31,7 +31,8 @@ const PujaForm = () => {
         importance: [] as { title: string; description: string }[],
         seoTitle: "",
         seoDescription: "",
-        seoKeywords: ""
+        seoKeywords: "",
+        structuredData: ""
     });
 
     useEffect(() => {
@@ -60,7 +61,8 @@ const PujaForm = () => {
                 gloryTitle: data.gloryTitle || "",
                 seoTitle: data.seoTitle || "",
                 seoDescription: data.seoDescription || "",
-                seoKeywords: data.seoKeywords || ""
+                seoKeywords: data.seoKeywords || "",
+                structuredData: data.structuredData || ""
             });
         } catch (error) {
             console.error("Error fetching puja:", error);
@@ -265,6 +267,20 @@ const PujaForm = () => {
                         <Input name="seoTitle" placeholder="SEO Title" value={formData.seoTitle} onChange={handleChange} />
                         <Textarea name="seoDescription" placeholder="SEO Description" value={formData.seoDescription} onChange={handleChange} />
                         <Input name="seoKeywords" placeholder="SEO Keywords (comma separated)" value={formData.seoKeywords} onChange={handleChange} />
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Structured Data (JSON-LD)</label>
+                            <p className="text-xs text-slate-500 mb-2">Paste valid JSON object OR the entire <code>&lt;script&gt;</code> tag.</p>
+                            <Textarea
+                                name="structuredData"
+                                value={typeof formData.structuredData === 'object' ? JSON.stringify(formData.structuredData, null, 2) : formData.structuredData}
+                                onChange={(e) => {
+                                    setFormData({ ...formData, structuredData: e.target.value });
+                                }}
+                                rows={10}
+                                placeholder='{ "@context": "https://schema.org", "@type": "Service", ... }'
+                                className="font-mono text-xs"
+                            />
+                        </div>
                     </div>
                 </div>
 

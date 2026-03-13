@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning } from "lucide-react";
+import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock } from "lucide-react";
 
 interface CRMSidebarProps {
     user: any;
@@ -18,9 +18,11 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
         { path: "/crm/dashboard", icon: LayoutDashboard, label: "DASHBOARD", emoji: "📊" },
         { path: "/crm/team-stats", icon: Users, label: "TEAM STATS", emoji: "👥" },
         { path: "/crm/blast-mail", icon: Mail, label: "BLAST MAIL", emoji: "📧" },
+        { path: "/crm/all-leads", icon: LayoutDashboard, label: "ALL LEADS", emoji: "📋" },
+        { path: "/crm/tracking", icon: Activity, label: "DEVOTEE TRACKING", emoji: "⚡" },
         { path: "/crm/darshan", icon: Home, label: "DARSHAN", emoji: "" },
         { path: "/crm/astro", icon: Moon, label: "ASTRO", emoji: "" },
-        { path: "/crm/package", icon: Package, label: "PACKAGE", emoji: "" },
+        { path: "/crm/yatra", icon: Package, label: "YATRA", emoji: "🌄" },
         { path: "/crm/chadhawa", icon: Package, label: "CHADHAWA", emoji: "🕉️" },
         { path: "/crm/puja", icon: Package, label: "PUJA", emoji: "🔔" },
         { path: "/crm/prasadam", icon: Package, label: "PRASADAM", emoji: "🍜" },

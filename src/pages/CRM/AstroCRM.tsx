@@ -126,6 +126,46 @@ const AstroCRM = () => {
         return sortConfig.direction === "asc" ? " ↑" : " ↓";
     };
 
+    const handleExportCSV = async () => {
+        try {
+            const params = new URLSearchParams();
+            params.append("type", "astro");
+            if (searchTerm) params.append("search", searchTerm);
+            if (statusFilter !== "all") params.append("status", statusFilter);
+            if (assignedToFilter) params.append("assignedTo", assignedToFilter);
+            if (dateRange?.from) params.append("dateFrom", dateRange.from.toISOString());
+            if (dateRange?.to) params.append("dateTo", dateRange.to.toISOString());
+            if (sortConfig) {
+                params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
+            }
+
+            const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
+                headers: {
+                    "x-user-id": user.userId || user.id || user._id
+                }
+            });
+
+            if (!response.ok) throw new Error('Export failed');
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `astro-leads-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('Export error:', error);
+            toast({
+                variant: "destructive",
+                title: "Export Failed",
+                description: "Could not download CSV file"
+            });
+        }
+    };
+
     const handleDelete = async (id: string) => {
         try {
             const response = await fetch(getApiUrl(`/bookings/${id}`), {
@@ -193,6 +233,10 @@ const AstroCRM = () => {
                                 <DateRangeFilter date={dateRange} setDate={setDateRange} className="bg-white w-full" />
                             </div>
                             <Button onClick={fetchData} className="bg-purple-600 hover:bg-purple-700 w-full"><Search className="w-4 h-4 mr-2" />Filter</Button>
+                            <Button variant="outline" onClick={handleExportCSV} className="w-full">
+                                <Download className="w-4 h-4 mr-2" />
+                                Export CSV
+                            </Button>
                             <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full"><Plus className="w-4 h-4 mr-2" />Add Consultation</Button>
                         </div>
 
@@ -249,6 +293,7 @@ const AstroCRM = () => {
                                         <TableHead onClick={() => handleSort("leadId")} className="cursor-pointer hover:bg-gray-100">ID{renderSortIcon("leadId")}</TableHead>
                                         <TableHead onClick={() => handleSort("createdAt")} className="cursor-pointer hover:bg-gray-100">CREATED AT{renderSortIcon("createdAt")}</TableHead>
                                         <TableHead onClick={() => handleSort("userDetails.name")} className="cursor-pointer hover:bg-gray-100">CLIENT NAME{renderSortIcon("userDetails.name")}</TableHead>
+                                        <TableHead onClick={() => handleSort("userDetails.email")} className="cursor-pointer hover:bg-gray-100">EMAIL{renderSortIcon("userDetails.email")}</TableHead>
                                         <TableHead>MOBILE</TableHead>
                                         <TableHead onClick={() => handleSort("serviceName")} className="cursor-pointer hover:bg-gray-100">CONSULTATION TYPE{renderSortIcon("serviceName")}</TableHead>
                                         <TableHead onClick={() => handleSort("bookingDetails.date")} className="cursor-pointer hover:bg-gray-100">SCHEDULED DATE{renderSortIcon("bookingDetails.date")}</TableHead>
@@ -267,6 +312,7 @@ const AstroCRM = () => {
                                                 {item.createdAt ? new Date(item.createdAt).toLocaleString("en-IN") : "-"}
                                             </TableCell>
                                             <TableCell>{item.userDetails?.name || "-"}</TableCell>
+                                            <TableCell>{item.userDetails?.email || "-"}</TableCell>
                                             <TableCell>📱 {item.userDetails?.whatsapp || item.userDetails?.mobile || "-"}</TableCell>
                                             <TableCell>{item.serviceName || "Astro Consultation"}</TableCell>
                                             <TableCell>{item.bookingDetails?.date ? new Date(item.bookingDetails.date).toLocaleDateString("en-IN") : (item.createdAt ? new Date(item.createdAt).toLocaleDateString("en-IN") : "-")}</TableCell>

@@ -1,7 +1,7 @@
 import { getApiUrl } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, RefreshCw, Plus, Search, Upload } from "lucide-react";
+import { ArrowLeft, RefreshCw, Plus, Search, Upload, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -131,6 +131,46 @@ const OpsCRM = () => {
         }
     };
 
+    const handleExportCSV = async () => {
+        try {
+            const params = new URLSearchParams();
+            if (statusFilter !== "all") {
+                params.append("status", statusFilter);
+            } else {
+                params.append("status", "converted/won");
+            }
+            if (searchTerm) params.append("search", searchTerm);
+            if (assignedToFilter) params.append("assignedTo", assignedToFilter);
+            if (dateRange?.from) params.append("dateFrom", dateRange.from.toISOString());
+            if (dateRange?.to) params.append("dateTo", dateRange.to.toISOString());
+
+            const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
+                headers: {
+                    "x-user-id": user.userId || user.id || user._id
+                }
+            });
+
+            if (!response.ok) throw new Error('Export failed');
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ops-fulfillments-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('Export error:', error);
+            toast({
+                variant: "destructive",
+                title: "Export Failed",
+                description: "Could not download CSV file"
+            });
+        }
+    };
+
     useEffect(() => { if (user) fetchData(); }, [user, sortConfig]);
 
     useEffect(() => {
@@ -232,6 +272,11 @@ const OpsCRM = () => {
                                 <Button onClick={() => setIsImportOpen(true)} className="bg-blue-600 hover:bg-blue-700 w-full md:w-auto">
                                     <Upload className="w-4 h-4 mr-2" />
                                     Import CSV
+                                </Button>
+
+                                <Button variant="outline" onClick={handleExportCSV} className="w-full md:w-auto">
+                                    <Download className="w-4 h-4 mr-2" />
+                                    Export CSV
                                 </Button>
 
                                 {/* Manual Add */}

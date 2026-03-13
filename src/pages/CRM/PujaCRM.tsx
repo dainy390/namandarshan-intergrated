@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { RefreshCw, Plus, Search } from "lucide-react";
+import { RefreshCw, Plus, Search, Download } from "lucide-react";
 import LeadFormModal from "./components/LeadFormModal";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
@@ -97,6 +97,46 @@ const PujaCRM = () => {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch puja bookings" });
         } finally {
             setIsLoading(false);
+        }
+    };
+
+    const handleExportCSV = async () => {
+        try {
+            const params = new URLSearchParams();
+            params.append("type", "puja");
+            if (searchTerm) params.append("search", searchTerm);
+            if (statusFilter !== "all") params.append("status", statusFilter);
+            if (assignedToFilter) params.append("assignedTo", assignedToFilter);
+            if (dateRange?.from) params.append("dateFrom", dateRange.from.toISOString());
+            if (dateRange?.to) params.append("dateTo", dateRange.to.toISOString());
+            if (sortConfig) {
+                params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
+            }
+
+            const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
+                headers: {
+                    "x-user-id": user.userId || user.id || user._id
+                }
+            });
+
+            if (!response.ok) throw new Error('Export failed');
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `puja-leads-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('Export error:', error);
+            toast({
+                variant: "destructive",
+                title: "Export Failed",
+                description: "Could not download CSV file"
+            });
         }
     };
 
@@ -207,6 +247,10 @@ const PujaCRM = () => {
                             <Button onClick={fetchLeads} disabled={isLoading} className="bg-amber-600 hover:bg-amber-700 w-full">
                                 <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
                                 {isLoading ? "Loading..." : "Search"}
+                            </Button>
+                            <Button variant="outline" onClick={handleExportCSV} className="w-full">
+                                <Download className="w-4 h-4 mr-2" />
+                                Export CSV
                             </Button>
                             <Button onClick={() => setIsFormOpen(true)} className="bg-green-600 hover:bg-green-700 w-full">
                                 <Plus className="w-4 h-4 mr-2" />
