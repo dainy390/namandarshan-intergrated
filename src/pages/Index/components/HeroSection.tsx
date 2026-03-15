@@ -67,20 +67,10 @@ const heroSlides: HeroSlide[] = [
   //   cta: "Speak With Our Team",
   //   path: "/darshan/banke-bihari",
   // },
-  // New: International Temple Darshan Banner
-  {
-    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770900508/Textless_xjhkt4.jpg",
-    tagline: <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>,
-    heading: <>Holi Rush at Banke Bihari Temple? </>,
-    cta: "Speak With Our Team",
-    path: "/darshan/banke-bihari",
-    style: { backgroundPosition: "25% 15%" }
-  },
+
   // New: International Temple Darshan Banner 
   {
     image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
-    image:
-      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     tagline: "",
     heading: "",
     cta: "Explore Temples",
