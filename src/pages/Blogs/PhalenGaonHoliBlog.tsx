@@ -2,7 +2,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
+import { ChevronRight, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 
 
 const PhalenGaonHoliBlog = () => {
@@ -86,7 +87,7 @@ const PhalenGaonHoliBlog = () => {
             <Header />
 
             {/* Hero Section with Parallax Effect and Gradient Overlay */}
-            <div className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-stone-900">
+            <div className="relative pt-36 pb-20 lg:pt-52 lg:pb-28 overflow-hidden bg-stone-900">
                 <div className="absolute inset-0 z-0">
                     <img
                         src="/assets/blog13.jpg"
@@ -98,18 +99,8 @@ const PhalenGaonHoliBlog = () => {
                 </div>
 
                 <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-                        <div className="inline-flex items-center gap-2 text-white/70 text-sm overflow-x-auto whitespace-nowrap pb-2 backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
-                            <Link to="/" className="hover:text-amber-400 transition-colors flex items-center gap-1">
-                                <Home className="w-4 h-4" /> Home
-                            </Link>
-                            <ChevronRight className="w-3 h-3 text-white/40" />
-                            <Link to="/blogs" className="hover:text-amber-400 transition-colors">Blog</Link>
-                            <ChevronRight className="w-3 h-3 text-white/40" />
-                            <span className="text-white font-medium">Phalen Gaon Ki Holi 2026</span>
-                        </div>
-
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Phalen Gaon Ki Holi 2026" />
 
                     <div className="max-w-lg lg:max-w-4xl mx-auto text-center animate-fade-in-up">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold uppercase tracking-widest rounded-full mb-6 shadow-lg shadow-orange-500/30">
@@ -230,8 +221,7 @@ const PhalenGaonHoliBlog = () => {
                         <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                             <h2 className="text-3xl font-bold text-stone-900 mb-8 font-serif">Practical Guide: Visiting Phalen</h2>
 
-                            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
-                                <div id="travel-guide">
+                            <div id="travel-guide" className="mt-12">
                                     <h3 className="text-xl font-bold text-stone-800 flex items-center gap-3 mb-5">
                                         <Map className="text-orange-500" /> Reaching Phalen Village
                                     </h3>
@@ -275,8 +265,7 @@ const PhalenGaonHoliBlog = () => {
                                         </ul>
                                     </div>
                                 </div>
-                            </main>
-                        </div>
+                            </div>
 
                         {/* Naman Darshan Promo */}
                         <div id="naman-darshan" className="bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-3xl p-8 sm:p-12 shadow-[0_20px_50px_rgb(0,0,0,0.2)] text-center relative overflow-hidden group">

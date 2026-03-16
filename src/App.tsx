@@ -106,6 +106,7 @@ const HanumanJayanti2026Blog = React.lazy(() => import('./pages/Blogs/HanumanJay
 const ChaitraNavratri2026Blog = React.lazy(() => import('./pages/Blogs/ChaitraNavratri2026Blog'));
 const KrishnaJanmashtami2026Blog = React.lazy(() => import('./pages/Blogs/KrishnaJanmashtami2026Blog'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
+const Consultation = React.lazy(() => import('./pages/Consultation/Consultation'));
 
 
 
@@ -196,6 +197,7 @@ const App = () => (
                       {/* Blog Routes */}
                       <Route path="/blogs" element={<Blogs />} />
                       <Route path="/blog" element={<Blogs />} />
+                      <Route path="/consultation" element={<Consultation />} />
                       <Route path="/blog/shirdi-yatra" element={<ShirdiYatra />} />
                       <Route path="/blogs/legend-of-kedarnath" element={<KedarnathLegend />} />
                       <Route path="/blogs/mysteries-of-jagannath-puri" element={<JagannathMystery />} />

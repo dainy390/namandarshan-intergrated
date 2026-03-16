@@ -2,7 +2,8 @@ import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Calendar, MapPin, HeartHandshake, Smile, CheckCircle } from "lucide-react";
+import { ChevronRight, Calendar, MapPin, HeartHandshake, Smile, CheckCircle } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
@@ -71,19 +72,8 @@ const LadduMarHoliBlog = () => {
 
             <main className="flex-grow pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
-                    {/* Breadcrumbs */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                        <div className="flex items-center gap-2 text-sm text-slate-600">
-                            <Link to="/" className="hover:text-primary flex items-center gap-1">
-                                <Home className="w-4 h-4" /> Home
-                            </Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <Link to="/blogs" className="hover:text-primary">Blog</Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <span className="text-primary font-medium">Laddu Mar Holi</span>
-                        </div>
-
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Laddu Mar Holi" />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
@@ -108,7 +98,7 @@ const LadduMarHoliBlog = () => {
                         {/* Main Content */}
                         <article className="lg:col-span-6">
                             <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-100 mb-8">
-                                <div className="pt-36 md:pt-48 lg:pt-52 pb-12">
+                                <div className="p-8 md:p-10">
                                     <div className="flex flex-wrap items-center gap-4 mb-6">
                                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold">
                                             <Calendar className="w-4 h-4" />
@@ -129,7 +119,7 @@ const LadduMarHoliBlog = () => {
                                     </div>
                                 </div>
 
-                                <div className="sticky top-40 md:top-48 lg:top-52">
+                                <div className="w-full h-auto">
                                     <img
                                         src="/assets/blog3.jpg"
                                         alt="Laddu Mar Holi celebrations at Shriji Temple Barsana"

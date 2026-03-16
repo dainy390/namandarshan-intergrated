@@ -3,7 +3,8 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Star, Sun, Moon, Briefcase, Heart, Shield } from "lucide-react";
+import { ChevronRight, Star, Sun, Moon, Briefcase, Heart, Shield } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
 
 // Placeholder image since uploads were not found
@@ -53,19 +54,8 @@ const VedicAstrologyBlog = () => {
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
-                    {/* Breadcrumb */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                        <div className="flex items-center gap-2 text-sm text-stone-600">
-                            <Link to="/" className="hover:text-orange-600 flex items-center gap-1">
-                                <Home className="w-4 h-4" /> Home
-                            </Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <Link to="/blogs" className="hover:text-orange-600">Blog</Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <span className="text-orange-600 font-medium">Vedic Astrology & Temple Remedies</span>
-                        </div>
-
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Vedic Astrology & Temple Remedies" />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
