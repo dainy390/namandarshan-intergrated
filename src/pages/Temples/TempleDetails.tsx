@@ -78,17 +78,18 @@ const TempleDetails = () => {
 
         // Extract meaningful keywords from temple name
         const templeKeywords = temple.name.toLowerCase().split(/\s+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan'].includes(w));
+            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba'].includes(w));
 
-        // Find existing Chadhava offering using keyword matching
+        // Find existing Chadhava offering using strict keyword matching
         const foundOffering = offerings.find(o => {
             const offeringKeywords = [
                 ...o.name.toLowerCase().split(/\s+/),
                 ...(o.templeName ? o.templeName.toLowerCase().split(/\s+/) : [])
             ];
 
-            // Check if any significant temple keyword exists in offering keywords
-            return templeKeywords.some((dw: string) => offeringKeywords.some(ow => ow.includes(dw) || dw.includes(ow)));
+            // Require at least a strong intersection of keywords rather than just one
+            const matchCount = templeKeywords.filter((dw: string) => offeringKeywords.some(ow => ow.includes(dw) || dw.includes(ow))).length;
+            return matchCount > 0 && matchCount >= Math.ceil(templeKeywords.length / 2);
         });
 
         if (foundOffering) {
@@ -103,18 +104,19 @@ const TempleDetails = () => {
 
         // Extract meaningful keywords from temple name
         const templeKeywords = temple.name.toLowerCase().split(/\s+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan'].includes(w));
+            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba'].includes(w));
 
-        // Find existing Prasadam using keyword matching
+        // Find existing Prasadam using strict keyword matching
         const foundPrasadam = prasadams.find(p => {
+            // Excluding location from base keywords to prevent matching generic cities 
+            // e.g Kashi Vishwanath matching any temple in Varanasi
             const prasadamKeywords = [
                 ...p.title.toLowerCase().split(/\s+/),
-                ...p.templeName.toLowerCase().split(/\s+/),
-                ...p.location.toLowerCase().split(/\s+/)
+                ...p.templeName.toLowerCase().split(/\s+/)
             ];
 
-            // Check if any significant temple keyword exists in prasadam keywords
-            return templeKeywords.some((dw: string) => prasadamKeywords.some(pw => pw.includes(dw) || dw.includes(pw)));
+            const matchCount = templeKeywords.filter((dw: string) => prasadamKeywords.some(pw => pw.includes(dw) || dw.includes(pw))).length;
+            return matchCount > 0 && matchCount >= Math.ceil(templeKeywords.length / 2);
         });
 
         if (foundPrasadam) {

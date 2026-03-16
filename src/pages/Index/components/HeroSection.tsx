@@ -319,7 +319,7 @@ const HeroSection = () => {
     heroSlides[currentSlide].path === "/international-temples";
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100vh-6rem)] md:min-h-[calc(100vh-7rem)] mt-28 md:mt-32">
+    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)] mt-28 md:mt-32">
       <Helmet>
         {/* Preload first slide images (mobile and desktop) */}
         <link
@@ -345,26 +345,6 @@ const HeroSection = () => {
       </Helmet>
 
       {/* Background Images with Rotation */}
-      {heroSlides.map((slide, index) => (
-        <div
-          key={index}
-          className={`absolute top-0 left-0 right-0 bottom-0 hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
-            } ${slide.className || ""}`}
-        >
-          <img
-            src={slide.image}
-            alt="Hero Background"
-            width={1920}
-            height={1080}
-            loading={index === 0 ? "eager" : "lazy"}
-            className="w-full h-full object-cover"
-            style={{
-              objectPosition: (slide.style as any)?.backgroundPosition || "center",
-            }}
-          />
-          <div className={`absolute inset-0 ${slide.heading === "International Temple Darshan" ? "bg-black/10" : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"}`} />
-        </div>
-      ))}
       {heroSlides.map((slide, index) => {
         if (!renderedSlides.has(index)) return null;
 
@@ -388,7 +368,7 @@ const HeroSection = () => {
                     ? slide.heading
                     : "Hero Section Background"
                 }
-                decoding="async"
+                decoding={index === 0 ? "sync" : "async"}
                 className={`absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
                 style={slide.style || {}}
                 loading={index === 0 ? "eager" : "lazy"}
