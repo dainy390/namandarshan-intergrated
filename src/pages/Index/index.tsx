@@ -201,60 +201,76 @@ const Index = () => {
         */}
         <HeroSection />
 
-        <Suspense fallback={<div className="min-h-[200px] flex items-center justify-center">Loading Data...</div>}>
-
+        <Suspense fallback={<div className="min-h-[200px]" />}>
           <RevealOnScroll>
             <MissionSection />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[200px]" />}>
           <RevealOnScroll>
             <AiYatraBanner />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <PremiumTemples />
           </RevealOnScroll>
+        </Suspense>
 
-          {/* <RevealOnScroll>
-            <DailyAartiSection />
-          </RevealOnScroll> */}
-
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <AiKundaliSection />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <PopularYatras />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <LiveDarshan />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <PujaServices />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <WhyChooseUs />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <Testimonials />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <SpiritualReads />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[200px]" />}>
           <RevealOnScroll>
             <CTASection />
           </RevealOnScroll>
+        </Suspense>
 
+        <Suspense fallback={<div className="min-h-[200px]" />}>
           <RevealOnScroll>
             <FAQSection />
           </RevealOnScroll>
-
         </Suspense>
       </main>
 
