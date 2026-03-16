@@ -365,7 +365,7 @@ const Blogs = () => {
                                 <p className="text-orange-50 mb-6 relative z-10 text-sm leading-relaxed">
                                     Connect with our expert consultants for a detailed analysis of your spiritual journey.
                                 </p>
-                                <Link to="/contact">
+                                <Link to="/consultation">
                                     <Button className="w-full bg-white text-orange-600 hover:bg-orange-50 font-bold py-6 rounded-xl shadow-lg transition-all relative z-10">
                                         Book Consultation
                                     </Button>

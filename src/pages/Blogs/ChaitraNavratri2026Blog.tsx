@@ -2,7 +2,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Calendar, Clock, MapPin, BookOpen, CheckCircle2, HelpCircle, Sun, Info, Flower } from "lucide-react";
+import { ChevronRight, Calendar, Clock, MapPin, BookOpen, CheckCircle2, HelpCircle, Sun, Info, Flower } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 
 const ChaitraNavratri2026Blog = () => {
     const tableOfContents = [
@@ -111,18 +112,8 @@ const ChaitraNavratri2026Blog = () => {
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
-                    {/* Breadcrumb */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                        <div className="flex items-center gap-2 text-sm text-slate-600">
-                            <Link to="/" className="hover:text-primary flex items-center gap-1">
-                                <Home className="w-4 h-4" /> Home
-                            </Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <Link to="/blogs" className="hover:text-primary">Blog</Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <span className="text-primary font-medium">Chaitra Navratri 2026 Guide</span>
-                        </div>
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Chaitra Navratri 2026 Guide" />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}

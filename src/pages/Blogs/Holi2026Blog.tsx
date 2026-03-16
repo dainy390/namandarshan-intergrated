@@ -5,6 +5,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, MapPin, Share2, Facebook, Twitter, Linkedin, Flame, Droplets, Music, Heart, Sun, Clock, BookOpen, AlertCircle, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 
 const Holi2026Blog = () => {
     // Scroll to top on mount
@@ -142,6 +143,9 @@ const Holi2026Blog = () => {
             <Header />
 
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
+                <div className="container mx-auto px-4 mb-6">
+                    <BlogBreadcrumb pageTitle="Holi Festival 2026 Guide" />
+                </div>
                 {/* Hero Section */}
                 <div className="relative h-[60vh] min-h-[400px] w-full bg-orange-100 overflow-hidden">
                     <img

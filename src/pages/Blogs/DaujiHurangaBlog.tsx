@@ -2,7 +2,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Flame, MapPin, Calendar, Clock, ArrowRight, Users, Droplet, Zap } from "lucide-react";
+import { ChevronRight, Flame, MapPin, Calendar, Clock, ArrowRight, Users, Droplet, Zap } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import { useState } from "react";
 import BookingModal from "@/components/booking/BookingModal";
 
@@ -99,18 +100,7 @@ const DaujiHurangaBlog = () => {
                 </div>
 
                 <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-                        <div className="inline-flex items-center gap-2 text-white/70 text-sm backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
-                            <Link to="/" className="hover:text-amber-400 transition-colors flex items-center gap-1">
-                                <Home className="w-4 h-4" /> Home
-                            </Link>
-                            <ChevronRight className="w-3 h-3 text-white/40" />
-                            <Link to="/blogs" className="hover:text-amber-400 transition-colors">Blog</Link>
-                            <ChevronRight className="w-3 h-3 text-white/40" />
-                            <span className="text-white font-medium">Dauji Huranga 2026</span>
-                        </div>
-
-                    </div>
+                    <BlogBreadcrumb pageTitle="Dauji Huranga 2026" />
 
                     <div className="max-w-lg lg:max-w-4xl mx-auto text-center">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-rose-500 to-orange-500 text-white text-xs font-bold uppercase tracking-widest rounded-full mb-6">

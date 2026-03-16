@@ -2,7 +2,8 @@ import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Calendar, MapPin, CheckCircle, Smile, HeartHandshake, Navigation } from "lucide-react";
+import { ChevronRight, Calendar, MapPin, CheckCircle, Smile, HeartHandshake, Navigation } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
@@ -93,21 +94,10 @@ const NandgaonLathmarHoliBlog = () => {
             </Helmet>
             <Header />
 
-            <main className="flex-grow pt-32 pb-16">
+            <main className="flex-grow pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
-                    {/* Breadcrumbs */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                        <div className="flex items-center gap-2 text-sm text-slate-600">
-                            <Link to="/" className="hover:text-primary flex items-center gap-1">
-                                <Home className="w-4 h-4" /> Home
-                            </Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <Link to="/blogs" className="hover:text-primary">Blog</Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <span className="text-primary font-medium">Nandgaon Lathmar Holi</span>
-                        </div>
-
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Nandgaon Lathmar Holi" />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}

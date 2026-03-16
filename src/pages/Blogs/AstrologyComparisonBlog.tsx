@@ -3,7 +3,8 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Sparkles, Moon, Sun } from "lucide-react";
+import { ChevronRight, Sparkles, Moon, Sun } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import blogImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
 import CommentSection from "@/components/common/CommentSection";
 
@@ -80,16 +81,8 @@ const AstrologyComparisonBlog = () => {
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                        <div className="flex items-center gap-2 text-sm text-slate-600">
-                            <Link to="/" className="hover:text-primary flex items-center gap-1"><Home className="w-4 h-4" /> Home</Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <Link to="/blog" className="hover:text-primary">Blog</Link>
-                            <ChevronRight className="w-4 h-4" />
-                            <span className="text-primary font-medium truncate">Vedic vs Western Astrology</span>
-                        </div>
-
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Vedic vs Western Astrology" />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         <aside className="lg:col-span-3">
