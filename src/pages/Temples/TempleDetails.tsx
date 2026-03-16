@@ -77,23 +77,31 @@ const TempleDetails = () => {
         if (!temple) return;
 
         // Extract meaningful keywords from temple name
-        const templeKeywords = temple.name.toLowerCase().split(/\s+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba'].includes(w));
+        const templeKeywords = temple.name.toLowerCase().split(/[\s,\-–]+/)
+            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba', 'complete', 'guide', 'devotees', 'rajasthan'].includes(w));
 
-        // Find existing Chadhava offering using strict keyword matching
-        const foundOffering = offerings.find(o => {
-            const offeringKeywords = [
-                ...o.name.toLowerCase().split(/\s+/),
-                ...(o.templeName ? o.templeName.toLowerCase().split(/\s+/) : [])
-            ];
+        const isJyotirlinga = temple.name.toLowerCase().includes('jyotirlinga');
 
-            // Require at least a strong intersection of keywords rather than just one
+        // Find existing Chadhava offering using max-overlap keyword matching on templeName only
+        const matchScores = offerings.map(o => {
+            if (!o.templeName) return { offering: o, score: 0 };
+            
+            const offeringKeywords = o.templeName.toLowerCase().split(/[\s,\-–]+/);
+
+            if (isJyotirlinga && templeKeywords.length > 0) {
+                // If it's a jyotirlinga, strictly require the very first specific name (e.g., Kashi, Mahakaleshwar)
+                if (!offeringKeywords.some(ow => ow.includes(templeKeywords[0]) || templeKeywords[0].includes(ow))) {
+                    return { offering: o, score: 0 };
+                }
+            }
+
+            // Count the number of strong keyword intersections
             const matchCount = templeKeywords.filter((dw: string) => offeringKeywords.some(ow => ow.includes(dw) || dw.includes(ow))).length;
-            return matchCount > 0 && matchCount >= Math.ceil(templeKeywords.length / 2);
-        });
+            return { offering: o, score: matchCount };
+        }).filter(m => m.score > 0).sort((a, b) => b.score - a.score);
 
-        if (foundOffering) {
-            navigate(`/chadhava/${foundOffering.id}`);
+        if (matchScores.length > 0) {
+            navigate(`/chadhava/${matchScores[0].offering.id}`);
         } else {
             handleRequestOpen("Chadhava");
         }
@@ -103,24 +111,30 @@ const TempleDetails = () => {
         if (!temple) return;
 
         // Extract meaningful keywords from temple name
-        const templeKeywords = temple.name.toLowerCase().split(/\s+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba'].includes(w));
+        const templeKeywords = temple.name.toLowerCase().split(/[\s,\-–]+/)
+            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba', 'complete', 'guide', 'devotees', 'rajasthan'].includes(w));
 
-        // Find existing Prasadam using strict keyword matching
-        const foundPrasadam = prasadams.find(p => {
-            // Excluding location from base keywords to prevent matching generic cities 
-            // e.g Kashi Vishwanath matching any temple in Varanasi
-            const prasadamKeywords = [
-                ...p.title.toLowerCase().split(/\s+/),
-                ...p.templeName.toLowerCase().split(/\s+/)
-            ];
+        const isJyotirlinga = temple.name.toLowerCase().includes('jyotirlinga');
+
+        // Find existing Prasadam using max-overlap keyword matching on templeName only
+        const matchScores = prasadams.map(p => {
+            if (!p.templeName) return { prasadam: p, score: 0 };
+            
+            const prasadamKeywords = p.templeName.toLowerCase().split(/[\s,\-–]+/);
+
+            if (isJyotirlinga && templeKeywords.length > 0) {
+                // If it's a jyotirlinga, strictly require the very first specific name (e.g., Kashi, Mahakaleshwar)
+                if (!prasadamKeywords.some(pw => pw.includes(templeKeywords[0]) || templeKeywords[0].includes(pw))) {
+                    return { prasadam: p, score: 0 };
+                }
+            }
 
             const matchCount = templeKeywords.filter((dw: string) => prasadamKeywords.some(pw => pw.includes(dw) || dw.includes(pw))).length;
-            return matchCount > 0 && matchCount >= Math.ceil(templeKeywords.length / 2);
-        });
+            return { prasadam: p, score: matchCount };
+        }).filter(m => m.score > 0).sort((a, b) => b.score - a.score);
 
-        if (foundPrasadam) {
-            navigate(`/prasadam/${foundPrasadam.id}`);
+        if (matchScores.length > 0) {
+            navigate(`/prasadam/${matchScores[0].prasadam.id}`);
         } else {
             handleRequestOpen("Prasadam");
         }

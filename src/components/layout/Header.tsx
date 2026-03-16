@@ -124,20 +124,23 @@ const Header = () => {
       <div className="hidden lg:block bg-primary text-primary-foreground">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-center gap-8 h-12">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                className={`font-medium transition-colors ${isAtTop
-                  ? (location.pathname === link.href
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className={`font-medium transition-colors ${isActive
                     ? "text-divine-blue font-semibold"
-                    : "text-primary-foreground hover:text-divine-blue")
-                  : "text-primary-foreground/90 hover:text-primary-foreground"
-                  }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+                    : isAtTop
+                    ? "text-primary-foreground hover:text-divine-blue"
+                    : "text-primary-foreground/90 hover:text-primary-foreground"
+                    }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
             {/* Astro Dropdown */}
             <div
               className="relative group"
@@ -146,10 +149,10 @@ const Header = () => {
             >
               <Link
                 to="/astro-naman"
-                className={`font-medium transition-colors flex items-center gap-1 ${isAtTop
-                  ? (location.pathname === "/astro-naman" || location.pathname.startsWith("/astro-naman/")
-                    ? "text-divine-blue font-semibold"
-                    : "text-primary-foreground hover:text-divine-blue")
+                className={`font-medium transition-colors flex items-center gap-1 ${(location.pathname === "/astro-naman" || location.pathname.startsWith("/astro-naman/"))
+                  ? "text-divine-blue font-semibold"
+                  : isAtTop
+                  ? "text-primary-foreground hover:text-divine-blue"
                   : "text-primary-foreground/90 hover:text-primary-foreground"
                   }`}
               >
@@ -259,16 +262,22 @@ const Header = () => {
         <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-t border-border shadow-lg">
           <nav className="container mx-auto px-4 py-4">
             <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className="px-4 py-3 rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.href;
+                return (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className={`px-4 py-3 rounded-lg transition-colors font-medium ${isActive
+                      ? "bg-secondary text-primary font-bold"
+                      : "text-foreground hover:bg-secondary"
+                      }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
 
               {/* Mobile Astro Links */}
               <div className="flex flex-col gap-1 border-t border-b border-border py-2 my-1">
