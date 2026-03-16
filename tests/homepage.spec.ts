@@ -41,7 +41,7 @@ test.describe('Homepage & Navigation', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     
     // Verify title or some key content
-    await expect(page).toHaveTitle(/Temple Booking & VIP Darshan Services/);
+    await expect(page).toHaveTitle(/VIP Temple Darshan Booking in India \| Naman Darshan/);
     
     // Check for broken links
     const links = await page.getByRole('link').all();
