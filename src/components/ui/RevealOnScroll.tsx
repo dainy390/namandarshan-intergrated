@@ -28,7 +28,7 @@ const RevealOnScroll = ({
             },
             {
                 threshold: threshold,
-                rootMargin: "0px 0px -50px 0px"
+                rootMargin: "0px 0px 300px 0px"
             }
         );
 
@@ -50,7 +50,7 @@ const RevealOnScroll = ({
                 "duration-1000 ease-out",
                 isVisible
                     ? "animate-in fade-in slide-in-from-bottom-[50px] opacity-100"
-                    : "opacity-0",
+                    : "opacity-0 min-h-[150px]",
                 className
             )}
             style={{
@@ -60,7 +60,7 @@ const RevealOnScroll = ({
                 opacity: isVisible ? 1 : 0
             }}
         >
-            {children}
+            {isVisible ? children : null}
         </div>
     );
 };
