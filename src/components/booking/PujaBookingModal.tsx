@@ -17,9 +17,10 @@ interface PujaBookingModalProps {
     onClose: () => void;
     mode: "online" | "offline";
     bookingType?: "Individual" | "Family";
+    pujaTitle?: string;
 }
 
-const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }: PujaBookingModalProps) => {
+const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", pujaTitle }: PujaBookingModalProps) => {
     const { user } = useAuth();
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false);
@@ -36,7 +37,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }:
     const { markConverted } = useFormAbandonmentTracker({
         isOpen,
         formType: "puja",
-        serviceName: `${bookingType} Puja (${mode})`,
+        serviceName: pujaTitle || `${bookingType} Puja (${mode})`,
         formData,
     });
 
@@ -75,13 +76,14 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual" }:
 
         const bookingData = {
             type: "puja",
-            serviceName: `${bookingType} Puja (${mode})`,
+            serviceName: pujaTitle || "Puja Booking",
             userDetails: {
                 name: formData.name,
                 email: formData.email,
                 whatsapp: formData.mobile,
             },
             bookingDetails: {
+                darshanType: `${bookingType} Puja (${mode})`,
                 date: formData.date,
                 persons: formData.persons,
                 message: formData.message

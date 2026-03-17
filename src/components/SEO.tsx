@@ -94,12 +94,23 @@ const SEO = ({
                 as="style"
                 href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
             />
+            {/* Load fonts asynchronously - no render blocking */}
             <link
                 rel="stylesheet"
                 href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
                 media="print"
-                onLoad={(e: any) => { e.target.media = 'all'; }}
+                onLoad={(e: any) => { 
+                    if(e.target.media !== 'all') e.target.media = 'all'; 
+                }}
             />
+            <noscript>
+                {`
+                    <link 
+                        rel="stylesheet" 
+                        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap" 
+                    />
+                `}
+            </noscript>
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="website" />

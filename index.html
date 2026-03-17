@@ -5,25 +5,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/webp" href="/naman.webp" />
+  <!-- Preload Critical Banner Image -->
   <link rel="preload" as="image" href="https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto,w_1600/v1770900508/Textless_xjhkt4.jpg" fetchpriority="high" />
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap" />
-  </noscript>
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
+  
+  <!-- Font loading is now deferred entirely to SEO.tsx to avoid render-blocking the initial HTML parse -->
+  
+  <!-- Google Tag Manager - Modified to be truly non-blocking -->
+  <script defer>
+    (function (w, d, s, l, i) {
       w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-PRQW5ZHS');</script>
-  <!-- End Google Tag Manager -->
+        'gtm.start': new Date().getTime(), event: 'gtm.js'
+      }); 
+      var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; 
+      j.async = true; 
+      j.defer = true; // Added defer attribute 
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; 
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PRQW5ZHS');
+  </script>
   <!-- End Google Tag Manager -->
   <style>
     /* Hide Google Translate Toolbar */
