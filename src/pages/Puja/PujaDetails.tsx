@@ -330,6 +330,7 @@ const PujaDetails = () => {
                 onClose={handleClose}
                 mode={bookingMode}
                 bookingType={bookingType}
+                pujaTitle={puja.title}
             />
             <Footer />
         </div>
