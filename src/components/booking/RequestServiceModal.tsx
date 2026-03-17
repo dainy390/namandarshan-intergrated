@@ -49,9 +49,6 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
         e.preventDefault();
         setIsLoading(true);
 
-        // Open window immediately to avoid popup blocker
-        const newWindow = window.open('', '_blank');
-
         const bookingData = {
             type: serviceType.toLowerCase(),
             serviceName: `Request for ${serviceType} at ${templeName}`,
@@ -86,7 +83,6 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                 });
                 setFormData({ name: "", phone: "", email: "" }); // Reverted to original fields as per initial state
             } else {
-                if (newWindow) newWindow.close(); // Close unused window
                 toast({
                     title: "Submission Failed",
                     description: "Please try again later.",
@@ -94,7 +90,6 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                 });
             }
         } catch (error) {
-            if (newWindow) newWindow.close(); // Close unused window
             console.error("Request error:", error);
             toast({
                 title: "Error",
