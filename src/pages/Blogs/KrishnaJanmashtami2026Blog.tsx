@@ -158,10 +158,10 @@ const KrishnaJanmashtami2026Blog = () => {
 
                                 {/* Hero Image */}
                                 <div className="relative">
-                                    <img 
-                                        src="/assets/KrishnaJanmashtami2026.png" 
-                                        alt="Krishna Janmashtami 2026 Celebration" 
-                                        className="w-full h-auto" 
+                                    <img
+                                        src="/assets/KrishnaJanmashtami2026.png"
+                                        alt="Krishna Janmashtami 2026 Celebration"
+                                        className="w-full h-auto"
                                     />
                                     <div className="absolute top-4 left-4">
                                         <span className="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
@@ -371,14 +371,14 @@ const KrishnaJanmashtami2026Blog = () => {
                                             </div>
                                         </div>
                                     </section>
- 
+
                                     <section id="maharashtra-fame">
                                         <h2 className="text-2xl font-bold text-slate-900 mb-4">Dahi Handi in Maharashtra</h2>
                                         <p>
                                             In Maharashtra, Dahi Handi is celebrated on a grand scale in cities like Mumbai and Pune. Streets echo with the joyful chant of <span className="font-bold text-amber-600">"Ala Re Ala, Govinda Ala!"</span> as Govinda Pathaks (teams) attempt to reach pots hung 30-40 feet high.
                                         </p>
                                     </section>
- 
+
                                     <section id="faqs">
                                         <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display flex items-center gap-2">
                                             <HelpCircle className="w-8 h-8 text-amber-500" /> Frequently Asked Questions
@@ -397,7 +397,7 @@ const KrishnaJanmashtami2026Blog = () => {
                                             ))}
                                         </div>
                                     </section>
- 
+
                                     <section className="bg-gradient-to-br from-amber-600 to-orange-700 rounded-3xl p-8 text-white shadow-xl text-center">
                                         <h3 className="text-3xl font-bold mb-4 font-display">Shubh Janmashtami!</h3>
                                         <p className="text-lg mb-8 opacity-90 max-w-xl mx-auto italic">
@@ -412,14 +412,14 @@ const KrishnaJanmashtami2026Blog = () => {
                                             </a>
                                         </div>
                                     </section>
- 
+
                                     <p className="text-center font-bold text-amber-600 mt-8 mb-8 bg-amber-50 py-4 rounded-xl border border-amber-100 flex items-center justify-center gap-2 italic">
                                         Jai Shree Krishna! 🙏💙 हर हर महादेव!
                                     </p>
                                 </div>
                             </div>
                         </article>
- 
+
                         {/* Right Sidebar */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
@@ -440,8 +440,8 @@ const KrishnaJanmashtami2026Blog = () => {
                                         </div>
                                     </div>
                                 </div>
- 
- 
+
+
                                 <div>
                                     <h3 className="font-bold text-lg mb-4 border-b pb-2 text-slate-800">Latest Blogs</h3>
                                     <div className="space-y-4 text-xs font-medium">
@@ -458,5 +458,5 @@ const KrishnaJanmashtami2026Blog = () => {
         </div>
     );
 };
- 
+
 export default KrishnaJanmashtami2026Blog;
