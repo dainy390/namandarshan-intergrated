@@ -441,15 +441,6 @@ const KrishnaJanmashtami2026Blog = () => {
                                     </div>
                                 </div>
  
-                                <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-6 text-white text-center shadow-lg">
-                                    <h4 className="font-bold text-xl mb-2 italic">Mathura Visit?</h4>
-                                    <p className="text-xs text-slate-300 mb-4 leading-relaxed">Book your Janmabhoomi darshan and celebrate at the birthplace of Lord Krishna.</p>
-                                    <Link to="/darshan/mathura">
-                                        <button className="w-full bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold py-2 rounded-lg transition-all transform hover:scale-105 shadow-md">
-                                            Secure Darshan
-                                        </button>
-                                    </Link>
-                                </div>
  
                                 <div>
                                     <h3 className="font-bold text-lg mb-4 border-b pb-2 text-slate-800">Latest Blogs</h3>
