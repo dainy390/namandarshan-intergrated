@@ -47,7 +47,7 @@ const Referral = () => {
         <div className="min-h-screen bg-background flex flex-col">
             <Header />
 
-            <main className="flex-grow pt-20 md:pt-36 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 {/* Breadcrumbs and Share */}
                 <div className="container mx-auto px-4 mb-8">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-primary/10">

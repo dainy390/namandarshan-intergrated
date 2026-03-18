@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -30,13 +30,26 @@ const Login = () => {
     const [forgotMessage, setForgotMessage] = useState("");
 
     const { loginUser, signupUser, sendOtp, verifyOtp, socialLogin } = useAuth();
+
+    const [searchParams] = useSearchParams();
+    const isFromGame = searchParams.get("isFromGame") === "true";
+    const redirectUrl = searchParams.get("redirect");
+
     const navigate = useNavigate();
+
+    const handleSuccessfulAuth = () => {
+        if (redirectUrl) {
+            navigate(redirectUrl);
+        } else {
+            navigate("/my-trips");
+        }
+    };
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         if (loginMethod === "password") {
             const res = await loginUser(email, password);
-            if (res.success) navigate("/my-trips");
+            if (res.success) handleSuccessfulAuth();
             else toast.error(res.message || "Invalid credentials.");
         } else {
             if (!otpSent) {
@@ -47,7 +60,7 @@ const Login = () => {
                 } else toast.error(res.message || "Failed to send OTP.");
             } else {
                 const res = await verifyOtp(email, otp);
-                if (res.success) navigate("/my-trips");
+                if (res.success) handleSuccessfulAuth();
                 else toast.error(res.message || "Invalid OTP.");
             }
         }
@@ -58,7 +71,7 @@ const Login = () => {
         const res = await signupUser(email, password, name);
         if (res.success) {
             toast.success("Account created successfully!");
-            navigate("/my-trips");
+            handleSuccessfulAuth();
         } else {
             toast.error(res.message || "Account creation failed.");
         }
@@ -91,7 +104,7 @@ const Login = () => {
                 });
                 const profile = await res.json();
                 const socialRes = await socialLogin('google', profile.email, profile.name, profile.sub);
-                if (socialRes.success) navigate("/my-trips");
+                if (socialRes.success) handleSuccessfulAuth();
                 else toast.error(socialRes.message || "Google Login failed on server.");
             } catch (error) {
                 toast.error("Failed to fetch Google Profile");
@@ -105,7 +118,7 @@ const Login = () => {
             // response usually contains accessToken and profile if onProfileSuccess is used
             // But with socialLogin generic endpoint, we just need email, name, socialId
             const socialRes = await socialLogin('facebook', response.email || '', response.name || '', response.id);
-            if (socialRes.success) navigate("/my-trips");
+            if (socialRes.success) handleSuccessfulAuth();
             else toast.error(socialRes.message || "Facebook Login failed on server.");
         } catch (error) {
             toast.error("Failed to process Facebook Login");
@@ -117,7 +130,7 @@ const Login = () => {
             // Apple response contains user object on first login only
             const user = response.user || {};
             const socialRes = await socialLogin('apple', user.email || '', `${user.name?.firstName || ''} ${user.name?.lastName || ''}`.trim() || 'Apple User', response.authorization.id_token);
-            if (socialRes.success) navigate("/my-trips");
+            if (socialRes.success) handleSuccessfulAuth();
             else toast.error(socialRes.message || "Apple Login failed on server.");
         } catch (error) {
             toast.error("Failed to process Apple Login");
@@ -174,6 +187,11 @@ const Login = () => {
                         <CardDescription className="text-sm">
                             Your gateway to divine journeys
                         </CardDescription>
+                        {isFromGame && (
+                            <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800 text-center font-medium animate-pulse">
+                                🎁 Login to get 10% discount on your next booking!
+                            </div>
+                        )}
                     </CardHeader>
                     <CardContent>
                         <Tabs defaultValue="login" className="w-full">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Facebook, Link as LinkIcon } from 'lucide-react';
+import { Facebook, Link as LinkIcon, Instagram, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
@@ -27,18 +27,67 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
     
     const whatsappMessage = `Namaste \uD83D\uDE4F\n\nI found this on *Namandarshan* and thought you might like it.\n\n\uD83D\uDED5 ${displayTitle}\n\nExplore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place.\n\nRead more here:\n${currentUrl}`;
     
-    const shareLinks = {
-        whatsapp: `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`,
-        facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`,
-        twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`\uD83D\uDED5 ${displayTitle}`)}&url=${encodeURIComponent(currentUrl)}`
-    };
-
-    const handleCopyLink = async () => {
+    const handleCopyLink = async (isInstagram = false) => {
         try {
+            if (!currentUrl) throw new Error("URL undefined");
             await navigator.clipboard.writeText(currentUrl);
-            toast.success('Link copied to clipboard!');
+            if (isInstagram) {
+                toast.success('Link copied! Share it on your Instagram Story or Feed.');
+            } else {
+                toast.success('Link copied to clipboard!');
+            }
         } catch (err) {
             toast.error('Failed to copy link');
+        }
+    };
+
+    const handleShare = (platform: string) => {
+        if (!currentUrl) {
+            toast.error("Unable to get current URL");
+            return;
+        }
+
+        const encodedUrl = encodeURIComponent(currentUrl);
+        const encodedTitle = encodeURIComponent(`🕉 ${displayTitle}`);
+
+        // Try Web Share API for mobile
+        if (platform === 'native' && navigator.share) {
+            navigator.share({
+                title: displayTitle,
+                text: `Check this out on Naman Darshan: ${displayTitle}`,
+                url: currentUrl
+            }).catch(() => {});
+            return;
+        }
+
+        let url = '';
+        switch (platform) {
+            case 'facebook':
+                url = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+                break;
+            case 'linkedin':
+                url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+                break;
+            case 'twitter':
+                url = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+                break;
+            case 'whatsapp':
+                url = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+                window.open(url, '_blank');
+                return;
+            case 'instagram':
+                handleCopyLink(true);
+                return;
+            default:
+                return;
+        }
+
+        if (url) {
+            const width = 600;
+            const height = 450;
+            const left = window.innerWidth / 2 - width / 2;
+            const top = window.innerHeight / 2 - height / 2;
+            window.open(url, 'share-dialog', `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,resizable=yes`);
         }
     };
 
@@ -50,7 +99,7 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
                 {/* WhatsApp */}
                 <button
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#25D366] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#25D366] hover:text-white hover:shadow-[0_0_20px_rgba(37,211,102,0.6)]"
-                    onClick={() => window.open(shareLinks.whatsapp, '_blank')}
+                    onClick={() => handleShare('whatsapp')}
                     title="Share on WhatsApp"
                 >
                     <div className="scale-75 sm:scale-100">
@@ -61,16 +110,34 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
                 {/* Facebook */}
                 <button
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#1877F2] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-[0_0_20px_rgba(24,119,242,0.6)]"
-                    onClick={() => window.open(shareLinks.facebook, '_blank')}
+                    onClick={() => handleShare('facebook')}
                     title="Share on Facebook"
                 >
                     <Facebook className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                 </button>
                 
+                {/* LinkedIn */}
+                <button
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#0A66C2] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#0A66C2] hover:text-white hover:shadow-[0_0_20px_rgba(10,102,194,0.6)]"
+                    onClick={() => handleShare('linkedin')}
+                    title="Share on LinkedIn"
+                >
+                    <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                </button>
+
+                {/* Instagram */}
+                <button
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#E4405F] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#E4405F] hover:text-white hover:shadow-[0_0_20px_rgba(228,64,95,0.6)]"
+                    onClick={() => handleShare('instagram')}
+                    title="Share on Instagram"
+                >
+                    <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
+                </button>
+
                 {/* Twitter / X */}
                 <button
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-black shadow-md transition-all duration-300 hover:scale-110 hover:bg-black hover:text-white hover:shadow-[0_0_20px_rgba(0,0,0,0.3)]"
-                    onClick={() => window.open(shareLinks.twitter, '_blank')}
+                    onClick={() => handleShare('twitter')}
                     title="Share on X"
                 >
                     <div className="scale-75 sm:scale-100">
@@ -80,8 +147,8 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
                 
                 {/* Copy Link */}
                 <button
-                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-slate-500 shadow-md transition-all duration-300 hover:scale-110 hover:bg-slate-500 hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
-                    onClick={handleCopyLink}
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-slate-500 shadow-md transition-all duration-300 hover:scale-110 hover:bg-slate-500 hover:text-white hover:shadow-[0_0_20px_rgba(148,163,184,0.4)]"
+                    onClick={() => handleCopyLink(false)}
                     title="Copy Link"
                 >
                     <LinkIcon className="w-4 h-4 sm:w-5 sm:h-5" />
