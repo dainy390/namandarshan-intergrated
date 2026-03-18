@@ -90,7 +90,7 @@ const KedarnathYatra = () => {
                 ]}
             />
             <Header />
-            <main className="flex-grow pt-20 lg:pt-32">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52">
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
