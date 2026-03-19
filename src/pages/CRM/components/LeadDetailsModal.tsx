@@ -6,17 +6,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { FileText, Calendar, User, Phone, Mail, MapPin, Eye, MessageSquare } from "lucide-react";
+import { FileText, Calendar, User, Phone, Mail, MapPin, Eye, MessageSquare, Pencil } from "lucide-react";
 import ActivityTimeline from "./ActivityTimeline";
 import DevoteeActivityTimeline from "./DevoteeActivityTimeline";
 import InvoiceGeneratorModal from "./InvoiceGeneratorModal";
 import ConversionDetailsModal from "./ConversionDetailsModal";
+import LeadFormModal from "./LeadFormModal";
 
 interface LeadDetailsModalProps {
     isOpen: boolean;
     onClose: () => void;
     lead: any;
     onUpdate: () => void;
+    hideEdit?: boolean;
 }
 
 const STATUS_OPTIONS = [
@@ -52,11 +54,12 @@ const getStatusColor = (status: string) => {
     return colors[status] || 'bg-gray-100 text-gray-800';
 };
 
-const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalProps) => {
+const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }: LeadDetailsModalProps) => {
     const { toast } = useToast();
     const [selectedStatus, setSelectedStatus] = useState(lead?.status || lead?.currentStage || 'pending');
     const [isUpdating, setIsUpdating] = useState(false);
     const [showInvoiceModal, setShowInvoiceModal] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
     const [maybeLaterDate, setMaybeLaterDate] = useState(lead?.maybeLaterDate ? new Date(lead.maybeLaterDate).toISOString().split('T')[0] : "");
 
     const [showConversionModal, setShowConversionModal] = useState(false);
@@ -167,6 +170,17 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
         <>
             <Dialog open={isOpen} onOpenChange={onClose}>
                 <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                    {!hideEdit && (
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="absolute right-12 top-4 h-4 w-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
+                            onClick={() => setIsEditing(true)}
+                        >
+                            <Pencil className="h-4 w-4" />
+                            <span className="sr-only">Edit</span>
+                        </Button>
+                    )}
                     <DialogHeader>
                         <DialogTitle className="text-2xl font-bold">Lead/Booking Details</DialogTitle>
                     </DialogHeader>
@@ -406,6 +420,20 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
                         setShowConversionModal(false);
                         onClose();
                     }}
+                />
+            )}
+
+            {isEditing && (
+                <LeadFormModal
+                    isOpen={isEditing}
+                    onClose={() => setIsEditing(false)}
+                    onSuccess={() => {
+                        setIsEditing(false);
+                        onUpdate();
+                    }}
+                    lead={lead}
+                    serviceType={lead.type || (lead.serviceName === 'AI Kundali Generation' ? 'astro' : 'darshan')}
+                    endpoint={lead.source === 'order' ? '/api/orders' : '/api/crm/bookings'}
                 />
             )}
         </>

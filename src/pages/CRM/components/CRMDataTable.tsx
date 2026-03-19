@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import LeadFormModal from "./LeadFormModal";
+import LeadDetailsModal from "./LeadDetailsModal";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -74,6 +75,7 @@ interface CRMDataTableProps {
 const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProps) => {
     const { toast } = useToast();
     const [editingLead, setEditingLead] = useState<Booking | null>(null);
+    const [viewingLead, setViewingLead] = useState<Booking | null>(null);
     const [deletingLeadId, setDeletingLeadId] = useState<string | null>(null);
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [bulkAction, setBulkAction] = useState<'reassign' | 'status' | null>(null);
@@ -331,9 +333,9 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                             <Button
                                                 variant="ghost"
                                                 size="sm"
-                                                onClick={() => setEditingLead(lead)}
+                                                onClick={() => setViewingLead(lead)}
                                             >
-                                                <Pencil className="w-4 h-4 text-blue-600" />
+                                                <Eye className="w-4 h-4 text-purple-600" />
                                             </Button>
                                             {user?.role !== 'team' && (
                                                 <Button
@@ -433,6 +435,20 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                             onRefresh();
                         }}
                         lead={editingLead}
+                    />
+                )
+            }
+
+            {/* View Details Modal */}
+            {
+                viewingLead && (
+                    <LeadDetailsModal
+                        isOpen={!!viewingLead}
+                        onClose={() => setViewingLead(null)}
+                        lead={viewingLead}
+                        onUpdate={() => {
+                            onRefresh();
+                        }}
                     />
                 )
             }

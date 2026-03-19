@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { RefreshCw, Plus, Search, Download } from "lucide-react";
+import { RefreshCw, Plus, Search, Download, Eye } from "lucide-react";
 import LeadFormModal from "./components/LeadFormModal";
 import CRMSidebar from "./components/CRMSidebar";
 import LeadDetailsModal from "./components/LeadDetailsModal";
@@ -183,7 +183,7 @@ const ChadhawaCRM = () => {
                                     <MobileBookingCard
                                         key={lead._id}
                                         item={lead}
-                                        onEdit={() => { setSelectedLead(lead); setIsFormOpen(true); }}
+                                        
                                         onView={() => { setViewLead(lead); setIsDetailsOpen(true); }}
                                         onRefresh={fetchLeads}
                                         setDeletingId={() => { }} // Delete not implemented here
@@ -263,20 +263,11 @@ const ChadhawaCRM = () => {
                                                                 setIsDetailsOpen(true);
                                                             }}
                                                             variant="ghost"
-                                                            size="sm"
+                                                            size="icon"
                                                             className="text-purple-600 hover:text-purple-700"
+                                                            title="View Details"
                                                         >
-                                                            👁️ View
-                                                        </Button>
-                                                        <Button
-                                                            onClick={() => {
-                                                                setSelectedLead(lead);
-                                                                setIsFormOpen(true);
-                                                            }}
-                                                            variant="outline"
-                                                            size="sm"
-                                                        >
-                                                            Edit
+                                                            <Eye className="w-4 h-4" />
                                                         </Button>
                                                     </div>
                                                 </TableCell>

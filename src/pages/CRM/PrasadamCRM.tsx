@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { RefreshCw, Plus, Search, Download } from "lucide-react";
+import { RefreshCw, Plus, Search, Download, Eye } from "lucide-react";
 import LeadFormModal from "./components/LeadFormModal";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
@@ -305,10 +305,6 @@ const PrasadamCRM = () => {
                             <MobileBookingCard
                                 key={lead._id}
                                 item={lead}
-                                onEdit={(item) => {
-                                    setSelectedLead(item);
-                                    setIsFormOpen(true);
-                                }}
                                 onView={(item) => {
                                     setViewLead(item);
                                     setIsDetailsOpen(true);
@@ -371,30 +367,21 @@ const PrasadamCRM = () => {
 
 
                                             <TableCell>
-                                                <div className="flex gap-2">
-                                                    <Button
-                                                        onClick={() => {
-                                                            setViewLead(lead);
-                                                            setIsDetailsOpen(true);
-                                                        }}
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        className="text-purple-600 hover:text-purple-700"
-                                                    >
-                                                        👁️ View
-                                                    </Button>
-                                                    <Button
-                                                        onClick={() => {
-                                                            setSelectedLead(lead);
-                                                            setIsFormOpen(true);
-                                                        }}
-                                                        variant="outline"
-                                                        size="sm"
-                                                    >
-                                                        Edit
-                                                    </Button>
-                                                </div>
-                                            </TableCell>
+                                                    <div className="flex gap-2">
+                                                        <Button
+                                                            onClick={() => {
+                                                                setViewLead(lead);
+                                                                setIsDetailsOpen(true);
+                                                            }}
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            className="text-purple-600 hover:text-purple-700"
+                                                            title="View Details"
+                                                        >
+                                                            <Eye className="w-4 h-4" />
+                                                        </Button>
+                                                    </div>
+                                                </TableCell>
                                         </TableRow>
                                     ))
                                 )}

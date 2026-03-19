@@ -6,7 +6,7 @@ import NotesDialog from "./NotesDialog";
 
 interface MobileBookingCardProps {
     item: any;
-    onEdit: (item: any) => void;
+    onEdit?: (item: any) => void;
     onView?: (item: any) => void;
     onRefresh: () => void;
     setDeletingId: (id: string) => void;
@@ -126,9 +126,6 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                             <Eye className="w-4 h-4 text-indigo-600" />
                         </Button>
                     )}
-                    <Button variant="ghost" size="sm" onClick={() => onEdit(item)} className="h-8 w-8 p-0">
-                        <Pencil className="w-4 h-4 text-blue-600" />
-                    </Button>
                     {user?.role !== 'team' && (
                         <Button variant="ghost" size="sm" onClick={() => setDeletingId(item._id)} className="h-8 w-8 p-0">
                             <Trash2 className="w-4 h-4 text-red-600" />

@@ -179,9 +179,6 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                         <Button variant="ghost" size="sm" onClick={() => onView?.(pkg)}>
                                             <Eye className="w-4 h-4 text-purple-600" />
                                         </Button>
-                                        <Button variant="ghost" size="sm" onClick={() => onEdit(pkg)}>
-                                            <Pencil className="w-4 h-4 text-blue-600" />
-                                        </Button>
                                         {user?.role !== 'team' && (
                                             <Button variant="ghost" size="sm" onClick={() => setDeletingId(pkg._id)}>
                                                 <Trash2 className="w-4 h-4 text-red-600" />

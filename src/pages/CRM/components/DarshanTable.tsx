@@ -274,9 +274,6 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                                     <Eye className="w-4 h-4 text-purple-600" />
                                                 </Button>
                                             )}
-                                            <Button variant="ghost" size="icon" onClick={() => onEdit(booking)}>
-                                                <Pencil className="w-4 h-4 text-blue-500" />
-                                            </Button>
 
                                             {/* Delete Button - All Users Except Team */}
                                             {user?.role !== 'team' && (

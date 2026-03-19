@@ -289,9 +289,6 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                                 <Button variant="ghost" size="sm" onClick={() => onView?.(item)}>
                                                     <Eye className="w-4 h-4 text-purple-600" />
                                                 </Button>
-                                                <Button variant="ghost" size="sm" onClick={() => onEdit(item)}>
-                                                    <Pencil className="w-4 h-4 text-blue-600" />
-                                                </Button>
                                                 {user?.role !== 'team' && (
                                                     <Button variant="ghost" size="sm" onClick={() => setDeletingId(item.leadId)}>
                                                         <Trash2 className="w-4 h-4 text-red-600" />

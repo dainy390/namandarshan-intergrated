@@ -48,7 +48,7 @@ const Header = () => {
           {/* Search Bar - Desktop */}
           <div className="hidden lg:flex flex-1 justify-center px-8">
             <div className="w-full max-w-2xl">
-              <GlobalSearch placeholder="Search city, package, panditji, and pooja..." />
+              <GlobalSearch placeholder="Search city, package, and pooja..." />
             </div>
           </div>
 
@@ -115,7 +115,7 @@ const Header = () => {
         {/* Mobile Search */}
         {isSearchOpen && (
           <div className="lg:hidden pb-4">
-            <GlobalSearch placeholder="Search city, package, panditji..." />
+            <GlobalSearch placeholder="Search city, package..." />
           </div>
         )}
       </div>
@@ -133,8 +133,8 @@ const Header = () => {
                   className={`font-medium transition-colors ${isActive
                     ? "text-divine-blue font-semibold"
                     : isAtTop
-                    ? "text-primary-foreground hover:text-divine-blue"
-                    : "text-primary-foreground/90 hover:text-primary-foreground"
+                      ? "text-primary-foreground hover:text-divine-blue"
+                      : "text-primary-foreground/90 hover:text-primary-foreground"
                     }`}
                 >
                   {link.name}
@@ -152,8 +152,8 @@ const Header = () => {
                 className={`font-medium transition-colors flex items-center gap-1 ${(location.pathname === "/astro-naman" || location.pathname.startsWith("/astro-naman/"))
                   ? "text-divine-blue font-semibold"
                   : isAtTop
-                  ? "text-primary-foreground hover:text-divine-blue"
-                  : "text-primary-foreground/90 hover:text-primary-foreground"
+                    ? "text-primary-foreground hover:text-divine-blue"
+                    : "text-primary-foreground/90 hover:text-primary-foreground"
                   }`}
               >
                 Astro

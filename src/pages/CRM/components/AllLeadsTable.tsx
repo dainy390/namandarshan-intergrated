@@ -182,9 +182,6 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                                 <Button variant="ghost" size="icon" onClick={() => onView(lead)}>
                                                     <Eye className="w-4 h-4 text-purple-600" />
                                                 </Button>
-                                                <Button variant="ghost" size="icon" onClick={() => onEdit(lead)}>
-                                                    <Pencil className="w-4 h-4 text-blue-600" />
-                                                </Button>
                                                 {user?.role === 'master_admin' && (
                                                     <Button variant="ghost" size="icon" onClick={() => setDeletingId(lead._id)}>
                                                         <Trash2 className="w-4 h-4 text-red-600" />

@@ -1,7 +1,7 @@
 import { getApiUrl } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, RefreshCw, Download, Plus, Search } from "lucide-react";
+import { ArrowLeft, RefreshCw, Download, Plus, Search, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -266,10 +266,6 @@ const AstroCRM = () => {
                             <MobileBookingCard
                                 key={item._id}
                                 item={item}
-                                onEdit={(item) => {
-                                    setSelectedItem(item);
-                                    setIsFormOpen(true);
-                                }}
                                 onView={(item) => {
                                     setSelectedLead(item);
                                     setIsDetailsOpen(true);
@@ -343,15 +339,16 @@ const AstroCRM = () => {
                                             <TableCell>
                                                 <Button
                                                     variant="ghost"
-                                                    size="sm"
+                                                    size="icon"
                                                     onClick={(e) => {
                                                         e.stopPropagation();
                                                         setSelectedLead(item);
                                                         setIsDetailsOpen(true);
                                                     }}
                                                     className="text-purple-600 hover:text-purple-700"
+                                                    title="View Details"
                                                 >
-                                                    👁️ View
+                                                    <Eye className="w-4 h-4" />
                                                 </Button>
                                             </TableCell>
                                         </TableRow>
