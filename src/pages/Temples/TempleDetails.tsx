@@ -15,8 +15,6 @@ import BookingModal from "@/components/booking/BookingModal";
 import RequestServiceModal from "@/components/booking/RequestServiceModal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { offerings } from "@/pages/Chadhava/data";
-import { prasadams } from "@/pages/Prasadam/data";
 import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
@@ -36,7 +34,11 @@ const TempleDetails = () => {
         setIsBookingOpen(searchParams.get("form") === formId);
     }, [searchParams, formId]);
 
-    const handleOpen = () => {
+    const handleOpen = (e?: React.MouseEvent) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
         setSearchParams(prev => {
             const newParams = new URLSearchParams(prev);
             newParams.set("form", formId);
@@ -54,8 +56,8 @@ const TempleDetails = () => {
 
     // Request Modal State (Derived from URL)
     const requestFormId = searchParams.get("form");
-    const isRequestModalOpen = requestFormId === `book-chadhava-${slug}` || requestFormId === `book-prasadam-${slug}`;
-    const requestServiceType = requestFormId === `book-chadhava-${slug}` ? "Chadhava" : "Prasadam";
+    const isRequestModalOpen = !!requestFormId && (requestFormId.includes("book-chadhava") || requestFormId.includes("book-prasadam"));
+    const requestServiceType = requestFormId?.includes("chadhava") ? "Chadhava" : "Prasadam";
 
     const handleRequestOpen = (type: "Chadhava" | "Prasadam") => {
         setSearchParams(prev => {
@@ -73,71 +75,22 @@ const TempleDetails = () => {
         }, { replace: true });
     };
 
-    const handleChadhavaClick = () => {
-        if (!temple) return;
-
-        // Extract meaningful keywords from temple name
-        const templeKeywords = temple.name.toLowerCase().split(/[\s,\-–]+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba', 'complete', 'guide', 'devotees', 'rajasthan'].includes(w));
-
-        const isJyotirlinga = temple.name.toLowerCase().includes('jyotirlinga');
-
-        // Find existing Chadhava offering using max-overlap keyword matching on templeName only
-        const matchScores = offerings.map(o => {
-            if (!o.templeName) return { offering: o, score: 0 };
-            
-            const offeringKeywords = o.templeName.toLowerCase().split(/[\s,\-–]+/);
-
-            if (isJyotirlinga && templeKeywords.length > 0) {
-                // If it's a jyotirlinga, strictly require the very first specific name (e.g., Kashi, Mahakaleshwar)
-                if (!offeringKeywords.some(ow => ow.includes(templeKeywords[0]) || templeKeywords[0].includes(ow))) {
-                    return { offering: o, score: 0 };
-                }
-            }
-
-            // Count the number of strong keyword intersections
-            const matchCount = templeKeywords.filter((dw: string) => offeringKeywords.some(ow => ow.includes(dw) || dw.includes(ow))).length;
-            return { offering: o, score: matchCount };
-        }).filter(m => m.score > 0).sort((a, b) => b.score - a.score);
-
-        if (matchScores.length > 0) {
-            navigate(`/chadhava/${matchScores[0].offering.id}`);
-        } else {
-            handleRequestOpen("Chadhava");
+    const handleChadhavaClick = (e: React.MouseEvent) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
         }
+        if (!temple) return;
+        handleRequestOpen("Chadhava");
     };
 
-    const handlePrasadamClick = () => {
-        if (!temple) return;
-
-        // Extract meaningful keywords from temple name
-        const templeKeywords = temple.name.toLowerCase().split(/[\s,\-–]+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan', 'dham', 'mahadev', 'baba', 'complete', 'guide', 'devotees', 'rajasthan'].includes(w));
-
-        const isJyotirlinga = temple.name.toLowerCase().includes('jyotirlinga');
-
-        // Find existing Prasadam using max-overlap keyword matching on templeName only
-        const matchScores = prasadams.map(p => {
-            if (!p.templeName) return { prasadam: p, score: 0 };
-            
-            const prasadamKeywords = p.templeName.toLowerCase().split(/[\s,\-–]+/);
-
-            if (isJyotirlinga && templeKeywords.length > 0) {
-                // If it's a jyotirlinga, strictly require the very first specific name (e.g., Kashi, Mahakaleshwar)
-                if (!prasadamKeywords.some(pw => pw.includes(templeKeywords[0]) || templeKeywords[0].includes(pw))) {
-                    return { prasadam: p, score: 0 };
-                }
-            }
-
-            const matchCount = templeKeywords.filter((dw: string) => prasadamKeywords.some(pw => pw.includes(dw) || dw.includes(pw))).length;
-            return { prasadam: p, score: matchCount };
-        }).filter(m => m.score > 0).sort((a, b) => b.score - a.score);
-
-        if (matchScores.length > 0) {
-            navigate(`/prasadam/${matchScores[0].prasadam.id}`);
-        } else {
-            handleRequestOpen("Prasadam");
+    const handlePrasadamClick = (e: React.MouseEvent) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
         }
+        if (!temple) return;
+        handleRequestOpen("Prasadam");
     };
 
     useEffect(() => {
