@@ -4,7 +4,7 @@ import { BarChart3, CircleDollarSign, RefreshCw, Target, TrendingUp, Users } fro
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { getCRMHeaders, getCRMUser, isMasterAdmin, normalizeCRMRole } from "@/utils/crm";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
@@ -55,7 +55,7 @@ const MasterAnalytics = () => {
                 getApiUrl(`/api/crm/analytics/agent-performance?dateRange=${dateRange}`),
                 { headers: getCRMHeaders(user) }
             );
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 setAnalytics(data.data);
