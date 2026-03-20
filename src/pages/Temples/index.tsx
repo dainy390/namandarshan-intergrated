@@ -9,7 +9,6 @@ import BookingModal from "@/components/booking/BookingModal";
 import TempleCard from "./components/TempleCard";
 import SEO from "@/components/SEO";
 import FilterBar from "@/components/common/FilterBar";
-import { ShareGuide } from "@/components/common/ShareGuide";
 
 
 const Temples = () => {
@@ -131,7 +130,7 @@ const Temples = () => {
             <SEO
                 title="All Temples"
                 keywords={["Temples in India", "Hindu Temples", "Pilgrimage Sites", "Temple List", "Sacred Sites"]}
-                description="Explore the most sacred temples in India. Book darshan, puja, and offerings at verified holy sites."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
             <main className="flex-grow pt-52 md:pt-56 lg:pt-60 pb-16">
@@ -147,18 +146,17 @@ const Temples = () => {
                             Sacred Temples Worldwide
                         </h1>
                         <p className="max-w-4xl mx-auto mt-6" style={{
-                            fontFamily: '"Tangerine", Sans-serif',
+                            fontFamily: "'Tangerine', sans-serif",
                             fontSize: '75px',
                             fontWeight: 800,
-                            color: 'var(--e-global-color-0467c4d)',
-                            lineHeight: '1.2'
-                        }}>
+                            color: '#e0763f',
+                            lineHeight: 1.2
+                        } as React.CSSProperties}>
+                            Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world.
                         </p>
                     </div>
 
-                    <div className="flex justify-center mb-12">
-                        <ShareGuide pageTitle="All Temples" description="Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world." />
-                    </div>
+
 
                     <FilterBar
                         onSearch={setSearchQuery}

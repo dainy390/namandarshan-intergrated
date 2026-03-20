@@ -124,7 +124,7 @@ const Darshan = () => {
             <SEO
                 title="VIP Darshan Booking"
                 keywords={["VIP Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
-                description="Book VIP darshan tickets for famous temples in India. Skip the line and get confirmed entry."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
@@ -162,6 +162,7 @@ const Darshan = () => {
                         Experience the divine presence without the hassle of long queues.
                         Our prioritized darshan service ensures a peaceful and focused spiritual connection.
                     </p>
+
                 </div>
 
                 {/* How it Works */}

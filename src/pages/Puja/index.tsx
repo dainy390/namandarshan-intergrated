@@ -23,7 +23,6 @@ import {
 } from "@/components/ui/accordion";
 import { useNavigate } from "react-router-dom";
 import FilterBar from "@/components/common/FilterBar";
-import { ShareGuide } from "@/components/common/ShareGuide";
 
 const Puja = () => {
     const navigate = useNavigate();
@@ -90,7 +89,7 @@ const Puja = () => {
             <SEO
                 title="Online Puja Booking"
                 keywords={["Online Puja", "Vedic Rituals", "E-Puja", "Rudrabhishek Online", "Hindu Ceremonies"]}
-                description="Book authentic online puja rituals performed by qualified pandits. Get video recording and prasad delivered to your home."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16"> {/* Adjusted padding to match fixed header height */}
@@ -153,9 +152,7 @@ const Puja = () => {
                         <div className="h-1 flex-grow mx-6 bg-gradient-to-r from-orange-200 to-transparent rounded-full" />
                     </div>
 
-                    <div className="flex justify-center mb-8">
-                        <ShareGuide pageTitle="Sacred Rituals & Puja" description="Book authentic online puja rituals performed by qualified pandits. Get video recording and prasad delivered to your home." />
-                    </div>
+
 
                     <FilterBar
                         onSearch={setSearchQuery}

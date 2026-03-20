@@ -12,6 +12,7 @@ import astrologyComparisonImage from "@/assets/blogs/vedic-vs-western-astrology.
 import daujiHurangaImage from "@/assets/blogs/dauji-huranga-baldeo.jpg";
 import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
 import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
+import SEO from "@/components/SEO";
 
 
 
@@ -282,9 +283,14 @@ const Blogs = () => {
 
     return (
         <Layout>
+            <SEO 
+                title="Spiritual Blogs & Temple Stories" 
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                keywords={["Temple Blogs", "Spiritual Stories", "Hindu Mythology", "Vedic Wisdom", "Pilgrimage Guide"]}
+            />
             <Container className="py-12">
                 {/* Page Header */}
-                <div className="text-center mb-12">
+                <div className="text-center mb-8">
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">
                         Our Blogs
                     </h1>

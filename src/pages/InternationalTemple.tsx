@@ -231,7 +231,10 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                             <span>/</span>
                             <span className="text-primary font-medium">International Temple</span>
                         </nav>
-                        <ShareGuide />
+                        <ShareGuide 
+                            pageTitle={temple.name} 
+                            description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)} 
+                        />
                     </div>
                 </div>
 

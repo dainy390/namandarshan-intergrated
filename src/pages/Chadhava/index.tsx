@@ -13,7 +13,6 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { getApiUrl } from "@/utils/api";
 import FilterBar from "@/components/common/FilterBar";
-import { ShareGuide } from "@/components/common/ShareGuide";
 
 const Chadhava = () => {
     const navigate = useNavigate();
@@ -81,7 +80,7 @@ const Chadhava = () => {
             <SEO
                 title="Vedic Chadhava Offerings"
                 keywords={["Chadhava", "Temple Offerings", "Online Pooja", "Hindu Rituals", "Vedic Chadhava", "Temple Donation"]}
-                description="Make Vedic Chadhava offerings to India's most sacred temples from home. Authentic rituals with video proof."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
 
@@ -123,9 +122,7 @@ const Chadhava = () => {
                     </div>
 
                 </div>
-                <div className="flex justify-center mt-12">
-                    <ShareGuide pageTitle="Vedic Chadhava" description="Make Vedic Chadhava offerings to India's most sacred temples from home. Authentic rituals with video proof." />
-                </div>
+
             </div>
 
             {/* How It Works Section */}
