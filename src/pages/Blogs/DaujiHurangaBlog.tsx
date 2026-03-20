@@ -73,6 +73,7 @@ const DaujiHurangaBlog = () => {
             <SEO
                 title="Dauji Huranga 2026 Baldeo Darshan Travel Guide Tips"
                 description="Plan your visit to Dauji Huranga 2026 in Baldeo with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Dauji Temple Holi smoothly and experience one of Braj’s most energetic and immersive festival celebrations."
+                image="/assets/blog14.jpg"
                 keywords={[
                     "Dauji Huranga",
                     "Baldeo Holi 2026",

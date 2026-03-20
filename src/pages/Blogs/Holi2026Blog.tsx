@@ -122,6 +122,7 @@ const Holi2026Blog = () => {
             <SEO
                 title="Holi Festival 2026 Guide – History, Rituals, Holika Dahan & Holi Puja Significance"
                 description="Discover Holi Festival 2026 history, rituals, Holika Dahan rules, holika dahan items, holi ka dahan meaning, and holi puja significance. Complete spiritual and cultural guide."
+                image="/assets/Holibanner.png"
                 keywords={[
                     "holika dahan", "holi puja", "holi festival 2026", "holi rituals", "holi significance", "holi history", "holi celebration india",
                     "holika dahan items list", "holi ka dahan meaning and rules", "holi puja vidhi step by step", "holika dahan timing 2026",

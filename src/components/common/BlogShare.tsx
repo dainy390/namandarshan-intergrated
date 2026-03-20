@@ -84,9 +84,22 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
         if (url) {
             const width = 600;
             const height = 450;
-            const left = window.innerWidth / 2 - width / 2;
-            const top = window.innerHeight / 2 - height / 2;
-            window.open(url, 'share-dialog', `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,resizable=yes`);
+            const left = (window.innerWidth / 2) - (width / 2);
+            const top = (window.innerHeight / 2) - (height / 2);
+            
+            // Ensure proper popup behavior
+            const popup = window.open(
+                url, 
+                'share-dialog', 
+                `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,resizable=yes`
+            );
+            
+            if (popup) {
+                popup.focus();
+            } else {
+                // Fallback for popup blockers
+                window.open(url, '_blank');
+            }
         }
     };
 
@@ -97,6 +110,7 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
             <div className="flex items-center gap-2 sm:gap-3">
                 {/* WhatsApp */}
                 <button
+                    type="button"
                     className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-white text-[#25D366] shadow-md transition-all duration-300 hover:scale-110 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                     onClick={() => handleShare('whatsapp')}
                     title="Share on WhatsApp"
@@ -108,6 +122,7 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
                 
                 {/* Facebook */}
                 <button
+                    type="button"
                     className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-white text-[#1877F2] shadow-md transition-all duration-300 hover:scale-110 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                     onClick={() => handleShare('facebook')}
                     title="Share on Facebook"
@@ -117,6 +132,7 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
                 
                 {/* LinkedIn */}
                 <button
+                    type="button"
                     className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-white text-[#0A66C2] shadow-md transition-all duration-300 hover:scale-110 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                     onClick={() => handleShare('linkedin')}
                     title="Share on LinkedIn"
@@ -126,6 +142,7 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
 
                 {/* Instagram */}
                 <button
+                    type="button"
                     className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-white text-[#E4405F] shadow-md transition-all duration-300 hover:scale-110 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                     onClick={() => handleShare('instagram')}
                     title="Share on Instagram"
@@ -135,6 +152,7 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
 
                 {/* Twitter / X */}
                 <button
+                    type="button"
                     className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-white text-black shadow-md transition-all duration-300 hover:scale-110 hover:shadow-[0_4px_12_rgba(0,0,0,0.15)]"
                     onClick={() => handleShare('twitter')}
                     title="Share on X"
@@ -146,6 +164,7 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
                 
                 {/* Copy Link */}
                 <button
+                    type="button"
                     className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-white text-slate-500 shadow-md transition-all duration-300 hover:scale-110 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                     onClick={() => handleCopyLink(false)}
                     title="Copy Link"

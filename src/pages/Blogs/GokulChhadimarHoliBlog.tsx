@@ -74,6 +74,7 @@ const GokulChhadimarHoliBlog = () => {
             <SEO
                 title="Chhadimar Holi Gokul 2026 Darshan Travel Guide Tips"
                 description="Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Bal Krishna Holi celebrations smoothly and experience the peaceful conclusion of Braj Holi with proper preparation."
+                image="/assets/blog12.jpg"
                 keywords={[
                     "Chhadimar Holi Gokul",
                     "Gokul Holi 2026",

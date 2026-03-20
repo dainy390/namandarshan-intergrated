@@ -85,19 +85,32 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
         if (url) {
             const width = 600;
             const height = 450;
-            const left = window.innerWidth / 2 - width / 2;
-            const top = window.innerHeight / 2 - height / 2;
-            window.open(url, 'share-dialog', `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,resizable=yes`);
+            const left = (window.innerWidth / 2) - (width / 2);
+            const top = (window.innerHeight / 2) - (height / 2);
+            
+            // Ensure proper popup behavior
+            const popup = window.open(
+                url, 
+                'share-dialog', 
+                `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,resizable=yes`
+            );
+            
+            if (popup) {
+                popup.focus();
+            } else {
+                // Fallback for popup blockers
+                window.open(url, '_blank');
+            }
         }
     };
 
     return (
         <div className={`flex items-center justify-center gap-2 sm:gap-4 py-2 px-3 sm:py-3 sm:px-8 rounded-full bg-gradient-to-r from-[#ff9248] to-[#ff7033] text-white shadow-xl border border-white/20 ${className}`}>
             <span className="hidden min-[400px]:inline-block text-[10px] sm:text-xs font-black uppercase tracking-[0.1em] sm:tracking-[0.2em] text-white/90 drop-shadow-sm">{title}</span>
-            
-            <div className="flex items-center gap-2 sm:gap-4">
+                      <div className="flex items-center gap-2 sm:gap-4">
                 {/* WhatsApp */}
                 <button
+                    type="button"
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#25D366] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#25D366] hover:text-white hover:shadow-[0_0_20px_rgba(37,211,102,0.6)]"
                     onClick={() => handleShare('whatsapp')}
                     title="Share on WhatsApp"
@@ -109,6 +122,7 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
                 
                 {/* Facebook */}
                 <button
+                    type="button"
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#1877F2] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-[0_0_20px_rgba(24,119,242,0.6)]"
                     onClick={() => handleShare('facebook')}
                     title="Share on Facebook"
@@ -118,6 +132,7 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
                 
                 {/* LinkedIn */}
                 <button
+                    type="button"
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#0A66C2] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#0A66C2] hover:text-white hover:shadow-[0_0_20px_rgba(10,102,194,0.6)]"
                     onClick={() => handleShare('linkedin')}
                     title="Share on LinkedIn"
@@ -127,6 +142,7 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
 
                 {/* Instagram */}
                 <button
+                    type="button"
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-[#E4405F] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#E4405F] hover:text-white hover:shadow-[0_0_20px_rgba(228,64,95,0.6)]"
                     onClick={() => handleShare('instagram')}
                     title="Share on Instagram"
@@ -136,6 +152,7 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
 
                 {/* Twitter / X */}
                 <button
+                    type="button"
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-black shadow-md transition-all duration-300 hover:scale-110 hover:bg-black hover:text-white hover:shadow-[0_0_20px_rgba(0,0,0,0.3)]"
                     onClick={() => handleShare('twitter')}
                     title="Share on X"
@@ -147,6 +164,7 @@ export const ShareGuide: React.FC<ShareGuideProps> = ({ title = "Share", pageTit
                 
                 {/* Copy Link */}
                 <button
+                    type="button"
                     className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white text-slate-500 shadow-md transition-all duration-300 hover:scale-110 hover:bg-slate-500 hover:text-white hover:shadow-[0_0_20px_rgba(148,163,184,0.4)]"
                     onClick={() => handleCopyLink(false)}
                     title="Copy Link"

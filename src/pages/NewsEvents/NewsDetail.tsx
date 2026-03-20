@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, Share2 } from "lucide-react";
 import { newsData } from "@/data/newsData";
 import { ShareGuide } from "@/components/common/ShareGuide";
-import { Helmet } from "react-helmet-async";
+import SEO from "@/components/SEO";
 
 const NewsDetail = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -27,10 +27,12 @@ const NewsDetail = () => {
 
     return (
         <Layout>
-            <Helmet>
-                <title>{newsItem.title} | Temple Whisperer</title>
-                <meta name="description" content={newsItem.summary} />
-            </Helmet>
+            <SEO 
+                title={`${newsItem.title} | Temple Whisperer`}
+                description={newsItem.summary}
+                image={newsItem.image}
+                url={window.location.href}
+            />
             <article className="min-h-screen bg-stone-50 pt-24 pb-16">
                 <Container className="max-w-4xl">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
