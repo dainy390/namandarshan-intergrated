@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 
 const CRMLogin = () => {
     const [userId, setUserId] = useState("");
@@ -28,8 +28,7 @@ const CRMLogin = () => {
                     password,
                 }),
             });
-
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 // Store user data in localStorage

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -9,6 +9,8 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import { Checkbox } from "@/components/ui/checkbox";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import { Button } from "@/components/ui/button";
 import { Pencil, Eye, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -41,6 +43,7 @@ interface Lead {
     source: 'booking' | 'order';
     bookingDetails?: any;
     totalAmount?: number;
+    performanceOwnerUserId?: string;
 }
 
 interface AllLeadsTableProps {
@@ -72,11 +75,9 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
         try {
             const response = await fetch(getApiUrl(endpoint), {
                 method: "DELETE",
-                headers: {
-                    'x-user-id': user?.userId || ''
-                }
+                headers: getCRMHeaders(user)
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({ title: "Success", description: "Lead deleted successfully" });

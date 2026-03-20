@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import {
     Dialog,
@@ -20,6 +20,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import ConversionDetailsModal from "./ConversionDetailsModal";
 
 interface LeadFormModalProps {
@@ -269,14 +270,10 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
 
             const response = await fetch(getApiUrl(url), {
                 method,
-                headers: {
-                    "Content-Type": "application/json",
-                    'x-user-id': user.userId
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify(body),
             });
-
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({

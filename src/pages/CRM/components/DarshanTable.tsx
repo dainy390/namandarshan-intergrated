@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import {
@@ -50,6 +50,7 @@ interface DarshanBooking {
     notes?: string;
     source?: string;
     referredBy?: string;
+    performanceOwnerUserId?: string;
 }
 
 interface DarshanTableProps {
@@ -82,8 +83,7 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                 method: "DELETE",
                 headers: getCRMHeaders(user),
             });
-
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, TrendingUp, Users, DollarSign, Clock, Award } from "lucide-react";
@@ -6,18 +6,27 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import CRMHeader from "./components/CRMHeader";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const TeamStats = () => {
     const { toast } = useToast();
     const [timePeriod, setTimePeriod] = useState("month");
+    const [user, setUser] = useState<any>(null);
     const [stats, setStats] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(false);
+
+    useEffect(() => {
+        const crmUser = getCRMUser();
+        if (crmUser) setUser(crmUser);
+    }, []);
 
     const fetchStats = async () => {
         setIsLoading(true);
         try {
-            const response = await fetch(getApiUrl(`/api/crm/leads`));
-            const data = await response.json();
+            const response = await fetch(getApiUrl(`/api/crm/leads`), {
+                headers: getCRMHeaders(user)
+            });
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 // Aggregate stats by assignedTo

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -40,7 +40,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                 method: "DELETE",
                 headers: getCRMHeaders(user),
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 toast({ title: "Success", description: "Yatra lead deleted" });
                 onRefresh();

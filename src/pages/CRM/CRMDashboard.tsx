@@ -13,7 +13,7 @@ import BarChartComponent from "./components/BarChartComponent";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import { useSidebar } from "@/hooks/useSidebar";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import AllLeadsTable from "./components/AllLeadsTable";
 import LeadFormModal from "./components/LeadFormModal";
 import LeadDetailsModal from "./components/LeadDetailsModal";
@@ -102,7 +102,7 @@ const CRMDashboard = () => {
                 url += `&month=${selectedMonth}&year=${selectedYear}`;
             }
             const response = await fetch(getApiUrl(url), { headers: getCRMHeaders(user) });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 setAnalytics(data.data);
             }

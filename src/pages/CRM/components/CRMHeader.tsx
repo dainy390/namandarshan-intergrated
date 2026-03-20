@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Menu, Search, Sun, Moon, Monitor, Laptop, Calendar, User, FileText, BellRing } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -86,7 +86,7 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
                 const response = await fetch(getApiUrl(`/api/crm/search?q=${encodeURIComponent(query)}`), {
                     headers: getCRMHeaders(user),
                 });
-                const data = await response.json();
+                const data = await readJsonResponse(response);
                 if (data.success) {
                     setResults(data.data);
                 }

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -35,13 +35,9 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
             const userId = user?.userId || user?._id;
             const response = await fetch(getApiUrl(`/api/crm/bookings/${item._id}/send-feedback`), {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": userId,
-                    "Authorization": `Bearer ${token}`
-                }
+                headers: getCRMHeaders(user, true)
             });
-            const result = await response.json();
+            const result = await readJsonResponse(response);
             if (result.success) {
                 toast({ title: "Success", description: "Feedback email sent successfully." });
                 onRefresh();
@@ -62,14 +58,10 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
             const isCompleted = val === "Yes";
             const response = await fetch(getApiUrl(`/api/crm/bookings/${item._id}`), {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": user?.userId || user?._id,
-                    "Authorization": `Bearer ${token}`
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify({ isTripCompleted: isCompleted })
             });
-            const result = await response.json();
+            const result = await readJsonResponse(response);
             if (result.success) {
                 toast({ title: "Updated", description: `Trip marked as ${isCompleted ? 'completed' : 'not completed'}` });
                 onRefresh();
@@ -89,7 +81,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                 method: "DELETE",
                 headers: getCRMHeaders(user),
             });
-            const result = await response.json();
+            const result = await readJsonResponse(response);
             if (result.success) {
                 toast({ title: "Success", description: "Fulfilment deleted successfully" });
                 onRefresh();

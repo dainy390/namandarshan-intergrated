@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import {
     Table,
@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import {
     Pencil,
     Trash2,
@@ -80,7 +81,7 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [bulkAction, setBulkAction] = useState<'reassign' | 'status' | null>(null);
     const [bulkValue, setBulkValue] = useState("");
-    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+    const user = getCRMUser();
 
     // Keep editingLead in sync with leads prop
     useEffect(() => {
@@ -116,11 +117,11 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
 
             const response = await fetch(getApiUrl('/api/crm/leads/bulk-update'), {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify({ leadIds: selectedIds, updates })
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 toast({ title: "Bulk Update Successful", description: `Updated ${data.modifiedCount} leads` });
                 setSelectedIds([]);
@@ -137,9 +138,9 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
         try {
             const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
                 method: "DELETE",
+                headers: getCRMHeaders(user)
             });
-
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({

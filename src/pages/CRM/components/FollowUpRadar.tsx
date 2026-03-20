@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { getCRMHeaders, getCRMUser } from "@/utils/crm";
@@ -122,7 +122,7 @@ const FollowUpRadar = () => {
                 body: JSON.stringify(updateBody)
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 toast({ title: "Task Completed", description: "Follow-up mark as done." });
                 fetchTasks();

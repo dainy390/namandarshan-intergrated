@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, RefreshCw, Download, Plus, Search, Eye } from "lucide-react";
@@ -82,7 +82,7 @@ const AstroCRM = () => {
             const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
                 headers: getCRMHeaders(user),
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 setConsultations(data.data);
             } else {

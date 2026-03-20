@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -71,7 +71,7 @@ const AllLeadsCRM = () => {
             let totalCount = 0;
 
             if (bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
-                const data = await bookingsRes.value.json();
+                const data = await readJsonResponse(bookingsRes.value);
                 if (data.success && Array.isArray(data.data)) {
                     mergedData = [...mergedData, ...data.data.map((item: any) => ({ ...item, source: 'booking' }))];
                     totalCount += data.pagination?.total || 0;
@@ -79,7 +79,7 @@ const AllLeadsCRM = () => {
             }
 
             if (ordersRes.status === 'fulfilled' && ordersRes.value.ok) {
-                const data = await ordersRes.value.json();
+                const data = await readJsonResponse(ordersRes.value);
                 if (data.success && Array.isArray(data.data)) {
                     mergedData = [...mergedData, ...data.data.map((item: any) => ({
                         ...item,

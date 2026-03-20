@@ -5,7 +5,8 @@ import { RefreshCw, Search, User, Eye, Clock, Activity, Users, Download } from "
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import LeadDetailsModal from "./components/LeadDetailsModal";
@@ -22,19 +23,21 @@ const DevoteeTrackingCRM = () => {
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     const fetchDevotees = async () => {
         setIsLoading(true);
         try {
-            const response = await fetch(getApiUrl("/api/user-activity"));
-            const data = await response.json();
+            const response = await fetch(getApiUrl("/api/user-activity"), {
+                headers: getCRMHeaders(user)
+            });
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 setDevotees(data.data);
@@ -60,9 +63,7 @@ const DevoteeTrackingCRM = () => {
     const handleExportCSV = async () => {
         try {
             const response = await fetch(getApiUrl("/api/user-activity/export"), {
-                headers: {
-                    "x-user-id": user?.userId || user?._id || ""
-                }
+                headers: getCRMHeaders(user)
             });
             if (!response.ok) throw new Error('Export failed');
 

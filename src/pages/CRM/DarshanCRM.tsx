@@ -12,7 +12,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import DarshanTable from "./components/DarshanTable";
 import DarshanFormModal from "./components/DarshanFormModal";
 import CRMSidebar from "./components/CRMSidebar";
@@ -82,7 +82,7 @@ const DarshanCRM = () => {
             const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
                 headers: getCRMHeaders(user),
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 setDarshanBookings(data.data);

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { FileText, Calendar, User, Phone, Mail, MapPin, Eye, MessageSquare, Pencil } from "lucide-react";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import ActivityTimeline from "./ActivityTimeline";
 import DevoteeActivityTimeline from "./DevoteeActivityTimeline";
 import InvoiceGeneratorModal from "./InvoiceGeneratorModal";
@@ -88,7 +89,7 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
         setIsUpdating(true);
         try {
             // Get user info for activity logging
-            const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+            const user = getCRMUser();
 
             // Determine if it's a booking (has _id) or old lead (leadId)
             const id = lead._id || lead.leadId;
@@ -121,14 +122,11 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
 
             const response = await fetch(getApiUrl(endpoint), {
                 method,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-user-id': user.userId // Add auth header
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify(body)
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 toast({
                     title: "Status Updated",

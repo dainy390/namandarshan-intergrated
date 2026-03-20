@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -93,7 +93,7 @@ const PrasadamCRM = () => {
 
             // Process Orders
             if (ordersRes.status === 'fulfilled' && ordersRes.value.ok) {
-                const ordersData = await ordersRes.value.json();
+                const ordersData = await readJsonResponse(ordersRes.value);
                 if (ordersData.success && Array.isArray(ordersData.data)) {
                     mergedLeads = [...mergedLeads, ...ordersData.data.map((item: any) => ({ ...item, source: 'order' }))];
                 }
@@ -101,7 +101,7 @@ const PrasadamCRM = () => {
 
             // Process Bookings
             if (bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
-                const bookingsData = await bookingsRes.value.json();
+                const bookingsData = await readJsonResponse(bookingsRes.value);
                 if (bookingsData.success && Array.isArray(bookingsData.data)) {
                     mergedLeads = [...mergedLeads, ...bookingsData.data.map((item: any) => ({ ...item, source: 'booking' }))];
                 }

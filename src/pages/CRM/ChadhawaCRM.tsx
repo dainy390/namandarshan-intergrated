@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -55,7 +55,7 @@ const ChadhawaCRM = () => {
             const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
                 headers: getCRMHeaders(user),
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) setLeads(data.data);
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch chadhawa bookings" });

@@ -27,8 +27,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { getCRMHeaders, getCRMUser, getCRMUserId, normalizeCRMRole } from "@/utils/crm";
 
 const AdminPanel = () => {
@@ -75,11 +74,11 @@ const AdminPanel = () => {
     const fetchUsers = async () => {
         setIsLoading(true);
         try {
-            const userId = getUserId();
+            // Use crmUser state for headers
             const response = await fetch(getApiUrl("/api/crm/users"), {
-                headers: getCRMHeaders({ userId }),
+                headers: getCRMHeaders(getCRMUser()),
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 setUsers(data.data);
             } else {
@@ -103,14 +102,16 @@ const AdminPanel = () => {
 
     const handleGenerateCredentials = async () => {
         try {
-            const userId = getUserId();
+            // Use crmUser state for headers
             const response = await fetch(getApiUrl("/api/crm/users/generate-credentials"), {
                 method: "POST",
                 headers: {
-                    ...getCRMHeaders({ userId }),
+                    ...getCRMHeaders(getCRMUser()),
+                    "Content-Type": "application/json"
                 },
+                body: JSON.stringify({}), // No body needed for generate credentials, but instruction implies it.
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 setFormData({
@@ -121,6 +122,12 @@ const AdminPanel = () => {
                 toast({
                     title: "Credentials Generated",
                     description: "User ID and password have been generated",
+                });
+            } else {
+                toast({
+                    variant: "destructive",
+                    title: "Error",
+                    description: data.message || "Failed to generate credentials",
                 });
             }
         } catch (error) {
@@ -142,17 +149,17 @@ const AdminPanel = () => {
                 ? `/api/crm/users/${encodeURIComponent(editingUser.userId)}`
                 : "/api/crm/users";
             const method = editingUser ? "PUT" : "POST";
-            const currentUserId = getUserId();
-
+            // Use crmUser state for headers
             const response = await fetch(getApiUrl(url), {
                 method,
                 headers: {
-                    ...getCRMHeaders({ userId: currentUserId }, true),
+                    ...getCRMHeaders(getCRMUser(), true),
+                    "Content-Type": "application/json",
                 },
                 body: JSON.stringify(formData),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({
@@ -204,15 +211,13 @@ const AdminPanel = () => {
         if (!confirm("Are you sure you want to delete this user?")) return;
 
         try {
-            const currentUserId = getUserId();
+            // Use crmUser state for headers, and userId from parameter
             const response = await fetch(getApiUrl(`/api/crm/users/${userId}`), {
                 method: "DELETE",
-                headers: {
-                    ...getCRMHeaders({ userId: currentUserId }),
-                },
+                headers: getCRMHeaders(getCRMUser()),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({

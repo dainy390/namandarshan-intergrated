@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, RefreshCw, Download, Plus, Search } from "lucide-react";
@@ -89,7 +89,7 @@ const InquiryCRM = () => {
             const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
                 headers: getCRMHeaders(user),
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) setInquiries(data.data);
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch inquiries" });

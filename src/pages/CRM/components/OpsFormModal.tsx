@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Star } from "lucide-react";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 interface OpsFormModalProps {
     isOpen: boolean;
@@ -217,28 +218,13 @@ const OpsFormModal = ({ isOpen, onClose, onSuccess, item }: OpsFormModalProps) =
         }
 
         try {
-            const token = localStorage.getItem('opsToken') || localStorage.getItem('crmToken');
-            const crmUserStr = localStorage.getItem('crmUser');
-            let userId = "";
-            if (crmUserStr) {
-                try {
-                    const parsedUser = JSON.parse(crmUserStr);
-                    userId = parsedUser.userId || parsedUser._id || "";
-                } catch (e) {
-                    // Ignore parse error
-                }
-            }
-
+            const user = getCRMUser();
             const response = await fetch(getApiUrl(url), {
                 method,
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": userId,
-                    "Authorization": `Bearer ${token}`
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify(payload),
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({

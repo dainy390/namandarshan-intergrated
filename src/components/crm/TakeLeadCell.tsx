@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState } from "react";
 import { getCRMHeaders, getCRMUser, getCRMUserId } from "@/utils/crm";
 
@@ -39,18 +39,20 @@ const TakeLeadCell = ({ bookingId, assignedTo, performanceOwnerUserId, onUpdate,
         setLoading(true);
         try {
             // Use provided endpoint or fallback to default booking endpoint
-            const apiEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
-            const response = await fetch(getApiUrl(apiEndpoint), {
+            const targetEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
+            const body = {
+                assignedTo: userId,
+                performanceOwnerUserId: userId,
+                performanceOwnerName: user?.agentName || userId,
+            };
+
+            const response = await fetch(getApiUrl(targetEndpoint), {
                 method: "PUT",
                 headers: getCRMHeaders(user, true),
-                body: JSON.stringify({
-                    assignedTo: userId,
-                    performanceOwnerUserId: userId,
-                    performanceOwnerName: user?.agentName || userId,
-                }),
+                body: JSON.stringify(body),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({

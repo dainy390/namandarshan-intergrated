@@ -1,4 +1,5 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import { useState, useEffect } from "react";
 import {
     Dialog,
@@ -111,7 +112,7 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
         };
 
         // Get user for RBAC
-        const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+        const user = getCRMUser();
 
         try {
             const url = booking
@@ -121,14 +122,11 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
 
             const response = await fetch(getApiUrl(url), {
                 method,
-                headers: {
-                    "Content-Type": "application/json",
-                    'x-user-id': user.userId
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify(payload),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({
