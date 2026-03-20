@@ -56,18 +56,19 @@ export const readJsonResponse = async <T = any>(response: Response): Promise<T> 
     const payload = await response.text();
     const contentType = response.headers.get("content-type") || "";
 
-    if (!payload) {
+    if (!payload && response.ok) {
         return {} as T;
     }
 
     if (!contentType.toLowerCase().includes("application/json")) {
-        throw new Error("Server returned an unexpected response. Please refresh and try again.");
+        console.error(`[API] Unexpected content-type: "${contentType}". Body preview:`, payload.slice(0, 500));
+        throw new Error("Server returned an unexpected (non-JSON) response. This usually happens if the API URL is wrong or the server is down.");
     }
 
     try {
         return JSON.parse(payload) as T;
     } catch (error) {
-        console.error("Failed to parse JSON response:", error, payload.slice(0, 200));
+        console.error("[API] Failed to parse JSON response:", error, "Body preview:", payload.slice(0, 500));
         throw new Error("Server returned an unreadable response. Please refresh and try again.");
     }
 };
