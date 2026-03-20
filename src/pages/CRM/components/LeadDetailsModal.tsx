@@ -97,8 +97,10 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
 
             if (lead.source === 'order') {
                 endpoint = `/api/orders/${id}`;
+            } else if (lead.source === 'lead') {
+                endpoint = `/api/leads/${lead.leadId || id}`;
             } else {
-                endpoint = lead._id ? `/api/crm/bookings/${id}` : `/api/crm/leads/${id}`;
+                endpoint = `/api/crm/bookings/${id}`;
             }
 
             const method = 'PUT';
@@ -436,7 +438,13 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
                     }}
                     lead={lead}
                     serviceType={lead.type || (lead.serviceName === 'AI Kundali Generation' ? 'astro' : 'darshan')}
-                    endpoint={lead.source === 'order' ? '/api/orders' : '/api/crm/bookings'}
+                    endpoint={
+                        lead.source === 'order'
+                            ? '/api/orders'
+                            : lead.source === 'lead'
+                                ? '/api/leads'
+                                : '/api/crm/bookings'
+                    }
                 />
             )}
         </>

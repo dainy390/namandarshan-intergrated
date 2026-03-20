@@ -62,54 +62,18 @@ const AllLeadsCRM = () => {
 
             const headers = getCRMHeaders(user, true);
 
-            const [bookingsRes, ordersRes] = await Promise.allSettled([
-                fetch(getApiUrl(`/api/crm/bookings?${params}`), { headers }),
-                fetch(getApiUrl(`/api/orders?${params}`), { headers })
-            ]);
-
-            let mergedData: any[] = [];
-            let totalCount = 0;
-
-            if (bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
-                const data = await readJsonResponse(bookingsRes.value);
-                if (data.success && Array.isArray(data.data)) {
-                    mergedData = [...mergedData, ...data.data.map((item: any) => ({ ...item, source: 'booking' }))];
-                    totalCount += data.pagination?.total || 0;
-                }
-            }
-
-            if (ordersRes.status === 'fulfilled' && ordersRes.value.ok) {
-                const data = await readJsonResponse(ordersRes.value);
-                if (data.success && Array.isArray(data.data)) {
-                    mergedData = [...mergedData, ...data.data.map((item: any) => ({
-                        ...item,
-                        source: 'order',
-                        type: item.type || 'prasadam' // Fallback for orders
-                    }))];
-                    totalCount += data.pagination?.total || 0;
-                }
-            }
-
-            // Client-side sorting by createdAt (descending)
-            mergedData.sort((a, b) => {
-                const dateA = new Date(a.createdAt || 0).getTime();
-                const dateB = new Date(b.createdAt || 0).getTime();
-                return dateB - dateA;
+            const response = await fetch(getApiUrl(`/api/crm/consolidated?${params}`), { 
+                headers: getCRMHeaders(user, true) 
             });
 
-            // Filter by type if specified (since backend orders might not filter by type)
-            const filteredData = typeFilter !== "all"
-                ? mergedData.filter(item => {
-                    const type = (item.type || '').toLowerCase();
-                    if (typeFilter === 'prasadam') return type === 'prasadam' || type === 'prasadam service request';
-                    if (typeFilter === 'yatra') return type === 'yatra' || type === 'yatra inquiry' || type === 'international_inquiry' || type === 'package';
-                    if (typeFilter === 'darshan') return type === 'darshan' || type === 'temple';
-                    return type === typeFilter;
-                })
-                : mergedData;
-
-            setLeads(filteredData);
-            setPagination(prev => ({ ...prev, total: filteredData.length })); // Updated to show filtered size
+            const data = await readJsonResponse(response);
+            
+            if (data.success && Array.isArray(data.data)) {
+                setLeads(data.data);
+                setPagination(data.pagination);
+            } else {
+                throw new Error(data.message || "Failed to fetch consolidated leads");
+            }
 
         } catch (error) {
             console.error("Error fetching all leads:", error);
