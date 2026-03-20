@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/accordion";
 import { useNavigate } from "react-router-dom";
 import FilterBar from "@/components/common/FilterBar";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const Puja = () => {
     const navigate = useNavigate();
@@ -150,6 +151,10 @@ const Puja = () => {
                         <div className="h-1 flex-grow mr-6 bg-gradient-to-l from-orange-200 to-transparent rounded-full" />
                         <h2 className="font-display text-3xl font-bold text-primary">🕉️ Sacred Offerings 🕉️</h2>
                         <div className="h-1 flex-grow mx-6 bg-gradient-to-r from-orange-200 to-transparent rounded-full" />
+                    </div>
+
+                    <div className="flex justify-center mb-8">
+                        <ShareGuide pageTitle="Sacred Rituals & Puja" description="Book authentic online puja rituals performed by qualified pandits. Get video recording and prasad delivered to your home." />
                     </div>
 
                     <FilterBar

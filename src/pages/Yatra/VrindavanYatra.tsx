@@ -100,7 +100,10 @@ const VrindavanYatra = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-orange-600 font-medium">Vrindavan Yatra</span>
                         </div>
-                        <ShareGuide />
+                        <ShareGuide 
+                            pageTitle="Vrindavan Yatra" 
+                            description="Immerse yourself in the divine love of Radha Krishna with our Vrindavan Mathura Yatra. Visit Krishna Janmabhoomi, Banke Bihari Temple, Prem Mandir, and Nidhivan." 
+                        />
                     </div>
                 </div>
 

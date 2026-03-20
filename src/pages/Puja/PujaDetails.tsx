@@ -131,7 +131,10 @@ const PujaDetails = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-stone-900 font-medium">{puja.title}</span>
                         </div>
-                        <ShareGuide />
+                        <ShareGuide 
+                            pageTitle={puja.title} 
+                            description={puja.seoDescription || puja.description?.slice(0, 160)}
+                        />
                     </div>
 
                     <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">

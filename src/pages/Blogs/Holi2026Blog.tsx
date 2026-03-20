@@ -145,7 +145,10 @@ const Holi2026Blog = () => {
 
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4 mb-6">
-                    <BlogBreadcrumb pageTitle="Holi Festival 2026 Guide" />
+                    <BlogBreadcrumb 
+                        pageTitle="Holi Festival 2026 Guide" 
+                        description="Discover Holi Festival 2026 history, rituals, Holika Dahan rules, and spiritual significance in this complete guide."
+                    />
                 </div>
                 {/* Hero Section */}
                 <div className="relative h-[60vh] min-h-[400px] w-full bg-orange-100 overflow-hidden">

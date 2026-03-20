@@ -101,7 +101,10 @@ const DaujiHurangaBlog = () => {
                 </div>
 
                 <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-                    <BlogBreadcrumb pageTitle="Dauji Huranga 2026" />
+                    <BlogBreadcrumb 
+                        pageTitle="Dauji Huranga 2026" 
+                        description="Plan your visit to Dauji Huranga 2026 in Baldeo with this complete travel and darshan guide."
+                    />
 
                     <div className="max-w-lg lg:max-w-4xl mx-auto text-center">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-rose-500 to-orange-500 text-white text-xs font-bold uppercase tracking-widest rounded-full mb-6">

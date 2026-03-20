@@ -55,7 +55,10 @@ const VedicAstrologyBlog = () => {
             <main className="pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb & Share */}
-                    <BlogBreadcrumb pageTitle="Vedic Astrology & Temple Remedies" />
+                    <BlogBreadcrumb 
+                        pageTitle="Vedic Astrology & Temple Remedies" 
+                        description="Connect with divine energies through Vedic astrology and sacred temple remedies for marriage, career, and health."
+                    />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}

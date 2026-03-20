@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { getApiUrl } from "@/utils/api";
 import FilterBar from "@/components/common/FilterBar";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const Chadhava = () => {
     const navigate = useNavigate();
@@ -121,6 +122,9 @@ const Chadhava = () => {
                         </div>
                     </div>
 
+                </div>
+                <div className="flex justify-center mt-12">
+                    <ShareGuide pageTitle="Vedic Chadhava" description="Make Vedic Chadhava offerings to India's most sacred temples from home. Authentic rituals with video proof." />
                 </div>
             </div>
 

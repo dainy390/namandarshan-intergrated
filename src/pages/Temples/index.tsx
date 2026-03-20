@@ -9,6 +9,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import TempleCard from "./components/TempleCard";
 import SEO from "@/components/SEO";
 import FilterBar from "@/components/common/FilterBar";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 
 const Temples = () => {
@@ -152,8 +153,11 @@ const Temples = () => {
                             color: 'var(--e-global-color-0467c4d)',
                             lineHeight: '1.2'
                         }}>
-                            Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world.
                         </p>
+                    </div>
+
+                    <div className="flex justify-center mb-12">
+                        <ShareGuide pageTitle="All Temples" description="Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world." />
                     </div>
 
                     <FilterBar

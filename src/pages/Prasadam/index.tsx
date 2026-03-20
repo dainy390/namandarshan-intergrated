@@ -6,6 +6,7 @@ import PrasadamCard from "./components/PrasadamCard";
 import { getApiUrl } from "@/utils/api";
 import { Loader2 } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const Prasadam = () => {
     const [prasadams, setPrasadams] = useState([]);
@@ -57,8 +58,10 @@ const Prasadam = () => {
                             Divine Prasadam Home Delivery
                         </h1>
                         <p className="text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed">
-                            Sacred offerings from India’s holiest temples delivered to your doorstep. Experience the blessing of divine purity in every package.
                         </p>
+                    </div>
+                    <div className="flex justify-center mb-12">
+                        <ShareGuide pageTitle="Divine Prasadam" description="Get sacred prasadam from India's holiest temples delivered to your doorstep. Authentic and hygienic." />
                     </div>
                 </div>
 

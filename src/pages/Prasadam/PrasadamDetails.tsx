@@ -189,7 +189,10 @@ const PrasadamDetails = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-stone-900 font-medium">{prasadam.title}</span>
                         </div>
-                        <ShareGuide />
+                        <ShareGuide 
+                            pageTitle={prasadam.title} 
+                            description={prasadam.seoDescription || prasadam.description?.slice(0, 160)}
+                        />
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">

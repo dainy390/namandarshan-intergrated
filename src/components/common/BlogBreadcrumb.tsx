@@ -5,9 +5,10 @@ import BlogShare from './BlogShare';
 
 interface BlogBreadcrumbProps {
     pageTitle: string;
+    description?: string;
 }
 
-const BlogBreadcrumb: React.FC<BlogBreadcrumbProps> = ({ pageTitle }) => {
+const BlogBreadcrumb: React.FC<BlogBreadcrumbProps> = ({ pageTitle, description }) => {
     return (
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 py-2 border-b border-slate-100/50">
             {/* Left side: Breadcrumb links */}
@@ -23,7 +24,7 @@ const BlogBreadcrumb: React.FC<BlogBreadcrumbProps> = ({ pageTitle }) => {
 
             {/* Right side: Share buttons */}
             <div className="w-full flex justify-center md:w-auto md:justify-end mt-2.5 md:mt-0">
-                <BlogShare pageTitle={pageTitle} />
+                <BlogShare pageTitle={pageTitle} description={description} />
             </div>
         </div>
     );

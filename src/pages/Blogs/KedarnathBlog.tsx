@@ -54,7 +54,10 @@ const KedarnathBlog = () => {
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb & Share */}
-                    <BlogBreadcrumb pageTitle="Kedarnath: The Adobe of Shiva" />
+                    <BlogBreadcrumb 
+                        pageTitle="Kedarnath: The Adobe of Shiva" 
+                        description="Unravel the ancient and mystical legends surrounding Kedarnath Temple, the eternal abode of Lord Shiva in the Himalayas."
+                    />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}

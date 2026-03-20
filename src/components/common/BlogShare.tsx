@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 interface BlogShareProps {
     title?: string;
     pageTitle?: string;
+    description?: string;
     className?: string;
 }
 
@@ -20,11 +21,17 @@ const XIcon = () => (
     </svg>
 );
 
-const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, className = "" }) => {
+const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, description, className = "" }) => {
     const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
     const displayTitle = pageTitle || (typeof document !== 'undefined' ? document.title.split('|')[0].trim() : '');
+    const displayDescription = description || (typeof document !== 'undefined' ? document.querySelector('meta[name="description"]')?.getAttribute('content') || '' : '');
     
+    // Format social messages
     const whatsappMessage = `Namaste \uD83D\uDE4F\n\nI found this on *Namandarshan* and thought you might like it.\n\n\uD83D\uDED5 ${displayTitle}\n\nExplore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place.\n\nRead more here:\n${currentUrl}`;
+    
+    const linkedInMessage = `Namaste 🙏\n\nI found this on *Namandarshan* and thought you might like it.\n\n🛕 ${displayTitle}\n\n${displayDescription ? `${displayDescription.slice(0, 150)}${displayDescription.length > 150 ? '...' : ''}\n\n` : 'Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place.\n\n'}Read more here:\n${currentUrl}`;
+    
+    const twitterMessage = `Namaste 🙏\n\nI found this on *Namandarshan* and thought you might like it.\n\n🛕 ${displayTitle}\n\n${displayDescription ? `${displayDescription.slice(0, 100)}${displayDescription.length > 100 ? '...' : ''}\n\n` : ''}Read more here:\n${currentUrl}\n\n#NamanDarshan #Spiritual #Temple`;
     
     const handleCopyLink = async (isInstagram = false) => {
         try {
@@ -65,10 +72,14 @@ const BlogShare: React.FC<BlogShareProps> = ({ title = "SHARE", pageTitle, class
                 url = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
                 break;
             case 'linkedin':
-                url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+                // Note: LinkedIn text prefill via this URL is not officially supported and may not work consistently across all platforms/browsers.
+                // It opens the feed share dialog with the text pre-populated.
+                const encodedLinkedInText = encodeURIComponent(linkedInMessage);
+                url = `https://www.linkedin.com/feed/?shareActive=true&text=${encodedLinkedInText}`;
                 break;
             case 'twitter':
-                url = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+                const encodedTwitterText = encodeURIComponent(twitterMessage);
+                url = `https://twitter.com/intent/tweet?text=${encodedTwitterText}`;
                 break;
             case 'whatsapp':
                 url = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;

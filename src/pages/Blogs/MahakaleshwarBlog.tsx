@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Flame } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
@@ -31,11 +32,19 @@ const MahakaleshwarBlog = () => {
 
     return (
         <div className="min-h-screen bg-slate-50">
+            <SEO 
+                title="Mahakaleshwar Ujjain: The Lord of Time (Mahakal)"
+                description="Experience the divine power of Mahakaleshwar Jyotirlinga in Ujjain. Learn about Bhasma Aarti, the Dakshin-Mukhi idol, and the Mahakal Lok Corridor."
+                image="https://trainyatra.com/assets/images/bus-yatra/mahakaleshwar.jpg"
+            />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb & Share */}
-                    <BlogBreadcrumb pageTitle="Mahakaleshwar Ujjain" />
+                    <BlogBreadcrumb 
+                        pageTitle="Mahakaleshwar Ujjain" 
+                        description="Experience the divine power of Mahakaleshwar Jyotirlinga in Ujjain, the Lord of Time and Death."
+                    />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}

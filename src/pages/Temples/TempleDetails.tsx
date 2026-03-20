@@ -205,7 +205,10 @@ const TempleDetails = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-foreground font-medium">{temple.name}</span>
                         </div>
-                        <ShareGuide />
+                        <ShareGuide 
+                            pageTitle={temple.name} 
+                            description={temple.seoDescription || temple.description?.slice(0, 160)}
+                        />
                     </div>
                 </div>
             </div>

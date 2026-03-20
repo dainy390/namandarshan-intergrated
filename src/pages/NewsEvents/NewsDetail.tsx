@@ -40,7 +40,7 @@ const NewsDetail = () => {
                             <ArrowLeft className="w-4 h-4 mr-2" />
                             Back to News
                         </Link>
-                        <ShareGuide />
+                        <ShareGuide pageTitle={newsItem.title} description={newsItem.summary} />
                     </div>
 
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 leading-tight">

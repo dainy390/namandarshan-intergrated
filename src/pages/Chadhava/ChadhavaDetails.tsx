@@ -109,7 +109,10 @@ const ChadhavaDetails = () => {
                         <ChevronRight className="w-4 h-4" />
                         <span className="text-[#1a365d] font-medium">{offering.name}</span>
                     </div>
-                    <ShareGuide />
+                    <ShareGuide 
+                        pageTitle={offering.name} 
+                        description={offering.seoDescription || offering.description?.slice(0, 160)}
+                    />
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-16">

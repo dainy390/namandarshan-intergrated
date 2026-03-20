@@ -91,7 +91,10 @@ const GokulChhadimarHoliBlog = () => {
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb & Share */}
-                    <BlogBreadcrumb pageTitle="Chhadimar Holi in Gokul" />
+                    <BlogBreadcrumb 
+                        pageTitle="Chhadimar Holi in Gokul" 
+                        description="Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide."
+                    />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}

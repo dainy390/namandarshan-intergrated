@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
@@ -33,11 +34,19 @@ const JagannathMystery = () => {
 
     return (
         <div className="min-h-screen bg-slate-50">
+            <SEO 
+                title="Mysteries of Jagannath Puri: Where Science Bows to Divinity"
+                description="Explore the miraculous mysteries of Jagannath Temple in Puri, from the flag that flies against the wind to the Sudarshan Chakra that always faces you."
+                image="/assets/blogs/jagannath.jpg"
+            />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb & Share */}
-                    <BlogBreadcrumb pageTitle="Mysteries of Jagannath Puri" />
+                    <BlogBreadcrumb 
+                        pageTitle="Mysteries of Jagannath Puri" 
+                        description="Explore the miraculous mysteries of Jagannath Temple in Puri, where the physical laws of our universe seem to suspend."
+                    />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
