@@ -147,7 +147,7 @@ export const LeadAlertPopup = () => {
                 }),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 // Now broadcast to everyone else that we took it
