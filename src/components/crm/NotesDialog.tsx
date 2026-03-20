@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { StickyNote } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
+import { getCRMHeaders } from "@/utils/crm";
 
 interface NotesDialogProps {
     initialNotes: string;
@@ -34,9 +35,7 @@ const NotesDialog = ({ initialNotes, bookingId, onUpdate, trigger, endpoint }: N
             const apiEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
             const response = await fetch(getApiUrl(apiEndpoint), {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: getCRMHeaders(undefined, true),
                 body: JSON.stringify({ notes }),
             });
 

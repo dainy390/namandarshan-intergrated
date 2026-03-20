@@ -14,6 +14,7 @@ import LeadDetailsModal from "./components/LeadDetailsModal";
 import { useSidebar } from "@/hooks/useSidebar";
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const AllLeadsCRM = () => {
     const navigate = useNavigate();
@@ -36,12 +37,12 @@ const AllLeadsCRM = () => {
     const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 50, pages: 1 });
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, [navigate]);
 
     const fetchAllLeads = async () => {
@@ -59,10 +60,7 @@ const AllLeadsCRM = () => {
             // Set a higher limit for "All Leads" to show more data since we merge manually
             params.append("limit", "100");
 
-            const headers = {
-                "Content-Type": "application/json",
-                "x-user-id": user.userId || user.id || user._id
-            };
+            const headers = getCRMHeaders(user, true);
 
             const [bookingsRes, ordersRes] = await Promise.allSettled([
                 fetch(getApiUrl(`/api/crm/bookings?${params}`), { headers }),
@@ -136,9 +134,7 @@ const AllLeadsCRM = () => {
             if (dateRange?.to) params.append("dateTo", dateRange.to.toISOString());
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');

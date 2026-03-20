@@ -337,7 +337,7 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                             >
                                                 <Eye className="w-4 h-4 text-purple-600" />
                                             </Button>
-                                            {user?.role !== 'team' && (
+                                            {user?.role !== 'manager' && (
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"

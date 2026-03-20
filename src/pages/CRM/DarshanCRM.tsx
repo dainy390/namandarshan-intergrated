@@ -21,6 +21,7 @@ import LeadDetailsModal from "./components/LeadDetailsModal";
 
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const DarshanCRM = () => {
     const navigate = useNavigate();
@@ -47,12 +48,12 @@ const DarshanCRM = () => {
     const [countdown, setCountdown] = useState(30);
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     const handleLogout = () => {
@@ -78,7 +79,9 @@ const DarshanCRM = () => {
                 params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
 
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`));
+            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
+                headers: getCRMHeaders(user),
+            });
             const data = await response.json();
 
             if (data.success) {
@@ -161,9 +164,7 @@ const DarshanCRM = () => {
             }
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    'x-user-id': user?.userId || user?._id || ''
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');

@@ -17,6 +17,7 @@ import { getApiUrl } from "@/utils/api";
 import AllLeadsTable from "./components/AllLeadsTable";
 import LeadFormModal from "./components/LeadFormModal";
 import LeadDetailsModal from "./components/LeadDetailsModal";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const CRMDashboard = () => {
     const navigate = useNavigate();
@@ -38,12 +39,12 @@ const CRMDashboard = () => {
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     useEffect(() => {
@@ -60,8 +61,8 @@ const CRMDashboard = () => {
             params.append("limit", "10"); // Show latest 10 on dashboard
 
             const [bookingsRes, ordersRes] = await Promise.allSettled([
-                fetch(getApiUrl(`/api/crm/bookings?${params}`)),
-                fetch(getApiUrl(`/api/orders?${params}`))
+                fetch(getApiUrl(`/api/crm/bookings?${params}`), { headers: getCRMHeaders(user) }),
+                fetch(getApiUrl(`/api/orders?${params}`), { headers: getCRMHeaders(user) })
             ]);
 
             let mergedData: any[] = [];
@@ -100,7 +101,7 @@ const CRMDashboard = () => {
             if (dateRange === 'month') {
                 url += `&month=${selectedMonth}&year=${selectedYear}`;
             }
-            const response = await fetch(getApiUrl(url));
+            const response = await fetch(getApiUrl(url), { headers: getCRMHeaders(user) });
             const data = await response.json();
             if (data.success) {
                 setAnalytics(data.data);

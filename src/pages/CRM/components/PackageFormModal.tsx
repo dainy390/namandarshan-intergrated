@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import ConversionDetailsModal from "./ConversionDetailsModal";
+import { getCRMHeaders } from "@/utils/crm";
 
 const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => {
     const { toast } = useToast();
@@ -88,7 +89,7 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
             const url = pkg ? `/api/crm/bookings/${pkg._id}` : "/api/crm/bookings";
             const response = await fetch(getApiUrl(url), {
                 method: pkg ? "PUT" : "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: getCRMHeaders(undefined, true),
                 body: JSON.stringify(payload)
             });
             const data = await response.json();

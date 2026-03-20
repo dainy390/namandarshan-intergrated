@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Eye } from "lucide-react";
 import TakeLeadCell from "./TakeLeadCell";
 import NotesDialog from "./NotesDialog";
+import { getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
 interface MobileBookingCardProps {
     item: any;
@@ -13,7 +14,7 @@ interface MobileBookingCardProps {
 }
 
 const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onView, onRefresh, setDeletingId }) => {
-    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+    const user = getCRMUser();
 
     const getStatusColor = (status: string) => {
         const colors: any = {
@@ -76,10 +77,15 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                     </span>
                 </div>
                 <div>
-                    <span className="text-gray-500 text-xs block">Assigned To</span>
-                    <span className="font-medium text-purple-700">
+                    <span className="text-gray-500 text-xs block">Current Handler</span>
+                    <span className="font-medium text-purple-700 block">
                         {item.assignedTo || "Unassigned"}
                     </span>
+                    {item.performanceOwnerUserId && item.performanceOwnerUserId !== item.assignedTo && (
+                        <span className="text-[11px] text-gray-500">
+                            Credit: {item.performanceOwnerUserId}
+                        </span>
+                    )}
                 </div>
                 <div>
                     <span className="text-gray-500 text-xs block">Next Action</span>
@@ -105,6 +111,7 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                     <TakeLeadCell
                         bookingId={item._id}
                         assignedTo={item.assignedTo}
+                        performanceOwnerUserId={item.performanceOwnerUserId}
                         onUpdate={onRefresh}
                         type="action"
                     />
@@ -126,7 +133,10 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                             <Eye className="w-4 h-4 text-indigo-600" />
                         </Button>
                     )}
-                    {user?.role !== 'team' && (
+                    <Button variant="ghost" size="sm" onClick={() => onEdit?.(item)} className="h-8 w-8 p-0">
+                        <Pencil className="w-4 h-4 text-blue-600" />
+                    </Button>
+                    {normalizeCRMRole(user?.role) !== 'manager' && (
                         <Button variant="ghost" size="sm" onClick={() => setDeletingId(item._id)} className="h-8 w-8 p-0">
                             <Trash2 className="w-4 h-4 text-red-600" />
                         </Button>

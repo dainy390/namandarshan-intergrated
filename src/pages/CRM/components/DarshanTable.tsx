@@ -24,6 +24,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { getCRMHeaders } from "@/utils/crm";
 
 interface DarshanBooking {
     _id: string;
@@ -79,6 +80,7 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
         try {
             const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
                 method: "DELETE",
+                headers: getCRMHeaders(user),
             });
 
             const data = await response.json();
@@ -257,6 +259,7 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                         <TakeLeadCell
                                             bookingId={booking._id}
                                             assignedTo={booking.assignedTo}
+                                            performanceOwnerUserId={booking.performanceOwnerUserId}
                                             onUpdate={onRefresh}
                                             type="merged"
                                         />
@@ -276,7 +279,7 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                             )}
 
                                             {/* Delete Button - All Users Except Team */}
-                                            {user?.role !== 'team' && (
+                                            {user?.role !== 'manager' && (
                                                 <Button variant="ghost" size="icon" onClick={() => setDeletingId(booking._id)}>
                                                     <Trash2 className="w-4 h-4 text-red-500" />
                                                 </Button>
