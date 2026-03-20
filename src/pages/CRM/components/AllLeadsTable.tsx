@@ -172,6 +172,7 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                             <TakeLeadCell
                                                 bookingId={lead._id}
                                                 assignedTo={lead.assignedTo}
+                                                performanceOwnerUserId={lead.performanceOwnerUserId}
                                                 onUpdate={onRefresh}
                                                 type="merged"
                                                 endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}

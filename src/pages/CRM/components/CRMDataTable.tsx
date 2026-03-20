@@ -335,7 +335,7 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                             >
                                                 <Pencil className="w-4 h-4 text-blue-600" />
                                             </Button>
-                                            {user?.role !== 'team' && (
+                                            {user?.role !== 'manager' && (
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"

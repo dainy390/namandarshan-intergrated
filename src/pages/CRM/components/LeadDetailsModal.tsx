@@ -275,9 +275,14 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate }: LeadDetailsModalP
                                 )}
                                 <div>
                                     <p className="text-sm text-gray-500 flex items-center gap-1">
-                                        <User className="w-3 h-3" /> Assigned To
+                                        <User className="w-3 h-3" /> Current Handler
                                     </p>
                                     <p className="font-medium">{lead.assignedTo || 'Unassigned'}</p>
+                                    {lead.performanceOwnerUserId && lead.performanceOwnerUserId !== lead.assignedTo && (
+                                        <p className="text-xs text-gray-500 mt-1">
+                                            Performance Credit: {lead.performanceOwnerUserId}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                         </div>

@@ -29,6 +29,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const PrasadamCRM = () => {
     const navigate = useNavigate();
@@ -54,12 +55,12 @@ const PrasadamCRM = () => {
     const [deletingId, setDeletingId] = useState<string | null>(null);
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     useEffect(() => {
@@ -81,10 +82,7 @@ const PrasadamCRM = () => {
             }
 
             // Fetch from BOTH endpoints
-            const headers = {
-                "Content-Type": "application/json",
-                "x-user-id": user.userId || user.id || user._id
-            };
+            const headers = getCRMHeaders(user, true);
 
             const [ordersRes, bookingsRes] = await Promise.allSettled([
                 fetch(getApiUrl(`/api/orders?${params}`), { headers }),
@@ -146,9 +144,7 @@ const PrasadamCRM = () => {
             }
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');
@@ -212,7 +208,7 @@ const PrasadamCRM = () => {
             const response = await fetch(getApiUrl(endpoint), {
                 method: "DELETE",
                 headers: {
-                    "x-user-id": user.userId || user.id || user._id
+                    ...getCRMHeaders(user)
                 }
             });
             if (response.ok) {
@@ -363,6 +359,7 @@ const PrasadamCRM = () => {
                                                 <TakeLeadCell
                                                     bookingId={lead._id}
                                                     assignedTo={lead.assignedTo}
+                                                    performanceOwnerUserId={lead.performanceOwnerUserId}
                                                     onUpdate={fetchLeads}
                                                     type="merged"
                                                     endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}

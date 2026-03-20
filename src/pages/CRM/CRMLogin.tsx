@@ -8,7 +8,6 @@ import { getApiUrl } from "@/utils/api";
 
 const CRMLogin = () => {
     const [userId, setUserId] = useState("");
-    const [agentName, setAgentName] = useState("");
     const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
@@ -25,8 +24,7 @@ const CRMLogin = () => {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    userId,
-                    agentName,
+                    userId: userId.trim(),
                     password,
                 }),
             });
@@ -90,16 +88,6 @@ const CRMLogin = () => {
                                 onChange={(e) => setUserId(e.target.value)}
                                 required
                                 autoComplete="off"
-                                className="h-14 px-6 text-base border-gray-200 rounded-2xl focus:border-orange-500 focus:ring-orange-500"
-                            />
-                        </div>
-
-                        <div>
-                            <Input
-                                type="text"
-                                placeholder="Agent Name (For Team)"
-                                value={agentName}
-                                onChange={(e) => setAgentName(e.target.value)}
                                 className="h-14 px-6 text-base border-gray-200 rounded-2xl focus:border-orange-500 focus:ring-orange-500"
                             />
                         </div>

@@ -15,6 +15,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const ChadhawaCRM = () => {
     const navigate = useNavigate();
@@ -31,12 +32,12 @@ const ChadhawaCRM = () => {
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     useEffect(() => {
@@ -51,7 +52,9 @@ const ChadhawaCRM = () => {
             if (searchTerm) params.append("search", searchTerm);
             if (statusFilter !== "all") params.append("status", statusFilter);
 
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`));
+            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
+                headers: getCRMHeaders(user),
+            });
             const data = await response.json();
             if (data.success) setLeads(data.data);
         } catch (error) {
@@ -69,9 +72,7 @@ const ChadhawaCRM = () => {
             if (statusFilter !== "all") params.append("status", statusFilter);
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');
@@ -250,6 +251,7 @@ const ChadhawaCRM = () => {
                                                     <TakeLeadCell
                                                         bookingId={lead._id}
                                                         assignedTo={lead.assignedTo}
+                                                        performanceOwnerUserId={lead.performanceOwnerUserId}
                                                         onUpdate={fetchLeads}
                                                         type="merged"
                                                     />

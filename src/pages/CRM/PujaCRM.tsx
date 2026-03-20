@@ -27,6 +27,7 @@ import {
 import { useSidebar } from "@/hooks/useSidebar";
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const PujaCRM = () => {
     const navigate = useNavigate();
@@ -52,12 +53,12 @@ const PujaCRM = () => {
     const [deletingId, setDeletingId] = useState<string | null>(null);
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     useEffect(() => {
@@ -90,7 +91,9 @@ const PujaCRM = () => {
                 params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
 
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`));
+            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
+                headers: getCRMHeaders(user),
+            });
             const data = await response.json();
             if (data.success) setLeads(data.data);
         } catch (error) {
@@ -114,9 +117,7 @@ const PujaCRM = () => {
             }
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');
@@ -172,8 +173,9 @@ const PujaCRM = () => {
 
     const handleDelete = async (id: string) => {
         try {
-            const response = await fetch(getApiUrl(`/bookings/${id}`), {
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
                 method: "DELETE",
+                headers: getCRMHeaders(user),
             });
             if (response.ok) {
                 toast({ title: "Success", description: "Booking deleted successfully" });
@@ -337,6 +339,7 @@ const PujaCRM = () => {
                                                 <TakeLeadCell
                                                     bookingId={lead._id}
                                                     assignedTo={lead.assignedTo}
+                                                    performanceOwnerUserId={lead.performanceOwnerUserId}
                                                     onUpdate={fetchLeads}
                                                     type="merged"
                                                 />

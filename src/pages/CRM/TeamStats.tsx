@@ -23,7 +23,7 @@ const TeamStats = () => {
                 // Aggregate stats by assignedTo
                 const agentStats: any = {};
                 data.data.forEach((lead: any) => {
-                    const agent = lead.assignedTo || "Unassigned";
+                    const agent = lead.performanceOwnerUserId || lead.assignedTo || "Unassigned";
                     if (!agentStats[agent]) {
                         agentStats[agent] = { name: agent, totalLeads: 0, converted: 0, revenue: 0, avgResponseTime: "-" };
                     }

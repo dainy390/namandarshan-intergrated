@@ -9,6 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
 interface OpsTableProps {
     data: any[];
@@ -25,7 +26,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [sendingFeedback, setSendingFeedback] = useState<string | null>(null);
     const [updatingTripStatus, setUpdatingTripStatus] = useState<string | null>(null);
-    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+    const user = getCRMUser();
 
     const handleSendFeedback = async (item: any) => {
         setSendingFeedback(item._id);
@@ -84,7 +85,10 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
 
     const handleDelete = async (id: string) => {
         try {
-            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), { method: "DELETE" });
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
+                method: "DELETE",
+                headers: getCRMHeaders(user),
+            });
             const result = await response.json();
             if (result.success) {
                 toast({ title: "Success", description: "Fulfilment deleted successfully" });
@@ -218,6 +222,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                             <TakeLeadCell
                                                 bookingId={item._id}
                                                 assignedTo={item.assignedTo}
+                                                performanceOwnerUserId={item.performanceOwnerUserId}
                                                 onUpdate={onRefresh}
                                                 type="merged"
                                             />
@@ -292,7 +297,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                                 <Button variant="ghost" size="sm" onClick={() => onEdit(item)}>
                                                     <Pencil className="w-4 h-4 text-blue-600" />
                                                 </Button>
-                                                {user?.role !== 'team' && (
+                                                {normalizeCRMRole(user?.role) !== 'manager' && (
                                                     <Button variant="ghost" size="sm" onClick={() => setDeletingId(item.leadId)}>
                                                         <Trash2 className="w-4 h-4 text-red-600" />
                                                     </Button>

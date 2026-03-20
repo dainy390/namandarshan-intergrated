@@ -29,6 +29,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 import { getApiUrl } from "@/utils/api";
+import { getCRMHeaders, getCRMUser, getCRMUserId, normalizeCRMRole } from "@/utils/crm";
 
 const AdminPanel = () => {
     const navigate = useNavigate();
@@ -53,8 +54,8 @@ const AdminPanel = () => {
             return;
         }
 
-        const user = JSON.parse(crmUser);
-        if (user.role !== "master_admin") {
+        const user = getCRMUser();
+        if (!user || user.role !== "master_admin") {
             toast({
                 variant: "destructive",
                 title: "Access Denied",
@@ -68,10 +69,7 @@ const AdminPanel = () => {
     }, []);
 
     const getUserId = () => {
-        const crmUser = localStorage.getItem("crmUser");
-        if (!crmUser) return "";
-        const user = JSON.parse(crmUser);
-        return user.userId;
+        return getCRMUserId();
     };
 
     const fetchUsers = async () => {
@@ -79,9 +77,7 @@ const AdminPanel = () => {
         try {
             const userId = getUserId();
             const response = await fetch(getApiUrl("/api/crm/users"), {
-                headers: {
-                    "x-user-id": userId,
-                },
+                headers: getCRMHeaders({ userId }),
             });
             const data = await response.json();
             if (data.success) {
@@ -111,7 +107,7 @@ const AdminPanel = () => {
             const response = await fetch(getApiUrl("/api/crm/users/generate-credentials"), {
                 method: "POST",
                 headers: {
-                    "x-user-id": userId,
+                    ...getCRMHeaders({ userId }),
                 },
             });
             const data = await response.json();
@@ -143,7 +139,7 @@ const AdminPanel = () => {
 
         try {
             const url = editingUser
-                ? `/api/crm/users/${editingUser.userId}`
+                ? `/api/crm/users/${encodeURIComponent(editingUser.userId)}`
                 : "/api/crm/users";
             const method = editingUser ? "PUT" : "POST";
             const currentUserId = getUserId();
@@ -151,8 +147,7 @@ const AdminPanel = () => {
             const response = await fetch(getApiUrl(url), {
                 method,
                 headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": currentUserId,
+                    ...getCRMHeaders({ userId: currentUserId }, true),
                 },
                 body: JSON.stringify(formData),
             });
@@ -213,7 +208,7 @@ const AdminPanel = () => {
             const response = await fetch(getApiUrl(`/api/crm/users/${userId}`), {
                 method: "DELETE",
                 headers: {
-                    "x-user-id": currentUserId,
+                    ...getCRMHeaders({ userId: currentUserId }),
                 },
             });
 
@@ -247,7 +242,7 @@ const AdminPanel = () => {
             master_admin: "bg-purple-600 text-white",
             admin: "bg-blue-600 text-white",
             agent: "bg-green-600 text-white",
-            team: "bg-gray-600 text-white",
+            manager: "bg-gray-600 text-white",
         };
         return colors[role] || "bg-gray-600 text-white";
     };
@@ -278,6 +273,11 @@ const AdminPanel = () => {
                     <div className="flex items-center justify-between mb-6">
                         <h2 className="text-xl font-semibold">CRM Users</h2>
                         <div className="flex items-center gap-2">
+                            <Link to="/crm/lead-transfers">
+                                <Button variant="outline" size="sm">
+                                    Transfer Leads
+                                </Button>
+                            </Link>
                             <Button
                                 onClick={fetchUsers}
                                 variant="outline"
@@ -325,7 +325,7 @@ const AdminPanel = () => {
                                     <TableCell>{user.agentName}</TableCell>
                                     <TableCell>
                                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${getRoleBadgeColor(user.role)}`}>
-                                            {user.role.replace("_", " ").toUpperCase()}
+                                            {normalizeCRMRole(user.role).replace("_", " ").toUpperCase()}
                                         </span>
                                     </TableCell>
                                     <TableCell>
@@ -431,7 +431,7 @@ const AdminPanel = () => {
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="agent">Agent</SelectItem>
-                                    <SelectItem value="team">Team</SelectItem>
+                                    <SelectItem value="manager">Manager</SelectItem>
                                     <SelectItem value="admin">Admin</SelectItem>
                                     <SelectItem value="master_admin">Master Admin</SelectItem>
                                 </SelectContent>

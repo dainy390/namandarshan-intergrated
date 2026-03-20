@@ -24,6 +24,7 @@ import { DialogTitle } from "@/components/ui/dialog";
 import FollowUpRadar from "./FollowUpRadar";
 import { LeadAlertPopup } from "@/components/crm/LeadAlertPopup";
 import { useSocket } from "@/context/SocketContext";
+import { getCRMHeaders } from "@/utils/crm";
 
 interface CRMHeaderProps {
     toggleSidebar?: () => void;
@@ -82,7 +83,9 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
             setLoading(true);
             try {
                 // Using getApiUrl for correct backend endpoint
-                const response = await fetch(getApiUrl(`/api/crm/search?q=${encodeURIComponent(query)}`));
+                const response = await fetch(getApiUrl(`/api/crm/search?q=${encodeURIComponent(query)}`), {
+                    headers: getCRMHeaders(user),
+                });
                 const data = await response.json();
                 if (data.success) {
                     setResults(data.data);
@@ -183,7 +186,7 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
                 {user && (
                     <div className="hidden md:flex items-center gap-2 text-sm font-medium">
                         <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                            {user.name?.[0] || "U"}
+                            {(user.agentName || user.userId || user.name)?.[0] || "U"}
                         </div>
                     </div>
                 )}
