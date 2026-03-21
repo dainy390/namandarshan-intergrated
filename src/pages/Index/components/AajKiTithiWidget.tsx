@@ -183,7 +183,7 @@ const AajKiTithiWidget = () => {
 
           {/* Right: Link */}
           <Link
-            to="/hindu-calendar"
+            to="/aaj-ki-tithi"
             className="flex items-center justify-center md:justify-end gap-1 text-xs font-semibold text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 transition-colors shrink-0 group py-1"
           >
             पूरा पंचांग देखें / View Full Calendar

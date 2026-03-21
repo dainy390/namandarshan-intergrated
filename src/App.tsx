@@ -158,6 +158,7 @@ const App = () => (
                       <Route path="/referral" element={<Referral />} />
                       <Route path="/ai-yatra-planner" element={<AiYatraPlanner />} />
                       <Route path="/daily-aarti" element={<DailyAarti />} />
+                      <Route path="/aaj-ki-tithi" element={<HinduCalendar />} />
                       <Route path="/hindu-calendar" element={<HinduCalendar />} />
                       <Route path="/naman-calendar" element={<HinduCalendar />} />
                       <Route path="/ai-kundali" element={<AiKundali />} />
