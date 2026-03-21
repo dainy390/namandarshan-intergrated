@@ -76,6 +76,19 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
                             </Link>
                         )}
 
+                        {normalizedRole === "master_admin" && (
+                            <Link
+                                to="/crm/newsletter"
+                                className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors ${isActive("/crm/newsletter")
+                                    ? "bg-yellow-600 text-white font-medium"
+                                    : "hover:bg-gray-700 text-gray-300"
+                                    }`}
+                            >
+                                <Mail className="w-5 h-5 flex-shrink-0" />
+                                <span className="text-sm whitespace-nowrap">NEWSLETTER</span>
+                            </Link>
+                        )}
+
                         {["manager", "admin", "master_admin"].includes(normalizedRole) && (
                             <Link
                                 to="/crm/lead-transfers"

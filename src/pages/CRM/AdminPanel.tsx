@@ -40,6 +40,7 @@ const AdminPanel = () => {
     const [formData, setFormData] = useState({
         userId: "",
         agentName: "",
+        email: "",
         password: "",
         role: "agent",
         isActive: true,
@@ -171,6 +172,7 @@ const AdminPanel = () => {
                 setFormData({
                     userId: "",
                     agentName: "",
+                    email: "",
                     password: "",
                     role: "agent",
                     isActive: true,
@@ -200,6 +202,7 @@ const AdminPanel = () => {
         setFormData({
             userId: user.userId,
             agentName: user.agentName,
+            email: user.email || "",
             password: "", // Don't pre-fill password
             role: user.role,
             isActive: user.isActive,
@@ -297,6 +300,7 @@ const AdminPanel = () => {
                                     setFormData({
                                         userId: "",
                                         agentName: "",
+                                        email: "",
                                         password: "",
                                         role: "agent",
                                         isActive: true,
@@ -316,6 +320,7 @@ const AdminPanel = () => {
                             <TableRow className="bg-gray-50">
                                 <TableHead className="font-semibold">User ID</TableHead>
                                 <TableHead className="font-semibold">Agent Name</TableHead>
+                                <TableHead className="font-semibold">Email</TableHead>
                                 <TableHead className="font-semibold">Role</TableHead>
                                 <TableHead className="font-semibold">Status</TableHead>
                                 <TableHead className="font-semibold">Last Login</TableHead>
@@ -328,6 +333,7 @@ const AdminPanel = () => {
                                 <TableRow key={user.userId}>
                                     <TableCell className="font-medium">{user.userId}</TableCell>
                                     <TableCell>{user.agentName}</TableCell>
+                                    <TableCell>{user.email || "-"}</TableCell>
                                     <TableCell>
                                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${getRoleBadgeColor(user.role)}`}>
                                             {normalizeCRMRole(user.role).replace("_", " ").toUpperCase()}
@@ -410,6 +416,17 @@ const AdminPanel = () => {
                                 value={formData.agentName}
                                 onChange={(e) => setFormData({ ...formData, agentName: e.target.value })}
                                 required
+                            />
+                        </div>
+
+                        <div>
+                            <Label htmlFor="email">Email Address</Label>
+                            <Input
+                                id="email"
+                                type="email"
+                                value={formData.email}
+                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                placeholder="Enter email for OTP login"
                             />
                         </div>
 

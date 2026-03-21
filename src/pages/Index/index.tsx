@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "./components/HeroSection";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import AiYatraBanner from "./components/AiYatraBanner";
+import AajKiTithiWidget from "./components/AajKiTithiWidget";
 
 const MissionSection = lazy(() => import("./components/MissionSection"));
 const PopularYatras = lazy(() => import("./components/PopularYatras"));
@@ -196,12 +197,12 @@ const Index = () => {
 
       <main>
         {/* User Requested Sequence:
-           Hero -> Bridging Gap (Mission) -> AI Yatra Banner -> Premium Darshan ->
+           Panchang Widget -> Hero -> Bridging Gap (Mission) -> AI Yatra Banner -> Premium Darshan ->
            AI Kundli + Game -> Popular Packages (Yatras) -> Live Darshan -> Puja Services -> Rest 
         */}
+        <AajKiTithiWidget />
+
         <HeroSection />
-
-
 
         <Suspense fallback={<div className="min-h-[200px]" />}>
           <RevealOnScroll>

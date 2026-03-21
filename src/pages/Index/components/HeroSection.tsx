@@ -319,7 +319,7 @@ const HeroSection = () => {
     heroSlides[currentSlide].path === "/international-temples";
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)] mt-28 md:mt-32">
+    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
         {/* Preload first slide images (mobile and desktop) */}
         <link

@@ -107,6 +107,7 @@ const ChaitraNavratri2026Blog = React.lazy(() => import('./pages/Blogs/ChaitraNa
 const KrishnaJanmashtami2026Blog = React.lazy(() => import('./pages/Blogs/KrishnaJanmashtami2026Blog'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const Consultation = React.lazy(() => import('./pages/Consultation/Consultation'));
+const HinduCalendar = React.lazy(() => import('./pages/HinduCalendar'));
 
 
 
@@ -130,6 +131,7 @@ const PrasadamCRM = React.lazy(() => import('./pages/CRM').then(module => ({ def
 const FormDumpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.FormDumpsCRM })));
 const AllLeadsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AllLeadsCRM })));
 const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DevoteeTrackingCRM })));
+const NewsletterManager = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.NewsletterManager })));
 
 const queryClient = new QueryClient();
 
@@ -156,6 +158,8 @@ const App = () => (
                       <Route path="/referral" element={<Referral />} />
                       <Route path="/ai-yatra-planner" element={<AiYatraPlanner />} />
                       <Route path="/daily-aarti" element={<DailyAarti />} />
+                      <Route path="/hindu-calendar" element={<HinduCalendar />} />
+                      <Route path="/naman-calendar" element={<HinduCalendar />} />
                       <Route path="/ai-kundali" element={<AiKundali />} />
                       <Route path="/ai-kundli" element={<AiKundali />} />
                       <Route path="/AIkundali" element={<AiKundali />} />
@@ -248,6 +252,7 @@ const App = () => (
                       <Route path="/crm/puja" element={<PujaCRM />} />
                       <Route path="/crm/prasadam" element={<PrasadamCRM />} />
                       <Route path="/crm/form-dumps" element={<FormDumpsCRM />} />
+                      <Route path="/crm/newsletter" element={<NewsletterManager />} />
 
                       {/* Ops Routes */}
                       <Route path="/ops" element={<Navigate to="/ops/login" replace />} />

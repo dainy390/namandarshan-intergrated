@@ -98,7 +98,10 @@ const TakeLeadCell = ({ bookingId, assignedTo, performanceOwnerUserId, onUpdate,
                     <span className="font-medium text-purple-700">
                         {assignedTo}
                     </span>
-                    {performanceOwnerUserId && performanceOwnerUserId !== assignedTo && (
+                    {performanceOwnerUserId && 
+                     performanceOwnerUserId !== assignedTo && 
+                     performanceOwnerUserId.toLowerCase() !== 'agent' && 
+                     performanceOwnerUserId.toLowerCase() !== 'pandit' && (
                         <span className="text-[11px] text-gray-500">
                             Credit: {performanceOwnerUserId}
                         </span>
