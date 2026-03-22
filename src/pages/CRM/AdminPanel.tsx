@@ -200,42 +200,6 @@ const AdminPanel = () => {
         setIsModalOpen(true);
     };
 
-    const handleDelete = async (userId: string) => {
-        if (!confirm("Are you sure you want to delete this user?")) return;
-
-        try {
-            const currentUserId = getUserId();
-            const response = await fetch(getApiUrl(`/api/crm/users/${userId}`), {
-                method: "DELETE",
-                headers: {
-                    ...getCRMHeaders({ userId: currentUserId }),
-                },
-            });
-
-            const data = await response.json();
-
-            if (data.success) {
-                toast({
-                    title: "Success",
-                    description: "User deleted successfully",
-                });
-                fetchUsers();
-            } else {
-                toast({
-                    variant: "destructive",
-                    title: "Error",
-                    description: data.message || "Failed to delete user",
-                });
-            }
-        } catch (error) {
-            console.error("Error deleting user:", error);
-            toast({
-                variant: "destructive",
-                title: "Error",
-                description: "Failed to delete user",
-            });
-        }
-    };
 
     const getRoleBadgeColor = (role: string) => {
         const colors: { [key: string]: string } = {
@@ -348,14 +312,6 @@ const AdminPanel = () => {
                                                 onClick={() => handleEdit(user)}
                                             >
                                                 <Pencil className="w-4 h-4 text-blue-600" />
-                                            </Button>
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => handleDelete(user.userId)}
-                                                disabled={user.role === "master_admin"}
-                                            >
-                                                <Trash2 className="w-4 h-4 text-red-600" />
                                             </Button>
                                         </div>
                                     </TableCell>

@@ -128,12 +128,15 @@ const ChadhawaCRM = React.lazy(() => import('./pages/CRM').then(module => ({ def
 const PujaCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.PujaCRM })));
 const PrasadamCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.PrasadamCRM })));
 const FormDumpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.FormDumpsCRM })));
+const ReferralsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.ReferralsCRM })));
 const AllLeadsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AllLeadsCRM })));
 const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DevoteeTrackingCRM })));
 
 const queryClient = new QueryClient();
 
 import UserActivityTracker from "./components/common/UserActivityTracker";
+import ReferralTracker from "./components/common/ReferralTracker";
+
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
@@ -142,6 +145,7 @@ const App = () => (
           <SocketProvider>
             <BrowserRouter>
               <UserActivityTracker />
+              <ReferralTracker />
               <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
                 <TooltipProvider>
                   <Toaster />
@@ -242,6 +246,7 @@ const App = () => (
                       <Route path="/crm/yatra" element={<YatraCRM />} />
                       <Route path="/crm/package" element={<YatraCRM />} />
                       <Route path="/crm/inquiry" element={<InquiryCRM />} />
+                      <Route path="/crm/referrals" element={<ReferralsCRM />} />
                       <Route path="/crm/all-leads" element={<AllLeadsCRM />} />
                       <Route path="/crm/tracking" element={<DevoteeTrackingCRM />} />
                       <Route path="/crm/chadhawa" element={<ChadhawaCRM />} />
