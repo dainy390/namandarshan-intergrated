@@ -64,6 +64,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             notes: "",
         },
         maybeLaterDate: "",
+        notes: "",
         conversionDetails: {
             amount: "",
             paymentMode: "Online",
@@ -107,6 +108,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                         notes: lead.nextAction?.notes || "",
                     },
                     maybeLaterDate: lead.maybeLaterDate?.split("T")[0] || "",
+                    notes: lead.notes || "",
                     conversionDetails: {
                         amount: lead.bookingDetails?.amount || "",
                         paymentMode: lead.bookingDetails?.paymentMode || "Online",
@@ -144,6 +146,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                         notes: lead.nextAction?.notes || "",
                     },
                     maybeLaterDate: lead.maybeLaterDate?.split("T")[0] || "",
+                    notes: lead.notes || "",
                     conversionDetails: {
                         amount: lead.bookingDetails?.amount || "",
                         paymentMode: lead.bookingDetails?.paymentMode || "Online",
@@ -183,6 +186,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     notes: "",
                 },
                 maybeLaterDate: "",
+                notes: "",
                 conversionDetails: {
                     amount: "",
                     paymentMode: "Online",
@@ -255,6 +259,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     },
                     currentStage: formData.currentStage,
                     assignedTo: formData.assignedTo,
+                    notes: formData.notes,
                     maybeLaterDate: formData.currentStage === 'maybe later' ? formData.maybeLaterDate : undefined,
                     nextAction: formData.nextAction.actionDate ? {
                         action: formData.nextAction.actionType,
@@ -291,6 +296,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     },
                     status: formData.currentStage,
                     assignedTo: formData.assignedTo,
+                    notes: formData.notes,
                     nextAction: formData.nextAction.actionDate ? {
                         actionDate: formData.nextAction.actionDate,
                         actionType: formData.nextAction.actionType,
@@ -722,14 +728,11 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                                     <Textarea
                                         id="notes"
                                         placeholder="Add any additional notes..."
-                                        value={formData.nextAction.notes}
+                                        value={formData.notes}
                                         onChange={(e) =>
                                             setFormData({
                                                 ...formData,
-                                                nextAction: {
-                                                    ...formData.nextAction,
-                                                    notes: e.target.value,
-                                                },
+                                                notes: e.target.value,
                                             })
                                         }
                                         rows={3}
