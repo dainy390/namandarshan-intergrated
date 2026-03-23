@@ -115,7 +115,6 @@ const HinduCalendar = React.lazy(() => import('./pages/HinduCalendar'));
 const CRMLogin = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.CRMLogin })));
 const CRMDashboard = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.CRMDashboard })));
 const AdminPanel = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AdminPanel })));
-const TeamStats = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.TeamStats })));
 const MasterAnalytics = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.MasterAnalytics })));
 const LeadTransfers = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.LeadTransfers })));
 const BlastMail = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.BlastMail })));
@@ -238,7 +237,6 @@ const App = () => (
                       <Route path="/crm" element={<CRMLogin />} />
                       <Route path="/crm/dashboard" element={<CRMDashboard />} />
                       <Route path="/crm/admin" element={<AdminPanel />} />
-                      <Route path="/crm/team-stats" element={<TeamStats />} />
                       <Route path="/crm/master-analytics" element={<MasterAnalytics />} />
                       <Route path="/crm/lead-transfers" element={<LeadTransfers />} />
                       <Route path="/crm/blast-mail" element={<BlastMail />} />

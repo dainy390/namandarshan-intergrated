@@ -35,6 +35,15 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
+  // New: Ram Navami Special Offer Banner (25% OFF)
+  {
+    image: "/assets/ram-navami-offer-banner.png",
+    tagline: "",
+    heading: "",
+    cta: "Book Darshan Now",
+    path: "/darshan",
+    hideOverlay: true,
+  },
   // New: Ram Janmbhoomi VIP Darshan Banner
   {
     image: "/assets/ram-mandir-banner.webp",
@@ -321,6 +330,12 @@ const HeroSection = () => {
   return (
     <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/ram-navami-offer-banner.png"
+          fetchPriority="high"
+        />
         {/* Preload first slide images (mobile and desktop) */}
         <link
           rel="preload"

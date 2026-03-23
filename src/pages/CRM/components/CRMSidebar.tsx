@@ -17,7 +17,6 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
 
     const navLinks = [
         { path: "/crm/dashboard", icon: LayoutDashboard, label: "DASHBOARD", emoji: "📊" },
-        { path: "/crm/team-stats", icon: Users, label: "TEAM STATS", emoji: "👥" },
         { path: "/crm/blast-mail", icon: Mail, label: "BLAST MAIL", emoji: "📧" },
         { path: "/crm/all-leads", icon: LayoutDashboard, label: "ALL LEADS", emoji: "📋" },
         { path: "/crm/tracking", icon: Activity, label: "DEVOTEE TRACKING", emoji: "⚡" },
