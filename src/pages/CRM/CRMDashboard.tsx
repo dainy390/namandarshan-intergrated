@@ -17,6 +17,7 @@ import { getApiUrl } from "@/utils/api";
 import AllLeadsTable from "./components/AllLeadsTable";
 import LeadFormModal from "./components/LeadFormModal";
 import LeadDetailsModal from "./components/LeadDetailsModal";
+import AIInsightsSection from "./components/AIInsightsSection";
 
 const CRMDashboard = () => {
     const navigate = useNavigate();
@@ -253,6 +254,12 @@ const CRMDashboard = () => {
                     onLogout={handleLogout}
                     isOpen={isSidebarOpen}
                     onToggle={toggleSidebar}
+                    filters={{
+                        dateRange,
+                        crmType,
+                        selectedMonth,
+                        selectedYear
+                    }}
                 />
             )}
 
@@ -335,6 +342,17 @@ const CRMDashboard = () => {
                             </div>
                         </div>
                     </div>
+                    
+                    <AIInsightsSection 
+                        analytics={analytics} 
+                        isLoading={isLoading} 
+                        filters={{
+                            dateRange,
+                            crmType,
+                            selectedMonth,
+                            selectedYear
+                        }}
+                    />
 
                     <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 mb-6">
                         <h1 className="text-2xl font-bold flex items-center gap-2 dark:text-white">

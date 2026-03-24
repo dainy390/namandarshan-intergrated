@@ -32,3 +32,9 @@ dist-ssr
 dist
 dist-ssr
 *.local
+
+# Backend
+backend/node_modules/
+backend/server/.env
+backend/api/.env
+backend/*.log

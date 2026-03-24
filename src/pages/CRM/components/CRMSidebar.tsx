@@ -2,15 +2,17 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock } from "lucide-react";
+import AIChatbot from "./AIChatbot";
 
 interface CRMSidebarProps {
     user: any;
     onLogout: () => void;
     isOpen: boolean;
     onToggle: () => void;
+    filters?: any;
 }
 
-const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
+const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarProps) => {
     const location = useLocation();
 
 
@@ -106,6 +108,9 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
                     onClick={onToggle}
                 />
             )}
+
+            {/* AI Chatbot for CRM */}
+            <AIChatbot filters={filters} />
         </>
     );
 };

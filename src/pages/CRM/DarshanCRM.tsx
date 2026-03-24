@@ -206,6 +206,13 @@ const DarshanCRM = () => {
                     onLogout={handleLogout}
                     isOpen={isSidebarOpen}
                     onToggle={toggleSidebar}
+                    filters={{
+                        searchTerm,
+                        statusFilter,
+                        assignedToFilter,
+                        dateRange: dateRange ? { from: dateRange.from, to: dateRange.to } : null,
+                        crmType: 'darshan'
+                    }}
                 />
             )}
 
