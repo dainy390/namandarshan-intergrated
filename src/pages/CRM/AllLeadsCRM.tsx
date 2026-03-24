@@ -135,6 +135,13 @@ const AllLeadsCRM = () => {
                     onLogout={handleLogout}
                     isOpen={isSidebarOpen}
                     onToggle={toggleSidebar}
+                    filters={{
+                        searchTerm,
+                        statusFilter,
+                        typeFilter,
+                        assignedToFilter,
+                        dateRange: dateRange ? { from: dateRange.from, to: dateRange.to } : null
+                    }}
                 />
             )}
 

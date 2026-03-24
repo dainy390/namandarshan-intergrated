@@ -1,11 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-<<<<<<< HEAD
-import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock, ArrowRightLeft } from "lucide-react";
-=======
 import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock, ArrowRightLeft, ListFilter } from "lucide-react";
->>>>>>> staging
+import AIChatbot from "./AIChatbot";
 import { normalizeCRMRole } from "@/utils/crm";
 
 interface CRMSidebarProps {
@@ -13,9 +10,10 @@ interface CRMSidebarProps {
     onLogout: () => void;
     isOpen: boolean;
     onToggle: () => void;
+    filters?: any;
 }
 
-const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
+const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarProps) => {
     const location = useLocation();
 
 
@@ -80,7 +78,6 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
                             </Link>
                         )}
 
-<<<<<<< HEAD
                         {normalizedRole === "master_admin" && (
                             <Link
                                 to="/crm/newsletter"
@@ -93,9 +90,6 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
                                 <span className="text-sm whitespace-nowrap">NEWSLETTER</span>
                             </Link>
                         )}
-
-=======
->>>>>>> staging
                         {["manager", "admin", "master_admin"].includes(normalizedRole) && (
                             <Link
                                 to="/crm/lead-transfers"
@@ -154,6 +148,9 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
                     onClick={onToggle}
                 />
             )}
+
+            {/* AI Chatbot for CRM */}
+            <AIChatbot filters={filters} />
         </>
     );
 };
