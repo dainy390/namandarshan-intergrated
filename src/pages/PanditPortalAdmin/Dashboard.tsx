@@ -27,6 +27,7 @@ import {
   IndianRupee,
   FileText
 } from "lucide-react";
+import { getApiUrl } from "@/utils/api";
 
 export default function PanditAdminDashboard() {
   const { toast } = useToast();
@@ -57,7 +58,7 @@ export default function PanditAdminDashboard() {
   const fetchPandits = async (token: string) => {
     setLoading(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/admin-pandit/pandits`, {
+      const res = await fetch(getApiUrl("/api/admin-pandit/pandits"), {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) throw new Error("Failed to fetch pandits");
@@ -78,7 +79,7 @@ export default function PanditAdminDashboard() {
     setDetailLoading(true);
     try {
       const token = localStorage.getItem("panditAdminToken");
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/admin-pandit/pandits/${id}/stats`, {
+      const res = await fetch(getApiUrl(`/api/admin-pandit/pandits/${id}/stats`), {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) throw new Error("Failed to fetch stats");
@@ -97,7 +98,7 @@ export default function PanditAdminDashboard() {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/admin-pandit/login`, {
+      const res = await fetch(getApiUrl("/api/admin-pandit/login"), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
@@ -119,7 +120,7 @@ export default function PanditAdminDashboard() {
   const updatePanditStatus = async (id: string, newStatus: string) => {
     try {
       const token = localStorage.getItem("panditAdminToken");
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/admin-pandit/pandits/${id}`, {
+      const res = await fetch(getApiUrl(`/api/admin-pandit/pandits/${id}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -144,7 +145,7 @@ export default function PanditAdminDashboard() {
     if (!selectedPanditId) return;
     try {
       const token = localStorage.getItem("panditAdminToken");
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/admin-pandit/pandits/${selectedPanditId}`, {
+      const res = await fetch(getApiUrl(`/api/admin-pandit/pandits/${selectedPanditId}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -340,7 +341,7 @@ export default function PanditAdminDashboard() {
                                <div className="flex items-center gap-3">
                                   <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden border border-slate-200">
                                     {pandit.profilePicture ? (
-                                      <img src={pandit.profilePicture.startsWith('/uploads') ? `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}${pandit.profilePicture}` : pandit.profilePicture} className="w-full h-full object-cover" />
+                                      <img src={pandit.profilePicture.startsWith('/uploads') ? getApiUrl(pandit.profilePicture) : pandit.profilePicture} className="w-full h-full object-cover" />
                                     ) : <Users className="h-5 w-5 text-slate-400" />}
                                   </div>
                                   <div>
@@ -409,7 +410,7 @@ export default function PanditAdminDashboard() {
                <div className="flex items-center gap-4">
                   <div className="w-16 h-16 rounded-2xl bg-slate-100 border-2 border-white shadow-sm flex items-center justify-center overflow-hidden">
                     {panditDetail?.pandit?.profilePicture ? (
-                      <img src={panditDetail.pandit.profilePicture.startsWith('/uploads') ? `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}${panditDetail.pandit.profilePicture}` : panditDetail.pandit.profilePicture} className="w-full h-full object-cover" />
+                      <img src={panditDetail.pandit.profilePicture.startsWith('/uploads') ? getApiUrl(panditDetail.pandit.profilePicture) : panditDetail.pandit.profilePicture} className="w-full h-full object-cover" />
                     ) : <Users className="h-8 w-8 text-slate-300" />}
                   </div>
                   <div>
@@ -580,13 +581,13 @@ export default function PanditAdminDashboard() {
                      </div>
                      <Badge variant="outline" className="text-[9px] bg-slate-50 text-slate-400">Digital Signature</Badge>
                   </div>
-                  {panditDetail?.pandit?.signature ? (
-                    <div className="bg-slate-50 border border-slate-100 p-4 rounded-lg flex items-center justify-center">
-                       <img 
-                         src={panditDetail.pandit.signature.startsWith('/uploads') ? `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}${panditDetail.pandit.signature}` : panditDetail.pandit.signature} 
-                         alt="Pandit Signature" 
-                         className="max-h-20 w-auto grayscale mix-blend-multiply" 
-                       />
+                  {panditDetail?.pandit?.contract?.signatureName ? (
+                    <div className="bg-slate-50 border border-slate-100 p-4 rounded-lg">
+                       <p className="font-serif italic text-lg text-slate-700">“{panditDetail.pandit.contract.signatureName}”</p>
+                       <div className="flex gap-4 mt-2 text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                          <span>Date: {new Date(panditDetail.pandit.contract.date).toLocaleDateString()}</span>
+                          <span>Location: {panditDetail.pandit.contract.location}</span>
+                       </div>
                     </div>
                   ) : (
                     <div className="py-4 text-center text-xs text-slate-400 italic bg-slate-50 rounded-lg">

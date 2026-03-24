@@ -7,7 +7,8 @@ const trimTrailingSlash = (value: string) => value.replace(/\/$/, "");
 const isAbsoluteUrl = (value: string) => /^https?:\/\//i.test(value);
 
 export const getApiBaseUrl = () => {
-    const envBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+    // Priority: VITE_API_URL (as requested by user) > VITE_API_BASE_URL > Defaults
+    const envBaseUrl = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL)?.trim();
 
     if (import.meta.env.DEV) {
         return trimTrailingSlash(envBaseUrl || DEFAULT_DEV_API_BASE_URL);

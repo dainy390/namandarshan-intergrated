@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { getApiUrl } from "@/utils/api";
 import { AgreementText } from "./components/AgreementText";
 import { 
   User, 
@@ -49,7 +50,9 @@ export default function PanditRegister() {
       ifscCode: ""
     },
     contractAgreed: false,
-    signature: "",
+    signatureName: "",
+    signatureDate: new Date().toISOString().split('T')[0],
+    signatureLocation: "",
     profilePicture: ""
   });
 
@@ -64,7 +67,7 @@ export default function PanditRegister() {
     formDataUpload.append('file', file);
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/upload`, {
+      const res = await fetch(getApiUrl("/api/upload"), {
         method: 'POST',
         body: formDataUpload
       });
@@ -119,12 +122,14 @@ export default function PanditRegister() {
         languages: formData.languages.split(",").map(l => l.trim()),
         contract: {
           agreed: formData.contractAgreed,
-          signatureUrl: formData.signature,
-          date: new Date()
+          signatureType: 'text',
+          signatureName: formData.signatureName,
+          date: new Date(formData.signatureDate),
+          location: formData.signatureLocation
         }
       };
 
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/pandit/register`, {
+      const res = await fetch(getApiUrl("/api/pandit/register"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -216,7 +221,7 @@ export default function PanditRegister() {
                     <div className="flex items-center gap-4">
                        <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center overflow-hidden">
                           {formData.profilePicture ? (
-                            <img src={`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}${formData.profilePicture}`} className="w-full h-full object-cover" />
+                            <img src={getApiUrl(formData.profilePicture)} className="w-full h-full object-cover" />
                           ) : <User className="h-5 w-5 text-orange-200" />}
                        </div>
                        <div className="flex-grow">
@@ -316,30 +321,41 @@ export default function PanditRegister() {
                           <p className="text-xs text-orange-600/70">I agree that all services provided through this platform follow the traditional Vedic practices and Naman Darshan code of conduct.</p>
                         </div>
                      </div>
-                     <div className="space-y-2">
-                        <Label className="text-xs font-bold uppercase tracking-wider text-gray-400">Digital Signature</Label>
-                        <div className="flex items-center gap-4">
-                           <div className="flex-grow">
-                              <Input 
-                                type="file" 
-                                accept="image/*" 
-                                className="hidden" 
-                                id="signature-upload" 
-                                onChange={(e) => handleFileUpload(e, 'signature')} 
-                              />
-                              <Label htmlFor="signature-upload" className="cursor-pointer">
-                                 <Button type="button" variant="outline" className="w-full h-12 border-dashed border-orange-200 font-serif italic text-lg text-slate-400" disabled={uploading === 'signature'} asChild>
-                                    <span>{uploading === 'signature' ? 'Processing Signature...' : formData.signature ? 'Signature Uploaded ✓' : 'Upload Digital Signature / Stamp'}</span>
-                                 </Button>
-                              </Label>
-                           </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-4">
+                        <div className="space-y-2 md:col-span-2">
+                           <Label className="text-xs font-bold uppercase tracking-wider text-gray-400">Signatory Full Name (Digital Signature)</Label>
+                           <Input 
+                             name="signatureName" 
+                             className="h-12 border-orange-50 font-serif italic text-lg" 
+                             placeholder="Type your full name to sign" 
+                             value={formData.signatureName} 
+                             onChange={handleChange} 
+                             required
+                           />
                         </div>
-                        {formData.signature && (
-                          <div className="mt-2 p-2 border border-orange-50 rounded-xl bg-white inline-block">
-                             <img src={`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}${formData.signature}`} className="max-h-12 w-auto grayscale" alt="Signature preview" />
-                          </div>
-                        )}
-                     </div>
+                        <div className="space-y-2">
+                           <Label className="text-xs font-bold uppercase tracking-wider text-gray-400">Location</Label>
+                           <Input 
+                             name="signatureLocation" 
+                             className="h-12 border-orange-50" 
+                             placeholder="Current City / Village" 
+                             value={formData.signatureLocation} 
+                             onChange={handleChange} 
+                             required
+                           />
+                        </div>
+                        <div className="space-y-2">
+                           <Label className="text-xs font-bold uppercase tracking-wider text-gray-400">Date</Label>
+                           <Input 
+                             name="signatureDate" 
+                             type="date"
+                             className="h-12 border-orange-50" 
+                             value={formData.signatureDate} 
+                             onChange={handleChange} 
+                             required
+                           />
+                        </div>
+                      </div>
                   </div>
                 </div>
               )}

@@ -6,6 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useToast } from "@/hooks/use-toast";
 import { ShieldCheck, ArrowLeft, Lock, Phone } from "lucide-react";
 
+import { getApiUrl } from "@/utils/api";
+
 export default function PanditLogin() {
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -29,7 +31,7 @@ export default function PanditLogin() {
 
     setLoading(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/pandit/login`, {
+      const res = await fetch(getApiUrl("/api/pandit/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)

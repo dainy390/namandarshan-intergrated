@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { User, ClipboardList, Wallet, LogOut, Phone, MapPin, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
+import { getApiUrl } from "@/utils/api";
 
 const STANDARD_STATUSES = [
   "Assigned",
@@ -45,13 +46,12 @@ export default function PanditDashboard() {
     const fetchData = async () => {
       try {
         const headers = { Authorization: `Bearer ${token}` };
-        const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
         // Fetch Profile, Devotees, and Payments in parallel
         const [profileRes, devoteesRes, paymentsRes] = await Promise.all([
-          fetch(`${apiBase}/api/pandit/me`, { headers }),
-          fetch(`${apiBase}/api/pandit/assigned-devotees`, { headers }),
-          fetch(`${apiBase}/api/pandit/my-payments`, { headers })
+          fetch(getApiUrl("/api/pandit/me"), { headers }),
+          fetch(getApiUrl("/api/pandit/assigned-devotees"), { headers }),
+          fetch(getApiUrl("/api/pandit/my-payments"), { headers })
         ]);
 
         if (!profileRes.ok) throw new Error("Failed to fetch profile");
@@ -89,7 +89,7 @@ export default function PanditDashboard() {
     setUpdating(true);
     try {
       const token = localStorage.getItem("panditToken");
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/pandit/service-progress/${selectedLead.leadId}`, {
+      const res = await fetch(getApiUrl(`/api/pandit/service-progress/${selectedLead.leadId}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -421,7 +421,7 @@ export default function PanditDashboard() {
                 <CardContent className="pt-8 flex flex-col items-center text-center">
                   <div className="w-24 h-24 bg-orange-100 rounded-full mb-4 border-4 border-white shadow-lg overflow-hidden flex items-center justify-center">
                     {pandit?.profilePicture ? (
-                      <img src={pandit.profilePicture.startsWith('/uploads') ? `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}${pandit.profilePicture}` : pandit.profilePicture} alt="Avatar" className="h-full w-full object-cover" />
+                      <img src={pandit.profilePicture.startsWith('/uploads') ? getApiUrl(pandit.profilePicture) : pandit.profilePicture} alt="Avatar" className="h-full w-full object-cover" />
                     ) : (
                       <span className="text-3xl font-bold text-orange-600">{pandit?.name?.charAt(0)}</span>
                     )}
@@ -505,20 +505,18 @@ export default function PanditDashboard() {
                       </div>
                     </div>
 
-                    <div className="pt-6 border-t border-gray-100">
-                      <Label className="text-sm font-semibold block mb-3">Professional Signature</Label>
-                      {pandit?.signature ? (
-                         <div className="p-4 bg-orange-50/30 border border-orange-100 rounded-2xl inline-block">
-                            <img 
-                              src={pandit.signature.startsWith('/uploads') ? `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}${pandit.signature}` : pandit.signature} 
-                              alt="Signature" 
-                              className="max-h-16 w-auto grayscale mix-blend-multiply" 
-                            />
+                      <Label className="text-sm font-semibold block mb-3">Professional Acknowledgement</Label>
+                      {pandit?.contract?.signatureName ? (
+                         <div className="p-4 bg-orange-50/30 border border-orange-100 rounded-2xl flex flex-col gap-1">
+                            <p className="font-serif italic text-lg text-slate-700">“{pandit.contract.signatureName}”</p>
+                            <div className="flex gap-4 text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                               <span>Date: {new Date(pandit.contract.date).toLocaleDateString()}</span>
+                               <span>Loc: {pandit.contract.location}</span>
+                            </div>
                          </div>
                       ) : (
-                        <p className="text-xs text-gray-400 italic">No digital signature uploaded.</p>
+                        <p className="text-xs text-gray-400 italic">No digital signature on file.</p>
                       )}
-                    </div>
                   </CardContent>
                 </Card>
               </div>
