@@ -11,13 +11,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { StickyNote } from "lucide-react";
-<<<<<<< HEAD
 import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { getCRMHeaders, getCRMUser } from "@/utils/crm";
-=======
-import { getApiUrl } from "@/utils/api";
-import { getCRMHeaders } from "@/utils/crm";
->>>>>>> staging
 
 interface NotesDialogProps {
     initialNotes: string;
@@ -41,11 +36,7 @@ const NotesDialog = ({ initialNotes, bookingId, onUpdate, trigger, endpoint }: N
             const apiEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
             const response = await fetch(getApiUrl(`/api/crm/bookings/${bookingId}`), {
                 method: "PUT",
-<<<<<<< HEAD
                 headers: getCRMHeaders(user, true),
-=======
-                headers: getCRMHeaders(undefined, true),
->>>>>>> staging
                 body: JSON.stringify({ notes }),
             });
 

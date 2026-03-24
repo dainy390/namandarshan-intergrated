@@ -147,7 +147,7 @@ const Footer = () => {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
             <p className="text-white/50 text-sm text-center">
-              © Copyright 2026 by NAMAN VIP DARSHAN
+              Copyright 2026 by NAMANDARSHAN (Namandarshan is an alliance of Traininglobe Consultancy Private Limited)
             </p>
           </div>
         </div>

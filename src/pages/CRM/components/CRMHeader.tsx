@@ -86,11 +86,7 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
                 const response = await fetch(getApiUrl(`/api/crm/search?q=${encodeURIComponent(query)}`), {
                     headers: getCRMHeaders(user),
                 });
-<<<<<<< HEAD
                 const data = await readJsonResponse(response);
-=======
-                const data = await response.json();
->>>>>>> staging
                 if (data.success) {
                     setResults(data.data);
                 }

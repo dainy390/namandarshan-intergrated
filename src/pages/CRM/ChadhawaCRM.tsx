@@ -55,11 +55,7 @@ const ChadhawaCRM = () => {
             const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
                 headers: getCRMHeaders(user),
             });
-<<<<<<< HEAD
             const data = await readJsonResponse(response);
-=======
-            const data = await response.json();
->>>>>>> staging
             if (data.success) setLeads(data.data);
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch chadhawa bookings" });

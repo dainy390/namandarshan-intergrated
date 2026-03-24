@@ -103,11 +103,7 @@ const CRMDashboard = () => {
                 url += `&month=${selectedMonth}&year=${selectedYear}`;
             }
             const response = await fetch(getApiUrl(url), { headers: getCRMHeaders(user) });
-<<<<<<< HEAD
             const data = await readJsonResponse(response);
-=======
-            const data = await response.json();
->>>>>>> staging
             if (data.success) {
                 setAnalytics(data.data);
             }

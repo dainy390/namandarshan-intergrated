@@ -40,11 +40,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                 method: "DELETE",
                 headers: getCRMHeaders(user),
             });
-<<<<<<< HEAD
             const data = await readJsonResponse(response);
-=======
-            const data = await response.json();
->>>>>>> staging
             if (data.success) {
                 toast({ title: "Success", description: "Yatra lead deleted" });
                 onRefresh();

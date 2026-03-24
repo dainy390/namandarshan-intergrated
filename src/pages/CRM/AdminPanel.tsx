@@ -22,12 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { getCRMHeaders, getCRMUser, getCRMUserId } from "@/utils/crm";
 
-<<<<<<< HEAD
 import { Tree, TreeNode } from "react-organizational-chart";
-=======
-import { getApiUrl } from "@/utils/api";
-import { getCRMHeaders, getCRMUser, getCRMUserId, normalizeCRMRole } from "@/utils/crm";
->>>>>>> staging
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface CRMUserNode {
@@ -179,32 +174,16 @@ const AdminPanel = () => {
 
     useEffect(() => {
         const crmUser = localStorage.getItem("crmUser");
-<<<<<<< HEAD
         if (!crmUser) { navigate("/crm"); return; }
         const user = getCRMUser();
         if (!user || user.role !== "master_admin") {
             toast({ variant: "destructive", title: "Access Denied", description: "You don't have permission to access this page" });
-=======
-        if (!crmUser) {
-            navigate("/crm");
-            return;
-        }
-
-        const user = getCRMUser();
-        if (!user || user.role !== "master_admin") {
-            toast({
-                variant: "destructive",
-                title: "Access Denied",
-                description: "You don't have permission to access this page",
-            });
->>>>>>> staging
             navigate("/crm/dashboard");
             return;
         }
         fetchAll();
     }, []);
 
-<<<<<<< HEAD
     const fetchAll = useCallback(async () => {
         setIsLoading(true);
         try {
@@ -220,30 +199,8 @@ const AdminPanel = () => {
                 setUsers(usersData.data);
                 setMasterAdminExists(usersData.data.some((u: CRMUserNode) => normalizeCRMRole(u.role) === "master_admin"));
                 setAdminExists(usersData.data.some((u: CRMUserNode) => normalizeCRMRole(u.role) === "admin"));
-=======
-    const getUserId = () => {
-        return getCRMUserId();
-    };
-
-    const fetchUsers = async () => {
-        setIsLoading(true);
-        try {
-            const userId = getUserId();
-            const response = await fetch(getApiUrl("/api/crm/users"), {
-                headers: getCRMHeaders({ userId }),
-            });
-            const data = await response.json();
-            if (data.success) {
-                setUsers(data.data);
-            } else {
-                toast({
-                    variant: "destructive",
-                    title: "Error",
-                    description: data.message || "Failed to fetch users",
-                });
->>>>>>> staging
             }
-            if (treeData.success) setTree(treeData.data);
+            if (treeData?.success) setTree(treeData.data);
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch users" });
         } finally {
@@ -345,14 +302,8 @@ const AdminPanel = () => {
         try {
             const response = await fetch(getApiUrl("/api/crm/users/generate-credentials"), {
                 method: "POST",
-<<<<<<< HEAD
                 headers: { ...getCRMHeaders(getCRMUser()), "Content-Type": "application/json" },
                 body: JSON.stringify({}),
-=======
-                headers: {
-                    ...getCRMHeaders({ userId }),
-                },
->>>>>>> staging
             });
             const data = await readJsonResponse(response);
             if (data.success) {
@@ -366,13 +317,7 @@ const AdminPanel = () => {
         e.preventDefault();
         setIsLoading(true);
         try {
-<<<<<<< HEAD
             const url = editingUser ? `/api/crm/users/${encodeURIComponent(editingUser.userId)}` : "/api/crm/users";
-=======
-            const url = editingUser
-                ? `/api/crm/users/${encodeURIComponent(editingUser.userId)}`
-                : "/api/crm/users";
->>>>>>> staging
             const method = editingUser ? "PUT" : "POST";
             
             // Explicitly ensure reportsTo is correctly passed (empty string means detach)
@@ -383,15 +328,8 @@ const AdminPanel = () => {
             
             const response = await fetch(getApiUrl(url), {
                 method,
-<<<<<<< HEAD
                 headers: { ...getCRMHeaders(getCRMUser(), true), "Content-Type": "application/json" },
                 body: JSON.stringify(body),
-=======
-                headers: {
-                    ...getCRMHeaders({ userId: currentUserId }, true),
-                },
-                body: JSON.stringify(formData),
->>>>>>> staging
             });
             const data = await readJsonResponse(response);
             if (data.success) {
@@ -434,7 +372,6 @@ const AdminPanel = () => {
         setIsModalOpen(true);
     };
 
-<<<<<<< HEAD
     const resetForm = () => setFormData({ userId: "", agentName: "", email: "", password: "", role: "agent", isActive: true, reportsTo: "" });
 
     const getReportsToOptions = (role: string) => {
@@ -452,17 +389,6 @@ const AdminPanel = () => {
         if (role === "master_admin" && masterAdminExists) return true;
         if (role === "admin" && adminExists) return true;
         return false;
-=======
-
-    const getRoleBadgeColor = (role: string) => {
-        const colors: { [key: string]: string } = {
-            master_admin: "bg-purple-600 text-white",
-            admin: "bg-blue-600 text-white",
-            agent: "bg-green-600 text-white",
-            manager: "bg-gray-600 text-white",
-        };
-        return colors[role] || "bg-gray-600 text-white";
->>>>>>> staging
     };
 
     return (
@@ -512,7 +438,6 @@ const AdminPanel = () => {
             </div>
 
             {/* Content */}
-<<<<<<< HEAD
             <div className="flex-1 bg-white dark:bg-gray-900 flex flex-col overflow-hidden">
                 {/* ── ORG CHART TAB (Horizontal Tree with Drag & Drop) ── */}
                 {tab === "tree" && (
@@ -547,48 +472,9 @@ const AdminPanel = () => {
                                 </div>
                             </div>
                         )}
-=======
-            <div className="p-6">
-                <div className="bg-white rounded-lg shadow p-6">
-                    <div className="flex items-center justify-between mb-6">
-                        <h2 className="text-xl font-semibold">CRM Users</h2>
-                        <div className="flex items-center gap-2">
-                            <Link to="/crm/lead-transfers">
-                                <Button variant="outline" size="sm">
-                                    Transfer Leads
-                                </Button>
-                            </Link>
-                            <Button
-                                onClick={fetchUsers}
-                                variant="outline"
-                                size="sm"
-                                disabled={isLoading}
-                            >
-                                <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
-                            </Button>
-                            <Button
-                                onClick={() => {
-                                    setEditingUser(null);
-                                    setFormData({
-                                        userId: "",
-                                        agentName: "",
-                                        password: "",
-                                        role: "agent",
-                                        isActive: true,
-                                    });
-                                    setIsModalOpen(true);
-                                }}
-                                className="bg-green-600 hover:bg-green-700"
-                            >
-                                <Plus className="w-4 h-4 mr-2" />
-                                Add New User
-                            </Button>
-                        </div>
->>>>>>> staging
                     </div>
                 )}
 
-<<<<<<< HEAD
                 {/* ── ALL USERS TABLE TAB ── */}
                 {tab === "list" && (
                     <div className="flex-1 overflow-auto p-6">
@@ -603,53 +489,6 @@ const AdminPanel = () => {
                                     <TableHead className="font-semibold">Status</TableHead>
                                     <TableHead className="font-semibold">Last Login</TableHead>
                                     <TableHead className="font-semibold text-right">Actions</TableHead>
-=======
-                    <Table>
-                        <TableHeader>
-                            <TableRow className="bg-gray-50">
-                                <TableHead className="font-semibold">User ID</TableHead>
-                                <TableHead className="font-semibold">Agent Name</TableHead>
-                                <TableHead className="font-semibold">Role</TableHead>
-                                <TableHead className="font-semibold">Status</TableHead>
-                                <TableHead className="font-semibold">Last Login</TableHead>
-                                <TableHead className="font-semibold">Created At</TableHead>
-                                <TableHead className="font-semibold">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {users.map((user: any) => (
-                                <TableRow key={user.userId}>
-                                    <TableCell className="font-medium">{user.userId}</TableCell>
-                                    <TableCell>{user.agentName}</TableCell>
-                                    <TableCell>
-                                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${getRoleBadgeColor(user.role)}`}>
-                                            {normalizeCRMRole(user.role).replace("_", " ").toUpperCase()}
-                                        </span>
-                                    </TableCell>
-                                    <TableCell>
-                                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${user.isActive ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
-                                            }`}>
-                                            {user.isActive ? "Active" : "Inactive"}
-                                        </span>
-                                    </TableCell>
-                                    <TableCell className="text-sm text-gray-600">
-                                        {user.lastLogin ? new Date(user.lastLogin).toLocaleString("en-IN") : "-"}
-                                    </TableCell>
-                                    <TableCell className="text-sm text-gray-600">
-                                        {new Date(user.createdAt).toLocaleDateString("en-IN")}
-                                    </TableCell>
-                                    <TableCell>
-                                        <div className="flex items-center gap-2">
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => handleEdit(user)}
-                                            >
-                                                <Pencil className="w-4 h-4 text-blue-600" />
-                                            </Button>
-                                        </div>
-                                    </TableCell>
->>>>>>> staging
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -703,7 +542,7 @@ const AdminPanel = () => {
                         )}
                     </div>
                 )}
-            </div>
+        </div>
 
             {/* ── ADD / EDIT MODAL ── */}
             <Dialog open={isModalOpen} onOpenChange={(open) => { if (!open) { setEditingUser(null); resetForm(); } setIsModalOpen(open); }}>
@@ -772,7 +611,6 @@ const AdminPanel = () => {
                             >
                                 <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
                                 <SelectContent>
-<<<<<<< HEAD
                                     {Object.entries(ROLE_CONFIG).map(([key, rc]) => (
                                         <SelectItem key={key} value={key} disabled={isRoleDisabled(key)}>
                                             <span className="flex items-center gap-2">
@@ -781,12 +619,6 @@ const AdminPanel = () => {
                                             </span>
                                         </SelectItem>
                                     ))}
-=======
-                                    <SelectItem value="agent">Agent</SelectItem>
-                                    <SelectItem value="manager">Manager</SelectItem>
-                                    <SelectItem value="admin">Admin</SelectItem>
-                                    <SelectItem value="master_admin">Master Admin</SelectItem>
->>>>>>> staging
                                 </SelectContent>
                             </Select>
                         </div>

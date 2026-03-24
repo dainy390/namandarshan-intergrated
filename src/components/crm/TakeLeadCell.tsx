@@ -49,15 +49,7 @@ const TakeLeadCell = ({ bookingId, assignedTo, performanceOwnerUserId, onUpdate,
             const response = await fetch(getApiUrl(targetEndpoint), {
                 method: "PUT",
                 headers: getCRMHeaders(user, true),
-<<<<<<< HEAD
                 body: JSON.stringify(body),
-=======
-                body: JSON.stringify({
-                    assignedTo: userId,
-                    performanceOwnerUserId: userId,
-                    performanceOwnerName: user?.agentName || userId,
-                }),
->>>>>>> staging
             });
 
             const data = await readJsonResponse(response);
@@ -106,14 +98,10 @@ const TakeLeadCell = ({ bookingId, assignedTo, performanceOwnerUserId, onUpdate,
                     <span className="font-medium text-purple-700">
                         {assignedTo}
                     </span>
-<<<<<<< HEAD
                     {performanceOwnerUserId && 
                      performanceOwnerUserId !== assignedTo && 
                      performanceOwnerUserId.toLowerCase() !== 'agent' && 
                      performanceOwnerUserId.toLowerCase() !== 'pandit' && (
-=======
-                    {performanceOwnerUserId && performanceOwnerUserId !== assignedTo && (
->>>>>>> staging
                         <span className="text-[11px] text-gray-500">
                             Credit: {performanceOwnerUserId}
                         </span>
