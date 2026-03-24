@@ -55,7 +55,7 @@ const generateNewsletterHtml = (pamphletUrl, unsubscribeEmail) => {
                                         <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" width="30" height="30" alt="FB"></a>
                                     </td>
                                     <td style="padding: 0 10px;">
-                                        <a href="https://www.instagram.com/namandarshan5/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30" height="30" alt="IG"></a>
+                                        <a href="https://www.instagram.com/namandarshanofficial/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30" height="30" alt="IG"></a>
                                     </td>
                                     <td style="padding: 0 10px;">
                                         <a href="https://www.youtube.com/@Naman.Darshan" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="30" height="30" alt="YT"></a>

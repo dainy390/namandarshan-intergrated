@@ -34,7 +34,7 @@ const schemas = [
         "email": "sales@namandarshan.com",
         "sameAs": [
           "https://www.facebook.com/people/Naman-Darshan/61562897897801/",
-          "https://www.instagram.com/namandarshan5/",
+          "https://www.instagram.com/namandarshanofficial/",
           "https://www.youtube.com/@Naman.Darshan?themeRefresh=1",
           "https://www.linkedin.com/company/naman-darshan/"
         ]

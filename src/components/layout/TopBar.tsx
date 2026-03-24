@@ -110,7 +110,7 @@ const TopBar = () => {
                             <Linkedin className="w-3 h-3 md:w-4 md:h-4" />
                         </a>
                         <a
-                            href="https://www.instagram.com/namandarshan5/"
+                            href="https://www.instagram.com/namandarshanofficial/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hover:text-white/80 transition-colors"
