@@ -1,5 +1,5 @@
 import { getApiUrl, readJsonResponse } from "@/utils/api";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -64,6 +64,68 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
     const [maybeLaterDate, setMaybeLaterDate] = useState(lead?.maybeLaterDate ? new Date(lead.maybeLaterDate).toISOString().split('T')[0] : "");
 
     const [showConversionModal, setShowConversionModal] = useState(false);
+
+    // Pandit and Payment State
+    const [pandits, setPandits] = useState<any[]>([]);
+    const [selectedPandit, setSelectedPandit] = useState<string>(lead?.assignedPandit?._id || lead?.assignedPandit || "unassigned");
+    const [payment, setPayment] = useState({
+        totalAmount: lead?.paymentTracking?.totalAmount || lead?.bookingDetails?.amount || lead?.pricing?.finalAmount || lead?.pricing?.total || 0,
+        paidAmount: lead?.paymentTracking?.paidAmount || 0,
+        panditPayoutAmount: lead?.paymentTracking?.panditPayoutAmount || 0,
+        panditPayoutStatus: lead?.paymentTracking?.panditPayoutStatus || 'pending'
+    });
+    const [isUpdatingExtra, setIsUpdatingExtra] = useState(false);
+
+    // Fetch active pandits for assignment
+    useEffect(() => {
+        if (isOpen) {
+            fetch(getApiUrl('/api/pandit/all-active'))
+                .then(res => res.json())
+                .then(data => setPandits(data || []))
+                .catch(err => console.error("Failed to load pandits", err));
+        }
+    }, [isOpen]);
+
+    const handleUpdateExtraDetails = async () => {
+        setIsUpdatingExtra(true);
+        try {
+            const updatePayload: any = {
+                paymentTracking: {
+                    totalAmount: payment.totalAmount,
+                    paidAmount: payment.paidAmount,
+                    remainingAmount: payment.totalAmount - payment.paidAmount,
+                    panditPayoutAmount: payment.panditPayoutAmount,
+                    panditPayoutStatus: payment.panditPayoutStatus,
+                    history: lead?.paymentTracking?.history || []
+                }
+            };
+            if (selectedPandit !== "unassigned") updatePayload.assignedPandit = selectedPandit;
+
+            const user = getCRMUser();
+            const id = lead._id || lead.leadId;
+            const endpoint = lead.source === 'order' ? `/api/orders/${id}` : lead.source === 'lead' ? `/api/leads/${lead.leadId || id}` : `/api/crm/bookings/${id}`;
+            const method = 'PUT';
+            
+            // Send standard update to existing APIs (leads/bookings routes handle arbitrary payload keys loosely in CRM)
+            const body = (lead._id || lead.source === 'order') ? { ...updatePayload, updatedBy: user.userId } : { ...updatePayload, _userId: user.userId };
+            
+            const response = await fetch(getApiUrl(endpoint), {
+                method, headers: getCRMHeaders(user, true), body: JSON.stringify(body)
+            });
+            const data = await readJsonResponse(response);
+            if (data.success) {
+                toast({ title: "Details Updated", description: "Pandit & Payment tracking updated successfully." });
+                onUpdate();
+            } else {
+                toast({ variant: "destructive", title: "Update failed", description: data.message });
+            }
+        } catch (error) {
+            toast({ variant: "destructive", title: "Error", description: "Failed to update details" });
+        } finally {
+            setIsUpdatingExtra(false);
+        }
+    };
+
 
     const handleStatusUpdate = async () => {
         const currentStatus = lead.status || lead.currentStage;
@@ -301,6 +363,28 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
                             </div>
                         </div>
 
+                        {/* Service Progress (Pandit tracking) */}
+                        {lead.serviceProgress && lead.serviceProgress.length > 0 && (
+                            <div>
+                                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-blue-600">
+                                    <MapPin className="w-5 h-5" />
+                                    Live Service Progress (Updated by Pandit)
+                                </h3>
+                                <div className="bg-blue-50 border border-blue-100 p-4 rounded-lg space-y-3">
+                                    {lead.serviceProgress.map((prog: any, i: number) => (
+                                        <div key={i} className="flex gap-4 items-start">
+                                            <div className="w-2 h-2 mt-2 rounded-full bg-blue-500 flex-shrink-0" />
+                                            <div>
+                                                <p className="font-semibold text-blue-900">{prog.status}</p>
+                                                {prog.notes && <p className="text-sm text-blue-700">{prog.notes}</p>}
+                                                <p className="text-xs text-blue-400 mt-1">{new Date(prog.timestamp).toLocaleString('en-IN')}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
                         {/* AI Chat History for Yatra Planner */}
                         {lead.serviceName === 'AI Custom Yatra' && getSpecificService() !== 'N/A' && (
                             <div>
@@ -316,13 +400,86 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
                             </div>
                         )}
 
-                        {/* Pricing */}
+                        {/* Pricing and Pandit Assignment */}
                         <div>
-                            <h3 className="text-lg font-semibold mb-3">Pricing</h3>
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                                <div className="flex justify-between items-center">
-                                    <p className="text-gray-600">Total Amount</p>
-                                    <p className="text-2xl font-bold text-green-600">₹{getAmount()}</p>
+                            <h3 className="text-lg font-semibold mb-3">Service Management & Payments</h3>
+                            <div className="bg-orange-50 p-4 rounded-lg space-y-4 border border-orange-100">
+                                
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="text-sm text-gray-500 block mb-1">Assign Pandit</label>
+                                        <Select value={selectedPandit} onValueChange={setSelectedPandit}>
+                                            <SelectTrigger className="bg-white">
+                                                <SelectValue placeholder="Select a Pandit" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value={"unassigned"}>Unassigned</SelectItem>
+                                                {pandits.map(p => (
+                                                    <SelectItem key={p._id} value={p._id}>{p.name} ({p.specializations?.join(", ") || 'No Specs'})</SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="flex flex-col justify-end">
+                                        <Button
+                                            onClick={handleUpdateExtraDetails}
+                                            disabled={isUpdatingExtra}
+                                            className="bg-orange-600 hover:bg-orange-700"
+                                        >
+                                            {isUpdatingExtra ? 'Saving...' : 'Save Service Details'}
+                                        </Button>
+                                    </div>
+                                </div>
+                                <Separator className="bg-orange-200" />
+                                <div className="grid grid-cols-3 gap-4 pb-2">
+                                    <div>
+                                        <label className="text-sm text-gray-500 block mb-1">Total Amount (₹)</label>
+                                        <input 
+                                            type="number" 
+                                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                            value={payment.totalAmount}
+                                            onChange={(e) => setPayment(prev => ({ ...prev, totalAmount: Number(e.target.value) }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="text-sm text-gray-500 block mb-1">Paid Amount (₹)</label>
+                                        <input 
+                                            type="number" 
+                                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                            value={payment.paidAmount}
+                                            onChange={(e) => setPayment(prev => ({ ...prev, paidAmount: Number(e.target.value) }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="text-sm text-gray-500 block mb-1">Remaining Amount</label>
+                                        <div className="h-10 flex items-center px-3 font-bold text-red-600 text-lg">
+                                            ₹{payment.totalAmount - payment.paidAmount}
+                                        </div>
+                                    </div>
+                                </div>
+                                <Separator className="bg-orange-200" />
+                                <div className="grid grid-cols-2 gap-4 pb-2">
+                                    <div>
+                                        <label className="text-sm text-gray-500 block mb-1">Pandit Payout Amount (₹)</label>
+                                        <input 
+                                            type="number" 
+                                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                            value={payment.panditPayoutAmount}
+                                            onChange={(e) => setPayment(prev => ({ ...prev, panditPayoutAmount: Number(e.target.value) }))}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="text-sm text-gray-500 block mb-1">Pandit Payout Status</label>
+                                        <Select value={payment.panditPayoutStatus} onValueChange={(val) => setPayment(prev => ({ ...prev, panditPayoutStatus: val }))}>
+                                            <SelectTrigger className="bg-white">
+                                                <SelectValue />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="pending">Pending</SelectItem>
+                                                <SelectItem value="paid">Paid</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
                                 </div>
                             </div>
                         </div>

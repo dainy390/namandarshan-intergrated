@@ -192,13 +192,41 @@ const MyTrips = () => {
                                                     <span className="capitalize">{booking.type}</span>
                                                     <span>•</span>
                                                     <span>{formatDate(booking.createdAt || booking.date)}</span>
-                                                    {panditName && (
+                                                    {(booking.assignedPandit || panditName) && (
                                                         <>
                                                             <span>•</span>
-                                                            <span className="font-medium text-primary/80">Pandit: {panditName}</span>
+                                                            <div className="flex items-center gap-1.5 font-medium text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full border border-orange-100">
+                                                                {booking.assignedPandit?.profilePicture ? (
+                                                                    <img src={booking.assignedPandit.profilePicture} alt="Pandit" className="w-5 h-5 rounded-full object-cover" />
+                                                                ) : (
+                                                                    <div className="w-5 h-5 rounded-full bg-orange-200 flex items-center justify-center text-orange-800 text-[10px]">P</div>
+                                                                )}
+                                                                <span>Acharya {booking.assignedPandit?.name || panditName}</span>
+                                                            </div>
                                                         </>
                                                     )}
                                                 </div>
+
+                                                {/* Live Service Progress */}
+                                                {booking.serviceProgress && booking.serviceProgress.length > 0 && (
+                                                    <div className="mt-3 bg-blue-50/50 p-3 rounded-lg border border-blue-100/50">
+                                                        <p className="text-xs font-semibold text-blue-800 uppercase tracking-wider mb-2">Live Progress Tracker</p>
+                                                        <div className="space-y-2">
+                                                            {booking.serviceProgress.map((prog: any, i: number) => (
+                                                                <div key={i} className="flex gap-3 text-sm">
+                                                                    <div className="flex flex-col items-center">
+                                                                        <div className={`w-2 h-2 rounded-full ${i === booking.serviceProgress.length - 1 ? 'bg-blue-600 ring-2 ring-blue-200' : 'bg-blue-300'}`} />
+                                                                        {i !== booking.serviceProgress.length - 1 && <div className="w-0.5 h-full bg-blue-200 mt-1" />}
+                                                                    </div>
+                                                                    <div className="pb-1">
+                                                                        <p className={`font-medium ${i === booking.serviceProgress.length - 1 ? 'text-blue-900' : 'text-blue-600/70'}`}>{prog.status}</p>
+                                                                        {prog.notes && <p className="text-xs text-blue-700/80">{prog.notes}</p>}
+                                                                    </div>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                )}
 
                                                 {/* Extra Details */}
                                                 {(hotelText || taxiText || extraServices) && (

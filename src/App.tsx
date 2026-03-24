@@ -134,6 +134,13 @@ const AllLeadsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ def
 const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DevoteeTrackingCRM })));
 const NewsletterManager = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.NewsletterManager })));
 
+// Pandit Portal Pages
+const PanditLanding = React.lazy(() => import('./pages/PanditPortal/Landing'));
+const PanditLogin = React.lazy(() => import('./pages/PanditPortal/Login'));
+const PanditRegister = React.lazy(() => import('./pages/PanditPortal/Register'));
+const PanditDashboard = React.lazy(() => import('./pages/PanditPortal/Dashboard'));
+const PanditAdminDashboard = React.lazy(() => import('./pages/PanditPortalAdmin/Dashboard'));
+
 const queryClient = new QueryClient();
 
 import UserActivityTracker from "./components/common/UserActivityTracker";
@@ -264,6 +271,13 @@ const App = () => (
                       <Route path="/ops" element={<Navigate to="/ops/login" replace />} />
                       <Route path="/ops/login" element={<OpsLogin />} />
                       <Route path="/ops/dashboard" element={<OpsCRM />} />
+
+                      {/* Pandit Routes */}
+                      <Route path="/pandit-portal" element={<PanditLanding />} />
+                      <Route path="/pandit-portal/login" element={<PanditLogin />} />
+                      <Route path="/pandit-portal/register" element={<PanditRegister />} />
+                      <Route path="/pandit-portal/dashboard" element={<PanditDashboard />} />
+                      <Route path="/pandit-portal-admin" element={<PanditAdminDashboard />} />
 
                       {/* Admin Routes */}
                       <Route path="/admin/login" element={<AdminLogin />} />
