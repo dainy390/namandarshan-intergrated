@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+<<<<<<< HEAD
 import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock, ArrowRightLeft } from "lucide-react";
+=======
+import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock, ArrowRightLeft, ListFilter } from "lucide-react";
+>>>>>>> staging
 import { normalizeCRMRole } from "@/utils/crm";
 
 interface CRMSidebarProps {
@@ -27,6 +31,7 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
         { path: "/crm/puja", icon: Package, label: "PUJA", emoji: "🔔" },
         { path: "/crm/prasadam", icon: Package, label: "PRASADAM", emoji: "🍜" },
         { path: "/crm/inquiry", icon: MessageSquare, label: "INQUIRY", emoji: "" },
+        { path: "/crm/referrals", icon: ListFilter, label: "REFERRALS", emoji: "🔗" },
         { path: "/crm/form-dumps", icon: FileWarning, label: "FORM DUMPS", emoji: "📋" },
     ];
 
@@ -75,6 +80,7 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
                             </Link>
                         )}
 
+<<<<<<< HEAD
                         {normalizedRole === "master_admin" && (
                             <Link
                                 to="/crm/newsletter"
@@ -88,6 +94,8 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle }: CRMSidebarProps) => {
                             </Link>
                         )}
 
+=======
+>>>>>>> staging
                         {["manager", "admin", "master_admin"].includes(normalizedRole) && (
                             <Link
                                 to="/crm/lead-transfers"

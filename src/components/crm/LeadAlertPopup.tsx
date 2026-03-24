@@ -4,7 +4,11 @@ import { X, CheckCircle2, BellRing, Navigation, Clock, User, Sparkles } from "lu
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
+<<<<<<< HEAD
 import { getApiUrl, readJsonResponse } from "@/utils/api";
+=======
+import { getApiUrl } from "@/utils/api";
+>>>>>>> staging
 import { getCRMHeaders, getCRMUser, getCRMUserId } from "@/utils/crm";
 
 interface NewLeadData {

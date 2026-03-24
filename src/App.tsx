@@ -115,6 +115,10 @@ const HinduCalendar = React.lazy(() => import('./pages/HinduCalendar'));
 const CRMLogin = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.CRMLogin })));
 const CRMDashboard = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.CRMDashboard })));
 const AdminPanel = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AdminPanel })));
+<<<<<<< HEAD
+=======
+const TeamStats = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.TeamStats })));
+>>>>>>> staging
 const MasterAnalytics = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.MasterAnalytics })));
 const LeadTransfers = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.LeadTransfers })));
 const BlastMail = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.BlastMail })));
@@ -128,6 +132,7 @@ const ChadhawaCRM = React.lazy(() => import('./pages/CRM').then(module => ({ def
 const PujaCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.PujaCRM })));
 const PrasadamCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.PrasadamCRM })));
 const FormDumpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.FormDumpsCRM })));
+const ReferralsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.ReferralsCRM })));
 const AllLeadsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AllLeadsCRM })));
 const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DevoteeTrackingCRM })));
 const NewsletterManager = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.NewsletterManager })));
@@ -135,6 +140,8 @@ const NewsletterManager = React.lazy(() => import('./pages/CRM').then(module => 
 const queryClient = new QueryClient();
 
 import UserActivityTracker from "./components/common/UserActivityTracker";
+import ReferralTracker from "./components/common/ReferralTracker";
+
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
@@ -143,6 +150,7 @@ const App = () => (
           <SocketProvider>
             <BrowserRouter>
               <UserActivityTracker />
+              <ReferralTracker />
               <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
                 <TooltipProvider>
                   <Toaster />
@@ -237,6 +245,10 @@ const App = () => (
                       <Route path="/crm" element={<CRMLogin />} />
                       <Route path="/crm/dashboard" element={<CRMDashboard />} />
                       <Route path="/crm/admin" element={<AdminPanel />} />
+<<<<<<< HEAD
+=======
+                      <Route path="/crm/team-stats" element={<TeamStats />} />
+>>>>>>> staging
                       <Route path="/crm/master-analytics" element={<MasterAnalytics />} />
                       <Route path="/crm/lead-transfers" element={<LeadTransfers />} />
                       <Route path="/crm/blast-mail" element={<BlastMail />} />
@@ -245,6 +257,7 @@ const App = () => (
                       <Route path="/crm/yatra" element={<YatraCRM />} />
                       <Route path="/crm/package" element={<YatraCRM />} />
                       <Route path="/crm/inquiry" element={<InquiryCRM />} />
+                      <Route path="/crm/referrals" element={<ReferralsCRM />} />
                       <Route path="/crm/all-leads" element={<AllLeadsCRM />} />
                       <Route path="/crm/tracking" element={<DevoteeTrackingCRM />} />
                       <Route path="/crm/chadhawa" element={<ChadhawaCRM />} />

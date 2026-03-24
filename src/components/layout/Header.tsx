@@ -27,10 +27,10 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { name: "Yatra Packages", href: "/yatra" },
     { name: "Temples", href: "/temples" },
     { name: "Darshan", href: "/darshan" },
     { name: "Puja", href: "/puja" },
+    { name: "Yatra Packages", href: "/yatra" },
     { name: "Prasadam", href: "/prasadam" },
     { name: "Chadhava", href: "/chadhava" },
   ];

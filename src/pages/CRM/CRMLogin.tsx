@@ -208,6 +208,7 @@ const CRMLogin = () => {
                                 />
                             </div>
 
+<<<<<<< HEAD
                             <div>
                                 <Input
                                     type="password"
@@ -228,6 +229,18 @@ const CRMLogin = () => {
                             </Button>
                         </form>
                     )}
+=======
+                        <div>
+                            <Input
+                                type="password"
+                                placeholder="Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                className="h-14 px-6 text-base border-gray-200 rounded-2xl focus:border-orange-500 focus:ring-orange-500"
+                            />
+                        </div>
+>>>>>>> staging
 
                     {/* STEP 2: EMAIL SETUP (For existing users without email) */}
                     {step === 2 && (

@@ -1,6 +1,7 @@
 export { default as CRMLogin } from "./CRMLogin";
 export { default as CRMDashboard } from "./CRMDashboard";
 export { default as AdminPanel } from "./AdminPanel";
+export { default as TeamStats } from "./TeamStats";
 export { default as MasterAnalytics } from "./MasterAnalytics";
 export { default as LeadTransfers } from "./LeadTransfers";
 export { default as BlastMail } from "./BlastMail";
@@ -10,6 +11,7 @@ export { default as YatraCRM } from "./PackageCRM";
 export { default as InquiryCRM } from "./InquiryCRM";
 export { default as OpsCRM } from "./OpsCRM";
 export { default as FormDumpsCRM } from "./FormDumpsCRM";
+export { default as ReferralsCRM } from "./ReferralsCRM";
 export { default as AllLeadsCRM } from "./AllLeadsCRM";
 export { default as DevoteeTrackingCRM } from "./DevoteeTrackingCRM";
 export { default as ChadhawaCRM } from "./ChadhawaCRM";

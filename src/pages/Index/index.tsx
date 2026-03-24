@@ -33,9 +33,10 @@ const schemas = [
         "telephone": "+91 93119 73199",
         "email": "sales@namandarshan.com",
         "sameAs": [
-          "https://www.facebook.com/",
-          "https://www.instagram.com/",
-          "https://www.youtube.com/"
+          "https://www.facebook.com/people/Naman-Darshan/61562897897801/",
+          "https://www.instagram.com/namandarshan5/",
+          "https://www.youtube.com/@Naman.Darshan?themeRefresh=1",
+          "https://www.linkedin.com/company/naman-darshan/"
         ]
       },
       {

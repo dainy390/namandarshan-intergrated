@@ -80,7 +80,11 @@ const YatraCRM = () => {
             const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
                 headers: getCRMHeaders(user),
             });
+<<<<<<< HEAD
             const data = await readJsonResponse(response);
+=======
+            const data = await response.json();
+>>>>>>> staging
 
             if (data.success) {
                 setPackages(data.data);

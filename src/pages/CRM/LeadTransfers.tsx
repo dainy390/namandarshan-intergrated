@@ -6,7 +6,11 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+<<<<<<< HEAD
 import { getApiUrl, readJsonResponse } from "@/utils/api";
+=======
+import { getApiUrl } from "@/utils/api";
+>>>>>>> staging
 import { getCRMHeaders, getCRMUser, isManagerOrAbove, normalizeCRMRole } from "@/utils/crm";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
@@ -55,7 +59,11 @@ const LeadTransfers = () => {
             const response = await fetch(getApiUrl("/api/crm/lead-transfers/users"), {
                 headers: getCRMHeaders(user),
             });
+<<<<<<< HEAD
             const data = await readJsonResponse(response);
+=======
+            const data = await response.json();
+>>>>>>> staging
 
             if (!data.success) {
                 throw new Error(data.message || "Failed to load CRM users");
@@ -86,7 +94,11 @@ const LeadTransfers = () => {
                 getApiUrl(`/api/crm/lead-transfers/preview?fromUserId=${encodeURIComponent(sourceUserId)}`),
                 { headers: getCRMHeaders(user) }
             );
+<<<<<<< HEAD
             const data = await readJsonResponse(response);
+=======
+            const data = await response.json();
+>>>>>>> staging
 
             if (!data.success) {
                 throw new Error(data.message || "Failed to load transfer preview");
@@ -164,7 +176,11 @@ const LeadTransfers = () => {
                     note,
                 }),
             });
+<<<<<<< HEAD
             const data = await readJsonResponse(response);
+=======
+            const data = await response.json();
+>>>>>>> staging
 
             if (!data.success) {
                 throw new Error(data.message || "Failed to transfer assigned leads");

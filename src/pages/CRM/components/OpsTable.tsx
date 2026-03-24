@@ -81,7 +81,11 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                 method: "DELETE",
                 headers: getCRMHeaders(user),
             });
+<<<<<<< HEAD
             const result = await readJsonResponse(response);
+=======
+            const result = await response.json();
+>>>>>>> staging
             if (result.success) {
                 toast({ title: "Success", description: "Fulfilment deleted successfully" });
                 onRefresh();

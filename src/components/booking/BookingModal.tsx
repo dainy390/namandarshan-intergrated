@@ -73,7 +73,9 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, i
             bookingDetails: {
                 date: formData.date,
                 message: formData.request
-            }
+            },
+            referredBy: localStorage.getItem("naman_referral_code") || undefined,
+            source: localStorage.getItem("naman_referral_code") ? "referral" : "website"
         };
 
         try {
@@ -86,7 +88,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, i
             if (res.ok) {
                 markConverted();
                 toast.success("Booking submitted successfully!", { description: "We will contact you shortly." });
-                const message = `Namaste 🙏\n\nI just booked a service using the form.\n\n*Name:* ${formData.name}\n*Service:* ${serviceName || title || "General Inquiry"}\n*Date:* ${formData.date}\n*Email:* ${formData.email}\n*Request:* ${formData.request}\n\nPlease confirm my booking.`;
+                const message = `Namaste \u{1F64F}\n\nI just booked a service using the form.\n\n*Name:* ${formData.name}\n*Service:* ${serviceName || title || "General Inquiry"}\n*Date:* ${formData.date}\n*Email:* ${formData.email}\n*Request:* ${formData.request}\n\nPlease confirm my booking.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
                 
                 onClose();
