@@ -30,7 +30,8 @@ const ChadhavaForm = () => {
         faqs: [] as FAQ[],
         seoTitle: "",
         seoDescription: "",
-        seoKeywords: ""
+        seoKeywords: "",
+        structuredData: ""
     });
 
     const [imageSource, setImageSource] = useState<'url' | 'public'>('url');
@@ -62,7 +63,8 @@ const ChadhavaForm = () => {
                 faqs: data.faqs || [],
                 seoTitle: data.seoTitle || "",
                 seoDescription: data.seoDescription || "",
-                seoKeywords: data.seoKeywords || ""
+                seoKeywords: data.seoKeywords || "",
+                structuredData: data.structuredData || ""
             });
         } catch (error) {
             console.error("Error fetching chadhava:", error);
@@ -242,6 +244,20 @@ const ChadhavaForm = () => {
                     <div className="space-y-2">
                         <label className="text-sm font-medium">SEO Keywords</label>
                         <Input name="seoKeywords" value={formData.seoKeywords} onChange={handleChange} placeholder="keyword1, keyword2, keyword3" />
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium">Structured Data (JSON-LD)</label>
+                        <p className="text-xs text-slate-500 mb-2">Paste valid JSON object OR the entire <code>&lt;script&gt;</code> tag.</p>
+                        <Textarea
+                            name="structuredData"
+                            value={typeof formData.structuredData === 'object' ? JSON.stringify(formData.structuredData, null, 2) : formData.structuredData}
+                            onChange={(e) => {
+                                setFormData({ ...formData, structuredData: e.target.value });
+                            }}
+                            rows={10}
+                            placeholder='{ "@context": "https://schema.org", "@type": "Product", ... }'
+                            className="font-mono text-xs"
+                        />
                     </div>
                 </div>
 

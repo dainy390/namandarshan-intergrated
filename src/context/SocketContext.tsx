@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { io, Socket } from "socket.io-client";
-import { getApiUrl } from "@/utils/api";
+import { getApiBaseUrl } from "@/utils/api";
 
 interface SocketContextType {
     socket: Socket | null;
@@ -19,16 +19,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     const [isConnected, setIsConnected] = useState(false);
 
     useEffect(() => {
-        const rawApiUrl = getApiUrl("");
-        const urlObj = new URL(rawApiUrl);
-
-        // In local development, getApiUrl gives localhost:8080 which is the vite proxy.
-        // But the vite proxy only routes `/api`. Websockets try to hit `/socket.io`.
-        // So we need to explicitly connect to the backend server port (5001) in dev.
-        let socketServerOrigin = urlObj.origin;
-        if (socketServerOrigin.includes("http://namandarshan.com") || socketServerOrigin.includes("https://namandarshan.com")) {
-            socketServerOrigin = "http://52.66.103.126:5001";
-        }
+        const socketServerOrigin = new URL(getApiBaseUrl()).origin;
 
         const socketInstance = io(socketServerOrigin, {
             reconnectionAttempts: 5,

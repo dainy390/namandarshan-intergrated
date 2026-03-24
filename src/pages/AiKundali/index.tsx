@@ -5,6 +5,7 @@ import { generateKundali, BirthDetails } from "@/lib/kundali/kundali";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const features = [
   { sym: "🪐", title: "Planetary Positions", desc: "Full Graha analysis with Nakshatra & Pada" },
@@ -49,7 +50,7 @@ const AiKundali = () => {
       <Header />
 
       {/* ─── Two-column hero + form ─── */}
-      <section className="relative overflow-hidden pt-24 lg:pt-32">
+      <section className="relative overflow-hidden pt-36 md:pt-48 lg:pt-52">
         {/* Subtle saffron gradient background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/5 pointer-events-none" />
         {/* Faint ॐ watermark */}
@@ -57,7 +58,16 @@ const AiKundali = () => {
           <span className="text-[28rem] leading-none text-primary animate-spin-slow">ॐ</span>
         </div>
 
-        <div className="relative z-10 container max-w-6xl mx-auto px-4 py-12 md:py-16">
+        <div className="relative z-10 container max-w-6xl mx-auto px-4 py-12 md:py-8">
+          {/* Breadcrumbs and Share */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/50 backdrop-blur-sm p-4 rounded-2xl border border-primary/10 mb-8">
+            <nav className="flex items-center space-x-2 text-sm text-muted-foreground">
+              <a href="/" className="hover:text-primary transition-colors">Home</a>
+              <span>/</span>
+              <span className="text-primary font-medium">Ai Kundali</span>
+            </nav>
+            <ShareGuide />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
             {/* ── LEFT: Text content ── */}
@@ -158,6 +168,7 @@ const AiKundali = () => {
             </div>
 
           </div>
+
         </div>
       </section>
 

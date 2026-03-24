@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import YatraPackageCard from "./Yatra/components/YatraPackageCard";
 import FilterBar from "@/components/common/FilterBar";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const yatraPackages = [
     {
@@ -73,8 +74,17 @@ const ExclusivePackages = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <Header />
-            <main className="flex-grow pt-48 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
+                    {/* Breadcrumbs and Share */}
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100 mb-8">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">Exclusive Packages</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
                     {/* Hero Section */}
                     <div className="text-center mb-16">
                         <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 leading-tight">
@@ -128,6 +138,7 @@ const ExclusivePackages = () => {
                             </a>
                         </div>
                     </div>
+
                 </div>
             </main>
             <Footer />

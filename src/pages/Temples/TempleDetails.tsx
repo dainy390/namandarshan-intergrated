@@ -15,10 +15,9 @@ import BookingModal from "@/components/booking/BookingModal";
 import RequestServiceModal from "@/components/booking/RequestServiceModal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { offerings } from "@/pages/Chadhava/data";
-import { prasadams } from "@/pages/Prasadam/data";
 import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const TempleDetails = () => {
     const { slug } = useParams();
@@ -35,7 +34,11 @@ const TempleDetails = () => {
         setIsBookingOpen(searchParams.get("form") === formId);
     }, [searchParams, formId]);
 
-    const handleOpen = () => {
+    const handleOpen = (e?: React.MouseEvent) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
         setSearchParams(prev => {
             const newParams = new URLSearchParams(prev);
             newParams.set("form", formId);
@@ -48,20 +51,20 @@ const TempleDetails = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     // Request Modal State (Derived from URL)
     const requestFormId = searchParams.get("form");
-    const isRequestModalOpen = requestFormId === `book-chadhava-${slug}` || requestFormId === `book-prasadam-${slug}`;
-    const requestServiceType = requestFormId === `book-chadhava-${slug}` ? "Chadhava" : "Prasadam";
+    const isRequestModalOpen = !!requestFormId && (requestFormId.includes("book-chadhava") || requestFormId.includes("book-prasadam"));
+    const requestServiceType = requestFormId?.includes("chadhava") ? "Chadhava" : "Prasadam";
 
     const handleRequestOpen = (type: "Chadhava" | "Prasadam") => {
         setSearchParams(prev => {
             const newParams = new URLSearchParams(prev);
             newParams.set("form", `book-${type.toLowerCase()}-${slug}`);
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     const handleRequestClose = () => {
@@ -69,58 +72,25 @@ const TempleDetails = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
-    const handleChadhavaClick = () => {
-        if (!temple) return;
-
-        // Extract meaningful keywords from temple name
-        const templeKeywords = temple.name.toLowerCase().split(/\s+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan'].includes(w));
-
-        // Find existing Chadhava offering using keyword matching
-        const foundOffering = offerings.find(o => {
-            const offeringKeywords = [
-                ...o.name.toLowerCase().split(/\s+/),
-                ...(o.templeName ? o.templeName.toLowerCase().split(/\s+/) : [])
-            ];
-
-            // Check if any significant temple keyword exists in offering keywords
-            return templeKeywords.some((dw: string) => offeringKeywords.some(ow => ow.includes(dw) || dw.includes(ow)));
-        });
-
-        if (foundOffering) {
-            navigate(`/chadhava/${foundOffering.id}`);
-        } else {
-            handleRequestOpen("Chadhava");
+    const handleChadhavaClick = (e: React.MouseEvent) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
         }
+        if (!temple) return;
+        handleRequestOpen("Chadhava");
     };
 
-    const handlePrasadamClick = () => {
-        if (!temple) return;
-
-        // Extract meaningful keywords from temple name
-        const templeKeywords = temple.name.toLowerCase().split(/\s+/)
-            .filter((w: string) => w.length > 3 && !['temple', 'shree', 'mandir', 'seva', 'pooja', 'darshan'].includes(w));
-
-        // Find existing Prasadam using keyword matching
-        const foundPrasadam = prasadams.find(p => {
-            const prasadamKeywords = [
-                ...p.title.toLowerCase().split(/\s+/),
-                ...p.templeName.toLowerCase().split(/\s+/),
-                ...p.location.toLowerCase().split(/\s+/)
-            ];
-
-            // Check if any significant temple keyword exists in prasadam keywords
-            return templeKeywords.some((dw: string) => prasadamKeywords.some(pw => pw.includes(dw) || dw.includes(pw)));
-        });
-
-        if (foundPrasadam) {
-            navigate(`/prasadam/${foundPrasadam.id}`);
-        } else {
-            handleRequestOpen("Prasadam");
+    const handlePrasadamClick = (e: React.MouseEvent) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
         }
+        if (!temple) return;
+        handleRequestOpen("Prasadam");
     };
 
     useEffect(() => {
@@ -130,27 +100,6 @@ const TempleDetails = () => {
             .then(data => {
                 setTemple(data);
                 setLoading(false);
-
-                // SEO Updates
-                if (data.seoTitle) document.title = data.seoTitle;
-                if (data.seoDescription) {
-                    let metaDescription = document.querySelector('meta[name="description"]');
-                    if (!metaDescription) {
-                        metaDescription = document.createElement('meta');
-                        metaDescription.setAttribute('name', 'description');
-                        document.head.appendChild(metaDescription);
-                    }
-                    metaDescription.setAttribute('content', data.seoDescription);
-                }
-                if (data.seoKeywords) {
-                    let metaKeywords = document.querySelector('meta[name="keywords"]');
-                    if (!metaKeywords) {
-                        metaKeywords = document.createElement('meta');
-                        metaKeywords.setAttribute('name', 'keywords');
-                        document.head.appendChild(metaKeywords);
-                    }
-                    metaKeywords.setAttribute('content', data.seoKeywords);
-                }
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
@@ -168,36 +117,8 @@ const TempleDetails = () => {
                 description={temple.seoDescription || `Complete guide to ${temple.name}, ${temple.location}. Timings, History, and Online Darshan Booking.`}
                 keywords={temple.seoKeywords || [temple.name, "Temple Darshan", "Online Booking", temple.location]}
                 image={temple.image}
+                structuredData={temple.structuredData}
             />
-            {temple.structuredData && (
-                <Helmet>
-                    {(() => {
-                        const strData = typeof temple.structuredData === 'string' ? temple.structuredData : '';
-                        if (strData.includes('<script')) {
-                            const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
-                            const scripts = [];
-                            let match;
-                            while ((match = regex.exec(strData)) !== null) {
-                                scripts.push(match[1]);
-                            }
-                            if (scripts.length > 0) {
-                                return scripts.map((scriptContent, idx) => (
-                                    <script key={idx} type="application/ld+json">
-                                        {scriptContent}
-                                    </script>
-                                ));
-                            }
-                        }
-                        return (
-                            <script type="application/ld+json">
-                                {typeof temple.structuredData === 'string'
-                                    ? temple.structuredData
-                                    : JSON.stringify(temple.structuredData)}
-                            </script>
-                        );
-                    })()}
-                </Helmet>
-            )}
             <Header />
             <BookingModal
                 isOpen={isBookingOpen}
@@ -213,7 +134,7 @@ const TempleDetails = () => {
             />
 
             {/* Hero Section */}
-            <div className="relative h-[60vh] w-full mt-28 md:mt-32">
+            <div className="relative h-[60vh] w-full mt-40 md:mt-44 lg:mt-48">
                 <img
                     src={temple.image}
                     alt={temple.name}
@@ -273,15 +194,21 @@ const TempleDetails = () => {
                 </div>
             </div>
 
-            {/* Breadcrumb */}
+            {/* Breadcrumb and Share */}
             <div className="bg-muted py-4 border-b">
                 <div className="container mx-auto px-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <Link to="/temples" className="hover:text-primary transition-colors">Temples</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <span className="text-foreground font-medium">{temple.name}</span>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <Link to="/temples" className="hover:text-primary transition-colors">Temples</Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-foreground font-medium">{temple.name}</span>
+                        </div>
+                        <ShareGuide 
+                            pageTitle={temple.name} 
+                            description={temple.seoDescription || temple.description?.slice(0, 160)}
+                        />
                     </div>
                 </div>
             </div>
@@ -418,7 +345,9 @@ const TempleDetails = () => {
                         <div
                             className="bg-card border rounded-xl p-6 shadow-sm sticky top-36"
                         >
-                            <h3 className="font-display text-2xl font-bold mb-6">Visitor Information</h3>
+                            <div className="flex justify-between items-start gap-4 mb-6">
+                                <h3 className="font-display text-2xl font-bold">Visitor Information</h3>
+                            </div>
 
                             {temple.liveDarshanUrl && (
                                 <a

@@ -13,11 +13,12 @@ import BarChartComponent from "./components/BarChartComponent";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import { useSidebar } from "@/hooks/useSidebar";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import AllLeadsTable from "./components/AllLeadsTable";
 import LeadFormModal from "./components/LeadFormModal";
 import LeadDetailsModal from "./components/LeadDetailsModal";
 import AIInsightsSection from "./components/AIInsightsSection";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const CRMDashboard = () => {
     const navigate = useNavigate();
@@ -39,12 +40,12 @@ const CRMDashboard = () => {
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     useEffect(() => {
@@ -61,8 +62,8 @@ const CRMDashboard = () => {
             params.append("limit", "10"); // Show latest 10 on dashboard
 
             const [bookingsRes, ordersRes] = await Promise.allSettled([
-                fetch(getApiUrl(`/api/crm/bookings?${params}`)),
-                fetch(getApiUrl(`/api/orders?${params}`))
+                fetch(getApiUrl(`/api/crm/bookings?${params}`), { headers: getCRMHeaders(user) }),
+                fetch(getApiUrl(`/api/orders?${params}`), { headers: getCRMHeaders(user) })
             ]);
 
             let mergedData: any[] = [];
@@ -101,8 +102,8 @@ const CRMDashboard = () => {
             if (dateRange === 'month') {
                 url += `&month=${selectedMonth}&year=${selectedYear}`;
             }
-            const response = await fetch(getApiUrl(url));
-            const data = await response.json();
+            const response = await fetch(getApiUrl(url), { headers: getCRMHeaders(user) });
+            const data = await readJsonResponse(response);
             if (data.success) {
                 setAnalytics(data.data);
             }

@@ -117,7 +117,7 @@ const Yatra = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     useEffect(() => {
@@ -159,7 +159,7 @@ const Yatra = () => {
                 isOpen={isAstroBookingOpen}
                 onClose={handleAstroClose}
             />
-            <main className="flex-grow pt-24 md:pt-48 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
 
                 {/* New Hero Section */}
                 <div className="relative h-[450px] w-full mt-0 md:mt-0 flex items-center justify-center overflow-hidden">

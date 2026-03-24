@@ -5,6 +5,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, MapPin, Share2, Facebook, Twitter, Linkedin, Flame, Droplets, Music, Heart, Sun, Clock, BookOpen, AlertCircle, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 
 const Holi2026Blog = () => {
     // Scroll to top on mount
@@ -121,6 +122,7 @@ const Holi2026Blog = () => {
             <SEO
                 title="Holi Festival 2026 Guide – History, Rituals, Holika Dahan & Holi Puja Significance"
                 description="Discover Holi Festival 2026 history, rituals, Holika Dahan rules, holika dahan items, holi ka dahan meaning, and holi puja significance. Complete spiritual and cultural guide."
+                image="/assets/Holibanner.png"
                 keywords={[
                     "holika dahan", "holi puja", "holi festival 2026", "holi rituals", "holi significance", "holi history", "holi celebration india",
                     "holika dahan items list", "holi ka dahan meaning and rules", "holi puja vidhi step by step", "holika dahan timing 2026",
@@ -141,7 +143,13 @@ const Holi2026Blog = () => {
 
             <Header />
 
-            <main className="pt-24 pb-12">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
+                <div className="container mx-auto px-4 mb-6">
+                    <BlogBreadcrumb 
+                        pageTitle="Holi Festival 2026 Guide" 
+                        description="Discover Holi Festival 2026 history, rituals, Holika Dahan rules, and spiritual significance in this complete guide."
+                    />
+                </div>
                 {/* Hero Section */}
                 <div className="relative h-[60vh] min-h-[400px] w-full bg-orange-100 overflow-hidden">
                     <img
@@ -152,9 +160,12 @@ const Holi2026Blog = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end">
                         <div className="w-full px-6 md:px-12 pb-12 text-white">
                             <div className="max-w-4xl">
-                                <span className="inline-block px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full mb-4 uppercase tracking-wider">
-                                    Festivals of India
-                                </span>
+                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                                    <span className="inline-block w-fit px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full uppercase tracking-wider">
+                                        Festivals of India
+                                    </span>
+
+                                </div>
                                 <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
                                     Holi Festival 2026: History, Significance, Rituals & Celebration Guide
                                 </h1>
@@ -372,72 +383,54 @@ const Holi2026Blog = () => {
 
                     {/* Sidebar */}
                     <div className="lg:col-span-4 space-y-8">
-                        {/* Quick Facts */}
-                        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                            <h3 className="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
-                                <BookOpen className="w-5 h-5 text-orange-500" />
-                                Holi 2026 At A Glance
-                            </h3>
-                            <div className="space-y-4">
-                                <div className="flex justify-between items-center py-2 border-b border-gray-50">
-                                    <span className="text-gray-600 text-sm">Festival Name</span>
-                                    <span className="font-medium text-gray-900 text-sm">Holi / Dhulandi</span>
-                                </div>
-                                <div className="flex justify-between items-center py-2 border-b border-gray-50">
-                                    <span className="text-gray-600 text-sm">Date</span>
-                                    <span className="font-medium text-gray-900 text-sm">March 3-4, 2026</span>
-                                </div>
-                                <div className="flex justify-between items-center py-2 border-b border-gray-50">
-                                    <span className="text-gray-600 text-sm">Hindu Month</span>
-                                    <span className="font-medium text-gray-900 text-sm">Phalguna Purnima</span>
-                                </div>
-                                <div className="flex justify-between items-center py-2 border-b border-gray-50">
-                                    <span className="text-gray-600 text-sm">Preceding Ritual</span>
-                                    <span className="font-medium text-gray-900 text-sm">Holika Dahan</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Popular Yatras */}
-                        <div className="bg-orange-50 rounded-2xl p-6">
-                            <h3 className="font-bold text-xl text-gray-900 mb-4">Plan Your Spiritual Yatra</h3>
-                            <p className="text-sm text-gray-600 mb-6">Experience the divine energy of India's most sacred temples this spring.</p>
-                            <div className="space-y-3">
-                                <Link to="/vrindavan-yatra" className="bg-white hover:bg-orange-100 transition-colors p-3 rounded-lg border border-orange-100 flex items-center justify-between group">
-                                    <span className="font-medium text-gray-800 group-hover:text-orange-700">Vrindavan Holi Tour</span>
-                                    <ArrowLeft className="w-4 h-4 rotate-180 text-orange-400" />
-                                </Link>
-                                <Link to="/char-dham-yatra" className="bg-white hover:bg-orange-100 transition-colors p-3 rounded-lg border border-orange-100 flex items-center justify-between group">
-                                    <span className="font-medium text-gray-800 group-hover:text-orange-700">Char Dham Yatra</span>
-                                    <ArrowLeft className="w-4 h-4 rotate-180 text-orange-400" />
-                                </Link>
-                                <Link to="/kedarnath-yatra" className="bg-white hover:bg-orange-100 transition-colors p-3 rounded-lg border border-orange-100 flex items-center justify-between group">
-                                    <span className="font-medium text-gray-800 group-hover:text-orange-700">Kedarnath Yatra</span>
-                                    <ArrowLeft className="w-4 h-4 rotate-180 text-orange-400" />
-                                </Link>
-                            </div>
-                        </div>
-
                         {/* Share */}
-                        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                            <h3 className="font-bold text-lg text-gray-900 mb-4 flex items-center gap-2">
-                                <Share2 className="w-5 h-5 text-gray-500" />
-                                Share this guide
-                            </h3>
-                            <div className="flex gap-2">
-                                <Button size="sm" variant="outline" className="flex-1" onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(title + " " + shareUrl)}`)}>
-                                    <span className="sr-only">WhatsApp</span>
-                                    WA
-                                </Button>
-                                <Button size="sm" variant="outline" className="flex-1" onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`)}>
-                                    <Facebook className="w-4 h-4" />
-                                </Button>
-                                <Button size="sm" variant="outline" className="flex-1" onClick={() => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`)}>
-                                    <Twitter className="w-4 h-4" />
-                                </Button>
-                                <Button size="sm" variant="outline" className="flex-1" onClick={() => navigator.clipboard.writeText(shareUrl).then(() => alert('Link copied!'))}>
-                                    Copy
-                                </Button>
+                        <div className="sticky top-40 md:top-48 lg:top-52">
+                            <div className="space-y-8">
+                                {/* Quick Facts */}
+                                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                                    <h3 className="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
+                                        <BookOpen className="w-5 h-5 text-orange-500" />
+                                        Holi 2026 At A Glance
+                                    </h3>
+                                    <div className="space-y-4">
+                                        <div className="flex justify-between items-center py-2 border-b border-gray-50">
+                                            <span className="text-gray-600 text-sm">Festival Name</span>
+                                            <span className="font-medium text-gray-900 text-sm">Holi / Dhulandi</span>
+                                        </div>
+                                        <div className="flex justify-between items-center py-2 border-b border-gray-50">
+                                            <span className="text-gray-600 text-sm">Date</span>
+                                            <span className="font-medium text-gray-900 text-sm">March 3-4, 2026</span>
+                                        </div>
+                                        <div className="flex justify-between items-center py-2 border-b border-gray-50">
+                                            <span className="text-gray-600 text-sm">Hindu Month</span>
+                                            <span className="font-medium text-gray-900 text-sm">Phalguna Purnima</span>
+                                        </div>
+                                        <div className="flex justify-between items-center py-2 border-b border-gray-50">
+                                            <span className="text-gray-600 text-sm">Preceding Ritual</span>
+                                            <span className="font-medium text-gray-900 text-sm">Holika Dahan</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Popular Yatras */}
+                                <div className="bg-orange-50 rounded-2xl p-6">
+                                    <h3 className="font-bold text-xl text-gray-900 mb-4">Plan Your Spiritual Yatra</h3>
+                                    <p className="text-sm text-gray-600 mb-6">Experience the divine energy of India's most sacred temples this spring.</p>
+                                    <div className="space-y-3">
+                                        <Link to="/vrindavan-yatra" className="bg-white hover:bg-orange-100 transition-colors p-3 rounded-lg border border-orange-100 flex items-center justify-between group">
+                                            <span className="font-medium text-gray-800 group-hover:text-orange-700">Vrindavan Holi Tour</span>
+                                            <ArrowLeft className="w-4 h-4 rotate-180 text-orange-400" />
+                                        </Link>
+                                        <Link to="/char-dham-yatra" className="bg-white hover:bg-orange-100 transition-colors p-3 rounded-lg border border-orange-100 flex items-center justify-between group">
+                                            <span className="font-medium text-gray-800 group-hover:text-orange-700">Char Dham Yatra</span>
+                                            <ArrowLeft className="w-4 h-4 rotate-180 text-orange-400" />
+                                        </Link>
+                                        <Link to="/kedarnath-yatra" className="bg-white hover:bg-orange-100 transition-colors p-3 rounded-lg border border-orange-100 flex items-center justify-between group">
+                                            <span className="font-medium text-gray-800 group-hover:text-orange-700">Kedarnath Yatra</span>
+                                            <ArrowLeft className="w-4 h-4 rotate-180 text-orange-400" />
+                                        </Link>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

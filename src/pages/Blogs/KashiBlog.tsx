@@ -1,9 +1,11 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Flame } from "lucide-react";
+import { ChevronRight, Flame } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
 import LeadForm from "@/components/common/LeadForm";
+
 
 const KashiBlog = () => {
     const tableOfContents = [
@@ -30,23 +32,16 @@ const KashiBlog = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <Header />
-            <main className="pt-32 pb-16">
+            <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
-                    <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
-                        <Link to="/" className="hover:text-primary flex items-center gap-1">
-                            <Home className="w-4 h-4" /> Home
-                        </Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <Link to="/blogs" className="hover:text-primary">Blog</Link>
-                        <ChevronRight className="w-4 h-4" />
-                        <span className="text-primary font-medium">Kashi: City of Light</span>
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Kashi: City of Light" />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
-                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
+                                                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -81,7 +76,7 @@ const KashiBlog = () => {
                                     </div>
                                 </div>
 
-                                <div className="w-full mb-8">
+                                <div className="sticky top-40 md:top-48 lg:top-52">
                                     <img
                                         src="/kashi-vishwanath.png"
                                         alt="Kashi Varanasi"
@@ -139,7 +134,8 @@ const KashiBlog = () => {
 
                         {/* Right Sidebar - Recent Posts */}
                         <aside className="lg:col-span-3">
-                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-36 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
+                                <div>
                                 <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
                                 <div className="space-y-4 mt-6">
                                     {recentPosts.map((post, index) => (
@@ -153,6 +149,7 @@ const KashiBlog = () => {
                                             </p>
                                         </Link>
                                     ))}
+                                </div>
                                 </div>
                             </div>
                         </aside>

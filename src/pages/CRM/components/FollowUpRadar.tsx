@@ -11,9 +11,10 @@ import {
 } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 interface RadarItem {
     id: string;
@@ -33,13 +34,18 @@ const FollowUpRadar = () => {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
     const { toast } = useToast();
+    const crmUser = getCRMUser();
 
     const fetchTasks = async () => {
         setLoading(true);
         try {
             const [leadsResponse, bookingsResponse] = await Promise.all([
-                fetch(getApiUrl('/api/crm/leads?hasNextAction=true&limit=50&sort=nextAction.dueDate')),
-                fetch(getApiUrl('/api/crm/bookings?hasNextAction=true&limit=50&sort=nextAction.actionDate'))
+                fetch(getApiUrl('/api/crm/leads?hasNextAction=true&limit=50&sort=nextAction.dueDate'), {
+                    headers: getCRMHeaders(crmUser),
+                }),
+                fetch(getApiUrl('/api/crm/bookings?hasNextAction=true&limit=50&sort=nextAction.actionDate'), {
+                    headers: getCRMHeaders(crmUser),
+                })
             ]);
 
             const leadsData = await leadsResponse.json();
@@ -112,11 +118,11 @@ const FollowUpRadar = () => {
 
             const response = await fetch(getApiUrl(endpoint), {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: getCRMHeaders(crmUser, true),
                 body: JSON.stringify(updateBody)
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 toast({ title: "Task Completed", description: "Follow-up mark as done." });
                 fetchTasks();

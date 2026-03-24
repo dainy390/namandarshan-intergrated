@@ -35,6 +35,15 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
+  // New: Ram Navami Special Offer Banner (25% OFF)
+  {
+    image: "/assets/ram-navami-offer-banner.png",
+    tagline: "",
+    heading: "",
+    cta: "Book Darshan Now",
+    path: "/darshan",
+    hideOverlay: true,
+  },
   // New: Ram Janmbhoomi VIP Darshan Banner
   {
     image: "/assets/ram-mandir-banner.webp",
@@ -67,10 +76,10 @@ const heroSlides: HeroSlide[] = [
   //   cta: "Speak With Our Team",
   //   path: "/darshan/banke-bihari",
   // },
-  // New: International Temple Darshan Banner
+
+  // New: International Temple Darshan Banner 
   {
-    image:
-      "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     tagline: "",
     heading: "",
     cta: "Explore Temples",
@@ -319,8 +328,14 @@ const HeroSection = () => {
     heroSlides[currentSlide].path === "/international-temples";
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100vh-6rem)] md:min-h-[calc(100vh-7rem)] mt-28 md:mt-32">
+    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/ram-navami-offer-banner.png"
+          fetchPriority="high"
+        />
         {/* Preload first slide images (mobile and desktop) */}
         <link
           rel="preload"
@@ -368,7 +383,7 @@ const HeroSection = () => {
                     ? slide.heading
                     : "Hero Section Background"
                 }
-                decoding="async"
+                decoding={index === 0 ? "sync" : "async"}
                 className={`absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
                 style={slide.style || {}}
                 loading={index === 0 ? "eager" : "lazy"}
@@ -413,22 +428,9 @@ const HeroSection = () => {
               // Special case for International Temple Darshan: Dual Action
               // Special case for International Temple Darshan: Manual WhatsApp Redirect
               if (
-                heroSlides[currentSlide].heading === "" &&
                 heroSlides[currentSlide].path === "/international-temples"
               ) {
-                openWhatsApp(
-                  "919311973199",
-                  "I am interested in International Temple",
-                );
                 navigate("/darshan?category=international#available-darshans");
-              } else if (
-                heroSlides[currentSlide].heading ===
-                "International Temple Darshan"
-              ) {
-                openWhatsApp(
-                  "919311973199",
-                  "I am interested in International Temple",
-                );
               } else if (heroSlides[currentSlide].isExternal) {
                 window.open(heroSlides[currentSlide].path, "_blank");
               } else {
@@ -513,7 +515,6 @@ const HeroSection = () => {
               onClick={() => {
                 const slidedata = heroSlides[currentSlide];
                 if (slidedata.path === "/international-temples") {
-                  openWhatsApp("919311973199", "I am interested in International Temple");
                   navigate("/darshan?category=international#available-darshans");
                 } else if (slidedata.isExternal) {
                   window.open(slidedata.path, "_blank");

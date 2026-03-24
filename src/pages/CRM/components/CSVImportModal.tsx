@@ -5,7 +5,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Upload, FileText, CheckCircle, XCircle, Download } from "lucide-react";
 
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 interface CSVImportModalProps {
     isOpen: boolean;
@@ -89,11 +90,11 @@ const CSVImportModal = ({ isOpen, onClose, onSuccess, serviceType }: CSVImportMo
                 // Send to backend
                 const response = await fetch(getApiUrl("/api/crm/csv-import"), {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: getCRMHeaders(getCRMUser(), true),
                     body: JSON.stringify({ records, serviceType }),
                 });
 
-                const data = await response.json();
+                const data = await readJsonResponse(response);
 
                 if (data.success) {
                     setImportResults(data.results);

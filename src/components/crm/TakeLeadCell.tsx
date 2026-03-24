@@ -1,29 +1,33 @@
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState } from "react";
+import { getCRMHeaders, getCRMUser, getCRMUserId } from "@/utils/crm";
 
 interface TakeLeadCellProps {
     bookingId: string;
     assignedTo?: string;
+    performanceOwnerUserId?: string;
     onUpdate: () => void;
     type: "status" | "action" | "merged";
     endpoint?: string; // Optional custom endpoint
 }
 
-const TakeLeadCell = ({ bookingId, assignedTo, onUpdate, type, endpoint }: TakeLeadCellProps) => {
+const TakeLeadCell = ({ bookingId, assignedTo, performanceOwnerUserId, onUpdate, type, endpoint }: TakeLeadCellProps) => {
     const { toast } = useToast();
     const [loading, setLoading] = useState(false);
 
     // Get current user details from localStorage
     // Fallback to empty object if not found
-    const user = JSON.parse(localStorage.getItem("crmUser") || "{}");
+    const user = getCRMUser();
 
     // Check if assignedTo has a value and is not "Unassigned"
     const isTaken = !!assignedTo && assignedTo !== "Unassigned";
 
     const handleTakeLead = async () => {
-        if (!user.userId) {
+        const userId = getCRMUserId(user);
+
+        if (!userId) {
             toast({
                 variant: "destructive",
                 title: "Authentication Error",
@@ -35,18 +39,20 @@ const TakeLeadCell = ({ bookingId, assignedTo, onUpdate, type, endpoint }: TakeL
         setLoading(true);
         try {
             // Use provided endpoint or fallback to default booking endpoint
-            const apiEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
-            const response = await fetch(getApiUrl(apiEndpoint), {
+            const targetEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
+            const body = {
+                assignedTo: userId,
+                performanceOwnerUserId: userId,
+                performanceOwnerName: user?.agentName || userId,
+            };
+
+            const response = await fetch(getApiUrl(targetEndpoint), {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": user.userId,
-                },
-                // Update assignedTo to the current user's name/username
-                body: JSON.stringify({ assignedTo: user.username || user.name || "Agent" }),
+                headers: getCRMHeaders(user, true),
+                body: JSON.stringify(body),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({
@@ -88,9 +94,19 @@ const TakeLeadCell = ({ bookingId, assignedTo, onUpdate, type, endpoint }: TakeL
     if (type === "merged") {
         if (isTaken) {
             return (
-                <span className="font-medium text-purple-700">
-                    {assignedTo}
-                </span>
+                <div className="flex flex-col">
+                    <span className="font-medium text-purple-700">
+                        {assignedTo}
+                    </span>
+                    {performanceOwnerUserId && 
+                     performanceOwnerUserId !== assignedTo && 
+                     performanceOwnerUserId.toLowerCase() !== 'agent' && 
+                     performanceOwnerUserId.toLowerCase() !== 'pandit' && (
+                        <span className="text-[11px] text-gray-500">
+                            Credit: {performanceOwnerUserId}
+                        </span>
+                    )}
+                </div>
             );
         }
         return (

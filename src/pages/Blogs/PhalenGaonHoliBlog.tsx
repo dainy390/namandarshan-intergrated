@@ -2,7 +2,9 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
-import { ChevronRight, Home, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
+import { ChevronRight, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
+import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+
 
 const PhalenGaonHoliBlog = () => {
     const schemas = [
@@ -85,7 +87,7 @@ const PhalenGaonHoliBlog = () => {
             <Header />
 
             {/* Hero Section with Parallax Effect and Gradient Overlay */}
-            <div className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-stone-900">
+            <div className="relative pt-36 pb-20 lg:pt-52 lg:pb-28 overflow-hidden bg-stone-900">
                 <div className="absolute inset-0 z-0">
                     <img
                         src="/assets/blog13.jpg"
@@ -97,15 +99,8 @@ const PhalenGaonHoliBlog = () => {
                 </div>
 
                 <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="inline-flex items-center gap-2 text-white/70 text-sm mb-8 overflow-x-auto whitespace-nowrap pb-2 backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
-                        <Link to="/" className="hover:text-amber-400 transition-colors flex items-center gap-1">
-                            <Home className="w-4 h-4" /> Home
-                        </Link>
-                        <ChevronRight className="w-3 h-3 text-white/40" />
-                        <Link to="/blogs" className="hover:text-amber-400 transition-colors">Blog</Link>
-                        <ChevronRight className="w-3 h-3 text-white/40" />
-                        <span className="text-white font-medium">Phalen Gaon Ki Holi 2026</span>
-                    </div>
+                    {/* Breadcrumb & Share */}
+                    <BlogBreadcrumb pageTitle="Phalen Gaon Ki Holi 2026" />
 
                     <div className="max-w-lg lg:max-w-4xl mx-auto text-center animate-fade-in-up">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold uppercase tracking-widest rounded-full mb-6 shadow-lg shadow-orange-500/30">
@@ -226,8 +221,7 @@ const PhalenGaonHoliBlog = () => {
                         <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                             <h2 className="text-3xl font-bold text-stone-900 mb-8 font-serif">Practical Guide: Visiting Phalen</h2>
 
-                            <div className="space-y-10">
-                                <div id="travel-guide">
+                            <div id="travel-guide" className="mt-12">
                                     <h3 className="text-xl font-bold text-stone-800 flex items-center gap-3 mb-5">
                                         <Map className="text-orange-500" /> Reaching Phalen Village
                                     </h3>
@@ -272,7 +266,6 @@ const PhalenGaonHoliBlog = () => {
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
                         {/* Naman Darshan Promo */}
                         <div id="naman-darshan" className="bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-3xl p-8 sm:p-12 shadow-[0_20px_50px_rgb(0,0,0,0.2)] text-center relative overflow-hidden group">
@@ -336,8 +329,7 @@ const PhalenGaonHoliBlog = () => {
 
                     {/* Sidebar / Sticky Menu */}
                     <div className="hidden lg:block lg:col-span-4">
-                        <div className="sticky top-32 space-y-8">
-
+                        <div className="sticky top-40 md:top-48 lg:top-52 space-y-8">
                             {/* Article Navigation */}
                             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
                                 <h3 className="font-bold text-xl text-stone-900 mb-6 font-serif flex items-center gap-2">
@@ -365,34 +357,6 @@ const PhalenGaonHoliBlog = () => {
                                     ))}
                                 </ul>
                             </div>
-
-                            {/* //Help CTA
-                            <div className="bg-stone-900 rounded-3xl p-8 text-white relative overflow-hidden group">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl transform group-hover:scale-150 transition-transform duration-1000"></div>
-                                <h3 className="font-bold text-2xl mb-3 font-serif relative z-10">Need Assistance?</h3>
-                                <p className="text-stone-400 mb-8 text-sm leading-relaxed relative z-10">
-                                    Navigating Phalen and Braj during Holika Dahan requires precise timing and transport. Let our experts arrange your darshan.
-                                </p>
-
-                                <form className="space-y-4 relative z-10">
-                                    <input
-                                        type="text"
-                                        placeholder="Full Name"
-                                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-orange-500/50 focus:bg-white/10 transition-all text-white placeholder-stone-500"
-                                    />
-                                    <input
-                                        type="tel"
-                                        placeholder="WhatsApp Number"
-                                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-orange-500/50 focus:bg-white/10 transition-all text-white placeholder-stone-500"
-                                    />
-                                    <button
-                                        type="button"
-                                        className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-orange-50 transition-colors shadow-lg mt-2"
-                                    >
-                                        Request Callback
-                                    </button>
-                                </form>
-                            </div> */}
                         </div>
                     </div>
 

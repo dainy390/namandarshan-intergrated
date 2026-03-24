@@ -80,12 +80,12 @@ const Chadhava = () => {
             <SEO
                 title="Vedic Chadhava Offerings"
                 keywords={["Chadhava", "Temple Offerings", "Online Pooja", "Hindu Rituals", "Vedic Chadhava", "Temple Donation"]}
-                description="Make Vedic Chadhava offerings to India's most sacred temples from home. Authentic rituals with video proof."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
 
             {/* Hero Section */}
-            <div className="container mx-auto px-8 md:px-24 pt-32 pb-24 md:pt-48 md:pb-32 mt-16">
+            <div className="container mx-auto px-8 md:px-24 pt-32 pb-24 md:pt-48 md:pb-32 mt-28 md:mt-32">
                 <div className="flex flex-col md:flex-row items-center gap-12">
 
                     {/* Left Content */}
@@ -122,6 +122,7 @@ const Chadhava = () => {
                     </div>
 
                 </div>
+
             </div>
 
             {/* How It Works Section */}

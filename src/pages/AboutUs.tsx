@@ -6,6 +6,7 @@ import prayerHands from "@/assets/about/prayer-hands.png";
 import templeBg from "@/assets/about/temple-bg.jpg";
 import missionIllustration from "@/assets/about/mission-illustration.png";
 import { Phone, Mail, Banknote } from "lucide-react";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const AboutUs = () => {
     return (
@@ -21,6 +22,18 @@ const AboutUs = () => {
                     </p>
                 </Container>
             </div>
+
+            {/* Breadcrumbs and Share */}
+            <Container className="py-8">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                    <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                        <a href="/" className="hover:text-primary transition-colors">Home</a>
+                        <span>/</span>
+                        <span className="text-primary font-medium">About Us</span>
+                    </nav>
+                    <ShareGuide />
+                </div>
+            </Container>
 
             {/* Intro Section */}
             <Container className="py-12 md:py-20">
@@ -158,11 +171,10 @@ const AboutUs = () => {
                             <img src={missionIllustration} alt="Mission" className="max-w-xs md:max-w-sm w-full object-contain" />
                         </div>
                     </div>
-                    {/* Decorative circles */}
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                     <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
                 </div>
             </Container>
+
         </Layout>
     );
 };

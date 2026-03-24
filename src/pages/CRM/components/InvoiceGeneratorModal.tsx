@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Download } from "lucide-react";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
+import { getCRMHeaders } from "@/utils/crm";
 
 interface InvoiceGeneratorModalProps {
     isOpen: boolean;
@@ -85,7 +86,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
 
             await fetch(getApiUrl(endpoint), {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify({
                     $push: {
                         invoices: {

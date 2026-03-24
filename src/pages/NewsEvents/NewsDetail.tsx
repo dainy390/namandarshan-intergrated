@@ -5,7 +5,8 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, Share2 } from "lucide-react";
 import { newsData } from "@/data/newsData";
-import { Helmet } from "react-helmet-async";
+import { ShareGuide } from "@/components/common/ShareGuide";
+import SEO from "@/components/SEO";
 
 const NewsDetail = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -26,16 +27,21 @@ const NewsDetail = () => {
 
     return (
         <Layout>
-            <Helmet>
-                <title>{newsItem.title} | Temple Whisperer</title>
-                <meta name="description" content={newsItem.summary} />
-            </Helmet>
+            <SEO 
+                title={`${newsItem.title} | Temple Whisperer`}
+                description={newsItem.summary}
+                image={newsItem.image}
+                url={window.location.href}
+            />
             <article className="min-h-screen bg-stone-50 pt-24 pb-16">
                 <Container className="max-w-4xl">
-                    <Link to="/news-events" className="inline-flex items-center text-stone-600 hover:text-orange-600 mb-8 transition-colors">
-                        <ArrowLeft className="w-4 h-4 mr-2" />
-                        Back to News
-                    </Link>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                        <Link to="/news-events" className="inline-flex items-center text-stone-600 hover:text-orange-600 transition-colors">
+                            <ArrowLeft className="w-4 h-4 mr-2" />
+                            Back to News
+                        </Link>
+                        <ShareGuide pageTitle={newsItem.title} description={newsItem.summary} />
+                    </div>
 
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 leading-tight">
                         {newsItem.title}
@@ -46,11 +52,6 @@ const NewsDetail = () => {
                             <Calendar className="w-4 h-4" />
                             {newsItem.date}
                         </div>
-                        {/* Placeholder for Share functionality */}
-                        <button className="flex items-center gap-2 hover:text-orange-600 transition-colors">
-                            <Share2 className="w-4 h-4" />
-                            Share
-                        </button>
                     </div>
 
                     <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-lg mb-10">
@@ -65,7 +66,6 @@ const NewsDetail = () => {
                         className="prose prose-stone prose-lg max-w-none prose-headings:font-display prose-headings:text-stone-900 prose-p:text-stone-700 prose-a:text-orange-600"
                         dangerouslySetInnerHTML={{ __html: newsItem.content }}
                     />
-
 
                 </Container>
             </article>

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import {
     Dialog,
@@ -20,6 +20,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import ConversionDetailsModal from "./ConversionDetailsModal";
 
 interface LeadFormModalProps {
@@ -63,6 +64,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             notes: "",
         },
         maybeLaterDate: "",
+        notes: "",
         conversionDetails: {
             amount: "",
             paymentMode: "Online",
@@ -106,6 +108,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                         notes: lead.nextAction?.notes || "",
                     },
                     maybeLaterDate: lead.maybeLaterDate?.split("T")[0] || "",
+                    notes: lead.notes || "",
                     conversionDetails: {
                         amount: lead.bookingDetails?.amount || "",
                         paymentMode: lead.bookingDetails?.paymentMode || "Online",
@@ -143,6 +146,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                         notes: lead.nextAction?.notes || "",
                     },
                     maybeLaterDate: lead.maybeLaterDate?.split("T")[0] || "",
+                    notes: lead.notes || "",
                     conversionDetails: {
                         amount: lead.bookingDetails?.amount || "",
                         paymentMode: lead.bookingDetails?.paymentMode || "Online",
@@ -182,6 +186,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                     notes: "",
                 },
                 maybeLaterDate: "",
+                notes: "",
                 conversionDetails: {
                     amount: "",
                     paymentMode: "Online",
@@ -229,54 +234,89 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                 serviceType === 'chadhawa' ? 'chadhava' :
                     (serviceType || 'darshan');
 
-            const body = {
-                type: type,
-                serviceName: formData.templeAndDate.temple,
-                userDetails: {
-                    name: formData.leadInformation.name,
-                    email: formData.leadInformation.email || "N/A",
-                    mobile: formData.contactDetails.mobile,
-                    whatsapp: formData.contactDetails.whatsapp,
-                    address: formData.contactDetails.address || "N/A",
-                },
-                source: formData.leadInformation.source,
-                referredBy: formData.leadInformation.referredBy,
-                bookingDetails: {
-                    date: formData.templeAndDate.preferredDate,
-                    darshanType: formData.templeAndDate.serviceType,
-                    ...(formData.currentStage === 'converted/won' ? {
-                        amount: extraData?.amount || formData.conversionDetails?.amount,
-                        paymentMode: extraData?.paymentMode || formData.conversionDetails?.paymentMode,
-                        taxi: extraData?.taxi || (formData.conversionDetails?.enableTaxi ? formData.conversionDetails.taxi : "No"),
-                        hotel: extraData?.hotel || (formData.conversionDetails?.enableHotel ? formData.conversionDetails.hotel : "No"),
-                        extraServices: extraData?.extraServices || formData.conversionDetails?.extraServices
-                    } : {})
-                },
-                status: formData.currentStage,
-                assignedTo: formData.assignedTo,
-                nextAction: formData.nextAction.actionDate ? {
-                    actionDate: formData.nextAction.actionDate,
-                    actionType: formData.nextAction.actionType,
-                    notes: formData.nextAction.notes
-                } : undefined,
-                maybeLaterDate: formData.currentStage === 'maybe later' ? formData.maybeLaterDate : undefined
-            };
+            const isLeadEndpoint = endpoint?.includes('/api/leads');
+            let body: any;
+
+            if (isLeadEndpoint) {
+                // Structure for Lead model
+                body = {
+                    leadInformation: {
+                        name: formData.leadInformation.name,
+                        email: formData.leadInformation.email,
+                        source: formData.leadInformation.source,
+                        referredBy: formData.leadInformation.referredBy,
+                    },
+                    contactDetails: {
+                        mobile: formData.contactDetails.mobile,
+                        whatsapp: formData.contactDetails.whatsapp,
+                        alternatePhone: formData.contactDetails.alternatePhone,
+                        address: formData.contactDetails.address,
+                    },
+                    templeAndDate: {
+                        temple: formData.templeAndDate.temple,
+                        preferredDate: formData.templeAndDate.preferredDate,
+                        serviceType: formData.templeAndDate.serviceType,
+                    },
+                    currentStage: formData.currentStage,
+                    assignedTo: formData.assignedTo,
+                    notes: formData.notes,
+                    maybeLaterDate: formData.currentStage === 'maybe later' ? formData.maybeLaterDate : undefined,
+                    nextAction: formData.nextAction.actionDate ? {
+                        action: formData.nextAction.actionType,
+                        dueDate: formData.nextAction.actionDate,
+                        notes: formData.nextAction.notes
+                    } : undefined,
+                    _userId: user.userId,
+                    _userName: user.agentName || user.userId
+                };
+            } else {
+                // Structure for Booking model
+                body = {
+                    type: type,
+                    serviceName: formData.templeAndDate.temple,
+                    userDetails: {
+                        name: formData.leadInformation.name,
+                        email: formData.leadInformation.email || "N/A",
+                        mobile: formData.contactDetails.mobile,
+                        whatsapp: formData.contactDetails.whatsapp,
+                        address: formData.contactDetails.address || "N/A",
+                    },
+                    source: formData.leadInformation.source,
+                    referredBy: formData.leadInformation.referredBy,
+                    bookingDetails: {
+                        date: formData.templeAndDate.preferredDate,
+                        darshanType: formData.templeAndDate.serviceType,
+                        ...(formData.currentStage === 'converted/won' ? {
+                            amount: extraData?.amount || formData.conversionDetails?.amount,
+                            paymentMode: extraData?.paymentMode || formData.conversionDetails?.paymentMode,
+                            taxi: extraData?.taxi || (formData.conversionDetails?.enableTaxi ? formData.conversionDetails.taxi : "No"),
+                            hotel: extraData?.hotel || (formData.conversionDetails?.enableHotel ? formData.conversionDetails.hotel : "No"),
+                            extraServices: extraData?.extraServices || formData.conversionDetails?.extraServices
+                        } : {})
+                    },
+                    status: formData.currentStage,
+                    assignedTo: formData.assignedTo,
+                    notes: formData.notes,
+                    nextAction: formData.nextAction.actionDate ? {
+                        actionDate: formData.nextAction.actionDate,
+                        actionType: formData.nextAction.actionType,
+                        notes: formData.nextAction.notes
+                    } : undefined,
+                    maybeLaterDate: formData.currentStage === 'maybe later' ? formData.maybeLaterDate : undefined
+                };
+            }
 
             const url = lead
-                ? `${endpoint || '/api/crm/bookings'}/${lead._id}`
+                ? `${endpoint || '/api/crm/bookings'}/${lead.leadId || lead._id}`
                 : (endpoint || "/api/crm/bookings");
             const method = lead ? "PUT" : "POST";
 
             const response = await fetch(getApiUrl(url), {
                 method,
-                headers: {
-                    "Content-Type": "application/json",
-                    'x-user-id': user.userId
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify(body),
             });
-
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({
@@ -688,14 +728,11 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                                     <Textarea
                                         id="notes"
                                         placeholder="Add any additional notes..."
-                                        value={formData.nextAction.notes}
+                                        value={formData.notes}
                                         onChange={(e) =>
                                             setFormData({
                                                 ...formData,
-                                                nextAction: {
-                                                    ...formData.nextAction,
-                                                    notes: e.target.value,
-                                                },
+                                                notes: e.target.value,
                                             })
                                         }
                                         rows={3}

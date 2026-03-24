@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import {
@@ -24,6 +24,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { getCRMHeaders } from "@/utils/crm";
 
 interface DarshanBooking {
     _id: string;
@@ -49,6 +50,7 @@ interface DarshanBooking {
     notes?: string;
     source?: string;
     referredBy?: string;
+    performanceOwnerUserId?: string;
 }
 
 interface DarshanTableProps {
@@ -79,9 +81,9 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
         try {
             const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
                 method: "DELETE",
+                headers: getCRMHeaders(user),
             });
-
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({
@@ -257,6 +259,7 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                         <TakeLeadCell
                                             bookingId={booking._id}
                                             assignedTo={booking.assignedTo}
+                                            performanceOwnerUserId={booking.performanceOwnerUserId}
                                             onUpdate={onRefresh}
                                             type="merged"
                                         />
@@ -274,12 +277,9 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                                     <Eye className="w-4 h-4 text-purple-600" />
                                                 </Button>
                                             )}
-                                            <Button variant="ghost" size="icon" onClick={() => onEdit(booking)}>
-                                                <Pencil className="w-4 h-4 text-blue-500" />
-                                            </Button>
 
                                             {/* Delete Button - All Users Except Team */}
-                                            {user?.role !== 'team' && (
+                                            {user?.role !== 'manager' && (
                                                 <Button variant="ghost" size="icon" onClick={() => setDeletingId(booking._id)}>
                                                     <Trash2 className="w-4 h-4 text-red-500" />
                                                 </Button>

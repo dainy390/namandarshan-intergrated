@@ -2,10 +2,11 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2 } from "lucide-react";
+import { Calendar, MapPin, Users, Star, Check, ArrowRight, ShieldCheck, Phone, Clock, CheckCircle2, Home, ChevronRight } from "lucide-react";
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const CharDhamYatra = () => {
     const packages = [
@@ -59,7 +60,7 @@ const CharDhamYatra = () => {
             newParams.delete("form");
             newParams.delete("package");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     return (
@@ -85,7 +86,7 @@ const CharDhamYatra = () => {
                 ]}
             />
             <Header />
-            <main className="flex-grow pt-20 lg:pt-32">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52">
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
@@ -101,8 +102,21 @@ const CharDhamYatra = () => {
                     </div>
                 </div>
 
+                <div className="container mx-auto px-4 pt-8 max-w-5xl">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div className="flex items-center gap-2 text-sm text-slate-600">
+                            <Link to="/" className="hover:text-orange-600 flex items-center gap-1">
+                                <Home className="w-4 h-4" /> Home
+                            </Link>
+                            <ChevronRight className="w-4 h-4" />
+                            <span className="text-orange-600 font-medium">Char Dham Yatra</span>
+                        </div>
+                        <ShareGuide />
+                    </div>
+                </div>
+
                 {/* Overview Section */}
-                <div className="container mx-auto px-4 py-16 max-w-5xl">
+                <div className="container mx-auto px-4 py-8 max-w-5xl">
                     <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-orange-100">
                         <h2 className="font-display text-3xl font-bold text-orange-900 mb-6">Overview</h2>
                         <p className="text-gray-700 leading-relaxed text-lg mb-6">
@@ -214,6 +228,7 @@ const CharDhamYatra = () => {
                             Start Your Yatra
                         </Button>
                     </div>
+
                 </div>
 
             </main>

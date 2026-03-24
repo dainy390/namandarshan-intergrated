@@ -11,7 +11,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { StickyNote } from "lucide-react";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 interface NotesDialogProps {
     initialNotes: string;
@@ -30,17 +31,16 @@ const NotesDialog = ({ initialNotes, bookingId, onUpdate, trigger, endpoint }: N
     const handleSave = async () => {
         setIsSaving(true);
         try {
+            const user = getCRMUser();
             // Use provided endpoint or fallback to default booking endpoint
             const apiEndpoint = endpoint || `/api/crm/bookings/${bookingId}`;
-            const response = await fetch(getApiUrl(apiEndpoint), {
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${bookingId}`), {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify({ notes }),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({

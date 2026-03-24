@@ -89,10 +89,10 @@ const Puja = () => {
             <SEO
                 title="Online Puja Booking"
                 keywords={["Online Puja", "Vedic Rituals", "E-Puja", "Rudrabhishek Online", "Hindu Ceremonies"]}
-                description="Book authentic online puja rituals performed by qualified pandits. Get video recording and prasad delivered to your home."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
-            <main className="flex-grow pt-28 lg:pt-36 pb-16"> {/* Adjusted padding to match fixed header height (10rem on desktop) */}
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16"> {/* Adjusted padding to match fixed header height */}
 
                 {/* Hero Carousel Section */}
                 <div className="relative w-full h-[80vh] mb-16 bg-black">
@@ -151,6 +151,8 @@ const Puja = () => {
                         <h2 className="font-display text-3xl font-bold text-primary">🕉️ Sacred Offerings 🕉️</h2>
                         <div className="h-1 flex-grow mx-6 bg-gradient-to-r from-orange-200 to-transparent rounded-full" />
                     </div>
+
+
 
                     <FilterBar
                         onSearch={setSearchQuery}

@@ -7,8 +7,40 @@ import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "l
 import BookingModal from "@/components/booking/BookingModal";
 import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
+import mathuraHurangaImage from "@/assets/blogs/MathuraHurangaBlog.jpg";
+import astrologyComparisonImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
+import daujiHurangaImage from "@/assets/blogs/dauji-huranga-baldeo.jpg";
+import gokulHoliImage from "@/assets/blogs/gokul-chhadimar-holi.jpg";
+import phalenHoliImage from "@/assets/blogs/phalen-fire-holi.jpg";
+import SEO from "@/components/SEO";
+
+
 
 const blogs = [
+    {
+        title: "Krishna Janmashtami 2026 – Date, Puja Vidhi, Significance, Rituals",
+        excerpt: "Celebrate Krishna Janmashtami 2026 with our complete guide. Find dates, auspicious midnight puja timings, fasting rules, Dahi Handi rituals, and Krishna's birth story.",
+        image: "/assets/KrishnaJanmashtami2026.png",
+        date: "04 September 2026",
+        link: "/blog/krishna-janmashtami-2026-date-puja-rituals",
+        readTime: "20 min read"
+    },
+    {
+        title: "Chaitra Navratri 2026: Dates, Muhurat Timings & Fasting Rituals",
+        excerpt: "Celebrate Chaitra Navratri 2026 with our complete guide. Find dates, auspicious muhurat timings, daily goddess rituals, fasting rules, and Shakti temple darshan guides.",
+        image: "/assets/ChaitraNavratri2026.png",
+        date: "19 March 2026",
+        link: "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
+        readTime: "15 min read"
+    },
+    {
+        title: "Hanuman Jayanti 2026: Date, Puja Timings, Rituals & Temple Celebrations",
+        excerpt: "Celebrate Hanuman Jayanti 2026 with our complete guide. Find dates, auspicious puja timings, rituals, fasting rules, and famous Hanuman temples in Mathura and Vrindavan.",
+        image: "/assets/HanumanJayanti2026_v2.png",
+        date: "02 April 2026",
+        link: "/blog/hanuman-jayanti-2026-date-puja-rituals",
+        readTime: "10 min read"
+    },
     {
         title: "Vedic vs Western Astrology: Understanding the Real Difference",
         excerpt: "Learn the real difference between Vedic and Western astrology including zodiac systems, prediction techniques, and accuracy comparison.",
@@ -56,6 +88,46 @@ const blogs = [
         date: "28 February 2026",
         link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
         readTime: "7 min read"
+    },
+    {
+        title: "Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide",
+        excerpt: "Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights.",
+        image: "/assets/blog9.jpg",
+        date: "27 February 2026",
+        link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Nandgaon Lathmar Holi 2026 Darshan Travel Guide",
+        excerpt: "Attend Nandgaon Lathmar Holi 2026 with a complete travel and darshan planning guide. Learn temple access tips, crowd advice, routes, and timing.",
+        image: "/assets/blog7.jpg",
+        date: "26 February 2026",
+        link: "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Lathmar Holi Celebration in Barsana 2026 Darshan Guide",
+        excerpt: "Discover what makes Lathmar Holi in Barsana unique with this complete guide. Learn temple darshan tips, crowd insights, travel routes, and planning advice.",
+        image: "/assets/blog4.jpg",
+        date: "25 February 2026",
+        link: "/blog/lathmar-holi-barsana-2026-darshan-guide",
+        readTime: "12 min read"
+    },
+    {
+        title: "Laddu Mar Holi at Shriji Temple, Barsana Darshan Guide",
+        excerpt: "Experience Laddu Mar Holi at Shriji Temple Barsana with darshan planning tips, travel info, crowd guide, and Phag Nimantran festival details.",
+        image: "/assets/blog3.jpg",
+        date: "24 February 2026",
+        link: "/blog/laddu-mar-holi-barsana-guide",
+        readTime: "10 min read"
+    },
+    {
+        title: "Phag Nimantran in Nandgaon & Laddu Mar Holi in Barsana",
+        excerpt: "Plan Shriji Temple Barsana Holi darshan for Phag Nimantran and Laddu Mar Holi 2026 with travel tips, crowd guide, timings and booking advice.",
+        image: "/assets/blog1.jpg",
+        date: "24 February 2026",
+        link: "/blog/phag-nimantran-barsana-holi-guide",
+        readTime: "12 min read"
     },
     {
         title: "Kedarnath Temple: The Eternal Abode of Lord Shiva",
@@ -160,46 +232,6 @@ const blogs = [
         date: "03 March 2026",
         link: "/blog/holi-2026-history-significance-rituals",
         readTime: "5 min read"
-    },
-    {
-        title: "Laddu Mar Holi in Barsana: Darshan Guide & Booking Tips",
-        excerpt: "Experience the unique Laddu Mar Holi at Shriji Temple Barsana. Learn about darshan planning, travel tips, and the spiritual significance of this sacred festival.",
-        image: "/assets/blog3.jpg",
-        date: "24 February 2026",
-        link: "/blog/laddu-mar-holi-barsana-guide",
-        readTime: "7 min read"
-    },
-    {
-        title: "Phag Nimantran & Laddu Mar Holi in Barsana: Booking Guide",
-        excerpt: "Holi in Braj begins with a sacred invitation on 24 February 2026. Learn about Phag Nimantran from Nandgaon and the historic Laddu Mar Holi at Shriji Temple, Barsana.",
-        image: "/assets/blog1.jpg",
-        date: "24 February 2026",
-        link: "/blog/phag-nimantran-barsana-holi-guide",
-        readTime: "6 min read"
-    },
-    {
-        title: "Lathmar Holi Barsana 2026 Darshan Travel Planning Guide",
-        excerpt: "Discover what makes Lathmar Holi in Barsana unique with this complete guide. Learn temple darshan tips, crowd insights, and travel routes to attend Radha Rani Temple celebrations.",
-        image: "/assets/blog4.jpg",
-        date: "25 February 2026",
-        link: "/blog/lathmar-holi-barsana-2026-darshan-guide",
-        readTime: "12 min read"
-    },
-    {
-        title: "Nandgaon Lathmar Holi 2026 Darshan Travel Guide Tips",
-        excerpt: "Attend Nandgaon Lathmar Holi 2026 with a complete travel and darshan planning guide. Learn temple access tips, crowd advice, routes, timing, and how to experience Krishna's village Holi smoothly.",
-        image: "/assets/blog7.jpg",
-        date: "26 February 2026",
-        link: "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
-        readTime: "12 min read"
-    },
-    {
-        title: "Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide",
-        excerpt: "Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights.",
-        image: "/assets/blog9.jpg",
-        date: "27 February 2026",
-        link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
-        readTime: "12 min read"
     }
 ];
 
@@ -251,9 +283,14 @@ const Blogs = () => {
 
     return (
         <Layout>
+            <SEO 
+                title="Spiritual Blogs & Temple Stories" 
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                keywords={["Temple Blogs", "Spiritual Stories", "Hindu Mythology", "Vedic Wisdom", "Pilgrimage Guide"]}
+            />
             <Container className="py-12">
                 {/* Page Header */}
-                <div className="text-center mb-12">
+                <div className="text-center mb-8">
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">
                         Our Blogs
                     </h1>
@@ -273,11 +310,11 @@ const Blogs = () => {
                                 className="group block bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden border border-stone-100"
                             >
                                 <div className="grid md:grid-cols-3 gap-0">
-                                    <div className="h-48 md:h-full w-full overflow-hidden">
+                                    <div className={`h-48 md:h-full w-full overflow-hidden ${/(hanuman|krishna-janmashtami|chaitra-navratri)/.test(blog.link) ? 'bg-[#FFF8F0] flex items-center justify-center p-4' : ''}`}>
                                         <img
                                             src={blog.image}
                                             alt={blog.title}
-                                            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                                            className={`w-full h-full transform group-hover:scale-105 transition-transform duration-500 rounded-xl ${/(hanuman|krishna-janmashtami|chaitra-navratri)/.test(blog.link) ? 'object-contain shadow-sm' : 'object-cover'}`}
                                         />
                                     </div>
                                     <div className="p-6 md:p-8 md:col-span-2 flex flex-col justify-center">
@@ -318,35 +355,27 @@ const Blogs = () => {
                                             <div className="bg-white p-2 rounded-lg shadow-sm group-hover:scale-110 transition-transform">
                                                 {item.icon}
                                             </div>
-                                            <div>
-                                                <h4 className="font-bold text-stone-900 group-hover:text-primary transition-colors">
-                                                    {item.title}
-                                                </h4>
-                                                <p className="text-xs text-stone-500 font-medium">
-                                                    {item.description}
-                                                </p>
+                                            <div className="flex flex-col">
+                                                <span className="font-bold text-stone-900 group-hover:text-stone-700 transition-colors">{item.title}</span>
+                                                <span className="text-xs text-stone-600">{item.description}</span>
                                             </div>
-                                            <ChevronRight className="w-4 h-4 ml-auto opacity-50 group-hover:opacity-100 transition-opacity" />
+                                            <ChevronRight className="w-4 h-4 ml-auto text-stone-400 group-hover:translate-x-1 transition-transform" />
                                         </Link>
                                     ))}
                                 </div>
                             </div>
 
-                            {/* Newsletter/Promo Box can go here */}
-                            <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl p-8 text-white text-center shadow-lg relative overflow-hidden">
-                                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-                                <div className="relative z-10">
-                                    <h3 className="font-display text-2xl font-bold mb-3">Custom Yatra?</h3>
-                                    <p className="text-orange-100 mb-6 text-sm">
-                                        Let us plan your perfect spiritual journey customized to your needs.
-                                    </p>
-                                    <Button
-                                        className="bg-white text-orange-600 hover:bg-orange-50 w-full font-bold"
-                                        onClick={() => setIsBookingModalOpen(true)}
-                                    >
-                                        Contact Us
+                            <div className="bg-gradient-to-br from-orange-600 to-red-700 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden group">
+                                <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white opacity-10 rounded-full transform rotate-12 transition-transform group-hover:scale-150 duration-700" />
+                                <h3 className="font-display text-2xl font-bold mb-4 relative z-10 italic">Personalized Consultation</h3>
+                                <p className="text-orange-50 mb-6 relative z-10 text-sm leading-relaxed">
+                                    Connect with our expert consultants for a detailed analysis of your spiritual journey.
+                                </p>
+                                <Link to="/consultation">
+                                    <Button className="w-full bg-white text-orange-600 hover:bg-orange-50 font-bold py-6 rounded-xl shadow-lg transition-all relative z-10">
+                                        Book Consultation
                                     </Button>
-                                </div>
+                                </Link>
                             </div>
                         </div>
                     </aside>

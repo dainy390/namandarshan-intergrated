@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, RefreshCw, FileWarning, CheckCircle2, Clock, Download } from "lucide-react";
@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import { useSidebar } from "@/hooks/useSidebar";
+import { getCRMHeaders } from "@/utils/crm";
 
 interface FormDump {
     _id: string;
@@ -53,9 +54,7 @@ const FormDumpsCRM = () => {
             if (typeFilter !== "all") params.append("formType", typeFilter);
 
             const response = await fetch(getApiUrl(`/api/form-dumps/export?${params}`), {
-                headers: {
-                    "x-user-id": user?.userId || user?._id || ""
-                }
+                headers: getCRMHeaders(user)
             });
             if (!response.ok) throw new Error('Export failed');
 
@@ -92,8 +91,10 @@ const FormDumpsCRM = () => {
             if (typeFilter !== "all") params.append("formType", typeFilter);
             params.append("limit", "200");
 
-            const response = await fetch(getApiUrl(`/api/form-dumps?${params}`));
-            const data = await response.json();
+            const response = await fetch(getApiUrl(`/api/form-dumps?${params}`), {
+                headers: getCRMHeaders(user)
+            });
+            const data = await readJsonResponse(response);
 
             let results = data.data || [];
 
@@ -103,8 +104,10 @@ const FormDumpsCRM = () => {
                 params2.append("status", "in_progress");
                 if (typeFilter !== "all") params2.append("formType", typeFilter);
                 params2.append("limit", "200");
-                const response2 = await fetch(getApiUrl(`/api/form-dumps?${params2}`));
-                const data2 = await response2.json();
+                const response2 = await fetch(getApiUrl(`/api/form-dumps?${params2}`), {
+                    headers: getCRMHeaders(user)
+                });
+                const data2 = await readJsonResponse(response2);
                 results = [...results, ...(data2.data || [])];
                 // Sort by updatedAt descending
                 results.sort((a: FormDump, b: FormDump) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());

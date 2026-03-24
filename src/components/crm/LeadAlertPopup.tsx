@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useSocket } from "@/context/SocketContext";
-import { useAuth } from "@/context/AuthContext";
 import { X, CheckCircle2, BellRing, Navigation, Clock, User, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { getCRMHeaders, getCRMUser, getCRMUserId } from "@/utils/crm";
 
 interface NewLeadData {
     id: string;
@@ -14,12 +14,14 @@ interface NewLeadData {
     location: string;
     timestamp: string;
     type: string;
+    recordType?: "booking" | "order" | "lead";
 }
 
 export const LeadAlertPopup = () => {
     const { socket, isConnected } = useSocket();
-    const { user } = useAuth();
     const queryClient = useQueryClient();
+    const crmUser = getCRMUser();
+    const currentUserId = getCRMUserId(crmUser);
 
     const [activeLead, setActiveLead] = useState<NewLeadData | null>(null);
     const [timeLeft, setTimeLeft] = useState(30);
@@ -75,11 +77,11 @@ export const LeadAlertPopup = () => {
             });
         };
 
-        const handleLeadAccepted = (data: { leadId: string; agentName: string }) => {
+        const handleLeadAccepted = (data: { leadId: string; agentName: string; agentId?: string }) => {
             if (activeLead && activeLead.id === data.leadId) {
                 setActiveLead(null);
-                if (user?.name !== data.agentName) {
-                    toast.success(`Lead claimed by ${data.agentName}`);
+                if (currentUserId && currentUserId !== (data.agentId || data.agentName)) {
+                    toast.success(`Lead claimed by ${data.agentId || data.agentName}`);
                 }
             }
             queryClient.invalidateQueries();
@@ -92,7 +94,7 @@ export const LeadAlertPopup = () => {
             socket.off("new_lead", handleNewLead);
             socket.off("lead_accepted", handleLeadAccepted);
         };
-    }, [socket, isConnected, activeLead, user?.name, queryClient, playSound]);
+    }, [socket, isConnected, activeLead, currentUserId, queryClient, playSound]);
 
     // Timer Logic
     useEffect(() => {
@@ -119,9 +121,8 @@ export const LeadAlertPopup = () => {
         e.preventDefault();
 
         // Use the exact CRM auth user mapping that TakeLeadCell uses
-        const crmUser = JSON.parse(localStorage.getItem("crmUser") || "{}");
-        const userId = crmUser.userId || crmUser._id || "";
-        const agentName = crmUser.username || crmUser.name || "Agent";
+        const userId = getCRMUserId(crmUser);
+        const agentName = crmUser?.agentName || userId;
 
         if (!socket || !activeLead || !userId || isAccepting) return;
 
@@ -129,23 +130,31 @@ export const LeadAlertPopup = () => {
         console.log("Saving lead assignment to DB for", activeLead.id);
 
         try {
+            const claimEndpoint = activeLead.recordType === "order"
+                ? `/api/orders/${activeLead.id}`
+                : activeLead.recordType === "lead"
+                    ? `/api/crm/leads/${activeLead.id}`
+                    : `/api/crm/bookings/${activeLead.id}`;
+
             // Persist the assignment in the actual database
-            const response = await fetch(getApiUrl(`/api/crm/bookings/${activeLead.id}`), {
+            const response = await fetch(getApiUrl(claimEndpoint), {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": userId,
-                },
-                body: JSON.stringify({ assignedTo: agentName }),
+                headers: getCRMHeaders(crmUser, true),
+                body: JSON.stringify({
+                    assignedTo: userId,
+                    performanceOwnerUserId: userId,
+                    performanceOwnerName: crmUser?.agentName || userId,
+                }),
             });
 
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 // Now broadcast to everyone else that we took it
                 socket.emit("accept_lead", {
                     leadId: activeLead.id,
-                    agentName: agentName
+                    agentName,
+                    agentId: userId,
                 });
 
                 toast.success("Successfully claimed lead!");

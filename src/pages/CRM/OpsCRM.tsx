@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, RefreshCw, Plus, Search, Upload, Download } from "lucide-react";
@@ -17,6 +17,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders } from "@/utils/crm";
 
 const OpsCRM = () => {
     const navigate = useNavigate();
@@ -75,9 +76,10 @@ const OpsCRM = () => {
             }
 
             // Fetch from both endpoints
+            const headers = getCRMHeaders(user, true);
             const [bookingsRes, ordersRes] = await Promise.allSettled([
-                fetch(getApiUrl(`/api/crm/bookings?${params}`)),
-                fetch(getApiUrl(`/api/orders?${params}`))
+                fetch(getApiUrl(`/api/crm/bookings?${params}`), { headers }),
+                fetch(getApiUrl(`/api/orders?${params}`), { headers })
             ]);
 
             let mergedData: any[] = [];
@@ -85,7 +87,7 @@ const OpsCRM = () => {
 
             // Process Bookings
             if (bookingsRes.status === 'fulfilled') {
-                const data = await bookingsRes.value.json();
+                const data = await readJsonResponse(bookingsRes.value);
                 if (data.success && Array.isArray(data.data)) {
                     mergedData = [...mergedData, ...data.data.map((item: any) => ({ ...item, source: 'booking' }))];
                     totalCount += data.pagination?.total || 0;
@@ -94,7 +96,7 @@ const OpsCRM = () => {
 
             // Process Orders
             if (ordersRes.status === 'fulfilled') {
-                const data = await ordersRes.value.json();
+                const data = await readJsonResponse(ordersRes.value);
                 if (data.success && Array.isArray(data.data)) {
                     // Normalize order data to match booking structure if needed
                     const normalizedOrders = data.data.map((item: any) => ({

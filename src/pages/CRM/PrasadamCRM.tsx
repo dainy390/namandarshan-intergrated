@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { RefreshCw, Plus, Search, Download } from "lucide-react";
+import { RefreshCw, Plus, Search, Download, Eye } from "lucide-react";
 import LeadFormModal from "./components/LeadFormModal";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
@@ -29,6 +29,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const PrasadamCRM = () => {
     const navigate = useNavigate();
@@ -54,12 +55,12 @@ const PrasadamCRM = () => {
     const [deletingId, setDeletingId] = useState<string | null>(null);
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     useEffect(() => {
@@ -81,10 +82,7 @@ const PrasadamCRM = () => {
             }
 
             // Fetch from BOTH endpoints
-            const headers = {
-                "Content-Type": "application/json",
-                "x-user-id": user.userId || user.id || user._id
-            };
+            const headers = getCRMHeaders(user, true);
 
             const [ordersRes, bookingsRes] = await Promise.allSettled([
                 fetch(getApiUrl(`/api/orders?${params}`), { headers }),
@@ -95,7 +93,7 @@ const PrasadamCRM = () => {
 
             // Process Orders
             if (ordersRes.status === 'fulfilled' && ordersRes.value.ok) {
-                const ordersData = await ordersRes.value.json();
+                const ordersData = await readJsonResponse(ordersRes.value);
                 if (ordersData.success && Array.isArray(ordersData.data)) {
                     mergedLeads = [...mergedLeads, ...ordersData.data.map((item: any) => ({ ...item, source: 'order' }))];
                 }
@@ -103,7 +101,7 @@ const PrasadamCRM = () => {
 
             // Process Bookings
             if (bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
-                const bookingsData = await bookingsRes.value.json();
+                const bookingsData = await readJsonResponse(bookingsRes.value);
                 if (bookingsData.success && Array.isArray(bookingsData.data)) {
                     mergedLeads = [...mergedLeads, ...bookingsData.data.map((item: any) => ({ ...item, source: 'booking' }))];
                 }
@@ -146,9 +144,7 @@ const PrasadamCRM = () => {
             }
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');
@@ -212,7 +208,7 @@ const PrasadamCRM = () => {
             const response = await fetch(getApiUrl(endpoint), {
                 method: "DELETE",
                 headers: {
-                    "x-user-id": user.userId || user.id || user._id
+                    ...getCRMHeaders(user)
                 }
             });
             if (response.ok) {
@@ -305,10 +301,6 @@ const PrasadamCRM = () => {
                             <MobileBookingCard
                                 key={lead._id}
                                 item={lead}
-                                onEdit={(item) => {
-                                    setSelectedLead(item);
-                                    setIsFormOpen(true);
-                                }}
                                 onView={(item) => {
                                     setViewLead(item);
                                     setIsDetailsOpen(true);
@@ -363,6 +355,7 @@ const PrasadamCRM = () => {
                                                 <TakeLeadCell
                                                     bookingId={lead._id}
                                                     assignedTo={lead.assignedTo}
+                                                    performanceOwnerUserId={lead.performanceOwnerUserId}
                                                     onUpdate={fetchLeads}
                                                     type="merged"
                                                     endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
@@ -371,30 +364,21 @@ const PrasadamCRM = () => {
 
 
                                             <TableCell>
-                                                <div className="flex gap-2">
-                                                    <Button
-                                                        onClick={() => {
-                                                            setViewLead(lead);
-                                                            setIsDetailsOpen(true);
-                                                        }}
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        className="text-purple-600 hover:text-purple-700"
-                                                    >
-                                                        👁️ View
-                                                    </Button>
-                                                    <Button
-                                                        onClick={() => {
-                                                            setSelectedLead(lead);
-                                                            setIsFormOpen(true);
-                                                        }}
-                                                        variant="outline"
-                                                        size="sm"
-                                                    >
-                                                        Edit
-                                                    </Button>
-                                                </div>
-                                            </TableCell>
+                                                    <div className="flex gap-2">
+                                                        <Button
+                                                            onClick={() => {
+                                                                setViewLead(lead);
+                                                                setIsDetailsOpen(true);
+                                                            }}
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            className="text-purple-600 hover:text-purple-700"
+                                                            title="View Details"
+                                                        >
+                                                            <Eye className="w-4 h-4" />
+                                                        </Button>
+                                                    </div>
+                                                </TableCell>
                                         </TableRow>
                                     ))
                                 )}

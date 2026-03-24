@@ -38,7 +38,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     return (

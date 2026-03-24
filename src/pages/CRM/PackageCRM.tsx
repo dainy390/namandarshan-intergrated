@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, RefreshCw, Download, Plus, Search } from "lucide-react";
@@ -22,6 +22,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const YatraCRM = () => {
     const navigate = useNavigate();
@@ -47,12 +48,12 @@ const YatraCRM = () => {
     const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 50, pages: 1 });
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     const handleLogout = () => {
@@ -76,8 +77,10 @@ const YatraCRM = () => {
                 params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
 
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`));
-            const data = await response.json();
+            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
+                headers: getCRMHeaders(user),
+            });
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 setPackages(data.data);
@@ -132,9 +135,7 @@ const YatraCRM = () => {
             }
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    'x-user-id': user?.userId || user?._id || ''
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');

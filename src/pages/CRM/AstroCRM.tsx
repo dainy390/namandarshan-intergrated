@@ -1,7 +1,7 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, RefreshCw, Download, Plus, Search } from "lucide-react";
+import { ArrowLeft, RefreshCw, Download, Plus, Search, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -29,6 +29,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const AstroCRM = () => {
     const navigate = useNavigate();
@@ -52,12 +53,12 @@ const AstroCRM = () => {
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     const handleLogout = () => {
@@ -78,8 +79,10 @@ const AstroCRM = () => {
             if (sortConfig) {
                 params.append("sort", `${sortConfig.direction === "desc" ? "-" : ""}${sortConfig.key}`);
             }
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`));
-            const data = await response.json();
+            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
+                headers: getCRMHeaders(user),
+            });
+            const data = await readJsonResponse(response);
             if (data.success) {
                 setConsultations(data.data);
             } else {
@@ -140,9 +143,7 @@ const AstroCRM = () => {
             }
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');
@@ -168,8 +169,9 @@ const AstroCRM = () => {
 
     const handleDelete = async (id: string) => {
         try {
-            const response = await fetch(getApiUrl(`/bookings/${id}`), {
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
                 method: "DELETE",
+                headers: getCRMHeaders(user),
             });
             if (response.ok) {
                 toast({ title: "Success", description: "Booking deleted successfully" });
@@ -266,10 +268,6 @@ const AstroCRM = () => {
                             <MobileBookingCard
                                 key={item._id}
                                 item={item}
-                                onEdit={(item) => {
-                                    setSelectedItem(item);
-                                    setIsFormOpen(true);
-                                }}
                                 onView={(item) => {
                                     setSelectedLead(item);
                                     setIsDetailsOpen(true);
@@ -335,6 +333,7 @@ const AstroCRM = () => {
                                                 <TakeLeadCell
                                                     bookingId={item._id}
                                                     assignedTo={item.assignedTo}
+                                                    performanceOwnerUserId={item.performanceOwnerUserId}
                                                     onUpdate={fetchData}
                                                     type="merged"
                                                 />
@@ -343,15 +342,16 @@ const AstroCRM = () => {
                                             <TableCell>
                                                 <Button
                                                     variant="ghost"
-                                                    size="sm"
+                                                    size="icon"
                                                     onClick={(e) => {
                                                         e.stopPropagation();
                                                         setSelectedLead(item);
                                                         setIsDetailsOpen(true);
                                                     }}
                                                     className="text-purple-600 hover:text-purple-700"
+                                                    title="View Details"
                                                 >
-                                                    👁️ View
+                                                    <Eye className="w-4 h-4" />
                                                 </Button>
                                             </TableCell>
                                         </TableRow>

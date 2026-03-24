@@ -33,7 +33,7 @@ const Temples = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     useEffect(() => {
@@ -130,10 +130,10 @@ const Temples = () => {
             <SEO
                 title="All Temples"
                 keywords={["Temples in India", "Hindu Temples", "Pilgrimage Sites", "Temple List", "Sacred Sites"]}
-                description="Explore the most sacred temples in India. Book darshan, puja, and offerings at verified holy sites."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
-            <main className="flex-grow pt-48 pb-16">
+            <main className="flex-grow pt-52 md:pt-56 lg:pt-60 pb-16">
                 <BookingModal
                     isOpen={isBookingOpen}
                     onClose={handleClose}
@@ -143,18 +143,20 @@ const Temples = () => {
                     {/* Page Title */}
                     <div className="text-center mb-12">
                         <h1 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4 italic">
-                            Temples in India
+                            Sacred Temples Worldwide
                         </h1>
                         <p className="max-w-4xl mx-auto mt-6" style={{
-                            fontFamily: '"Tangerine", Sans-serif',
+                            fontFamily: "'Tangerine', sans-serif",
                             fontSize: '75px',
                             fontWeight: 800,
-                            color: 'var(--e-global-color-0467c4d)',
-                            lineHeight: '1.2'
-                        }}>
-                            Discover and book divine experiences at the most sacred sites across the country.
+                            color: '#e0763f',
+                            lineHeight: 1.2
+                        } as React.CSSProperties}>
+                            Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world.
                         </p>
                     </div>
+
+
 
                     <FilterBar
                         onSearch={setSearchQuery}

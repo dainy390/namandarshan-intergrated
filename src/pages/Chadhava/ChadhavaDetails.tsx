@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Helmet } from 'react-helmet-async';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Offering } from "./data";
 import BookingModal from "./components/BookingModal";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Check, Sparkles, UserCheck, Video, ShieldCheck, Star, Loader2 } from "lucide-react";
+import { ArrowLeft, Check, Sparkles, UserCheck, Video, ShieldCheck, Star, Loader2, Home, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 const ChadhavaDetails = () => {
     const { slug } = useParams();
@@ -38,7 +41,7 @@ const ChadhavaDetails = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     useEffect(() => {
@@ -92,18 +95,25 @@ const ChadhavaDetails = () => {
                 keywords={offering.seoKeywords || ["Chadhava", "Temple Offering", "Online Donation", "Hindu Rituals", offering.name, offering.templeName]}
                 description={offering.seoDescription || `Offer ${offering.name} at ${offering.templeName}. ${offering.description}`}
                 image={offering.image}
+                structuredData={offering.structuredData}
             />
             <Header />
 
-            <div className="flex-grow container mx-auto px-4 md:px-8 py-8 mt-20 md:mt-24">
-                {/* Back Button */}
-                <button
-                    onClick={() => navigate(-1)}
-                    className="flex items-center text-muted-foreground hover:text-orange-600 mb-8 transition-colors group"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform" />
-                    Back
-                </button>
+            <div className="flex-grow container mx-auto px-4 md:px-8 py-8 mt-32 md:mt-44 lg:mt-48">
+                {/* Breadcrumb and Share */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
+                        <ChevronRight className="w-4 h-4" />
+                        <Link to="/chadhava" className="hover:text-orange-600 transition-colors">Chadhava</Link>
+                        <ChevronRight className="w-4 h-4" />
+                        <span className="text-[#1a365d] font-medium">{offering.name}</span>
+                    </div>
+                    <ShareGuide 
+                        pageTitle={offering.name} 
+                        description={offering.seoDescription || offering.description?.slice(0, 160)}
+                    />
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-16">
 
@@ -131,7 +141,7 @@ const ChadhavaDetails = () => {
                     {/* Right Column: Title, Features, CTA */}
                     <div className="space-y-8 animate-slide-up">
                         <div>
-                            <h1 className="font-display text-4xl md:text-5xl font-bold text-[#1a365d] mb-6 leading-tight">
+                            <h1 className="font-display text-4xl md:text-5xl font-bold text-[#1a365d] leading-tight mb-6">
                                 {offering.name}
                             </h1>
                         </div>

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import ConversionDetailsModal from "./ConversionDetailsModal";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => {
     const { toast } = useToast();
@@ -88,10 +89,10 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
             const url = pkg ? `/api/crm/bookings/${pkg._id}` : "/api/crm/bookings";
             const response = await fetch(getApiUrl(url), {
                 method: pkg ? "PUT" : "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: getCRMHeaders(getCRMUser(), true),
                 body: JSON.stringify(payload)
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
             if (data.success) {
                 toast({ title: "Success", description: pkg ? "Package updated" : "Package created" });
                 onSuccess();

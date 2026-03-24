@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
 interface PackageTableProps {
     packages: any[];
@@ -22,7 +23,7 @@ interface PackageTableProps {
 const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort, pagination }: PackageTableProps) => {
     const { toast } = useToast();
     const [deletingId, setDeletingId] = useState<string | null>(null);
-    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+    const user = getCRMUser();
 
     const getSerialNo = (index: number) => {
         if (!pagination) return index + 1;
@@ -35,8 +36,11 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
 
     const handleDelete = async (id: string) => {
         try {
-            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), { method: "DELETE" });
-            const data = await response.json();
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
+                method: "DELETE",
+                headers: getCRMHeaders(user),
+            });
+            const data = await readJsonResponse(response);
             if (data.success) {
                 toast({ title: "Success", description: "Yatra lead deleted" });
                 onRefresh();
@@ -169,6 +173,7 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                     <TakeLeadCell
                                         bookingId={pkg._id}
                                         assignedTo={pkg.assignedTo}
+                                        performanceOwnerUserId={pkg.performanceOwnerUserId}
                                         onUpdate={onRefresh}
                                         type="merged"
                                     />
@@ -176,10 +181,13 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
 
                                 <TableCell>
                                     <div className="flex gap-2">
+                                        <Button variant="ghost" size="sm" onClick={() => onView?.(pkg)}>
+                                            <Eye className="w-4 h-4 text-purple-600" />
+                                        </Button>
                                         <Button variant="ghost" size="sm" onClick={() => onEdit(pkg)}>
                                             <Pencil className="w-4 h-4 text-blue-600" />
                                         </Button>
-                                        {user?.role !== 'team' && (
+                                        {normalizeCRMRole(user?.role) !== 'manager' && (
                                             <Button variant="ghost" size="sm" onClick={() => setDeletingId(pkg._id)}>
                                                 <Trash2 className="w-4 h-4 text-red-600" />
                                             </Button>

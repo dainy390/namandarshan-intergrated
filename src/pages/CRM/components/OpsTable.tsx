@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -9,6 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
 interface OpsTableProps {
     data: any[];
@@ -25,7 +26,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [sendingFeedback, setSendingFeedback] = useState<string | null>(null);
     const [updatingTripStatus, setUpdatingTripStatus] = useState<string | null>(null);
-    const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
+    const user = getCRMUser();
 
     const handleSendFeedback = async (item: any) => {
         setSendingFeedback(item._id);
@@ -34,13 +35,9 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
             const userId = user?.userId || user?._id;
             const response = await fetch(getApiUrl(`/api/crm/bookings/${item._id}/send-feedback`), {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": userId,
-                    "Authorization": `Bearer ${token}`
-                }
+                headers: getCRMHeaders(user, true)
             });
-            const result = await response.json();
+            const result = await readJsonResponse(response);
             if (result.success) {
                 toast({ title: "Success", description: "Feedback email sent successfully." });
                 onRefresh();
@@ -61,14 +58,10 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
             const isCompleted = val === "Yes";
             const response = await fetch(getApiUrl(`/api/crm/bookings/${item._id}`), {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-user-id": user?.userId || user?._id,
-                    "Authorization": `Bearer ${token}`
-                },
+                headers: getCRMHeaders(user, true),
                 body: JSON.stringify({ isTripCompleted: isCompleted })
             });
-            const result = await response.json();
+            const result = await readJsonResponse(response);
             if (result.success) {
                 toast({ title: "Updated", description: `Trip marked as ${isCompleted ? 'completed' : 'not completed'}` });
                 onRefresh();
@@ -84,8 +77,11 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
 
     const handleDelete = async (id: string) => {
         try {
-            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), { method: "DELETE" });
-            const result = await response.json();
+            const response = await fetch(getApiUrl(`/api/crm/bookings/${id}`), {
+                method: "DELETE",
+                headers: getCRMHeaders(user),
+            });
+            const result = await readJsonResponse(response);
             if (result.success) {
                 toast({ title: "Success", description: "Fulfilment deleted successfully" });
                 onRefresh();
@@ -218,6 +214,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                             <TakeLeadCell
                                                 bookingId={item._id}
                                                 assignedTo={item.assignedTo}
+                                                performanceOwnerUserId={item.performanceOwnerUserId}
                                                 onUpdate={onRefresh}
                                                 type="merged"
                                             />
@@ -286,10 +283,13 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex items-center gap-2">
+                                                <Button variant="ghost" size="sm" onClick={() => onView?.(item)}>
+                                                    <Eye className="w-4 h-4 text-purple-600" />
+                                                </Button>
                                                 <Button variant="ghost" size="sm" onClick={() => onEdit(item)}>
                                                     <Pencil className="w-4 h-4 text-blue-600" />
                                                 </Button>
-                                                {user?.role !== 'team' && (
+                                                {normalizeCRMRole(user?.role) !== 'manager' && (
                                                     <Button variant="ghost" size="sm" onClick={() => setDeletingId(item.leadId)}>
                                                         <Trash2 className="w-4 h-4 text-red-600" />
                                                     </Button>

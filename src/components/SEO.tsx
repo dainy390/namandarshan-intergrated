@@ -7,6 +7,7 @@ interface SEOProps {
     image?: string;
     url?: string;
     schemas?: any[];
+    structuredData?: any;
 }
 
 const SEO = ({
@@ -15,7 +16,8 @@ const SEO = ({
     keywords,
     image = '/og-image.png', // You might want to ensure this file exists or update it
     url = window.location.href,
-    schemas
+    schemas,
+    structuredData
 }: SEOProps) => {
     const siteTitle = "Namandarshan - Your Gateway to Divine India";
     const defaultDescription = "Book verified online darshan, puja, and offerings at India's most sacred temples. Experience spiritual journeys with ease and trust.";
@@ -24,6 +26,56 @@ const SEO = ({
     const fullTitle = title ? `${title}` : siteTitle;
     const metaDescription = description || defaultDescription;
     const metaKeywords = Array.isArray(keywords) ? keywords.join(', ') : (keywords || defaultKeywords);
+
+    const renderStructuredData = (data: any) => {
+        if (!data) return null;
+
+        // If it's already an object, wrap in script tag
+        if (typeof data === 'object') {
+            try {
+                return (
+                    <script type="application/ld+json">
+                        {JSON.stringify(data)}
+                    </script>
+                );
+            } catch (e) {
+                console.error("Failed to stringify structured data object", e);
+                return null;
+            }
+        }
+
+        // If it's a string, check if it contains script tags
+        if (typeof data === 'string' && data.trim()) {
+            if (data.includes('<script')) {
+                // Extract content from all script tags
+                const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+                const matches = [];
+                let match;
+                while ((match = regex.exec(data)) !== null) {
+                    if (match[1] && match[1].trim()) {
+                        matches.push(match[1].trim());
+                    }
+                }
+
+                if (matches.length > 0) {
+                    return matches.map((content, idx) => (
+                        <script key={idx} type="application/ld+json">
+                            {content}
+                        </script>
+                    ));
+                }
+            }
+
+            // Otherwise, it's a raw JSON string
+            return (
+                <script type="application/ld+json">
+                    {data.trim()}
+                </script>
+            );
+        }
+
+        return null;
+    };
 
     return (
         <Helmet>
@@ -42,12 +94,23 @@ const SEO = ({
                 as="style"
                 href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
             />
+            {/* Load fonts asynchronously - no render blocking */}
             <link
                 rel="stylesheet"
                 href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
                 media="print"
-                onLoad={(e: any) => { e.target.media = 'all'; }}
+                onLoad={(e: any) => { 
+                    if(e.target.media !== 'all') e.target.media = 'all'; 
+                }}
             />
+            <noscript>
+                {`
+                    <link 
+                        rel="stylesheet" 
+                        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap" 
+                    />
+                `}
+            </noscript>
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="website" />
@@ -72,6 +135,9 @@ const SEO = ({
                     {JSON.stringify(schema)}
                 </script>
             ))}
+
+            {/* Robust Structured Data handling */}
+            {renderStructuredData(structuredData)}
         </Helmet>
     );
 };

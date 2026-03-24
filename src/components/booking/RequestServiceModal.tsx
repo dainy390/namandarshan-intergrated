@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { X, Lock, Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
@@ -18,6 +19,7 @@ interface RequestServiceModalProps {
 
 const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: RequestServiceModalProps) => {
     const { user } = useAuth();
+    const navigate = useNavigate();
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -47,9 +49,6 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
         e.preventDefault();
         setIsLoading(true);
 
-        // Open window immediately to avoid popup blocker
-        const newWindow = window.open('', '_blank');
-
         const bookingData = {
             type: serviceType.toLowerCase(),
             serviceName: `Request for ${serviceType} at ${templeName}`,
@@ -76,18 +75,14 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                 });
                 const message = `Namaste 🙏\n\nI am interested in a service.\n\n*Name:* ${formData.name}\n*Request:* ${serviceType} at ${templeName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n\nPlease notify me when available.`;
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-
-                if (newWindow) {
-                    newWindow.location.href = whatsappLink;
-                } else {
-                    // Fallback if window.open returned null
-                    window.location.href = whatsappLink;
-                }
-
-                setFormData({ name: "", phone: "", email: "" });
+                
                 onClose();
+                navigate("/thank-you", { 
+                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    replace: true 
+                });
+                setFormData({ name: "", phone: "", email: "" }); // Reverted to original fields as per initial state
             } else {
-                if (newWindow) newWindow.close(); // Close unused window
                 toast({
                     title: "Submission Failed",
                     description: "Please try again later.",
@@ -95,7 +90,6 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                 });
             }
         } catch (error) {
-            if (newWindow) newWindow.close(); // Close unused window
             console.error("Request error:", error);
             toast({
                 title: "Error",

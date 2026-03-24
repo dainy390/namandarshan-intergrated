@@ -48,7 +48,7 @@ const Header = () => {
           {/* Search Bar - Desktop */}
           <div className="hidden lg:flex flex-1 justify-center px-8">
             <div className="w-full max-w-2xl">
-              <GlobalSearch placeholder="Search city, package, panditji, and pooja..." />
+              <GlobalSearch placeholder="Search city, package, and pooja..." />
             </div>
           </div>
 
@@ -69,7 +69,7 @@ const Header = () => {
                 href="https://chat.whatsapp.com/D0jvm94aVqU9rnj0EgVSVI"
                 target="_blank"
                 rel="noreferrer"
-                className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
+                className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
               >
                 Join Naman Parivaar
               </a>
@@ -79,7 +79,7 @@ const Header = () => {
                   <Link to="/my-trips">
                     <Button variant="outline" size="sm" className="rounded-full gap-2">
                       <User className="w-4 h-4" />
-                      My Account
+                      {user?.name || "My Account"}
                     </Button>
                   </Link>
                   <Button
@@ -115,7 +115,7 @@ const Header = () => {
         {/* Mobile Search */}
         {isSearchOpen && (
           <div className="lg:hidden pb-4">
-            <GlobalSearch placeholder="Search city, package, panditji..." />
+            <GlobalSearch placeholder="Search city, package..." />
           </div>
         )}
       </div>
@@ -124,20 +124,23 @@ const Header = () => {
       <div className="hidden lg:block bg-primary text-primary-foreground">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-center gap-8 h-12">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                className={`font-medium transition-colors ${isAtTop
-                  ? (location.pathname === link.href
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className={`font-medium transition-colors ${isActive
                     ? "text-divine-blue font-semibold"
-                    : "text-primary-foreground hover:text-divine-blue")
-                  : "text-primary-foreground/90 hover:text-primary-foreground"
-                  }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+                    : isAtTop
+                      ? "text-primary-foreground hover:text-divine-blue"
+                      : "text-primary-foreground/90 hover:text-primary-foreground"
+                    }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
             {/* Astro Dropdown */}
             <div
               className="relative group"
@@ -146,11 +149,11 @@ const Header = () => {
             >
               <Link
                 to="/astro-naman"
-                className={`font-medium transition-colors flex items-center gap-1 ${isAtTop
-                  ? (location.pathname === "/astro-naman" || location.pathname.startsWith("/astro-naman/")
-                    ? "text-divine-blue font-semibold"
-                    : "text-primary-foreground hover:text-divine-blue")
-                  : "text-primary-foreground/90 hover:text-primary-foreground"
+                className={`font-medium transition-colors flex items-center gap-1 ${(location.pathname === "/astro-naman" || location.pathname.startsWith("/astro-naman/"))
+                  ? "text-divine-blue font-semibold"
+                  : isAtTop
+                    ? "text-primary-foreground hover:text-divine-blue"
+                    : "text-primary-foreground/90 hover:text-primary-foreground"
                   }`}
               >
                 Astro
@@ -171,6 +174,13 @@ const Header = () => {
                     Kundli
                   </Link>
                   <Link
+                    to="/ai-kundli"
+                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
+                    onClick={() => setIsAstroDropdownOpen(false)}
+                  >
+                    AI Kundli
+                  </Link>
+                  <Link
                     to="/vedic-consultants"
                     className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
                     onClick={() => setIsAstroDropdownOpen(false)}
@@ -185,9 +195,9 @@ const Header = () => {
       </div>
 
       {/* Payment Gateway Banner */}
-      <div className="hidden lg:block bg-accent/10 border-t border-accent/20">
+      <div className="hidden lg:block bg-primary/10 border-t border-primary/20">
         <div className="container mx-auto px-4 overflow-hidden">
-          <div className="flex items-center h-8 text-accent animate-marquee-continuous w-max">
+          <div className="flex items-center h-8 text-primary animate-marquee-continuous w-max">
             {/* Set 1 */}
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
@@ -252,16 +262,22 @@ const Header = () => {
         <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-t border-border shadow-lg">
           <nav className="container mx-auto px-4 py-4">
             <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className="px-4 py-3 rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.href;
+                return (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className={`px-4 py-3 rounded-lg transition-colors font-medium ${isActive
+                      ? "bg-secondary text-primary font-bold"
+                      : "text-foreground hover:bg-secondary"
+                      }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
 
               {/* Mobile Astro Links */}
               <div className="flex flex-col gap-1 border-t border-b border-border py-2 my-1">
@@ -281,6 +297,13 @@ const Header = () => {
                     Kundli
                   </Link>
                   <Link
+                    to="/ai-kundli"
+                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    AI Kundli
+                  </Link>
+                  <Link
                     to="/vedic-consultants"
                     className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
                     onClick={() => setIsMenuOpen(false)}
@@ -298,7 +321,7 @@ const Header = () => {
                     className="px-4 py-3 rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    My Account
+                    {user?.name || "My Account"}
                   </Link>
                   <button
                     onClick={() => {

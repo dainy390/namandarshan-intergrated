@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -9,6 +9,8 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import { Checkbox } from "@/components/ui/checkbox";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import { Button } from "@/components/ui/button";
 import { Pencil, Eye, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -38,9 +40,11 @@ interface Lead {
     status: string;
     createdAt: string;
     assignedTo?: string;
-    source: 'booking' | 'order';
+    source: 'booking' | 'order' | 'lead';
+    leadId?: string;
     bookingDetails?: any;
     totalAmount?: number;
+    performanceOwnerUserId?: string;
 }
 
 interface AllLeadsTableProps {
@@ -57,8 +61,9 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
     const [deletingId, setDeletingId] = useState<string | null>(null);
 
     const getSerialNo = (index: number) => {
-        if (!pagination) return index + 1;
-        return ((pagination.page - 1) * pagination.limit) + index + 1;
+        if (!pagination || !pagination.total) return index + 1;
+        // Reverse numbering: Latest lead (index 0) gets the highest number
+        return pagination.total - ((pagination.page - 1) * pagination.limit) - index;
     };
 
     const handleDelete = async (id: string) => {
@@ -67,16 +72,16 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
 
         const endpoint = lead.source === 'order'
             ? `/api/orders/${id}`
-            : `/api/crm/bookings/${id}`;
+            : lead.source === 'lead'
+                ? `/api/leads/${id}`
+                : `/api/crm/bookings/${id}`;
 
         try {
             const response = await fetch(getApiUrl(endpoint), {
                 method: "DELETE",
-                headers: {
-                    'x-user-id': user?.userId || ''
-                }
+                headers: getCRMHeaders(user)
             });
-            const data = await response.json();
+            const data = await readJsonResponse(response);
 
             if (data.success) {
                 toast({ title: "Success", description: "Lead deleted successfully" });
@@ -172,18 +177,22 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                             <TakeLeadCell
                                                 bookingId={lead._id}
                                                 assignedTo={lead.assignedTo}
+                                                performanceOwnerUserId={lead.performanceOwnerUserId}
                                                 onUpdate={onRefresh}
                                                 type="merged"
-                                                endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
+                                                endpoint={
+                                                    lead.source === 'order'
+                                                        ? `/api/orders/${lead._id}`
+                                                        : lead.source === 'lead'
+                                                            ? `/api/leads/${lead.leadId || lead._id}`
+                                                            : `/api/crm/bookings/${lead._id}`
+                                                }
                                             />
                                         </TableCell>
                                         <TableCell className="text-right">
                                             <div className="flex justify-end gap-1">
                                                 <Button variant="ghost" size="icon" onClick={() => onView(lead)}>
                                                     <Eye className="w-4 h-4 text-purple-600" />
-                                                </Button>
-                                                <Button variant="ghost" size="icon" onClick={() => onEdit(lead)}>
-                                                    <Pencil className="w-4 h-4 text-blue-600" />
                                                 </Button>
                                                 {user?.role === 'master_admin' && (
                                                     <Button variant="ghost" size="icon" onClick={() => setDeletingId(lead._id)}>

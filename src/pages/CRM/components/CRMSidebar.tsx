@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock } from "lucide-react";
+import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock, ArrowRightLeft } from "lucide-react";
 import AIChatbot from "./AIChatbot";
+import { normalizeCRMRole } from "@/utils/crm";
 
 interface CRMSidebarProps {
     user: any;
@@ -18,7 +19,6 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
 
     const navLinks = [
         { path: "/crm/dashboard", icon: LayoutDashboard, label: "DASHBOARD", emoji: "📊" },
-        { path: "/crm/team-stats", icon: Users, label: "TEAM STATS", emoji: "👥" },
         { path: "/crm/blast-mail", icon: Mail, label: "BLAST MAIL", emoji: "📧" },
         { path: "/crm/all-leads", icon: LayoutDashboard, label: "ALL LEADS", emoji: "📋" },
         { path: "/crm/tracking", icon: Activity, label: "DEVOTEE TRACKING", emoji: "⚡" },
@@ -33,6 +33,7 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
     ];
 
     const isActive = (path: string) => location.pathname === path;
+    const normalizedRole = normalizeCRMRole(user?.role);
 
     return (
         <>
@@ -62,6 +63,45 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
                                 </Link>
                             );
                         })}
+
+                        {normalizedRole === "master_admin" && (
+                            <Link
+                                to="/crm/master-analytics"
+                                className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors ${isActive("/crm/master-analytics")
+                                    ? "bg-yellow-600 text-white font-medium"
+                                    : "hover:bg-gray-700 text-gray-300"
+                                    }`}
+                            >
+                                <Users className="w-5 h-5 flex-shrink-0" />
+                                <span className="text-sm whitespace-nowrap">MASTER ANALYTICS</span>
+                            </Link>
+                        )}
+
+                        {normalizedRole === "master_admin" && (
+                            <Link
+                                to="/crm/newsletter"
+                                className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors ${isActive("/crm/newsletter")
+                                    ? "bg-yellow-600 text-white font-medium"
+                                    : "hover:bg-gray-700 text-gray-300"
+                                    }`}
+                            >
+                                <Mail className="w-5 h-5 flex-shrink-0" />
+                                <span className="text-sm whitespace-nowrap">NEWSLETTER</span>
+                            </Link>
+                        )}
+
+                        {["manager", "admin", "master_admin"].includes(normalizedRole) && (
+                            <Link
+                                to="/crm/lead-transfers"
+                                className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors ${isActive("/crm/lead-transfers")
+                                    ? "bg-yellow-600 text-white font-medium"
+                                    : "hover:bg-gray-700 text-gray-300"
+                                    }`}
+                            >
+                                <ArrowRightLeft className="w-5 h-5 flex-shrink-0" />
+                                <span className="text-sm whitespace-nowrap">LEAD TRANSFER</span>
+                            </Link>
+                        )}
                     </nav>
 
                     {/* User Info & Actions */}
@@ -71,14 +111,14 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
                             <div className="text-sm font-semibold truncate">
                                 {user?.agentName || user?.userId}
                             </div>
-                            {user?.role === "master_admin" && (
+                            {normalizedRole === "master_admin" && (
                                 <span className="inline-block mt-1 px-2 py-0.5 bg-purple-600 text-xs rounded">
                                     MASTER_ADMIN
                                 </span>
                             )}
                         </div>
 
-                        {user?.role === "master_admin" && (
+                        {normalizedRole === "master_admin" && (
                             <Link
                                 to="/crm/admin"
                                 className="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-gray-700 transition-colors"

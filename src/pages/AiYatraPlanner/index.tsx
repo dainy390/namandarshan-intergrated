@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Send, Sparkles, Bot, User, Map, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import BookingModal from "@/components/booking/BookingModal";
+import { ShareGuide } from "@/components/common/ShareGuide";
 
 interface Message {
     role: "user" | "assistant";
@@ -27,6 +28,7 @@ const AiYatraPlanner = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [searchParams, setSearchParams] = useSearchParams();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
+    const messagesEndRef = useRef<HTMLDivElement>(null);
 
     const formId = "ai-yatra-booking";
     const isBookingOpen = searchParams.get("form") === formId;
@@ -44,7 +46,7 @@ const AiYatraPlanner = () => {
             const newParams = new URLSearchParams(prev);
             newParams.delete("form");
             return newParams;
-        }, { replace: false });
+        }, { replace: true });
     };
 
     const [bookingData, setBookingData] = useState({
@@ -56,9 +58,7 @@ const AiYatraPlanner = () => {
     });
 
     useEffect(() => {
-        if (scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
-        }
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages]);
 
     const handleSendMessage = async () => {
@@ -105,6 +105,13 @@ const AiYatraPlanner = () => {
         }
     };
 
+    const getFormattedChatHistory = () => {
+        return messages
+            .filter(msg => msg.role !== "assistant" || msg.content !== messages[0].content) // Skip first assistant greeting
+            .map(msg => `${msg.role === "user" ? "USER" : "AI ASSISTANT"}:\n${msg.content}`)
+            .join("\n\n\n");
+    };
+
     const handleBookingSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         // Validate
@@ -125,7 +132,18 @@ const AiYatraPlanner = () => {
             <Header />
 
             {/* Changed pt-20 to pt-36 for Header Collision Fix */}
-            <main className="flex-grow pt-36 pb-10 container mx-auto px-4">
+            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-10 container mx-auto px-4">
+                {/* Breadcrumbs and Share */}
+                <div className="max-w-7xl mx-auto mb-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
+                            <a href="/" className="hover:text-primary transition-colors">Home</a>
+                            <span>/</span>
+                            <span className="text-primary font-medium">AI Yatra Planner</span>
+                        </nav>
+                        <ShareGuide />
+                    </div>
+                </div>
 
                 <div className="max-w-7xl mx-auto">
                     {/* Header */}
@@ -182,6 +200,7 @@ const AiYatraPlanner = () => {
                                     </p>
                                 </CardContent>
                             </Card>
+
                         </div>
 
                         {/* Chat Area - 2 Columns - Height adjusted for mobile */}
@@ -191,8 +210,13 @@ const AiYatraPlanner = () => {
                                 <span className="font-semibold text-primary">Naman AI Assistant</span>
                             </div>
 
-                            <ScrollArea className="flex-grow p-4 space-y-4 bg-white/50" ref={scrollAreaRef} >
-                                <div className="flex flex-col gap-4 pb-4">
+                            <ScrollArea className="flex-grow p-4 space-y-4 bg-stone-100/80 rounded-2xl shadow-inner border border-stone-200" ref={scrollAreaRef} >
+                                <div className="flex flex-col gap-4 pb-4 min-h-[400px]">
+                                    {messages.length <= 1 && (
+                                        <div className="flex flex-col items-center justify-center h-full text-stone-400 py-10">
+                                            <p>Our AI is ready to plan your divine journey.</p>
+                                        </div>
+                                    )}
                                     {messages.map((msg, index) => (
                                         <div
                                             key={index}
@@ -220,6 +244,7 @@ const AiYatraPlanner = () => {
                                             </div>
                                         </div>
                                     )}
+                                    <div ref={messagesEndRef} />
                                 </div>
                             </ScrollArea>
 
@@ -266,6 +291,7 @@ const AiYatraPlanner = () => {
                                         onClose={handleClose}
                                         type="yatra"
                                         serviceName="AI Custom Yatra"
+                                        initialRequest={getFormattedChatHistory()}
                                     />
                                 </CardContent>
                             </Card>

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, RefreshCw, Download, Plus, Search } from "lucide-react";
@@ -16,6 +16,7 @@ import { useSidebar } from "@/hooks/useSidebar";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
 const InquiryCRM = () => {
     const navigate = useNavigate();
@@ -32,12 +33,12 @@ const InquiryCRM = () => {
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
 
     useEffect(() => {
-        const crmUser = localStorage.getItem("crmUser");
+        const crmUser = getCRMUser();
         if (!crmUser) {
             navigate("/crm");
             return;
         }
-        setUser(JSON.parse(crmUser));
+        setUser(crmUser);
     }, []);
 
     const handleExportCSV = async () => {
@@ -48,9 +49,7 @@ const InquiryCRM = () => {
             if (categoryFilter !== "all") params.append("category", categoryFilter);
 
             const response = await fetch(getApiUrl(`/api/crm/bookings/export?${params}`), {
-                headers: {
-                    "x-user-id": user.userId || user.id || user._id
-                }
+                headers: getCRMHeaders(user)
             });
 
             if (!response.ok) throw new Error('Export failed');
@@ -87,8 +86,10 @@ const InquiryCRM = () => {
             if (searchTerm) params.append("search", searchTerm);
             if (categoryFilter !== "all") params.append("category", categoryFilter);
 
-            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`));
-            const data = await response.json();
+            const response = await fetch(getApiUrl(`/api/crm/bookings?${params}`), {
+                headers: getCRMHeaders(user),
+            });
+            const data = await readJsonResponse(response);
             if (data.success) setInquiries(data.data);
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch inquiries" });
@@ -212,6 +213,7 @@ const InquiryCRM = () => {
                                                         <TakeLeadCell
                                                             bookingId={item._id}
                                                             assignedTo={item.assignedTo}
+                                                            performanceOwnerUserId={item.performanceOwnerUserId}
                                                             onUpdate={fetchData}
                                                             type="merged"
                                                         />

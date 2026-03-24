@@ -7,7 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { getApiUrl } from "@/utils/api";
+import { getCRMHeaders, getCRMUser } from "@/utils/crm";
+import { getApiUrl, readJsonResponse } from "@/utils/api";
 import CRMHeader from "./components/CRMHeader";
 import CRMSidebar from "./components/CRMSidebar";
 import { useSidebar } from "@/hooks/useSidebar";
@@ -43,25 +44,34 @@ const BlastMail = () => {
     // Fetch counts when filters change
     useEffect(() => {
         const fetchCounts = async () => {
+            if (!user) return; // Ensure user is loaded before making authenticated calls
             try {
-                const response = await fetch(getApiUrl('/api/crm/campaigns/count'), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                const response = await fetch(getApiUrl('/api/crm/email/blast/status'), {
+                    method: 'POST', // Keep POST as it sends formData for filtering
+                    headers: {
+                        ...getCRMHeaders(user),
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify(formData)
                 });
-                const data = await response.json();
-                if (data.success) {
-                    setStats({ total: data.total, withEmail: data.withEmail });
+                const resData = await readJsonResponse(response);
+                if (resData.success) {
+                    setStats({ total: resData.total, withEmail: resData.withEmail });
                 }
             } catch (error) {
                 console.error("Failed to fetch counts:", error);
+                toast({
+                    variant: "destructive",
+                    title: "Error",
+                    description: "Failed to fetch recipient counts.",
+                });
             }
         };
 
         // Debounce to prevent too many calls
         const timer = setTimeout(fetchCounts, 500);
         return () => clearTimeout(timer);
-    }, [formData.recipientType, formData.serviceType, formData.stage]);
+    }, [formData.recipientType, formData.serviceType, formData.stage, user]); // Add user to dependency array
 
     const handleSendTest = async () => {
         if (!testEmail || !formData.subject || !formData.message) {
@@ -72,29 +82,33 @@ const BlastMail = () => {
             });
             return;
         }
+        if (!user) {
+            toast({ variant: "destructive", title: "Authentication Error", description: "User not authenticated." });
+            return;
+        }
 
         setIsTestSending(true);
         try {
-            const response = await fetch(getApiUrl('/api/crm/campaigns/test'), {
+            const response = await fetch(getApiUrl('/api/crm/email/blast'), {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    ...getCRMHeaders(user),
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify({
                     email: testEmail,
                     subject: formData.subject,
-                    message: formData.message
+                    message: formData.message,
+                    testOnly: true // Indicate this is a test send
                 })
             });
 
-            const data = await response.json();
+            const resData = await readJsonResponse(response);
 
-            if (!response.ok) {
-                throw new Error(data.message || `Server Error: ${response.status} ${response.statusText}`);
-            }
-
-            if (data.success) {
+            if (resData.success) {
                 toast({ title: "Test Email Sent", description: `Sent to ${testEmail}` });
             } else {
-                throw new Error(data.message || "Unknown server error");
+                throw new Error(resData.message || "Unknown server error");
             }
         } catch (error: any) {
             console.error("Test Email functionality error:", error);
@@ -110,21 +124,28 @@ const BlastMail = () => {
 
     const handleSend = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!user) {
+            toast({ variant: "destructive", title: "Authentication Error", description: "User not authenticated." });
+            return;
+        }
         setIsSending(true);
 
         try {
-            const response = await fetch(getApiUrl('/api/crm/campaigns/send'), {
+            const response = await fetch(getApiUrl('/api/crm/email/blast'), {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    ...getCRMHeaders(user),
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify(formData)
             });
 
-            const data = await response.json();
+            const resData = await readJsonResponse(response);
 
-            if (data.success) {
+            if (resData.success) {
                 toast({
                     title: "Campaign Sent!",
-                    description: `Successfully processed ${data.stats.sent} emails.`,
+                    description: `Successfully processed ${resData.stats.sent} emails.`,
                 });
 
                 setFormData({
@@ -135,7 +156,7 @@ const BlastMail = () => {
                     message: "",
                 });
             } else {
-                throw new Error(data.message);
+                throw new Error(resData.message);
             }
         } catch (error: any) {
             toast({

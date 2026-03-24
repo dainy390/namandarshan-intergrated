@@ -46,10 +46,10 @@ const Prasadam = () => {
             <SEO
                 title="Divine Prasadam Home Delivery"
                 keywords={["Prasadam Online", "Temple Prasad", "Home Delivery Prasad", "Sacred Offerings", "Tirupati Laddu"]}
-                description="Get sacred prasadam from India's holiest temples delivered to your doorstep. Authentic and hygienic."
+                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
-            <main className="flex-grow pt-32 pb-16">
+            <main className="flex-grow pt-44 md:pt-48 lg:pt-52 pb-16">
                 {/* Hero Section */}
                 <div className="bg-orange-50 py-16 mb-16">
                     <div className="container mx-auto px-4 text-center">
@@ -60,6 +60,7 @@ const Prasadam = () => {
                             Sacred offerings from India’s holiest temples delivered to your doorstep. Experience the blessing of divine purity in every package.
                         </p>
                     </div>
+
                 </div>
 
                 {/* Prasadam Grid */}
