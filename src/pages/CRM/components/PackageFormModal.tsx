@@ -52,6 +52,23 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
             setShowConversionModal(true);
             return;
         }
+
+        // Validate Next Action fields if stage is not "not interested"
+        if (formData.status !== "not interested") {
+            const hasActionDate = !!formData.nextActionDate;
+            const hasActionType = !!formData.nextActionType;
+            const hasNotes = !!formData.notes.trim() || !!formData.nextActionNotes.trim();
+
+            if (!hasActionDate || !hasActionType || !hasNotes) {
+                toast({ 
+                    variant: "destructive", 
+                    title: "Missing Details", 
+                    description: "Action Date, Action Type, and Notes are mandatory unless the status is 'Not Interested'." 
+                });
+                return;
+            }
+        }
+
         await doSubmit();
     };
 
@@ -197,9 +214,12 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                     <div className="space-y-4">
                         <h3 className="font-semibold text-sm">Next Action</h3>
                         <div className="grid grid-cols-2 gap-4">
-                            <div><Label>Action Date</Label><Input type="date" value={formData.nextActionDate} onChange={(e) => setFormData({ ...formData, nextActionDate: e.target.value })} /></div>
                             <div>
-                                <Label>Action Type</Label>
+                                <Label>Action Date {formData.status !== 'not interested' && <span className="text-red-500">*</span>}</Label>
+                                <Input type="date" value={formData.nextActionDate} onChange={(e) => setFormData({ ...formData, nextActionDate: e.target.value })} />
+                            </div>
+                            <div>
+                                <Label>Action Type {formData.status !== 'not interested' && <span className="text-red-500">*</span>}</Label>
                                 <Select value={formData.nextActionType} onValueChange={(val) => setFormData({ ...formData, nextActionType: val })}>
                                     <SelectTrigger><SelectValue placeholder="Select action type" /></SelectTrigger>
                                     <SelectContent>
@@ -213,11 +233,17 @@ const PackageFormModal = ({ isOpen, onClose, onSuccess, package: pkg }: any) => 
                                     </SelectContent>
                                 </Select>
                             </div>
-                            <div className="col-span-2"><Label>Action Notes</Label><Textarea value={formData.nextActionNotes} onChange={(e) => setFormData({ ...formData, nextActionNotes: e.target.value })} placeholder="Details about the next action..." rows={2} /></div>
+                            <div className="col-span-2">
+                                <Label>Action Notes {formData.status !== 'not interested' && <span className="text-red-500">*</span>}</Label>
+                                <Textarea value={formData.nextActionNotes} onChange={(e) => setFormData({ ...formData, nextActionNotes: e.target.value })} placeholder="Details about the next action..." rows={2} />
+                            </div>
                         </div>
                     </div>
 
-                    <div><Label>Notes</Label><Textarea value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} rows={3} /></div>
+                    <div>
+                        <Label>Notes {formData.status !== 'not interested' && !formData.nextActionNotes && <span className="text-red-500">*</span>}</Label>
+                        <Textarea value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} rows={3} />
+                    </div>
 
                     <div className="flex justify-end gap-3">
                         <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>

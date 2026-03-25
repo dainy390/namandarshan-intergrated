@@ -214,6 +214,22 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
             return;
         }
 
+        // Validate Next Action fields if stage is not "not interested"
+        if (formData.currentStage !== "not interested") {
+            const hasActionDate = !!formData.nextAction.actionDate;
+            const hasActionType = !!formData.nextAction.actionType;
+            const hasNotes = !!formData.notes.trim();
+
+            if (!hasActionDate || !hasActionType || !hasNotes) {
+                toast({ 
+                    variant: "destructive", 
+                    title: "Missing Next Action Details", 
+                    description: "Action Date, Action Type, and Notes are mandatory unless the status is 'Not Interested'." 
+                });
+                return;
+            }
+        }
+
         const currentStatus = lead?.status || lead?.currentStage || "new lead";
         if (formData.currentStage === "converted/won" && currentStatus !== "converted/won") {
             setShowConversionModal(true);
@@ -677,7 +693,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">Next Action</h3>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <Label htmlFor="actionDate">Action Date</Label>
+                                    <Label htmlFor="actionDate">Action Date {formData.currentStage !== 'not interested' && <span className="text-red-500">*</span>}</Label>
                                     <Input
                                         id="actionDate"
                                         type="date"
@@ -696,7 +712,7 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                                     />
                                 </div>
                                 <div>
-                                    <Label htmlFor="actionType">Action Type</Label>
+                                    <Label htmlFor="actionType">Action Type {formData.currentStage !== 'not interested' && <span className="text-red-500">*</span>}</Label>
                                     <Select
                                         value={formData.nextAction.actionType}
                                         onValueChange={(value) =>
@@ -724,10 +740,10 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess, lead, serviceType, title, s
                                     </Select>
                                 </div>
                                 <div className="col-span-2">
-                                    <Label htmlFor="notes">Notes</Label>
+                                    <Label htmlFor="notes">Notes {formData.currentStage !== 'not interested' && <span className="text-red-500">*</span>}</Label>
                                     <Textarea
                                         id="notes"
-                                        placeholder="Add any additional notes..."
+                                        placeholder="Add any additional notes (Mandatory)..."
                                         value={formData.notes}
                                         onChange={(e) =>
                                             setFormData({

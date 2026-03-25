@@ -77,6 +77,23 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
             setShowConversionModal(true);
             return;
         }
+
+        // Validate Next Action fields if stage is not "not interested"
+        if (formData.status !== "not interested") {
+            const hasActionDate = !!formData.nextActionDate;
+            const hasActionType = !!formData.nextActionType;
+            const hasNotes = !!formData.notes.trim() || !!formData.nextActionNotes.trim();
+
+            if (!hasActionDate || !hasActionType || !hasNotes) {
+                toast({ 
+                    variant: "destructive", 
+                    title: "Missing Details", 
+                    description: "Action Date, Action Type, and Notes are mandatory unless the status is 'Not Interested'." 
+                });
+                return;
+            }
+        }
+
         await doSubmit();
     };
 
@@ -314,7 +331,7 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                         <h3 className="font-semibold text-sm text-gray-700">Next Action</h3>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="nextActionDate">Action Date</Label>
+                                <Label htmlFor="nextActionDate">Action Date {formData.status !== 'not interested' && <span className="text-red-500">*</span>}</Label>
                                 <Input
                                     id="nextActionDate"
                                     type="date"
@@ -323,7 +340,7 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="nextActionType">Action Type</Label>
+                                <Label htmlFor="nextActionType">Action Type {formData.status !== 'not interested' && <span className="text-red-500">*</span>}</Label>
                                 <Select value={formData.nextActionType} onValueChange={(val) => setFormData({ ...formData, nextActionType: val })}>
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select action type" />
@@ -340,7 +357,7 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
                                 </Select>
                             </div>
                             <div className="col-span-2">
-                                <Label htmlFor="nextActionNotes">Action Notes</Label>
+                                <Label htmlFor="nextActionNotes">Action Notes {formData.status !== 'not interested' && <span className="text-red-500">*</span>}</Label>
                                 <Textarea
                                     id="nextActionNotes"
                                     value={formData.nextActionNotes}
@@ -354,7 +371,7 @@ const DarshanFormModal = ({ isOpen, onClose, onSuccess, booking }: DarshanFormMo
 
                     {/* Notes */}
                     <div>
-                        <Label htmlFor="notes">Notes</Label>
+                        <Label htmlFor="notes">Notes {formData.status !== 'not interested' && !formData.nextActionNotes && <span className="text-red-500">*</span>}</Label>
                         <Textarea
                             id="notes"
                             value={formData.notes}

@@ -64,6 +64,7 @@ interface Booking {
     maybeLaterDate?: string;
     source?: string;
     referredBy?: string;
+    notes?: string;
 }
 
 interface CRMDataTableProps {
@@ -322,6 +323,11 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                                 <div className="text-xs text-gray-500 capitalize">
                                                     {lead.nextAction.actionType?.replace('-', ' ') || '-'}
                                                 </div>
+                                                {(lead.nextAction?.notes || lead.notes) && (
+                                                    <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={lead.nextAction?.notes || lead.notes}>
+                                                        {lead.nextAction?.notes || lead.notes}
+                                                    </div>
+                                                )}
                                             </div>
                                         ) : (
                                             <div className="text-sm font-medium">

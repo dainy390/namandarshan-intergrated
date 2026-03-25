@@ -145,6 +145,11 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                             <div className="text-xs text-gray-500 capitalize">
                                                 {pkg.nextAction.actionType?.replace('-', ' ')}
                                             </div>
+                                            {(pkg.nextAction?.notes || pkg.notes) && (
+                                                <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={pkg.nextAction?.notes || pkg.notes}>
+                                                    {pkg.nextAction?.notes || pkg.notes}
+                                                </div>
+                                            )}
                                         </div>
                                     ) : (
                                         <span className="text-sm text-gray-400">-</span>

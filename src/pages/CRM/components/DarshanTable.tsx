@@ -227,6 +227,11 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                                 <div className="text-xs text-gray-500 capitalize">
                                                     {booking.nextAction.actionType?.replace('-', ' ')}
                                                 </div>
+                                                {(booking.nextAction?.notes || booking.notes) && (
+                                                    <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={booking.nextAction?.notes || booking.notes}>
+                                                        {booking.nextAction?.notes || booking.notes}
+                                                    </div>
+                                                )}
                                             </div>
                                         ) : (
                                             <span className="text-sm text-gray-400">-</span>

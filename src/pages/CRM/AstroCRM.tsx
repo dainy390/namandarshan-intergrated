@@ -319,6 +319,11 @@ const AstroCRM = () => {
                                                     <div className="text-sm">
                                                         <div className="font-medium text-blue-600">{new Date(item.nextAction.actionDate).toLocaleDateString("en-IN")}</div>
                                                         <div className="text-xs text-gray-500 capitalize">{item.nextAction.actionType?.replace('-', ' ')}</div>
+                                                        {(item.nextAction?.notes || item.notes) && (
+                                                            <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={item.nextAction?.notes || item.notes}>
+                                                                {item.nextAction?.notes || item.notes}
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 ) : (
                                                     <span className="text-sm text-gray-400">-</span>
