@@ -35,6 +35,17 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
+  // New: Mahavir Jayanti Banner
+  {
+    image: "/assets/mahavir-jayanti-banner.jpg",
+    tagline: "",
+    heading: "",
+    cta: "Book Now",
+    path: "/temples/palitana-jain-tirth-temple",
+    hideOverlay: true,
+    isExternal: false,
+    style: { backgroundPosition: "center center" },
+  },
   // New: Ram Navami Special Offer Banner (25% OFF)
   {
     image: "/assets/ram-navami-offer-banner.png",
@@ -330,6 +341,12 @@ const HeroSection = () => {
   return (
     <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/mahavir-jayanti-banner.jpg"
+          fetchPriority="high"
+        />
         <link
           rel="preload"
           as="image"
