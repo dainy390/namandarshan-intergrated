@@ -77,6 +77,15 @@ const heroSlides: HeroSlide[] = [
   //   path: "/darshan/banke-bihari",
   // },
 
+  // New: Mahavir Jayanthi Banner
+  {
+    image: "/assets/mahavir-jayanthi-banner.png",
+    tagline: "",
+    heading: "",
+    cta: "Book Temple Now",
+    path: "/temples/palitana-jain-tirth-temple",
+    hideOverlay: true,
+  },
   // New: International Temple Darshan Banner 
   {
     image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",

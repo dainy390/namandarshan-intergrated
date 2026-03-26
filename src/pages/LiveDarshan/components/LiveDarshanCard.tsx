@@ -8,12 +8,15 @@ interface LiveDarshanCardProps {
     slug: string;
     name: string;
     location: string;
-    videoId: string; // YouTube Video ID
+    videoUrl: string; // Full YouTube Embed URL
     status: "Live Now" | "Offline";
     customImage?: string;
 }
 
-const LiveDarshanCard = ({ slug, name, location, videoId, status, customImage }: LiveDarshanCardProps) => {
+const LiveDarshanCard = ({ slug, name, location, videoUrl, status, customImage }: LiveDarshanCardProps) => {
+    // Extract videoId from embed URL (e.g., https://www.youtube.com/embed/XXXX)
+    const videoId = videoUrl.split('/').pop()?.split('?')[0] || '';
+
     return (
         <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col group border border-gray-100">
             {/* Image Container */}

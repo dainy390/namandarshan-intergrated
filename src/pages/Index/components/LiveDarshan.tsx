@@ -18,8 +18,8 @@ const LiveDarshan = () => {
       viewers: 1234,
       isLive: true,
       image: ayodhyaImg,
-      videoUrl: "https://www.youtube.com/embed/GW0jaNIjEiY?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0",
-      externalUrl: "https://www.youtube.com/watch?v=GW0jaNIjEiY"
+      videoUrl: "https://www.youtube.com/embed/s8TUOyVqZpY?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0",
+      externalUrl: "https://www.youtube.com/watch?v=s8TUOyVqZpY"
     },
     {
       id: "kedarnath",
@@ -48,8 +48,8 @@ const LiveDarshan = () => {
       viewers: 543,
       isLive: true,
       image: badrinathImg,
-      videoUrl: "https://www.youtube.com/embed/lNCn60Re1kk?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0",
-      externalUrl: "https://www.youtube.com/watch?v=lNCn60Re1kk"
+      videoUrl: "https://www.youtube.com/embed/muLtayq4Rc0?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0",
+      externalUrl: "https://www.youtube.com/watch?v=muLtayq4Rc0"
     },
   ];
 
