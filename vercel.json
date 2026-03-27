@@ -30,6 +30,14 @@
     ],
     "rewrites": [
         {
+            "source": "/api/(.*)",
+            "destination": "/backend/api/index.js"
+        },
+        {
+            "source": "/ai/(.*)",
+            "destination": "/backend/api/index.js"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }

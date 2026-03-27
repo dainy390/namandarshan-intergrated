@@ -80,13 +80,16 @@ mongoose
   .catch((err) => console.error("MongoDB Connection Error:", err));
 
 // Routes
-const templeRoutes = require("./routes/temples");
-const bookingRoutes = require("./routes/bookings");
-const pujaRoutes = require("./routes/pujas");
-
-app.use("/api/temples", templeRoutes);
-app.use("/api/bookings", bookingRoutes);
-app.use("/api/pujas", pujaRoutes);
+app.use("/api/temples", require("./routes/temples"));
+app.use("/api/bookings", require("./routes/bookings"));
+app.use("/api/pujas", require("./routes/pujas"));
+app.use("/api/darshan", require("./routes/darshan"));
+app.use("/api/prasadams", require("./routes/prasadams"));
+app.use("/api/chadhava", require("./routes/chadhava"));
+app.use("/api/orders", require("./routes/orders"));
+app.use("/api/auth", require("./routes/user-auth"));
+app.use("/api/panchang", require("./routes/panchang"));
+app.use("/api/newsletter", require("./routes/newsletter"));
 app.use("/api/form-dumps", require("./routes/form-dumps"));
 app.use("/api/user-activity", require("./routes/user-activity"));
 
@@ -98,6 +101,12 @@ app.use("/api/crm/bookings", require("./routes/bookings-crm"));
 app.use("/api/crm/leads", require("./routes/leads"));
 app.use("/api/crm/lead-transfers", require("./routes/lead-transfers"));
 app.use("/api/crm/campaigns", require("./routes/campaigns"));
+app.use("/api/crm/search", require("./routes/crm-search"));
+app.use("/api/crm/consolidated", require("./routes/consolidated"));
+app.use("/api/crm/csv-import", require("./routes/csv-import"));
+
+// AI Chat Route (Redirect to AI handler if needed, or handle here)
+app.use("/ai", require("../server/routes/aiChat"));
 
 app.get("/", (req, res) => {
   res.send("Temple Whisperer API is running (JSON Mode)");
