@@ -4,29 +4,9 @@ const Chadhava = require('../models/Chadhava');
 const mongoose = require('mongoose');
 
 // Get all
-// Get all
 router.get('/', async (req, res) => {
     try {
-        let chadhavas = await Chadhava.find().sort({ id: 1 });
-
-        // Lazy Migration: Ensure slugs exist
-        const updates = [];
-        chadhavas.forEach(c => {
-            if (!c.slug && c.name) {
-                c.slug = c.name.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + '-chadhava';
-                updates.push(c.save());
-            } else if (c.slug && !c.slug.endsWith('-chadhava')) {
-                // Migrate existing slugs
-                c.slug = c.slug + '-chadhava';
-                updates.push(c.save());
-            }
-        });
-
-        if (updates.length > 0) {
-            await Promise.all(updates);
-            chadhavas = await Chadhava.find().sort({ id: 1 });
-        }
-
+        const chadhavas = await Chadhava.find().sort({ id: 1 });
         res.json(chadhavas);
     } catch (err) {
         res.status(500).json({ message: err.message });

@@ -6,22 +6,7 @@ const mongoose = require('mongoose');
 // Get all
 router.get('/', async (req, res) => {
     try {
-        let prasadams = await Prasadam.find().sort({ id: 1 });
-
-        // Lazy Migration: Ensure slugs exist
-        const updates = [];
-        prasadams.forEach(p => {
-            if (!p.slug && p.title) {
-                p.slug = p.title.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + '-prasadam';
-                updates.push(p.save());
-            }
-        });
-
-        if (updates.length > 0) {
-            await Promise.all(updates);
-            prasadams = await Prasadam.find().sort({ id: 1 });
-        }
-
+        const prasadams = await Prasadam.find().sort({ id: 1 });
         res.json(prasadams);
     } catch (err) {
         res.status(500).json({ message: err.message });
