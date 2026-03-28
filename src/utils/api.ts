@@ -15,7 +15,7 @@ export const getApiBaseUrl = () => {
     }
 
     if (!envBaseUrl) {
-        return DEFAULT_PROD_API_BASE_URL;
+        return ""; // Relative URL
     }
 
     if (!isAbsoluteUrl(envBaseUrl)) {
