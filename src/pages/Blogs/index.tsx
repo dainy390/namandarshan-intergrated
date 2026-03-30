@@ -18,6 +18,38 @@ import SEO from "@/components/SEO";
 
 const blogs = [
     {
+        title: "Graha Shanti Puja: Balance Planetary Energies & Bring Peace",
+        excerpt: "Complete guide to Graha Shanti Puja. Learn about the rituals, timing, benefits, and how to book online Graha Shanti puja for planetary balance.",
+        image: "/assets/GrahaShantiPujaBlog.png",
+        date: "30 March 2026",
+        link: "/blog/graha-shanti-puja-planetary-balance-guide",
+        readTime: "9 min read"
+    },
+    {
+        title: "Vastu Shanti Puja: Why It’s Essential Before Entering a New Home",
+        excerpt: "Complete guide to Vastu Shanti Puja. Learn about the benefits, timing, vidhi, and how to book online Vastu Shanti puja for home energy correction.",
+        image: "/assets/VastuShantiPujaBlog.jpg",
+        date: "30 March 2026",
+        link: "/blog/vastu-shanti-puja-new-home-guide",
+        readTime: "8 min read"
+    },
+    {
+        title: "Satyanarayan Pooja: A Simple Ritual That Brings Peace, Positivity & Blessings",
+        excerpt: "Complete guide to Satyanarayan Pooja. Learn about the katha, puja vidhi at home, and how to book online Satyanarayan puja for peace.",
+        image: "/assets/SatyanarayanPoojaBlog.png",
+        date: "30 March 2026",
+        link: "/blog/satyanarayan-pooja-peace-positivity-guide",
+        readTime: "7 min read"
+    },
+    {
+        title: "April Full Moon 2026 (Pink Moon): Date, Time, Spiritual Meaning & Significance",
+        excerpt: "Complete guide to April Full Moon 2026 including date, time (IST), spiritual meaning, Chaitra Purnima significance, and temple darshan tips.",
+        image: "/assets/PinkMoon2026_Main.png",
+        date: "02 April 2026",
+        link: "/blog/april-full-moon-2026-pink-moon-guide",
+        readTime: "8 min read"
+    },
+    {
         title: "Krishna Janmashtami 2026 – Date, Puja Vidhi, Significance, Rituals",
         excerpt: "Celebrate Krishna Janmashtami 2026 with our complete guide. Find dates, auspicious midnight puja timings, fasting rules, Dahi Handi rituals, and Krishna's birth story.",
         image: "/assets/KrishnaJanmashtami2026.png",
@@ -310,11 +342,11 @@ const Blogs = () => {
                                 className="group block bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden border border-stone-100"
                             >
                                 <div className="grid md:grid-cols-3 gap-0">
-                                    <div className={`h-48 md:h-full w-full overflow-hidden ${/(hanuman|krishna-janmashtami|chaitra-navratri)/.test(blog.link) ? 'bg-[#FFF8F0] flex items-center justify-center p-4' : ''}`}>
+                                    <div className={`h-48 md:h-full w-full overflow-hidden ${/(hanuman|krishna-janmashtami|chaitra-navratri|pink-moon|satyanarayan|vastu-shanti|graha-shanti)/.test(blog.link) ? 'bg-[#FFF8F0] flex items-center justify-center p-4' : ''}`}>
                                         <img
                                             src={blog.image}
                                             alt={blog.title}
-                                            className={`w-full h-full transform group-hover:scale-105 transition-transform duration-500 rounded-xl ${/(hanuman|krishna-janmashtami|chaitra-navratri)/.test(blog.link) ? 'object-contain shadow-sm' : 'object-cover'}`}
+                                            className={`w-full h-full transform group-hover:scale-105 transition-transform duration-500 rounded-xl ${/(hanuman|krishna-janmashtami|chaitra-navratri|pink-moon|satyanarayan|vastu-shanti|graha-shanti)/.test(blog.link) ? 'object-contain shadow-sm' : 'object-cover'}`}
                                         />
                                     </div>
                                     <div className="p-6 md:p-8 md:col-span-2 flex flex-col justify-center">
