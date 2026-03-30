@@ -8,6 +8,8 @@ import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
 interface PackageTableProps {
@@ -23,6 +25,7 @@ interface PackageTableProps {
 const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort, pagination }: PackageTableProps) => {
     const { toast } = useToast();
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [chattingLead, setChattingLead] = useState<any | null>(null);
     const user = getCRMUser();
 
     const getSerialNo = (index: number) => {
@@ -186,6 +189,9 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
 
                                 <TableCell>
                                     <div className="flex gap-2">
+                                        <Button variant="ghost" size="sm" onClick={() => setChattingLead(pkg)} title="WhatsApp Chat">
+                                            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                                        </Button>
                                         <Button variant="ghost" size="sm" onClick={() => onView?.(pkg)}>
                                             <Eye className="w-4 h-4 text-purple-600" />
                                         </Button>
@@ -217,6 +223,14 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+            {chattingLead && (
+                <WhatsAppChatModal
+                    isOpen={!!chattingLead}
+                    onClose={() => setChattingLead(null)}
+                    lead={chattingLead}
+                    user={user}
+                />
+            )}
         </>
     );
 };

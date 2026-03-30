@@ -23,6 +23,8 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import LeadFormModal from "./LeadFormModal";
 import LeadDetailsModal from "./LeadDetailsModal";
+import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -78,6 +80,7 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
     const { toast } = useToast();
     const [editingLead, setEditingLead] = useState<Booking | null>(null);
     const [viewingLead, setViewingLead] = useState<Booking | null>(null);
+    const [chattingLead, setChattingLead] = useState<Booking | null>(null);
     const [deletingLeadId, setDeletingLeadId] = useState<string | null>(null);
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [bulkAction, setBulkAction] = useState<'reassign' | 'status' | null>(null);
@@ -337,6 +340,14 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                     </TableCell>
                                     <TableCell>
                                         <div className="flex items-center gap-2">
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => setChattingLead(lead)}
+                                                title="WhatsApp Chat"
+                                            >
+                                                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                                            </Button>
                                             <Button
                                                 variant="ghost"
                                                 size="sm"

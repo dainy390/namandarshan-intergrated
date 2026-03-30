@@ -8,6 +8,8 @@ import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
@@ -24,6 +26,7 @@ interface OpsTableProps {
 const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, pagination }: OpsTableProps) => {
     const { toast } = useToast();
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [chattingLead, setChattingLead] = useState<any | null>(null);
     const [sendingFeedback, setSendingFeedback] = useState<string | null>(null);
     const [updatingTripStatus, setUpdatingTripStatus] = useState<string | null>(null);
     const user = getCRMUser();
@@ -283,6 +286,9 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex items-center gap-2">
+                                                <Button variant="ghost" size="sm" onClick={() => setChattingLead(item)} title="WhatsApp Chat">
+                                                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                                                </Button>
                                                 <Button variant="ghost" size="sm" onClick={() => onView?.(item)}>
                                                     <Eye className="w-4 h-4 text-purple-600" />
                                                 </Button>
@@ -318,6 +324,14 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+            {chattingLead && (
+                <WhatsAppChatModal
+                    isOpen={!!chattingLead}
+                    onClose={() => setChattingLead(null)}
+                    lead={chattingLead}
+                    user={user}
+                />
+            )}
         </>
     );
 };

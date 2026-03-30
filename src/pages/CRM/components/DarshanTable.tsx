@@ -14,6 +14,8 @@ import { Pencil, Trash2, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -67,6 +69,7 @@ interface DarshanTableProps {
 const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, onSort, pagination }: DarshanTableProps) => {
     const { toast } = useToast();
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [chattingBooking, setChattingBooking] = useState<DarshanBooking | null>(null);
 
     const getSerialNo = (index: number) => {
         if (!pagination) return index + 1;
@@ -272,6 +275,16 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
 
                                     <TableCell>
                                         <div className="flex items-center gap-2">
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => setChattingBooking(booking)}
+                                                title="WhatsApp Chat"
+                                                className="group"
+                                            >
+                                                <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform" />
+                                            </Button>
+
                                             {onView && (
                                                 <Button
                                                     variant="ghost"
@@ -321,6 +334,16 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+
+            {/* WhatsApp Chat Modal */}
+            {chattingBooking && (
+                <WhatsAppChatModal
+                    isOpen={!!chattingBooking}
+                    onClose={() => setChattingBooking(null)}
+                    lead={chattingBooking}
+                    user={user}
+                />
+            )}
         </>
     );
 };

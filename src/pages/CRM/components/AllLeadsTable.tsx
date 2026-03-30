@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Eye, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -59,6 +61,7 @@ interface AllLeadsTableProps {
 const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: AllLeadsTableProps) => {
     const { toast } = useToast();
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [chattingLead, setChattingLead] = useState<Lead | null>(null);
 
     const getSerialNo = (index: number) => {
         if (!pagination || !pagination.total) return index + 1;
@@ -191,6 +194,9 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                         </TableCell>
                                         <TableCell className="text-right">
                                             <div className="flex justify-end gap-1">
+                                                <Button variant="ghost" size="icon" onClick={() => setChattingLead(lead)} title="WhatsApp Chat">
+                                                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                                                </Button>
                                                 <Button variant="ghost" size="icon" onClick={() => onView(lead)}>
                                                     <Eye className="w-4 h-4 text-purple-600" />
                                                 </Button>
@@ -225,6 +231,14 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+            {chattingLead && (
+                <WhatsAppChatModal
+                    isOpen={!!chattingLead}
+                    onClose={() => setChattingLead(null)}
+                    lead={chattingLead}
+                    user={user}
+                />
+            )}
         </>
     );
 };
