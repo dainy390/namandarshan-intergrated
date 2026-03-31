@@ -106,6 +106,10 @@ const AstrologyComparisonBlog = React.lazy(() => import('./pages/Blogs/Astrology
 const HanumanJayanti2026Blog = React.lazy(() => import('./pages/Blogs/HanumanJayanti2026Blog'));
 const ChaitraNavratri2026Blog = React.lazy(() => import('./pages/Blogs/ChaitraNavratri2026Blog'));
 const KrishnaJanmashtami2026Blog = React.lazy(() => import('./pages/Blogs/KrishnaJanmashtami2026Blog'));
+const PinkMoon2026Blog = React.lazy(() => import('./pages/Blogs/PinkMoon2026Blog'));
+const SatyanarayanPoojaBlog = React.lazy(() => import('./pages/Blogs/SatyanarayanPoojaBlog'));
+const VastuShantiPujaBlog = React.lazy(() => import('./pages/Blogs/VastuShantiPujaBlog'));
+const GrahaShantiPujaBlog = React.lazy(() => import('./pages/Blogs/GrahaShantiPujaBlog'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const Consultation = React.lazy(() => import('./pages/Consultation/Consultation'));
 const HinduCalendar = React.lazy(() => import('./pages/HinduCalendar'));
@@ -233,6 +237,10 @@ const App = () => (
                                              <Route path="/blog/hanuman-jayanti-2026-date-puja-rituals" element={<HanumanJayanti2026Blog />} />
                        <Route path="/blog/chaitra-navratri-2026-dates-muhurat-rituals" element={<ChaitraNavratri2026Blog />} />
                        <Route path="/blog/krishna-janmashtami-2026-date-puja-rituals" element={<KrishnaJanmashtami2026Blog />} />
+                       <Route path="/blog/april-full-moon-2026-pink-moon-guide" element={<PinkMoon2026Blog />} />
+                       <Route path="/blog/satyanarayan-pooja-peace-positivity-guide" element={<SatyanarayanPoojaBlog />} />
+                       <Route path="/blog/vastu-shanti-puja-new-home-guide" element={<VastuShantiPujaBlog />} />
+                       <Route path="/blog/graha-shanti-puja-planetary-balance-guide" element={<GrahaShantiPujaBlog />} />
 
                       <Route path="/blog/phag-nimantran-barsana-holi-guide" element={<PhagNimantranBlog />} />
                       <Route path="/blog/laddu-mar-holi-barsana-guide" element={<LadduMarHoliBlog />} />
