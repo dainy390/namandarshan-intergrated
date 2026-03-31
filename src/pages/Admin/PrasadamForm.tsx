@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { getApiUrl } from "@/utils/api";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
+import { MediaUploader } from "./components/MediaUploader";
 
 interface Inclusion { item: string }
 interface Significance { item: string; description: string }
@@ -142,10 +143,11 @@ const PrasadamForm = () => {
                             <label className="text-sm font-medium">Location</label>
                             <Input name="location" value={formData.location} onChange={handleChange} required placeholder="e.g. Ayodhya" />
                         </div>
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Image URL</label>
-                            <Input name="image" value={formData.image} onChange={handleChange} required placeholder="https://..." />
-                        </div>
+                        <MediaUploader 
+                            label="Image" 
+                            value={formData.image} 
+                            onChange={(url) => setFormData({ ...formData, image: url })} 
+                        />
                     </div>
                     <div className="space-y-2">
                         <label className="text-sm font-medium">Description</label>

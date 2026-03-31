@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import { WhatsAppChatModal } from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -167,6 +168,7 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                 <TableHead className="font-semibold">HOTEL & TAXI</TableHead>
                                 <TableHead className="font-semibold">EXTRA SERVICES</TableHead>
                                 <TableHead onClick={() => handleSort("assignedTo")} className="font-semibold cursor-pointer hover:bg-gray-100">TAKE LEAD / ASSIGNED TO{renderSortIcon("assignedTo")}</TableHead>
+                                <TableHead className="font-semibold">NEXT ACTION</TableHead>
                                 <TableHead className="font-semibold cursor-pointer hover:bg-gray-100">TRIP COMPLETED</TableHead>
 
                                 <TableHead onClick={() => handleSort("status")} className="font-semibold cursor-pointer hover:bg-gray-100">STATUS / SOURCE{renderSortIcon("status")}</TableHead>
@@ -220,6 +222,15 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                                 performanceOwnerUserId={item.performanceOwnerUserId}
                                                 onUpdate={onRefresh}
                                                 type="merged"
+                                                leadName={item.userDetails?.name}
+                                                modelType="booking"
+                                            />
+                                        </TableCell>
+                                        <TableCell>
+                                            <NextActionCell
+                                                date={item.nextAction?.actionDate}
+                                                actionType={item.nextAction?.actionType}
+                                                notes={item.nextAction?.notes || item.notes}
                                             />
                                         </TableCell>
 

@@ -23,6 +23,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import LeadFormModal from "./LeadFormModal";
 import LeadDetailsModal from "./LeadDetailsModal";
+import NextActionCell from "@/components/crm/NextActionCell";
 import { WhatsAppChatModal } from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
@@ -311,32 +312,11 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                                         </div>
                                     </TableCell>
                                     <TableCell>
-                                        {lead.nextAction?.actionDate ? (
-                                            <div className="text-sm">
-                                                <div className={`font-medium ${(() => {
-                                                    const actionDate = new Date(lead.nextAction.actionDate!);
-                                                    const today = new Date();
-                                                    const diffTime = actionDate.getTime() - today.getTime();
-                                                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                                                    return diffDays < 3 ? "text-red-600" : "text-blue-600";
-                                                })()
-                                                    }`}>
-                                                    {formatDate(lead.nextAction.actionDate)}
-                                                </div>
-                                                <div className="text-xs text-gray-500 capitalize">
-                                                    {lead.nextAction.actionType?.replace('-', ' ') || '-'}
-                                                </div>
-                                                {(lead.nextAction?.notes || lead.notes) && (
-                                                    <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={lead.nextAction?.notes || lead.notes}>
-                                                        {lead.nextAction?.notes || lead.notes}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        ) : (
-                                            <div className="text-sm font-medium">
-                                                -
-                                            </div>
-                                        )}
+                                        <NextActionCell
+                                            date={lead.nextAction?.actionDate}
+                                            actionType={lead.nextAction?.actionType}
+                                            notes={lead.nextAction?.notes || lead.notes}
+                                        />
                                     </TableCell>
                                     <TableCell>
                                         <div className="flex items-center gap-2">

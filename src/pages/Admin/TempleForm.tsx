@@ -5,6 +5,7 @@ import { getApiUrl } from "@/utils/api";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
+import { MediaUploader } from "./components/MediaUploader";
 
 const TempleForm = () => {
     const { id } = useParams();
@@ -407,16 +408,11 @@ const TempleForm = () => {
                     </div>
                 )}
 
-                <div>
-                    <label className="block text-sm font-medium mb-2">Image URL (local path or http)</label>
-                    <Input
-                        name="image"
-                        value={formData.image}
-                        onChange={handleChange}
-                        required
-                        placeholder="/assets/kedarnath.jpg"
-                    />
-                </div>
+                <MediaUploader 
+                    label="Main Temple Image" 
+                    value={formData.image} 
+                    onChange={(url) => setFormData({ ...formData, image: url })} 
+                />
 
                 <div className="border-t pt-4 mt-4">
                     <h2 className="text-xl font-bold mb-4">
@@ -492,15 +488,11 @@ const TempleForm = () => {
                             </div>
                         )}
                         {category !== "International" && (
-                            <div>
-                                <label className="block text-sm font-medium mb-2">Image URL</label>
-                                <Input
-                                    name="historyArchitectureImage"
-                                    value={formData.historyArchitectureImage}
-                                    onChange={handleChange}
-                                    placeholder="/assets/history.jpg"
-                                />
-                            </div>
+                            <MediaUploader 
+                                label="History & Architecture Image" 
+                                value={formData.historyArchitectureImage} 
+                                onChange={(url) => setFormData({ ...formData, historyArchitectureImage: url })} 
+                            />
                         )}
                     </div>
                 </div>
@@ -579,15 +571,11 @@ const TempleForm = () => {
                             )}
                         </div>
                         {category !== "International" && (
-                            <div>
-                                <label className="block text-sm font-medium mb-2">Image URL</label>
-                                <Input
-                                    name="religiousSignificanceImage"
-                                    value={formData.religiousSignificanceImage}
-                                    onChange={handleChange}
-                                    placeholder="/assets/religious.jpg"
-                                />
-                            </div>
+                            <MediaUploader 
+                                label="Religious Significance Image" 
+                                value={formData.religiousSignificanceImage} 
+                                onChange={(url) => setFormData({ ...formData, religiousSignificanceImage: url })} 
+                            />
                         )}
                     </div>
                 </div>
@@ -652,15 +640,11 @@ const TempleForm = () => {
                                     placeholder="Enter details about festivals..."
                                 />
                             </div>
-                            <div>
-                                <label className="block text-sm font-medium mb-2">Image URL</label>
-                                <Input
-                                    name="festivalCelebrationsImage"
-                                    value={formData.festivalCelebrationsImage}
-                                    onChange={handleChange}
-                                    placeholder="/assets/festivals.jpg"
-                                />
-                            </div>
+                            <MediaUploader 
+                                label="Festival & Celebrations Image" 
+                                value={formData.festivalCelebrationsImage} 
+                                onChange={(url) => setFormData({ ...formData, festivalCelebrationsImage: url })} 
+                            />
                         </div>
                     </div>
                 )}

@@ -14,6 +14,7 @@ import LeadDetailsModal from "./components/LeadDetailsModal";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -315,19 +316,11 @@ const AstroCRM = () => {
                                             <TableCell>{item.serviceName || "Astro Consultation"}</TableCell>
                                             <TableCell>{item.bookingDetails?.date ? new Date(item.bookingDetails.date).toLocaleDateString("en-IN") : (item.createdAt ? new Date(item.createdAt).toLocaleDateString("en-IN") : "-")}</TableCell>
                                             <TableCell>
-                                                {item.nextAction?.actionDate ? (
-                                                    <div className="text-sm">
-                                                        <div className="font-medium text-blue-600">{new Date(item.nextAction.actionDate).toLocaleDateString("en-IN")}</div>
-                                                        <div className="text-xs text-gray-500 capitalize">{item.nextAction.actionType?.replace('-', ' ')}</div>
-                                                        {(item.nextAction?.notes || item.notes) && (
-                                                            <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={item.nextAction?.notes || item.notes}>
-                                                                {item.nextAction?.notes || item.notes}
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                ) : (
-                                                    <span className="text-sm text-gray-400">-</span>
-                                                )}
+                                                <NextActionCell
+                                                    date={item.nextAction?.actionDate}
+                                                    actionType={item.nextAction?.actionType}
+                                                    notes={item.nextAction?.notes || item.notes}
+                                                />
                                             </TableCell>
                                             <TableCell>
                                                 <span className={`px-3 py-1 rounded-full text-xs font-medium ${item.status === 'completed' ? 'bg-green-100 text-green-800' : item.status === 'confirmed' ? 'bg-blue-100 text-blue-800' : 'bg-yellow-100 text-yellow-800'}`}>
@@ -341,6 +334,8 @@ const AstroCRM = () => {
                                                     performanceOwnerUserId={item.performanceOwnerUserId}
                                                     onUpdate={fetchData}
                                                     type="merged"
+                                                    leadName={item.userDetails?.name}
+                                                    modelType="booking"
                                                 />
                                             </TableCell>
 

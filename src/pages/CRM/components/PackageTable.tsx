@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import { WhatsAppChatModal } from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
@@ -133,31 +134,12 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                 <TableCell>{pkg.bookingDetails?.date ? new Date(pkg.bookingDetails.date).toLocaleDateString("en-IN") : (pkg.createdAt ? new Date(pkg.createdAt).toLocaleDateString("en-IN") : "-")}</TableCell>
                                 <TableCell>{pkg.bookingDetails?.numberOfPeople || "1"} pax</TableCell>
                                 <TableCell>
-                                    {pkg.nextAction?.actionDate ? (
-                                        <div className="text-sm">
-                                            <div className={`font-medium ${(() => {
-                                                const actionDate = new Date(pkg.nextAction.actionDate!);
-                                                const today = new Date();
-                                                const diffTime = actionDate.getTime() - today.getTime();
-                                                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                                                return diffDays < 3 ? "text-red-600" : "text-blue-600";
-                                            })()
-                                                }`}>
-                                                {new Date(pkg.nextAction.actionDate).toLocaleDateString("en-IN")}
-                                            </div>
-                                            <div className="text-xs text-gray-500 capitalize">
-                                                {pkg.nextAction.actionType?.replace('-', ' ')}
-                                            </div>
-                                            {(pkg.nextAction?.notes || pkg.notes) && (
-                                                <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={pkg.nextAction?.notes || pkg.notes}>
-                                                    {pkg.nextAction?.notes || pkg.notes}
-                                                </div>
-                                            )}
-                                        </div>
-                                    ) : (
-                                        <span className="text-sm text-gray-400">-</span>
-                                    )}
-                                </TableCell>
+                                        <NextActionCell
+                                            date={pkg.nextAction?.actionDate}
+                                            actionType={pkg.nextAction?.actionType}
+                                            notes={pkg.nextAction?.notes || pkg.notes}
+                                        />
+                                    </TableCell>
                                 <TableCell>
                                     <div className="flex flex-col gap-1 items-start">
                                         {pkg.status === 'maybe later' && pkg.maybeLaterDate ? (
@@ -184,6 +166,8 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                         performanceOwnerUserId={pkg.performanceOwnerUserId}
                                         onUpdate={onRefresh}
                                         type="merged"
+                                        leadName={pkg.userDetails?.name}
+                                        modelType="booking"
                                     />
                                 </TableCell>
 

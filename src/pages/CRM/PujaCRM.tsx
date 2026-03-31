@@ -14,6 +14,7 @@ import LeadDetailsModal from "./components/LeadDetailsModal";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -317,19 +318,11 @@ const PujaCRM = () => {
                                             <TableCell>{lead.bookingDetails?.date ? new Date(lead.bookingDetails.date).toLocaleDateString('en-IN') : (lead.createdAt ? new Date(lead.createdAt).toLocaleDateString('en-IN') : "N/A")}</TableCell>
                                             <TableCell className="font-semibold">₹{lead.bookingDetails?.amount || 0}</TableCell>
                                             <TableCell>
-                                                {lead.nextAction?.actionDate ? (
-                                                    <div className="text-sm">
-                                                        <div className="font-medium text-blue-600">{new Date(lead.nextAction.actionDate).toLocaleDateString('en-IN')}</div>
-                                                        <div className="text-xs text-gray-500 capitalize">{lead.nextAction.actionType?.replace('-', ' ')}</div>
-                                                        {(lead.nextAction?.notes || lead.notes) && (
-                                                            <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={lead.nextAction?.notes || lead.notes}>
-                                                                {lead.nextAction?.notes || lead.notes}
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                ) : (
-                                                    <span className="text-sm text-gray-400">-</span>
-                                                )}
+                                                <NextActionCell
+                                                    date={lead.nextAction?.actionDate}
+                                                    actionType={lead.nextAction?.actionType}
+                                                    notes={lead.nextAction?.notes || lead.notes}
+                                                />
                                             </TableCell>
                                             <TableCell>
                                                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(lead.status)}`}>
@@ -343,6 +336,8 @@ const PujaCRM = () => {
                                                     performanceOwnerUserId={lead.performanceOwnerUserId}
                                                     onUpdate={fetchLeads}
                                                     type="merged"
+                                                    leadName={lead.userDetails?.name}
+                                                    modelType="booking"
                                                 />
                                             </TableCell>
 

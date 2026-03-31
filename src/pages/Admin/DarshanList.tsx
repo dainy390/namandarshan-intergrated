@@ -149,6 +149,11 @@ const DarshanList = () => {
                             <Plus className="w-4 h-4 mr-2" /> Add Domestic Darshan
                         </Button>
                     </Link>
+                    <Link to="/admin/activity">
+                        <Button variant="outline" className="border-indigo-200 text-indigo-700 bg-indigo-50 hover:bg-indigo-100">
+                            Activity Logs
+                        </Button>
+                    </Link>
                 </div>
             </div >
 

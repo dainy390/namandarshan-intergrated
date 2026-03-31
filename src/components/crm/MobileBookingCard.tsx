@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Eye } from "lucide-react";
 import TakeLeadCell from "./TakeLeadCell";
+import NextActionCell from "./NextActionCell";
 import NotesDialog from "./NotesDialog";
 import { getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
@@ -89,19 +90,12 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                 </div>
                 <div>
                     <span className="text-gray-500 text-xs block">Next Action</span>
-                    {item.nextAction?.actionDate ? (
-                        <div className={`font-medium ${(() => {
-                            const actionDate = new Date(item.nextAction.actionDate);
-                            const today = new Date();
-                            const diffTime = actionDate.getTime() - today.getTime();
-                            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                            return diffDays < 3 ? "text-red-600" : "text-blue-600";
-                        })()}`}>
-                            {new Date(item.nextAction.actionDate).toLocaleDateString("en-IN")}
-                        </div>
-                    ) : (
-                        <span className="text-gray-400">-</span>
-                    )}
+                    <NextActionCell
+                        date={item.nextAction?.actionDate || item.nextAction?.dueDate}
+                        actionType={item.nextAction?.actionType || item.nextAction?.action}
+                        notes={item.nextAction?.notes || item.notes}
+                        maxChars={40}
+                    />
                 </div>
             </div>
 
@@ -114,6 +108,8 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                         performanceOwnerUserId={item.performanceOwnerUserId}
                         onUpdate={onRefresh}
                         type="action"
+                        leadName={item.userDetails?.name}
+                        modelType={item.source === 'lead' ? 'lead' : 'booking'}
                     />
                     <NotesDialog
                         initialNotes={item.notes}

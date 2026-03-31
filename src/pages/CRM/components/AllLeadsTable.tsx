@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Eye, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import { WhatsAppChatModal } from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
@@ -47,6 +48,14 @@ interface Lead {
     bookingDetails?: any;
     totalAmount?: number;
     performanceOwnerUserId?: string;
+    nextAction?: {
+        action?: string;
+        dueDate?: string;
+        actionType?: string;
+        actionDate?: string;
+        notes?: string;
+    };
+    notes?: string;
 }
 
 interface AllLeadsTableProps {
@@ -133,6 +142,7 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                 <TableHead>MOBILE</TableHead>
                                 <TableHead>SERVICE ACQUIRED</TableHead>
                                 <TableHead>STATUS</TableHead>
+                                <TableHead>NEXT ACTION</TableHead>
                                 <TableHead>TAKE LEAD</TableHead>
                                 <TableHead className="text-right">ACTIONS</TableHead>
                             </TableRow>
@@ -177,12 +187,21 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                             </span>
                                         </TableCell>
                                         <TableCell>
+                                            <NextActionCell
+                                                date={lead.nextAction?.actionDate || lead.nextAction?.dueDate}
+                                                actionType={lead.nextAction?.actionType || lead.nextAction?.action}
+                                                notes={lead.nextAction?.notes || lead.notes}
+                                            />
+                                        </TableCell>
+                                        <TableCell>
                                             <TakeLeadCell
                                                 bookingId={lead._id}
                                                 assignedTo={lead.assignedTo}
                                                 performanceOwnerUserId={lead.performanceOwnerUserId}
                                                 onUpdate={onRefresh}
                                                 type="merged"
+                                                leadName={lead.userDetails?.name}
+                                                modelType={lead.source === 'lead' ? 'lead' : 'booking'}
                                                 endpoint={
                                                     lead.source === 'order'
                                                         ? `/api/orders/${lead._id}`

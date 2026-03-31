@@ -51,6 +51,7 @@ const ChadhavaList = React.lazy(() => import('./pages/Admin/ChadhavaList'));
 const ChadhavaForm = React.lazy(() => import('./pages/Admin/ChadhavaForm'));
 const PujaList = React.lazy(() => import('./pages/Admin/PujaList'));
 const PujaForm = React.lazy(() => import('./pages/Admin/PujaForm'));
+const AdminActivityPanel = React.lazy(() => import('./pages/Admin/AdminActivityPanel'));
 const Game = React.lazy(() => import('./pages/Game'));
 const DailyAarti = React.lazy(() => import('./pages/DailyAarti'));
 const AiKundali = React.lazy(() => import('./pages/AiKundali'));
@@ -299,6 +300,7 @@ const App = () => (
                         <Route path="/admin/puja" element={<PujaList />} />
                         <Route path="/admin/puja/new" element={<PujaForm />} />
                         <Route path="/admin/puja/edit/:id" element={<PujaForm />} />
+                        <Route path="/admin/activity" element={<AdminActivityPanel />} />
                       </Route>
 
                       <Route path="/mahashivratari" element={<Mahashivratri />} />

@@ -14,6 +14,7 @@ import LeadDetailsModal from "./components/LeadDetailsModal";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -323,6 +324,7 @@ const PrasadamCRM = () => {
                                     <TableHead>Quantity</TableHead>
                                     <TableHead onClick={() => handleSort("totalAmount")} className="cursor-pointer hover:bg-gray-100">Amount{renderSortIcon("totalAmount")}</TableHead>
                                     <TableHead onClick={() => handleSort("status")} className="cursor-pointer hover:bg-gray-100">Status{renderSortIcon("status")}</TableHead>
+                                    <TableHead>Next Action</TableHead>
                                     <TableHead>Take Lead / Assigned To</TableHead>
 
                                 </TableRow>
@@ -352,12 +354,21 @@ const PrasadamCRM = () => {
                                                 </span>
                                             </TableCell>
                                             <TableCell>
+                                                <NextActionCell
+                                                    date={lead.nextAction?.actionDate}
+                                                    actionType={lead.nextAction?.actionType}
+                                                    notes={lead.nextAction?.notes || lead.notes}
+                                                />
+                                            </TableCell>
+                                            <TableCell>
                                                 <TakeLeadCell
                                                     bookingId={lead._id}
                                                     assignedTo={lead.assignedTo}
                                                     performanceOwnerUserId={lead.performanceOwnerUserId}
                                                     onUpdate={fetchLeads}
                                                     type="merged"
+                                                    leadName={lead.userDetails?.name}
+                                                    modelType="booking"
                                                     endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
                                                 />
                                             </TableCell>

@@ -14,6 +14,7 @@ import { Pencil, Trash2, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import { WhatsAppChatModal } from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
@@ -215,30 +216,11 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                         </div>
                                     </TableCell>
                                     <TableCell>
-                                        {booking.nextAction?.actionDate ? (
-                                            <div className="text-sm">
-                                                <div className={`font-medium ${(() => {
-                                                    const actionDate = new Date(booking.nextAction.actionDate!);
-                                                    const today = new Date();
-                                                    const diffTime = actionDate.getTime() - today.getTime();
-                                                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                                                    return diffDays < 3 ? "text-red-600" : "text-blue-600";
-                                                })()
-                                                    }`}>
-                                                    {formatDate(booking.nextAction.actionDate)}
-                                                </div>
-                                                <div className="text-xs text-gray-500 capitalize">
-                                                    {booking.nextAction.actionType?.replace('-', ' ')}
-                                                </div>
-                                                {(booking.nextAction?.notes || booking.notes) && (
-                                                    <div className="text-xs text-gray-600 mt-1 italic line-clamp-2" title={booking.nextAction?.notes || booking.notes}>
-                                                        {booking.nextAction?.notes || booking.notes}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        ) : (
-                                            <span className="text-sm text-gray-400">-</span>
-                                        )}
+                                        <NextActionCell
+                                            date={booking.nextAction?.actionDate}
+                                            actionType={booking.nextAction?.actionType}
+                                            notes={booking.nextAction?.notes || booking.notes}
+                                        />
                                     </TableCell>
                                     <TableCell>
                                         <div className="flex flex-col gap-1 items-start">
@@ -270,6 +252,8 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                             performanceOwnerUserId={booking.performanceOwnerUserId}
                                             onUpdate={onRefresh}
                                             type="merged"
+                                            leadName={booking.userDetails?.name}
+                                            modelType="booking"
                                         />
                                     </TableCell>
 

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
+import { MediaUploader } from "./components/MediaUploader";
 
 const PujaForm = () => {
     const { id } = useParams();
@@ -149,10 +150,11 @@ const PujaForm = () => {
                             <label className="block text-sm font-semibold mb-2">Short Description *</label>
                             <Textarea name="description" value={formData.description} onChange={handleChange} required />
                         </div>
-                        <div>
-                            <label className="block text-sm font-semibold mb-2">Main Image URL *</label>
-                            <Input name="image" value={formData.image} onChange={handleChange} placeholder="https://..." required />
-                        </div>
+                        <MediaUploader 
+                            label="Main Image" 
+                            value={formData.image} 
+                            onChange={(url) => setFormData({ ...formData, image: url })} 
+                        />
                         <div>
                             <label className="block text-sm font-semibold mb-2">Image Fit</label>
                             <select

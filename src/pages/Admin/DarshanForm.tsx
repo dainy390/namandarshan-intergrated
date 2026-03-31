@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
+import { MediaUploader } from "./components/MediaUploader";
 
 const DarshanForm = () => {
     const { id } = useParams();
@@ -578,16 +579,11 @@ const DarshanForm = () => {
                     </div>
                 )}
 
-                <div>
-                    <label className="block text-sm font-medium mb-2">Main Image URL</label>
-                    <Input
-                        name="image"
-                        value={formData.image}
-                        onChange={handleChange}
-                        required
-                        placeholder="/assets/image.jpg"
-                    />
-                </div>
+                <MediaUploader 
+                    label="Main Image" 
+                    value={formData.image} 
+                    onChange={(url) => setFormData({ ...formData, image: url })} 
+                />
 
                 {/* Features removed as per request */}
 
@@ -1161,15 +1157,11 @@ const DarshanForm = () => {
                 <div className="border-t pt-4 mt-4">
                     <h2 className="text-xl font-bold mb-4">Map & Location</h2>
                     <div className="grid grid-cols-1 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium mb-2">Map Image URL</label>
-                            <Input
-                                name="mapImage"
-                                value={formData.mapImage}
-                                onChange={handleChange}
-                                placeholder="Custom Vintage Map Image URL"
-                            />
-                        </div>
+                        <MediaUploader 
+                            label="Map Image" 
+                            value={formData.mapImage} 
+                            onChange={(url) => setFormData({ ...formData, mapImage: url })} 
+                        />
                         <div>
                             <label className="block text-sm font-medium mb-2">Google Maps Link</label>
                             <Input

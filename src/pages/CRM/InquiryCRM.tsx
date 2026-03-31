@@ -15,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { useSidebar } from "@/hooks/useSidebar";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
+import NextActionCell from "@/components/crm/NextActionCell";
 import MobileBookingCard from "@/components/crm/MobileBookingCard";
 import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 
@@ -186,6 +187,7 @@ const InquiryCRM = () => {
                                                 <TableHead>CATEGORY</TableHead>
                                                 <TableHead>PRIORITY</TableHead>
                                                 <TableHead>STATUS</TableHead>
+                                                <TableHead>NEXT ACTION</TableHead>
                                                 <TableHead>TAKE LEAD / ASSIGNED TO</TableHead>
 
                                                 <TableHead>CREATED</TableHead>
@@ -210,12 +212,21 @@ const InquiryCRM = () => {
                                                         </span>
                                                     </TableCell>
                                                     <TableCell>
+                                                        <NextActionCell
+                                                            date={item.nextAction?.actionDate}
+                                                            actionType={item.nextAction?.actionType}
+                                                            notes={item.nextAction?.notes || item.notes}
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell>
                                                         <TakeLeadCell
                                                             bookingId={item._id}
                                                             assignedTo={item.assignedTo}
                                                             performanceOwnerUserId={item.performanceOwnerUserId}
                                                             onUpdate={fetchData}
                                                             type="merged"
+                                                            leadName={item.leadInformation?.name || item.userDetails?.name}
+                                                            modelType="booking"
                                                         />
                                                     </TableCell>
 

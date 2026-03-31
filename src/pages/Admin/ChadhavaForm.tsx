@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { getApiUrl } from "@/utils/api";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
+import { MediaUploader } from "./components/MediaUploader";
 
 interface Significance { title: string; description: string }
 interface Review { name: string; location: string; comment: string; rating: number }
@@ -178,7 +179,7 @@ const ChadhavaForm = () => {
                                     onClick={() => setImageSource('url')}
                                     className="flex-1"
                                 >
-                                    External URL
+                                    Upload Local Image
                                 </Button>
                                 <Button
                                     type="button"
@@ -192,14 +193,11 @@ const ChadhavaForm = () => {
 
                             {imageSource === 'url' ? (
                                 <div className="space-y-2">
-                                    <Input
-                                        name="image"
-                                        value={formData.image}
-                                        onChange={handleChange}
-                                        required
-                                        placeholder="https://..."
+                                    <MediaUploader 
+                                        label="Upload Image" 
+                                        value={formData.image} 
+                                        onChange={(url) => setFormData({ ...formData, image: url })} 
                                     />
-                                    <p className="text-xs text-muted-foreground">Enter a direct link to an image.</p>
                                 </div>
                             ) : (
                                 <div className="space-y-2">
