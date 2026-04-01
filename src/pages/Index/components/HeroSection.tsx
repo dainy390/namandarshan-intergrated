@@ -35,13 +35,13 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
-  // New: Ram Navami Special Offer Banner (25% OFF)
+  // New: Mahavir Jayanthi Banner
   {
-    image: "/assets/ram-navami-offer-banner.png",
+    image: "/assets/mahavir-jayanthi-banner.png",
     tagline: "",
     heading: "",
-    cta: "Book Darshan Now",
-    path: "/darshan",
+    cta: "Book Temple Now",
+    path: "/temples/palitana-jain-tirth-temple",
     hideOverlay: true,
   },
   // New: Ram Janmbhoomi VIP Darshan Banner
@@ -77,15 +77,7 @@ const heroSlides: HeroSlide[] = [
   //   path: "/darshan/banke-bihari",
   // },
 
-  // New: Mahavir Jayanthi Banner
-  {
-    image: "/assets/mahavir-jayanthi-banner.png",
-    tagline: "",
-    heading: "",
-    cta: "Book Temple Now",
-    path: "/temples/palitana-jain-tirth-temple",
-    hideOverlay: true,
-  },
+
   // New: International Temple Darshan Banner 
   {
     image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
@@ -339,12 +331,7 @@ const HeroSection = () => {
   return (
     <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
-        <link
-          rel="preload"
-          as="image"
-          href="/assets/ram-navami-offer-banner.png"
-          fetchPriority="high"
-        />
+
         {/* Preload first slide images (mobile and desktop) */}
         <link
           rel="preload"

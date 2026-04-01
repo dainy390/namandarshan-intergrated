@@ -44,6 +44,7 @@ const TempleList = React.lazy(() => import('./pages/Admin/TempleList'));
 const TempleForm = React.lazy(() => import('./pages/Admin/TempleForm'));
 const TempleDetails = React.lazy(() => import('./pages/Temples/TempleDetails'));
 const SuggestTemple = React.lazy(() => import('./pages/Temples/SuggestTemple'));
+const NewTemplesPage = React.lazy(() => import('./pages/Temples/NewTemplesPage'));
 const DarshanList = React.lazy(() => import('./pages/Admin/DarshanList'));
 const DarshanForm = React.lazy(() => import('./pages/Admin/DarshanForm'));
 const PrasadamList = React.lazy(() => import('./pages/Admin/PrasadamList'));
@@ -134,6 +135,7 @@ const FormDumpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ de
 const ReferralsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.ReferralsCRM })));
 const AllLeadsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AllLeadsCRM })));
 const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DevoteeTrackingCRM })));
+const SuggestedTemplesCRM = React.lazy(() => import('./pages/CRM/SuggestedTemplesCRM'));
 const NewsletterManager = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.NewsletterManager })));
 
 const queryClient = new QueryClient();
@@ -181,6 +183,7 @@ const App = () => (
                       <Route path="/temples" element={<Temples />} />
                       <Route path="/temples/:slug" element={<TempleDetails />} />
                       <Route path="/suggest-temple" element={<SuggestTemple />} />
+                      <Route path="/temples/new" element={<NewTemplesPage />} />
                       <Route path="/devotee-wall" element={<DevoteeWallPage />} />
                       <Route path="/darshan" element={<Darshan />} />
                       <Route path="/darshan/:slug" element={<DarshanBookingPage />} />
@@ -262,6 +265,7 @@ const App = () => (
                       <Route path="/crm/puja" element={<PujaCRM />} />
                       <Route path="/crm/prasadam" element={<PrasadamCRM />} />
                       <Route path="/crm/form-dumps" element={<FormDumpsCRM />} />
+                      <Route path="/crm/suggested-temples" element={<SuggestedTemplesCRM />} />
                       <Route path="/crm/newsletter" element={<NewsletterManager />} />
 
                       {/* Ops Routes */}
