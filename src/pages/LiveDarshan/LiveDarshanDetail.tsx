@@ -40,7 +40,7 @@ const LiveDarshanDetail = () => {
                 title={channel.seoTitle || `Live: ${channel.name} Darshan`}
                 description={channel.seoDescription || `Watch live darshan of ${channel.name}. ${channel.devotionalMessage || "Experience the divine from home."}`}
                 keywords={channel.seoKeywords || ["Live Darshan", channel.name, "Temple Live", "Online Aarti"]}
-                image={channel.customImage || `https://img.youtube.com/vi/${channel.videoId}/hqdefault.jpg`}
+                image={channel.customImage || `https://img.youtube.com/vi/${channel.videoUrl.split('/').pop()?.split('?')[0]}/hqdefault.jpg`}
             />
             <Header />
             <main className="flex-grow pt-32 pb-16">
@@ -102,7 +102,7 @@ const LiveDarshanDetail = () => {
                                 <iframe
                                     width="100%"
                                     height="100%"
-                                    src={`https://www.youtube.com/embed/${channel.videoId}?autoplay=1&mute=0`}
+                                    src={`${channel.videoUrl}${channel.videoUrl.includes('?') ? '&' : '?'}autoplay=1&mute=0`}
                                     title={channel.name}
                                     frameBorder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

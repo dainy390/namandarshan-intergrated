@@ -1,9 +1,18 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap');
 
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+
+@keyframes zoom-in-out {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.animate-zoom-in-out {
+  animation: zoom-in-out 0.8s ease-out forwards;
+}
 
 /* Temple Booking Platform Design System
    Inspired by sacred Indian temple aesthetics
@@ -340,6 +349,149 @@
     to {
       transform: translateX(-50%);
     }
+  }
+
+  /* Antigravity 2-Column Redesign Animations */
+  .animate-divine-bob {
+    animation: divine-bob 6s ease-in-out infinite;
+  }
+
+  @keyframes divine-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .animate-orb-drift {
+    animation: orb-drift 20s linear infinite;
+  }
+
+  @keyframes orb-drift {
+    0% { transform: translate(0, 0); }
+    33% { transform: translate(30px, -50px); }
+    66% { transform: translate(-20px, 20px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .animate-flame-pulse {
+    animation: flame-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes flame-pulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(232, 83, 10, 0.4); }
+    50% { box-shadow: 0 0 30px rgba(232, 83, 10, 0.8); }
+  }
+
+  .animate-ticker-scroll {
+    animation: ticker-scroll 30s linear infinite;
+  }
+
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .animate-star-twinkle {
+    animation: star-twinkle 3s ease-in-out infinite;
+  }
+
+  @keyframes star-twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  .glass-divine {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+
+  .shimmer-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-sweep::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transform: rotate(45deg);
+    transition: 0.7s;
+    opacity: 0;
+  }
+
+  .shimmer-sweep:hover::after {
+    left: 100%;
+    top: 100%;
+    opacity: 1;
+  }
+
+  /* Light Sacred Theme Classes */
+  .bg-sacred-cream {
+    background-color: #FAF5ED;
+  }
+
+  .form-input-dark {
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1.8px solid #FFE8D6 !important;
+    @apply rounded-xl min-h-[52px] px-4 w-full transition-all;
+  }
+
+  .form-input-dark:focus {
+    border-color: #E8530A !important;
+    box-shadow: 0 0 0 2px rgba(232, 83, 10, 0.1) !important;
+    outline: none !important;
+  }
+
+  .form-input-dark::placeholder {
+    color: rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .form-textarea-light {
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 2px solid #FFF1E5 !important;
+    @apply rounded-xl focus:border-[#E8530A] focus:ring-0 placeholder:text-gray-300 italic font-medium p-4 resize-none transition-all;
+  }
+
+  .card-light-sacred {
+    @apply bg-white border-none shadow-[0_10px_30px_rgba(0,0,0,0.04)] rounded-[24px] transition-all duration-500;
+  }
+
+  .card-sacred-hover {
+    @apply transition-all duration-500 ease-in-out border-2 border-transparent;
+  }
+
+  .card-sacred-hover:hover {
+    transform: translateY(-12px);
+    border-color: #E8530A !important;
+    box-shadow: 0 20px 40px -10px rgba(232, 83, 10, 0.15) !important;
+  }
+
+  .text-sacred-orange {
+    color: #E8530A;
+  }
+
+  .bg-sacred-orange {
+    background-color: #E8530A;
+  }
+
+  .bg-sacred-yellow-light {
+    background-color: #FFF8EA;
   }
 }
 

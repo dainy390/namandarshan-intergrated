@@ -43,6 +43,8 @@ const NotFound = React.lazy(() => import('./pages/NotFound'));
 const TempleList = React.lazy(() => import('./pages/Admin/TempleList'));
 const TempleForm = React.lazy(() => import('./pages/Admin/TempleForm'));
 const TempleDetails = React.lazy(() => import('./pages/Temples/TempleDetails'));
+const SuggestTemple = React.lazy(() => import('./pages/Temples/SuggestTemple'));
+const NewTemplesPage = React.lazy(() => import('./pages/Temples/NewTemplesPage'));
 const DarshanList = React.lazy(() => import('./pages/Admin/DarshanList'));
 const DarshanForm = React.lazy(() => import('./pages/Admin/DarshanForm'));
 const PrasadamList = React.lazy(() => import('./pages/Admin/PrasadamList'));
@@ -57,6 +59,7 @@ const DailyAarti = React.lazy(() => import('./pages/DailyAarti'));
 const AiKundali = React.lazy(() => import('./pages/AiKundali'));
 const KundaliReport = React.lazy(() => import('./pages/AiKundali/KundaliReport').then(m => ({ default: m.default })));
 const ResetPassword = React.lazy(() => import("./pages/Login/ResetPassword"));
+const DevoteeWallPage = React.lazy(() => import('./pages/DevoteeWall/DevoteeWallPage'));
 
 const DarshanBookingPage = React.lazy(() => import('./pages/Darshan/DarshanBookingPage'));
 const DarshanNestedLayout = React.lazy(() => import('./pages/Darshan/NestedDarshan/DarshanNestedLayout'));
@@ -137,6 +140,7 @@ const FormDumpsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ de
 const ReferralsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.ReferralsCRM })));
 const AllLeadsCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.AllLeadsCRM })));
 const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.DevoteeTrackingCRM })));
+const SuggestedTemplesCRM = React.lazy(() => import('./pages/CRM/SuggestedTemplesCRM'));
 const NewsletterManager = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.NewsletterManager })));
 
 // Pandit Portal Pages
@@ -190,6 +194,9 @@ const App = () => (
                       <Route path="/jagannath-yatra" element={<JagannathYatra />} />
                       <Route path="/temples" element={<Temples />} />
                       <Route path="/temples/:slug" element={<TempleDetails />} />
+                      <Route path="/suggest-temple" element={<SuggestTemple />} />
+                      <Route path="/temples/new" element={<NewTemplesPage />} />
+                      <Route path="/devotee-wall" element={<DevoteeWallPage />} />
                       <Route path="/darshan" element={<Darshan />} />
                       <Route path="/darshan/:slug" element={<DarshanBookingPage />} />
                       <Route path="/nested" element={<DarshanNestedLayout />}>
@@ -274,6 +281,7 @@ const App = () => (
                       <Route path="/crm/puja" element={<PujaCRM />} />
                       <Route path="/crm/prasadam" element={<PrasadamCRM />} />
                       <Route path="/crm/form-dumps" element={<FormDumpsCRM />} />
+                      <Route path="/crm/suggested-temples" element={<SuggestedTemplesCRM />} />
                       <Route path="/crm/newsletter" element={<NewsletterManager />} />
 
                       {/* Ops Routes */}

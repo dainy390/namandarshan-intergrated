@@ -35,12 +35,12 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
-  //New: Mahavir Jayanti Banner
+  // New: Mahavir Jayanthi Banner
   {
-    image: "/assets/mahavir-jayanti-banner.jpg",
+    image: "/assets/mahavir-jayanthi-banner.png",
     tagline: "",
     heading: "",
-    cta: "Book Now",
+    cta: "Book Temple Now",
     path: "/temples/palitana-jain-tirth-temple",
     hideOverlay: true,
     isExternal: false,
@@ -87,6 +87,7 @@ const heroSlides: HeroSlide[] = [
   //   cta: "Speak With Our Team",
   //   path: "/darshan/banke-bihari",
   // },
+
 
   // New: International Temple Darshan Banner 
   {
@@ -353,6 +354,7 @@ const HeroSection = () => {
           href="/assets/ram-navami-offer-banner.png"
           fetchPriority="high"
         />
+
         {/* Preload first slide images (mobile and desktop) */}
         <link
           rel="preload"

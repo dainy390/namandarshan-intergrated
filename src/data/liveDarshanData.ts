@@ -3,7 +3,7 @@ export interface LiveChannel {
     slug: string;
     name: string;
     location: string;
-    videoId: string;
+    videoUrl: string;
     status: "Live Now" | "Offline";
     customImage?: string;
     description?: string;
@@ -21,7 +21,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "ram-mandir",
         name: "Ram Mandir",
         location: "Ayodhya, Uttar Pradesh",
-        videoId: "s8TUOyVqZpY",
+        videoUrl: "https://www.youtube.com/embed/s8TUOyVqZpY",
         status: "Live Now",
         customImage: "https://res.cloudinary.com/dryickpre/image/upload/v1770115084/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png",
         description: "Experience the divine presence of Maryada Purushottam Prabhu Shri Ram. The Ram Janmabhoomi Teerth Kshetra in Ayodhya is the birthplace of Lord Ram, bringing millions of devotees together in prayer and devotion.",
@@ -48,7 +48,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "kashi-vishwanath",
         name: "Kashi Vishwanath",
         location: "Varanasi, Uttar Pradesh",
-        videoId: "80pL3f-HHlM",
+        videoUrl: "https://www.youtube.com/embed/_98sGA36JzU",
         status: "Live Now",
         customImage: "/kashi-vishwanath.png",
         description: "Kashi Vishwanath Temple is one of the most famous Hindu temples dedicated to Lord Shiva. It is located in Varanasi, Uttar Pradesh, India. The temple stands on the western bank of the holy river Ganga, and is one of the twelve Jyotirlingas, the holiest of Shiva temples.",
@@ -72,7 +72,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "mahakaleshwar",
         name: "Mahakaleshwar",
         location: "Ujjain, Madhya Pradesh",
-        videoId: "qaKmTdse0XY",
+        videoUrl: "https://www.youtube.com/embed/qaKmTdse0XY",
         status: "Live Now",
         customImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxJbGMIu4WoE_BoM4dP-fNOt6RJvS4QEtl-Q&s",
         description: "Mahakaleshwar Jyotirlinga is a Hindu temple dedicated to Shiva and is one of the twelve Jyotirlingas, shrines which are said to be the most sacred abodes of Shiva. It is located in the ancient city of Ujjain in the state of Madhya Pradesh, India.",
@@ -96,7 +96,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "tirupati-balaji",
         name: "Tirupati Balaji",
         location: "Tirupati, Andhra Pradesh",
-        videoId: "A27CHZAxh3w",
+        videoUrl: "https://www.youtube.com/embed/iteMUKp247M",
         status: "Live Now",
         customImage: "https://media.easemytrip.com/media/Blog/India/638815210318949997/638815210318949997CgNttb.png",
         description: "Venkateswara Temple is a Hindu temple situated in the hill town of Tirumala at Tirupati in Chittoor district of Andhra Pradesh, India. The Temple is dedicated to Venkateswara, a form of Vishnu, who is believed to have appeared here to save mankind from trials and troubles of Kali Yuga.",
@@ -120,7 +120,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "vaishno-devi",
         name: "Vaishno Devi",
         location: "Katra, Jammu and Kashmir",
-        videoId: "YeyFfqMwQvk",
+        videoUrl: "https://www.youtube.com/embed/YeyFfqMwQvk",
         status: "Live Now",
         customImage: "https://www.tourmyindia.com/states/jammu-kashmir/image/mata-vaishno-devi3.jpg",
         description: "Vaishno Devi Temple is a Hindu temple dedicated to the Hindu Goddess Vaishno Devi, located in Katra at the Trikuta Mountains within the Indian Union territory of Jammu and Kashmir.",
@@ -144,7 +144,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "somnath-temple",
         name: "Somnath Temple",
         location: "Prabhas Patan, Gujarat",
-        videoId: "9CdAndCm7j4",
+        videoUrl: "https://www.youtube.com/embed/9CdAndCm7j4",
         status: "Live Now",
         customImage: "https://www.shivkhori.in/wp-content/uploads/2025/08/somnath-jyotir-lingam-1024x1024.webp",
         description: "The Somnath temple located in Prabhas Patan near Veraval in Saurashtra on the western coast of Gujarat, India is believed to be the first among the twelve Jyotirlinga shrines of Shiva.",
@@ -165,10 +165,34 @@ export const liveChannels: LiveChannel[] = [
         devotionalMessage: "May the eternal light of Lord Somnath illuminate your path and bring you inner peace."
     },
     {
+        slug: "salasar-dham",
+        name: "Salasar Dham",
+        location: "Salasar, Rajasthan",
+        videoUrl: "https://www.youtube.com/embed/Fj7gVWKPQ0M",
+        status: "Live Now",
+        customImage: "https://www.salasarhanumanji.com/images/salasar_dham_main.jpg",
+        description: "Salasar Hanuman Temple is a religious place for devotees of Hanuman. It is located in the town of Salasar, on National Highway 65 near Sujangarh in Churu district, Rajasthan, India.",
+        witnessPoints: [
+            "Hanuman Chalisa Path",
+            "Sunderkand Path",
+            "Aarti Darshan",
+            "Saffron Chola Darshan",
+            "Prasad Distribution"
+        ],
+        whyPoints: [
+            "Faith in Lord Hanuman",
+            "Unique idol of Hanuman",
+            "Spiritual rejuvenation",
+            "Rajasthan heritage site"
+        ],
+        devotionalTitle: "Jai Bajrangbali",
+        devotionalMessage: "May Lord Hanuman bless you with strength, courage, and wisdom."
+    },
+    {
         slug: "jagannath-temple",
         name: "Jagannath Temple",
         location: "Puri, Odisha",
-        videoId: "5Ts6KxuckVI",
+        videoUrl: "https://www.youtube.com/embed/srRyzAIRgrs",
         status: "Live Now",
         customImage: "https://thetempleguru.com/wp-content/uploads/2023/04/Jagannath-temple-puri.jpg",
         description: "The Jagannath Temple is an important Hindu temple dedicated to Jagannath, a form of Sri Krishna in Puri in the state of Odisha on the eastern coast of India.",
@@ -192,7 +216,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "badrinath-temple",
         name: "Badrinath Temple",
         location: "Badrinath, Uttarakhand",
-        videoId: "H1OJ9l3x1EE",
+        videoUrl: "https://www.youtube.com/embed/muLtayq4Rc0",
         status: "Live Now",
         customImage: "https://upload.wikimedia.org/wikipedia/commons/f/f9/Badrinath_Temple_%2C_Uttarakhand.jpg",
         description: "Badrinath or Badrinarayan Temple is a Hindu temple dedicated to Vishnu which is situated in the town of Badrinath in Uttarakhand, India. The temple and town form one of the four Char Dham and Chota Char Dham pilgrimage sites.",
@@ -216,7 +240,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "kedarnath-temple",
         name: "Kedarnath Temple",
         location: "Kedarnath, Uttarakhand",
-        videoId: "H1OJ9l3x1EE",
+        videoUrl: "https://www.youtube.com/embed/H1OJ9l3x1EE",
         status: "Live Now",
         customImage: "/assets/kedarnath.jpg",
         description: "Kedarnath Temple is a Hindu temple dedicated to the Hindu God Shiva. The temple is located on the Garhwal Himalayan range near the Mandakini river, in the state of Uttarakhand, India.",
@@ -240,7 +264,7 @@ export const liveChannels: LiveChannel[] = [
         slug: "golden-temple",
         name: "Golden Temple",
         location: "Amritsar, Punjab",
-        videoId: "mH-a7jmGfC4",
+        videoUrl: "https://www.youtube.com/embed/mH-a7jmGfC4",
         status: "Live Now",
         customImage: "https://static.toiimg.com/photo/61820954.cms",
         description: "The Golden Temple, also known as Sri Harmandir Sahib, is a Gurdwara located in the city of Amritsar, Punjab, India. It is the holiest Gurdwara and the most important pilgrimage site of Sikhism.",

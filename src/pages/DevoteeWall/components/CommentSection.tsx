@@ -1,0 +1,145 @@
+import React, { useState } from "react";
+import { Send, User, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
+import { getApiUrl } from "@/utils/api";
+
+interface Comment {
+    _id?: string;
+    userName: string;
+    userAvatar?: string;
+    text: string;
+    createdAt: string | Date;
+}
+
+interface CommentSectionProps {
+    postId: string;
+    initialComments: Comment[];
+    onCommentAdded: (newComment: Comment) => void;
+}
+
+const CommentSection: React.FC<CommentSectionProps> = ({ postId, initialComments, onCommentAdded }) => {
+    const [commentText, setCommentText] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const handleAddComment = async () => {
+        if (!commentText.trim()) return;
+
+        const userName = localStorage.getItem("devotee_name") || "Devotee";
+        const userAvatar = localStorage.getItem("user.profileImage") || "";
+
+        setIsSubmitting(true);
+        try {
+            const response = await fetch(getApiUrl(`/api/posts/${postId}/comment`), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    userName,
+                    userAvatar,
+                    text: commentText.trim()
+                })
+            });
+
+            if (!response.ok) throw new Error('Failed to post comment');
+            
+            const data = await response.json(); 
+            const newComment = data ? data[0] : {
+                userName,
+                userAvatar,
+                text: commentText.trim(),
+                createdAt: new Date()
+            };
+            onCommentAdded(newComment);
+            setCommentText("");
+            toast.success("🙏 Your comment has been shared!");
+        } catch (error) {
+            console.error("Error adding comment:", error);
+            toast.error("Failed to share comment. Please try again.");
+            
+            // Fallback for demo if API isn't running
+            const fallbackComment: Comment = {
+                userName,
+                userAvatar,
+                text: commentText.trim(),
+                createdAt: new Date()
+            };
+            onCommentAdded(fallbackComment);
+            setCommentText("");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    return (
+        <div className="mt-6 pt-6 border-t border-orange-50 space-y-6 animate-in fade-in slide-in-from-top-4 duration-500">
+            {/* Comment List */}
+            <div className="space-y-5 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+                {initialComments.length === 0 ? (
+                    <div className="text-center py-6">
+                        <p className="text-xs font-bold text-gray-300 uppercase tracking-widest italic">Be the first to share your blessings 🙏</p>
+                    </div>
+                ) : (
+                    initialComments.map((comment, index) => (
+                        <div key={comment._id || index} className="flex gap-3 group/comment animate-in fade-in slide-in-from-left-2 duration-300">
+                            <div className="w-8 h-8 rounded-full bg-orange-100 flex-shrink-0 overflow-hidden border border-orange-50 flex items-center justify-center">
+                                {comment.userAvatar ? (
+                                    <img src={comment.userAvatar} alt={comment.userName} className="w-full h-full object-cover" />
+                                ) : (
+                                    <User className="w-4 h-4 text-sacred-orange" />
+                                )}
+                            </div>
+                            <div className="flex-grow">
+                                <div className="bg-gray-50/80 rounded-2xl p-3 inline-block max-w-full">
+                                    <div className="flex items-center gap-2 mb-1">
+                                        <span className="text-[11px] font-black text-gray-900 tracking-tight">{comment.userName}</span>
+                                        <span className="text-[9px] text-gray-400 font-bold uppercase tracking-tighter">
+                                            {typeof comment.createdAt === 'string' ? new Date(comment.createdAt).toLocaleDateString() : 'Just now'}
+                                        </span>
+                                    </div>
+                                    <p className="text-[13px] text-gray-700 leading-snug">{comment.text}</p>
+                                </div>
+                            </div>
+                        </div>
+                    ))
+                )}
+            </div>
+
+            {/* Input Box */}
+            <div className="flex items-center gap-3 bg-gray-50/50 p-2 rounded-2xl border border-orange-50/30">
+                <div className="w-9 h-9 rounded-full bg-sacred-orange flex-shrink-0 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+                    {localStorage.getItem("devotee_name")?.charAt(0) || "ॐ"}
+                </div>
+                <div className="flex-grow relative">
+                    <Input 
+                        value={commentText}
+                        onChange={(e) => setCommentText(e.target.value)}
+                        placeholder="Type your comment..."
+                        className="h-10 border-none bg-transparent focus-visible:ring-0 text-sm placeholder:text-gray-400"
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' && !isSubmitting) {
+                                handleAddComment();
+                            }
+                        }}
+                    />
+                </div>
+                <Button 
+                    onClick={handleAddComment}
+                    disabled={isSubmitting || !commentText.trim()}
+                    size="icon"
+                    className="w-9 h-9 rounded-xl bg-sacred-orange hover:bg-orange-600 shadow-md shadow-orange-100 transition-all flex-shrink-0"
+                >
+                    {isSubmitting ? (
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    ) : (
+                        <Send className="w-4 h-4" />
+                    )}
+                </Button>
+            </div>
+        </div>
+    );
+};
+
+export default CommentSection;

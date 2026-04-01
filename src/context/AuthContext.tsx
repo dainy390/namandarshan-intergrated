@@ -8,6 +8,8 @@ interface User {
     role?: 'admin' | 'user';
     password?: string;
     authProvider?: string;
+    avatar?: string;
+    banner?: string;
 }
 
 interface AuthContextType {
@@ -25,6 +27,7 @@ interface AuthContextType {
     sendOtp: (email: string) => Promise<{ success: boolean, message?: string }>;
     verifyOtp: (email: string, otp: string) => Promise<{ success: boolean, message?: string }>;
     socialLogin: (provider: string, email: string, name: string, socialId: string) => Promise<{ success: boolean, message?: string }>;
+    updateUserProfile: (updates: Partial<User>) => Promise<{ success: boolean, message?: string }>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -171,6 +174,31 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return false;
     };
 
+    const updateUserProfile = async (updates: Partial<User>): Promise<{ success: boolean, message?: string }> => {
+        try {
+            const token = localStorage.getItem('userToken');
+            if (!token) return { success: false, message: "Not authorized" };
+
+            const res = await fetch(getApiUrl('/api/auth/profile'), {
+                method: 'PATCH',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(updates)
+            });
+            const data = await res.json();
+            if (data.success) {
+                setUser(data.user);
+                return { success: true, message: "Profile updated successfully" };
+            }
+            return { success: false, message: data.message || "Update failed" };
+        } catch (err: any) {
+            console.error(err);
+            return { success: false, message: "Network error occurred." };
+        }
+    };
+
     const logoutUser = () => {
         setIsUserAuthenticated(false);
         setUser(null);
@@ -188,7 +216,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         <AuthContext.Provider value={{
             isUserAuthenticated, isAdminAuthenticated, user, admin, isLoading,
             loginUser, signupUser, loginAdmin, logoutUser, logoutAdmin,
-            sendOtp, verifyOtp, socialLogin
+            sendOtp, verifyOtp, socialLogin, updateUserProfile
         }}>
             {children}
         </AuthContext.Provider>
