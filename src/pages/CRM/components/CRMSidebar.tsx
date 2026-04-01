@@ -30,6 +30,7 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
         { path: "/crm/puja", icon: Package, label: "PUJA", emoji: "🔔" },
         { path: "/crm/prasadam", icon: Package, label: "PRASADAM", emoji: "🍜" },
         { path: "/crm/inquiry", icon: MessageSquare, label: "INQUIRY", emoji: "" },
+        { path: "/crm/whatsapp", icon: MessageSquare, label: "WHATSAPP LEADS", emoji: "💬" },
         { path: "/crm/referrals", icon: ListFilter, label: "REFERRALS", emoji: "🔗" },
         { path: "/crm/form-dumps", icon: FileWarning, label: "FORM DUMPS", emoji: "📋" },
     ];

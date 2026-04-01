@@ -15,7 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import NextActionCell from "@/components/crm/NextActionCell";
-import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import WhatsAppChatModal from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
     AlertDialog,
@@ -325,7 +325,6 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                     isOpen={!!chattingBooking}
                     onClose={() => setChattingBooking(null)}
                     lead={chattingBooking}
-                    user={user}
                 />
             )}
         </>

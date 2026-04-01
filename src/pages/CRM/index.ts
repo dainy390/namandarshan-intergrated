@@ -19,3 +19,4 @@ export { default as PujaCRM } from "./PujaCRM";
 export { default as PrasadamCRM } from "./PrasadamCRM";
 export { default as OpsLogin } from "./OpsLogin";
 export { default as NewsletterManager } from "./NewsletterManager";
+export { default as WhatsappCRM } from "./WhatsappCRM";

@@ -13,6 +13,7 @@ import DevoteeActivityTimeline from "./DevoteeActivityTimeline";
 import InvoiceGeneratorModal from "./InvoiceGeneratorModal";
 import ConversionDetailsModal from "./ConversionDetailsModal";
 import LeadFormModal from "./LeadFormModal";
+import WhatsAppChatModal from "./WhatsAppChatModal";
 
 interface LeadDetailsModalProps {
     isOpen: boolean;
@@ -76,6 +77,10 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
         panditPayoutStatus: lead?.paymentTracking?.panditPayoutStatus || 'pending'
     });
     const [isUpdatingExtra, setIsUpdatingExtra] = useState(false);
+    
+    // WhatsApp Chat State
+    const [isWhatsappChatOpen, setIsWhatsappChatOpen] = useState(false);
+    const [whatsappUserId, setWhatsappUserId] = useState<string | null>(null);
 
     // Fetch active pandits for assignment
     useEffect(() => {
@@ -290,7 +295,23 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-500">WhatsApp</p>
-                                    <p className="font-medium">{getWhatsapp()}</p>
+                                    <div className="flex items-center gap-2">
+                                        <p className="font-medium">{getWhatsapp()}</p>
+                                        {getWhatsapp() !== 'N/A' && (
+                                            <Button 
+                                                variant="ghost" 
+                                                size="sm" 
+                                                className="h-6 px-2 text-[10px] bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
+                                                onClick={() => {
+                                                    setWhatsappUserId(getWhatsapp().replace(/[^0-9]/g, ''));
+                                                    setIsWhatsappChatOpen(true);
+                                                }}
+                                            >
+                                                <MessageSquare className="w-3 h-3 mr-1" />
+                                                Chat
+                                            </Button>
+                                        )}
+                                    </div>
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-500">Alt Phone</p>
@@ -653,6 +674,12 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
                     }
                 />
             )}
+
+            <WhatsAppChatModal 
+                isOpen={isWhatsappChatOpen}
+                onClose={() => setIsWhatsappChatOpen(false)}
+                userId={whatsappUserId}
+            />
         </>
     );
 };

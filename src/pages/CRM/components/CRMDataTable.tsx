@@ -24,7 +24,7 @@ import { useToast } from "@/hooks/use-toast";
 import LeadFormModal from "./LeadFormModal";
 import LeadDetailsModal from "./LeadDetailsModal";
 import NextActionCell from "@/components/crm/NextActionCell";
-import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import WhatsAppChatModal from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
     AlertDialog,
@@ -474,6 +474,11 @@ const CRMDataTable = ({ leads, onRefresh, sortConfig, onSort }: CRMDataTableProp
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+            <WhatsAppChatModal
+                isOpen={!!chattingLead}
+                onClose={() => setChattingLead(null)}
+                lead={chattingLead}
+            />
         </>
     );
 };

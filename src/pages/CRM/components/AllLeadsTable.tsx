@@ -16,7 +16,7 @@ import { Pencil, Eye, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import NextActionCell from "@/components/crm/NextActionCell";
-import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import WhatsAppChatModal from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
     AlertDialog,
@@ -255,7 +255,6 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                     isOpen={!!chattingLead}
                     onClose={() => setChattingLead(null)}
                     lead={chattingLead}
-                    user={user}
                 />
             )}
         </>

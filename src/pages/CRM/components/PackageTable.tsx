@@ -6,10 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import NextActionCell from "@/components/crm/NextActionCell";
-import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import WhatsAppChatModal from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
 
@@ -207,14 +206,12 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
-            {chattingLead && (
-                <WhatsAppChatModal
-                    isOpen={!!chattingLead}
-                    onClose={() => setChattingLead(null)}
-                    lead={chattingLead}
-                    user={user}
-                />
-            )}
+
+            <WhatsAppChatModal
+                isOpen={!!chattingLead}
+                onClose={() => setChattingLead(null)}
+                lead={chattingLead}
+            />
         </>
     );
 };

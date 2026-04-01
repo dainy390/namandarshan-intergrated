@@ -9,7 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import NotesDialog from "@/components/crm/NotesDialog";
 import TakeLeadCell from "@/components/crm/TakeLeadCell";
 import NextActionCell from "@/components/crm/NextActionCell";
-import { WhatsAppChatModal } from "./WhatsAppChatModal";
+import WhatsAppChatModal from "./WhatsAppChatModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getCRMHeaders, getCRMUser, normalizeCRMRole } from "@/utils/crm";
@@ -340,7 +340,6 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                     isOpen={!!chattingLead}
                     onClose={() => setChattingLead(null)}
                     lead={chattingLead}
-                    user={user}
                 />
             )}
         </>
