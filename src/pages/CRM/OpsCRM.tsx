@@ -125,9 +125,11 @@ const OpsCRM = () => {
 
             setFulfillments(mergedData as any);
             setPagination({ ...pagination, total: totalCount });
+            return mergedData;
 
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to fetch fulfilment data" });
+            return null;
         } finally {
             setIsLoading(false);
         }
@@ -389,11 +391,17 @@ const OpsCRM = () => {
                                 setViewLead(null);
                             }}
                             lead={viewLead}
-                            onUpdate={() => {
-                                fetchData();
-                                setIsDetailsOpen(false);
-                                setViewLead(null);
+                            onUpdate={async () => {
+                                const newData = await fetchData();
+                                if (newData && viewLead) {
+                                    const updated = newData.find((item: any) => 
+                                        (item._id && item._id === viewLead._id) || 
+                                        (item.leadId && item.leadId === viewLead.leadId)
+                                    );
+                                    if (updated) setViewLead(updated);
+                                }
                             }}
+                            isOps={true}
                         />
                     )}
                 </div>

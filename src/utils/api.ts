@@ -43,10 +43,14 @@ export const getApiBaseUrl = () => {
 
 /**
  * Constructs a full API URL.
- * @param path - The API endpoint path (e.g., '/api/darshan')
- * @returns Full URL (e.g., 'https://backend.com/api/darshan')
+ * If the path is already an absolute URL (e.g., S3 URL), returns it unchanged.
+ * @param path - The API endpoint path or full URL
+ * @returns Full URL
  */
 export const getApiUrl = (path: string) => {
+    if (isAbsoluteUrl(path)) {
+        return path;
+    }
     const base = getApiBaseUrl();
     const endpoint = path.startsWith("/") ? path : `/${path}`;
 

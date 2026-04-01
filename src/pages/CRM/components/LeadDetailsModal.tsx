@@ -20,6 +20,7 @@ interface LeadDetailsModalProps {
     lead: any;
     onUpdate: () => void;
     hideEdit?: boolean;
+    isOps?: boolean;
 }
 
 const STATUS_OPTIONS = [
@@ -55,7 +56,7 @@ const getStatusColor = (status: string) => {
     return colors[status] || 'bg-gray-100 text-gray-800';
 };
 
-const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }: LeadDetailsModalProps) => {
+const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, isOps = false }: LeadDetailsModalProps) => {
     const { toast } = useToast();
     const [selectedStatus, setSelectedStatus] = useState(lead?.status || lead?.currentStage || 'pending');
     const [isUpdating, setIsUpdating] = useState(false);
@@ -216,6 +217,9 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
     const getMobile = () => lead.userDetails?.mobile || lead.customerDetails?.mobile || lead.contactDetails?.mobile || 'N/A';
     const getEmail = () => lead.userDetails?.email || lead.customerDetails?.email || lead.leadInformation?.email || 'N/A';
     const getWhatsapp = () => lead.userDetails?.whatsapp || lead.contactDetails?.whatsapp || 'N/A';
+    const getAltPhone = () => lead.contactDetails?.alternatePhone || 'N/A';
+    const getAddress = () => lead.userDetails?.address || lead.contactDetails?.address || lead.leadInformation?.address || 'N/A';
+    const getSource = () => lead.leadInformation?.source || (lead.source && lead.source !== 'booking' && lead.source !== 'order' ? lead.source : 'N/A');
 
     const getTemple = () => lead.serviceName || lead.serviceDetails?.temple || lead.templeAndDate?.temple || 'N/A';
     const getServiceType = () => lead.type || lead.serviceType || lead.templeAndDate?.serviceType || 'N/A';
@@ -288,6 +292,14 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
                                     <p className="text-sm text-gray-500">WhatsApp</p>
                                     <p className="font-medium">{getWhatsapp()}</p>
                                 </div>
+                                <div>
+                                    <p className="text-sm text-gray-500">Alt Phone</p>
+                                    <p className="font-medium">{getAltPhone()}</p>
+                                </div>
+                                <div className="col-span-2 border-t pt-2">
+                                    <p className="text-sm text-gray-500">Address</p>
+                                    <p className="font-medium">{getAddress()}</p>
+                                </div>
                             </div>
                         </div>
 
@@ -328,6 +340,10 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
                                             <p className="font-medium capitalize">{getServiceType()}</p>
                                         </div>
                                         <div>
+                                            <p className="text-sm text-gray-500">Lead Source</p>
+                                            <p className="font-medium capitalize">{getSource()}</p>
+                                        </div>
+                                        <div>
                                             <p className="text-sm text-gray-500 flex items-center gap-1">
                                                 <Calendar className="w-3 h-3" /> Preferred Date
                                             </p>
@@ -362,6 +378,38 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
                                 </div>
                             </div>
                         </div>
+
+                        {/* Next Action Section (Synchronized with Edit Page) */}
+                        {lead.nextAction && (lead.nextAction.actionDate || lead.nextAction.dueDate || lead.nextAction.notes) && (
+                            <div>
+                                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-indigo-600">
+                                    <Calendar className="w-5 h-5" />
+                                    Scheduled Next Action
+                                </h3>
+                                <div className="bg-indigo-50 border border-indigo-100 p-4 rounded-lg">
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <p className="text-sm text-gray-500">Action Date</p>
+                                            <p className="font-bold text-indigo-900">
+                                                {lead.nextAction.actionDate || lead.nextAction.dueDate ? new Date(lead.nextAction.actionDate || lead.nextAction.dueDate).toLocaleDateString('en-IN') : 'N/A'}
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p className="text-sm text-gray-500">Action Type</p>
+                                            <p className="font-bold text-indigo-900">
+                                                {lead.nextAction.actionType || lead.nextAction.action || 'No Action Type'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="mt-3 pt-3 border-t border-indigo-200">
+                                        <p className="text-sm text-gray-500 mb-1">Follow-up Notes</p>
+                                        <p className="text-sm text-indigo-800 italic">
+                                            {lead.nextAction.notes || 'No follow-up notes provided.'}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Service Progress (Pandit tracking) */}
                         {lead.serviceProgress && lead.serviceProgress.length > 0 && (
@@ -400,89 +448,90 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false }:
                             </div>
                         )}
 
-                        {/* Pricing and Pandit Assignment */}
-                        <div>
-                            <h3 className="text-lg font-semibold mb-3">Service Management & Payments</h3>
-                            <div className="bg-orange-50 p-4 rounded-lg space-y-4 border border-orange-100">
-                                
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="text-sm text-gray-500 block mb-1">Assign Pandit</label>
-                                        <Select value={selectedPandit} onValueChange={setSelectedPandit}>
-                                            <SelectTrigger className="bg-white">
-                                                <SelectValue placeholder="Select a Pandit" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value={"unassigned"}>Unassigned</SelectItem>
-                                                {pandits.map(p => (
-                                                    <SelectItem key={p._id} value={p._id}>{p.name} ({p.specializations?.join(", ") || 'No Specs'})</SelectItem>
-                                                ))}
-                                            </SelectContent>
-                                        </Select>
+                        {/* Pricing and Pandit Assignment - Restricted to OPS CRM & Converted/Won Leads */}
+                        {isOps && status === 'converted/won' && (
+                            <div>
+                                <h3 className="text-lg font-semibold mb-3">Service Management & Payments</h3>
+                                <div className="bg-orange-50 p-4 rounded-lg space-y-4 border border-orange-100">
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="text-sm text-gray-500 block mb-1">Assign Pandit</label>
+                                            <Select value={selectedPandit} onValueChange={setSelectedPandit}>
+                                                <SelectTrigger className="bg-white">
+                                                    <SelectValue placeholder="Select a Pandit" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    <SelectItem value={"unassigned"}>Unassigned</SelectItem>
+                                                    {pandits.map(p => (
+                                                        <SelectItem key={p._id} value={p._id}>{p.name} ({p.specializations?.join(", ") || 'No Specs'})</SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
+                                        <div className="flex flex-col justify-end">
+                                            <Button
+                                                onClick={handleUpdateExtraDetails}
+                                                disabled={isUpdatingExtra}
+                                                className="bg-orange-600 hover:bg-orange-700"
+                                            >
+                                                {isUpdatingExtra ? 'Saving...' : 'Save Service Details'}
+                                            </Button>
+                                        </div>
                                     </div>
-                                    <div className="flex flex-col justify-end">
-                                        <Button
-                                            onClick={handleUpdateExtraDetails}
-                                            disabled={isUpdatingExtra}
-                                            className="bg-orange-600 hover:bg-orange-700"
-                                        >
-                                            {isUpdatingExtra ? 'Saving...' : 'Save Service Details'}
-                                        </Button>
+                                    <Separator className="bg-orange-200" />
+                                    <div className="grid grid-cols-3 gap-4 pb-2">
+                                        <div>
+                                            <label className="text-sm text-gray-500 block mb-1">Total Amount (₹)</label>
+                                            <input 
+                                                type="number" 
+                                                className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                value={payment.totalAmount}
+                                                onChange={(e) => setPayment(prev => ({ ...prev, totalAmount: Number(e.target.value) }))}
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="text-sm text-gray-500 block mb-1">Paid Amount (₹)</label>
+                                            <input 
+                                                type="number" 
+                                                className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                value={payment.paidAmount}
+                                                onChange={(e) => setPayment(prev => ({ ...prev, paidAmount: Number(e.target.value) }))}
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="text-sm text-gray-500 block mb-1">Remaining Amount</label>
+                                            <div className="h-10 flex items-center px-3 font-bold text-red-600 text-lg">
+                                                ₹{payment.totalAmount - payment.paidAmount}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <Separator className="bg-orange-200" />
-                                <div className="grid grid-cols-3 gap-4 pb-2">
-                                    <div>
-                                        <label className="text-sm text-gray-500 block mb-1">Total Amount (₹)</label>
-                                        <input 
-                                            type="number" 
-                                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                            value={payment.totalAmount}
-                                            onChange={(e) => setPayment(prev => ({ ...prev, totalAmount: Number(e.target.value) }))}
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-500 block mb-1">Paid Amount (₹)</label>
-                                        <input 
-                                            type="number" 
-                                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                            value={payment.paidAmount}
-                                            onChange={(e) => setPayment(prev => ({ ...prev, paidAmount: Number(e.target.value) }))}
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-500 block mb-1">Remaining Amount</label>
-                                        <div className="h-10 flex items-center px-3 font-bold text-red-600 text-lg">
-                                            ₹{payment.totalAmount - payment.paidAmount}
+                                    <Separator className="bg-orange-200" />
+                                    <div className="grid grid-cols-2 gap-4 pb-2">
+                                        <div>
+                                            <label className="text-sm text-gray-500 block mb-1">Pandit Payout Amount (₹)</label>
+                                            <input 
+                                                type="number" 
+                                                className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                value={payment.panditPayoutAmount}
+                                                onChange={(e) => setPayment(prev => ({ ...prev, panditPayoutAmount: Number(e.target.value) }))}
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="text-sm text-gray-500 block mb-1">Pandit Payout Status</label>
+                                            <Select value={payment.panditPayoutStatus} onValueChange={(val) => setPayment(prev => ({ ...prev, panditPayoutStatus: val }))}>
+                                                <SelectTrigger className="bg-white">
+                                                    <SelectValue />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    <SelectItem value="pending">Pending</SelectItem>
+                                                    <SelectItem value="paid">Paid</SelectItem>
+                                                </SelectContent>
+                                            </Select>
                                         </div>
                                     </div>
                                 </div>
-                                <Separator className="bg-orange-200" />
-                                <div className="grid grid-cols-2 gap-4 pb-2">
-                                    <div>
-                                        <label className="text-sm text-gray-500 block mb-1">Pandit Payout Amount (₹)</label>
-                                        <input 
-                                            type="number" 
-                                            className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                            value={payment.panditPayoutAmount}
-                                            onChange={(e) => setPayment(prev => ({ ...prev, panditPayoutAmount: Number(e.target.value) }))}
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-500 block mb-1">Pandit Payout Status</label>
-                                        <Select value={payment.panditPayoutStatus} onValueChange={(val) => setPayment(prev => ({ ...prev, panditPayoutStatus: val }))}>
-                                            <SelectTrigger className="bg-white">
-                                                <SelectValue />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value="pending">Pending</SelectItem>
-                                                <SelectItem value="paid">Paid</SelectItem>
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
-                                </div>
                             </div>
-                        </div>
+                        )}
 
                         <Separator />
 

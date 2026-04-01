@@ -45,6 +45,22 @@ const ChadhawaCRM = () => {
         if (user) fetchLeads();
     }, [user]);
 
+    // Keep selected lead in sync with fetched data for auto-update
+    useEffect(() => {
+        if (viewLead) {
+            const updated = leads.find((l: any) => l._id === viewLead._id || l.leadId === viewLead.leadId);
+            if (updated) setViewLead(updated);
+        }
+    }, [leads]);
+
+    // Keep selected lead in sync with fetched data for auto-update
+    useEffect(() => {
+        if (viewLead) {
+            const updated = leads.find((l: any) => l._id === viewLead._id || l.leadId === viewLead.leadId);
+            if (updated) setViewLead(updated);
+        }
+    }, [leads]);
+
     const fetchLeads = async () => {
         setIsLoading(true);
         try {
@@ -310,8 +326,6 @@ const ChadhawaCRM = () => {
                                 lead={viewLead}
                                 onUpdate={() => {
                                     fetchLeads();
-                                    setIsDetailsOpen(false);
-                                    setViewLead(null);
                                 }}
                             />
                         )}

@@ -87,6 +87,18 @@ const AllLeadsCRM = () => {
         if (user) fetchAllLeads();
     }, [user]);
 
+    // Keep selected lead in sync with fetched data for auto-update
+    useEffect(() => {
+        if (selectedLead) {
+            const updated = leads.find((l: any) => l._id === selectedLead._id || l.leadId === selectedLead.leadId);
+            if (updated) setSelectedLead(updated);
+        }
+        if (viewLead) {
+            const updated = leads.find((l: any) => l._id === viewLead._id || l.leadId === viewLead.leadId);
+            if (updated) setViewLead(updated);
+        }
+    }, [leads]);
+
     const handleExportCSV = async () => {
         try {
             const params = new URLSearchParams();
@@ -286,8 +298,6 @@ const AllLeadsCRM = () => {
                         lead={viewLead}
                         onUpdate={() => {
                             fetchAllLeads();
-                            setIsDetailsOpen(false);
-                            setViewLead(null);
                         }}
                     />
                 )}

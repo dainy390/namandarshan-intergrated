@@ -101,6 +101,14 @@ const AstroCRM = () => {
         }
     };
 
+    // Keep selected lead in sync with fetched data for auto-update
+    useEffect(() => {
+        if (selectedLead) {
+            const updated = consultations.find((l: any) => l._id === selectedLead._id || l.leadId === selectedLead.leadId);
+            if (updated) setSelectedLead(updated);
+        }
+    }, [consultations]);
+
     useEffect(() => { if (user) fetchData(); }, [user, sortConfig]); // Refetch on sort change
     useEffect(() => {
         if (!autoRefresh) return;
@@ -384,8 +392,6 @@ const AstroCRM = () => {
                             lead={selectedLead}
                             onUpdate={() => {
                                 fetchData();
-                                setIsDetailsOpen(false);
-                                setSelectedLead(null);
                             }}
                         />
                     )}

@@ -426,8 +426,6 @@ const DarshanCRM = () => {
                             lead={selectedLead}
                             onUpdate={() => {
                                 fetchDarshanBookings();
-                                setIsDetailsOpen(false);
-                                setSelectedLead(null);
                             }}
                         />
                     )}

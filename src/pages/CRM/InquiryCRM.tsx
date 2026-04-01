@@ -101,6 +101,14 @@ const InquiryCRM = () => {
 
     useEffect(() => { if (user) fetchData(); }, [user]);
 
+    // Keep selected lead in sync with fetched data for auto-update
+    useEffect(() => {
+        if (selectedLead) {
+            const updated = inquiries.find((l: any) => l._id === selectedLead._id || l.leadId === selectedLead.leadId);
+            if (updated) setSelectedLead(updated);
+        }
+    }, [inquiries]);
+
     const getPriorityColor = (priority: string) => {
         const colors: any = { low: "bg-gray-100 text-gray-800", medium: "bg-blue-100 text-blue-800", high: "bg-orange-100 text-orange-800", urgent: "bg-red-100 text-red-800" };
         return colors[priority] || colors.medium;
@@ -277,8 +285,6 @@ const InquiryCRM = () => {
                             lead={selectedLead}
                             onUpdate={() => {
                                 fetchData();
-                                setIsDetailsOpen(false);
-                                setSelectedLead(null);
                             }}
                         />
                     )}

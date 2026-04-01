@@ -68,6 +68,18 @@ const PrasadamCRM = () => {
         if (user) fetchLeads();
     }, [user, sortConfig]);
 
+    // Keep selected lead in sync with fetched data for auto-update
+    useEffect(() => {
+        if (selectedLead) {
+            const updated = leads.find((l: any) => l._id === selectedLead._id || l.leadId === selectedLead.leadId);
+            if (updated) setSelectedLead(updated);
+        }
+        if (viewLead) {
+            const updated = leads.find((l: any) => l._id === viewLead._id || l.leadId === viewLead.leadId);
+            if (updated) setViewLead(updated);
+        }
+    }, [leads]);
+
     const fetchLeads = async () => {
         setIsLoading(true);
         try {
@@ -428,8 +440,6 @@ const PrasadamCRM = () => {
                             lead={viewLead}
                             onUpdate={() => {
                                 fetchLeads();
-                                setIsDetailsOpen(false);
-                                setViewLead(null);
                             }}
                         />
                     )}

@@ -394,8 +394,6 @@ const PujaCRM = () => {
                             lead={viewLead}
                             onUpdate={() => {
                                 fetchLeads();
-                                setIsDetailsOpen(false);
-                                setViewLead(null);
                             }}
                         />
                     )}

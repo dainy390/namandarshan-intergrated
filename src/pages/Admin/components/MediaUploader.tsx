@@ -27,9 +27,9 @@ export const MediaUploader: React.FC<MediaUploaderProps> = ({
         const file = e.target.files?.[0];
         if (!file) return;
 
-        // Validation limits (5MB to match backend multer)
-        if (file.size > 5 * 1024 * 1024) {
-            toast({ title: "File too large", description: "Image must be under 5MB", variant: "destructive" });
+        // Validation limits (20MB for 4K support)
+        if (file.size > 20 * 1024 * 1024) {
+            toast({ title: "File too large", description: "Image must be under 20MB", variant: "destructive" });
             return;
         }
 
@@ -104,7 +104,7 @@ export const MediaUploader: React.FC<MediaUploaderProps> = ({
                     className="shrink-0 flex gap-2 items-center"
                 >
                     {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                    {isUploading ? "Uploading..." : "Upload File"}
+                    {isUploading ? "Uploading..." : "Upload (Max 20MB)"}
                 </Button>
 
                 <div className="flex-1 bg-slate-50 border rounded-md px-3 py-2 flex items-center min-w-0">

@@ -101,6 +101,14 @@ const YatraCRM = () => {
 
     useEffect(() => { if (user) fetchPackages(); }, [user, page, sortConfig]);
 
+    // Keep selected lead in sync with fetched data for auto-update
+    useEffect(() => {
+        if (viewLead) {
+            const updated = packages.find((l: any) => l._id === viewLead._id || l.leadId === viewLead.leadId);
+            if (updated) setViewLead(updated);
+        }
+    }, [packages]);
+
     useEffect(() => {
         if (!autoRefresh) return;
         const timer = setInterval(() => {
@@ -346,8 +354,6 @@ const YatraCRM = () => {
                             lead={viewLead}
                             onUpdate={() => {
                                 fetchPackages();
-                                setIsDetailsOpen(false);
-                                setViewLead(null);
                             }}
                         />
                     )}
