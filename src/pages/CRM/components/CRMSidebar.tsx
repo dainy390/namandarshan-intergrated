@@ -23,6 +23,7 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
         { path: "/crm/all-leads", icon: LayoutDashboard, label: "ALL LEADS", emoji: "📋" },
         { path: "/crm/tracking", icon: Activity, label: "DEVOTEE TRACKING", emoji: "⚡" },
         { path: "/crm/darshan", icon: Home, label: "DARSHAN", emoji: "" },
+        { path: "/crm/suggested-temples", icon: Home, label: "SUGGESTED TEMPLES", emoji: "⛩️" },
         { path: "/crm/astro", icon: Moon, label: "ASTRO", emoji: "" },
         { path: "/crm/yatra", icon: Package, label: "YATRA", emoji: "🌄" },
         { path: "/crm/chadhawa", icon: Package, label: "CHADHAWA", emoji: "🕉️" },

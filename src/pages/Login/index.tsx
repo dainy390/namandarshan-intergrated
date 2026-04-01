@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -32,16 +32,21 @@ const Login = () => {
     const { loginUser, signupUser, sendOtp, verifyOtp, socialLogin } = useAuth();
 
     const [searchParams] = useSearchParams();
+    const mode = searchParams.get("mode") || "login";
     const isFromGame = searchParams.get("isFromGame") === "true";
     const redirectUrl = searchParams.get("redirect");
 
     const navigate = useNavigate();
+    const location = useLocation();
+    const from = (location.state as any)?.from?.pathname || (location.state as any)?.from || "/";
 
     const handleSuccessfulAuth = () => {
         if (redirectUrl) {
-            navigate(redirectUrl);
+            navigate(decodeURIComponent(redirectUrl));
+        } else if (from !== "/") {
+            navigate(from);
         } else {
-            navigate("/my-trips");
+            navigate("/");
         }
     };
 
@@ -194,7 +199,7 @@ const Login = () => {
                         )}
                     </CardHeader>
                     <CardContent>
-                        <Tabs defaultValue="login" className="w-full">
+                        <Tabs defaultValue={mode} className="w-full">
                             <TabsList className="grid w-full grid-cols-2 mb-6">
                                 <TabsTrigger value="login">Login</TabsTrigger>
                                 <TabsTrigger value="signup">Sign Up</TabsTrigger>

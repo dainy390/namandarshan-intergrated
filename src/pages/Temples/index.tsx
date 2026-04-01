@@ -9,6 +9,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import TempleCard from "./components/TempleCard";
 import SEO from "@/components/SEO";
 import FilterBar from "@/components/common/FilterBar";
+import FeedbackFloating from "@/components/temples/FeedbackFloating";
 
 
 const Temples = () => {
@@ -195,6 +196,7 @@ const Temples = () => {
                 </div>
             </main>
             <Footer />
+            <FeedbackFloating />
         </div>
     );
 };

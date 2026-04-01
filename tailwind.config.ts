@@ -85,6 +85,7 @@ export default {
         divine: {
           blue: "hsl(var(--divine-blue))",
         },
+        "sacred-orange": "#E8530A",
       },
       borderRadius: {
         lg: "var(--radius)",
