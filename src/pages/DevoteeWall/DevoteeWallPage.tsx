@@ -46,6 +46,7 @@ import {
     AlertDialogTitle 
 } from "@/components/ui/alert-dialog";
 import { Trash2, Edit3 } from "lucide-react";
+import { toast } from "sonner";
 
 const DevoteeWallPage: React.FC = () => {
     const { isUserAuthenticated, user } = useAuth();
