@@ -77,11 +77,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
-    const handleAuthSuccess = (data: any) => {
+    const handleAuthSuccess = async (data: any) => {
         if (data.success && data.token) {
             localStorage.setItem('userToken', data.token);
-            setUser(data.user);
-            setIsUserAuthenticated(true);
+            // Fetch full profile immediately to ensure all fields like avatar/banner are present 
+            // and synced from the server's source of truth.
+            await fetchUserFromToken(data.token);
             return { success: true, message: data.message || "Success" };
         }
         return { success: false, message: data.message || "Authentication failed" };
@@ -95,7 +96,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 body: JSON.stringify({ email, password, name, phone: '' })
             });
             const data = await res.json();
-            return handleAuthSuccess(data);
+            return await handleAuthSuccess(data);
         } catch (err: any) {
             console.error(err);
             return { success: false, message: "Network error occurred." };
@@ -110,7 +111,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 body: JSON.stringify({ email, password })
             });
             const data = await res.json();
-            return handleAuthSuccess(data);
+            return await handleAuthSuccess(data);
         } catch (err: any) {
             console.error(err);
             return { success: false, message: "Network error occurred." };
@@ -140,7 +141,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 body: JSON.stringify({ email, otp })
             });
             const data = await res.json();
-            return handleAuthSuccess(data);
+            return await handleAuthSuccess(data);
         } catch (err: any) {
             console.error(err);
             return { success: false, message: "Network error occurred." };
@@ -155,7 +156,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 body: JSON.stringify({ provider, email, name, socialId })
             });
             const data = await res.json();
-            return handleAuthSuccess(data);
+            return await handleAuthSuccess(data);
         } catch (err: any) {
             console.error(err);
             return { success: false, message: "Network error occurred." };
@@ -203,6 +204,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setIsUserAuthenticated(false);
         setUser(null);
         localStorage.removeItem('userToken');
+        // Clear all identity-related localStorage keys
+        localStorage.removeItem("devotee_name");
+        localStorage.removeItem("user.profileImage");
+        localStorage.removeItem("user.banner");
     };
 
     const logoutAdmin = () => {
