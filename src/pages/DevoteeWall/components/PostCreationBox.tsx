@@ -78,9 +78,17 @@ const PostCreationBox: React.FC = () => {
         try {
             const data = new FormData();
             data.append("description", inputText);
-            if (selectedImage) {
+            
+            if (imagePreview) {
+                // Sacred Compression: Convert the already compressed preview to a Blob for upload
+                const fetchRes = await fetch(imagePreview);
+                const blob = await fetchRes.blob();
+                data.append("image", blob, "compressed-journey.jpg");
+            } else if (selectedImage) {
+                // Fallback for non-compressed images (if any)
                 data.append("image", selectedImage);
             }
+            
             data.append("postType", "devotee_story");
             
             // Add user identity

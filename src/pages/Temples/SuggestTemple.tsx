@@ -119,22 +119,62 @@ const SuggestTemple = () => {
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files) {
             const files = Array.from(e.target.files);
-            const MAX_SIZE = 10 * 1024 * 1024;
-            const validFiles = files.filter(file => {
-                if (file.size > MAX_SIZE) {
-                    toast.error(`Image "${file.name}" exceeds 10MB limit.`);
-                    return false;
-                }
-                return true;
-            });
+            const validFiles = [...files];
 
             if (validFiles.length > 0) {
-                setImages(prev => [...prev, ...validFiles]);
-                const newPreviews = validFiles.map(file => URL.createObjectURL(file));
-                setPreviews(prev => [...prev, ...newPreviews]);
+                setIsSubmitting(true);
+                try {
+                    const compressedFiles: { file: File, preview: string }[] = await Promise.all(
+                        validFiles.map(file => new Promise<{ file: File, preview: string }>((resolve) => {
+                            const reader = new FileReader();
+                            reader.onloadend = () => {
+                                const img = new Image();
+                                img.onload = () => {
+                                    const canvas = document.createElement('canvas');
+                                    let width = img.width;
+                                    let height = img.height;
+                                    const MAX_SIZE = 1200;
+                                    if (width > height) {
+                                        if (width > MAX_SIZE) {
+                                            height *= MAX_SIZE / width;
+                                            width = MAX_SIZE;
+                                        }
+                                    } else {
+                                        if (height > MAX_SIZE) {
+                                            width *= MAX_SIZE / height;
+                                            height = MAX_SIZE;
+                                        }
+                                    }
+                                    canvas.width = width;
+                                    canvas.height = height;
+                                    const ctx = canvas.getContext('2d');
+                                    ctx?.drawImage(img, 0, 0, width, height);
+                                    
+                                    canvas.toBlob((blob) => {
+                                        if (blob) {
+                                            const compressedFile = new File([blob], file.name, { type: 'image/jpeg' });
+                                            const preview = URL.createObjectURL(compressedFile);
+                                            resolve({ file: compressedFile, preview });
+                                        }
+                                    }, 'image/jpeg', 0.7);
+                                };
+                                img.src = reader.result as string;
+                            };
+                            reader.readAsDataURL(file);
+                        }))
+                    );
+
+                    setImages(prev => [...prev, ...compressedFiles.map(cf => cf.file)]);
+                    setPreviews(prev => [...prev, ...compressedFiles.map(cf => cf.preview)]);
+                    toast.success("✨ Sacred images compressed and ready!");
+                } catch (err) {
+                    toast.error("Failed to process images.");
+                } finally {
+                    setIsSubmitting(false);
+                }
             }
         }
     };
