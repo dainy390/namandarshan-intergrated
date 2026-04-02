@@ -50,22 +50,18 @@ io.on("connection", (socket) => {
         }
     });
 
-    socket.on("test_ping", () => {
-        console.log("[Socket.io] Received test_ping, blasting new_lead to all clients...");
-        io.emit("new_lead", {
-            type: "Test Ping",
-            id: "ping-123",
-            name: "Test User",
-            service: "System Test",
-            location: "Localhost",
-            timestamp: new Date()
-        });
-    });
-
     socket.on("disconnect", () => {
         console.log(`[Socket.io] Client disconnected: ${socket.id}`);
     });
 });
+
+// Start Sacred Heartbeat (Persistent Auto-Blessings)
+try {
+    const { initSacredHeartbeat } = require('../utils/sacredCron');
+    initSacredHeartbeat(io);
+} catch (err) {
+    console.warn('⚠️ [Sacred Heartbeat] Caution: Background blessings service failed to start.', err.message);
+}
 
 app.use((req, res, next) => {
     console.log('Incoming Request:', req.method, req.url);
@@ -76,12 +72,29 @@ const PORT = process.env.PORT || 5001;
 // Middleware
 app.use(cors({
     origin: function (origin, callback) {
-        // Reflect the request origin
-        callback(null, true);
+        // Sacred Whitelist for Devotee Wall
+        const allowedOrigins = [
+            'http://localhost:3000',
+            'http://localhost:8080',
+            'https://namandarshan.com',
+            'https://www.namandarshan.com',
+            'https://api.namandarshan.com'
+        ];
+
+        // Allow any amplifyapp.com subdomain
+        if (!origin || allowedOrigins.indexOf(origin) !== -1 || origin.endsWith('.amplifyapp.com')) {
+            callback(null, true);
+        } else {
+            console.warn(`[CORS] Blocked request from unauthorized origin: ${origin}`);
+            callback(new Error('Not allowed by CORS'));
+        }
     },
-    credentials: true
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"]
 }));
-app.use(express.json());
+app.use(express.json({ limit: '100mb' }));
+app.use(express.urlencoded({ limit: '100mb', extended: true }));
 
 // Serve Static Images (for Emails, etc.)
 app.use('/images', express.static(path.join(__dirname, '../public/images')));
@@ -138,8 +151,8 @@ const initializeRoutes = () => {
     const darshanRoutes = require('../api/routes/darshan');
 
 
-    // Api routes ------For the chatbot 
-    app.use("/ai" , require("./routes/aiChat"));
+    // Api routes 
+    // (AI route removed from this specific folder to prevent dependency crashes)
 
 
     app.use('/api/temples', templeRoutes);
@@ -168,6 +181,14 @@ const initializeRoutes = () => {
     app.use('/api/crm/search', require('../api/routes/crm-search'));
     app.use('/api/crm/consolidated', require('../api/routes/consolidated'));
     app.use('/api/referrals', require('../api/routes/referrals'));
+
+    // Explicit 404 handler for API routes
+    app.use('/api', (req, res) => {
+        res.status(404).json({
+            success: false,
+            message: `API Route not found: ${req.method} ${req.originalUrl}`
+        });
+    });
     app.use('/api/crm/whatsapp', require('../api/routes/whatsapp-crm'));
     
     // Health Check Endpoint
