@@ -92,6 +92,7 @@ app.use("/api/panchang", require("./routes/panchang"));
 app.use("/api/newsletter", require("./routes/newsletter"));
 app.use("/api/form-dumps", require("./routes/form-dumps"));
 app.use("/api/user-activity", require("./routes/user-activity"));
+app.use("/api/posts", require("./routes/posts"));
 
 // CRM Routes
 app.use("/api/crm/auth", require("./routes/crm-auth"));
@@ -104,6 +105,7 @@ app.use("/api/crm/campaigns", require("./routes/campaigns"));
 app.use("/api/crm/search", require("./routes/crm-search"));
 app.use("/api/crm/consolidated", require("./routes/consolidated"));
 app.use("/api/crm/csv-import", require("./routes/csv-import"));
+app.use("/api/referrals", require("./routes/referrals"));
 
 // AI Chat Route (Redirect to AI handler if needed, or handle here)
 app.use("/ai", require("../server/routes/aiChat"));

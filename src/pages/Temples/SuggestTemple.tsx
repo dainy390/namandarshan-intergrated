@@ -88,7 +88,7 @@ const SuggestTemple = () => {
     const [formData, setFormData] = useState({
         userName: user?.name || "",
         email: user?.email || "",
-        templeName: initialName,
+        templeName: "",
         city: "",
         state: "",
         description: "",
@@ -113,11 +113,6 @@ const SuggestTemple = () => {
         return () => clearInterval(timer);
     }, [showLoginModal, countdown, navigate, location.pathname]);
 
-    useEffect(() => {
-        if (initialName) {
-            setFormData(prev => ({ ...prev, templeName: initialName }));
-        }
-    }, [initialName]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -231,7 +226,7 @@ const SuggestTemple = () => {
                         </p>
                     </div>
 
-                    <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div className="max-w-[1240px] mx-auto flex flex-col-reverse lg:grid lg:grid-cols-2 gap-12 items-start">
                         <div className="space-y-8">
                             <Card className="card-light-sacred card-sacred-hover p-8">
                                 <div className="space-y-8">

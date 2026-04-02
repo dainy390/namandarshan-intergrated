@@ -65,7 +65,13 @@ const DevoteeWallPage: React.FC = () => {
         try {
             // 1. Fetch from New Dedicated Dedicated Posts API
             const response = await fetch(getApiUrl('/api/posts'));
-            const dbPosts = await response.json();
+            
+            let dbPosts = [];
+            if (response.ok) {
+                dbPosts = await response.json();
+            } else {
+                console.warn(`[API] Posts fetch failed with status ${response.status}`);
+            }
             
             // 2. Map DB posts to our UI structure
             const mappedDbPosts = Array.isArray(dbPosts) ? dbPosts.map((p: any) => ({ 
@@ -73,11 +79,13 @@ const DevoteeWallPage: React.FC = () => {
                 id: p._id || p.id,
                 userName: p.userName || "Blessed Devotee", 
                 userAvatar: p.userAvatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p._id || 'spiritual'}`,
-                comment: p.description,
-                image: p.image.startsWith('http') ? p.image : getApiUrl(p.image),
+                comment: p.description || "",
+                image: (p.image && typeof p.image === 'string') 
+                    ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image)) 
+                    : null,
                 location: p.placeName ? `${p.placeName}${p.stateName ? ', ' + p.stateName : ''}` : (p.location || "Sacred Space"),
                 templeName: p.templeName || "Sacred Temple",
-                date: new Date(p.createdAt).toLocaleDateString() === new Date().toLocaleDateString() ? 'Today' : new Date(p.createdAt).toLocaleDateString(),
+                date: p.createdAt ? (new Date(p.createdAt).toLocaleDateString() === new Date().toLocaleDateString() ? 'Today' : new Date(p.createdAt).toLocaleDateString()) : 'Recently',
                 likes: p.likes || Math.floor(Math.random() * 50) + 10,
                 targetLikes: p.targetLikes || Math.floor(Math.random() * 101) + 400 
             })) : [];
@@ -87,6 +95,7 @@ const DevoteeWallPage: React.FC = () => {
             setPosts(allPosts);
         } catch (err) {
             console.error("Failed to load spiritual wall:", err);
+            // Fallback to mock data on network error
             setPosts(initialMockPosts);
         } finally {
             setIsLoading(false);
@@ -125,6 +134,7 @@ const DevoteeWallPage: React.FC = () => {
         const handleNewPost = () => loadAllPosts();
 
         window.addEventListener("naman_post_created", handleNewPost);
+        window.addEventListener("naman_post_deleted", handleNewPost);
         
         // Auto-like Simulation Interval (Every 3 seconds)
         const autoLikeInterval = setInterval(() => {
@@ -147,6 +157,7 @@ const DevoteeWallPage: React.FC = () => {
 
         return () => {
             window.removeEventListener("naman_post_created", handleNewPost);
+            window.removeEventListener("naman_post_deleted", handleNewPost);
             clearInterval(autoLikeInterval);
             socket.disconnect();
         };
@@ -267,8 +278,13 @@ const DevoteeWallPage: React.FC = () => {
 
                     <div className="grid lg:grid-cols-12 gap-10">
                         
+                        {/* Mobile Profile & Photos (Top) */}
+                        <div className="lg:hidden flex flex-col gap-8 order-1">
+                            <RealDevoteeSidebar journeys={devoteeJourneys} reviews={devoteeReviews} posts={posts} showProfileOnly />
+                        </div>
+
                         {/* Left Feed Section (col-span-8) */}
-                        <div className="lg:col-span-8 space-y-8">
+                        <div className="lg:col-span-8 space-y-8 order-2">
                             
                             {/* Layout-stable container for PostCreationBox */}
                             <div className={`transition-all duration-500 ease-in-out ${isUserAuthenticated ? 'min-h-[160px] opacity-100 mb-8' : 'min-h-0 h-0 opacity-0 mb-0 overflow-hidden'}`}>
@@ -462,8 +478,13 @@ const DevoteeWallPage: React.FC = () => {
                             </div>
                         </div>
 
-                        {/* Right Sidebar Section (col-span-4) */}
-                        <div className="lg:col-span-4">
+                        {/* Mobile Community Stats (Bottom) */}
+                        <div className="lg:hidden flex flex-col gap-8 order-3">
+                            <RealDevoteeSidebar journeys={devoteeJourneys} reviews={devoteeReviews} posts={posts} showCommunityOnly />
+                        </div>
+
+                        {/* Desktop Sidebar Section (col-span-4) */}
+                        <div className="hidden lg:block lg:col-span-4">
                             <RealDevoteeSidebar journeys={devoteeJourneys} reviews={devoteeReviews} posts={posts} />
                         </div>
                     </div>

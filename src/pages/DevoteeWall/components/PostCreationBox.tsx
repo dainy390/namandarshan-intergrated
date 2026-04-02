@@ -81,6 +81,7 @@ const PostCreationBox: React.FC = () => {
             if (selectedImage) {
                 data.append("image", selectedImage);
             }
+            data.append("postType", "devotee_story");
             
             // Add user identity
             const userName = user?.name || localStorage.getItem("devotee_name") || "Blessed Devotee";

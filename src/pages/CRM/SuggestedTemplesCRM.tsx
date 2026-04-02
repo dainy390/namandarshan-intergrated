@@ -11,7 +11,14 @@ import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import CRMHeader from "./components/CRMHeader";
 import CRMSidebar from "./components/CRMSidebar";
 import { useSidebar } from "@/hooks/useSidebar";
-import { Trash2, CheckCircle, Eye, Clock, User, MapPin, Home } from "lucide-react";
+import { Trash2, CheckCircle, Eye, Clock, User, MapPin, Home, RefreshCw, Zap, Search, ListFilter } from "lucide-react";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 
 const SuggestedTemplesCRM = () => {
     const navigate = useNavigate();
@@ -19,6 +26,10 @@ const SuggestedTemplesCRM = () => {
     const [user, setUser] = useState<any>(null);
     const [temples, setTemples] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isAutoSync, setIsAutoSync] = useState(true);
+    const [refreshInterval, setRefreshInterval] = useState(30);
+    const [countdown, setCountdown] = useState(30);
+    const [searchTerm, setSearchTerm] = useState("");
 
     useEffect(() => {
         const crmUser = getCRMUser();
@@ -29,6 +40,26 @@ const SuggestedTemplesCRM = () => {
         setUser(crmUser);
         fetchTemples(crmUser);
     }, []);
+
+    // Auto-Sync Effect
+    useEffect(() => {
+        if (!isAutoSync || !user) {
+            setCountdown(refreshInterval);
+            return;
+        }
+
+        const timer = setInterval(() => {
+            setCountdown((prev) => {
+                if (prev <= 1) {
+                    fetchTemples(user);
+                    return refreshInterval;
+                }
+                return prev - 1;
+            });
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, [isAutoSync, user, refreshInterval]);
 
     const fetchTemples = async (currentUser: any) => {
         setIsLoading(true);
@@ -47,7 +78,9 @@ const SuggestedTemplesCRM = () => {
                 location: p.placeName ? `${p.placeName}${p.stateName ? ', ' + p.stateName : ''}` : "Sacred Location",
                 addedByName: p.userName || "Blessed Devotee",
                 addedByEmail: p.userEmail || "Not Provided",
-                image: p.image && p.image.startsWith('http') ? p.image : getApiUrl(p.image),
+                image: (p.image && typeof p.image === 'string') 
+                    ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image)) 
+                    : null,
                 createdAt: p.createdAt,
                 isApproved: p.isApproved || false,
                 slug: p.slug
@@ -111,19 +144,111 @@ const SuggestedTemplesCRM = () => {
             <div className={`transition-all duration-300 ${isSidebarOpen ? "lg:pl-64" : "lg:pl-0"}`}>
                 <CRMHeader toggleSidebar={toggleSidebar} user={user} />
 
-                <div className="p-6">
-                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
-                        <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
-                            <div>
-                                <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                                    ⛩️ Suggested Temples
-                                </h1>
-                                <p className="text-sm text-gray-500 mt-1">Review and manage temples contributed by the devotee community.</p>
-                            </div>
-                            <Badge variant="outline" className="px-4 py-1 text-sm font-bold bg-orange-50 text-orange-700 border-orange-200">
-                                {temples.length} Pending Actions
-                            </Badge>
+                <div className="bg-gradient-to-r from-orange-600 to-amber-500 text-white p-6 shadow-lg">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h1 className="text-3xl font-bold flex items-center gap-2">
+                                ⛩️ Suggested Temples (Social)
+                            </h1>
+                            <p className="text-orange-100 opacity-90 mt-1">
+                                Pending Reviews: <span className="font-bold">{temples.length}</span>
+                            </p>
                         </div>
+                        <Button
+                            onClick={() => fetchTemples(user)}
+                            disabled={isLoading}
+                            variant="secondary"
+                            className="bg-white/20 hover:bg-white/30 border-none text-white backdrop-blur-sm"
+                        >
+                            <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
+                            Sync Active
+                        </Button>
+                    </div>
+                </div>
+
+                <div className="p-4 md:p-6 space-y-6">
+                    {/* Search & Stats Section */}
+                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-4 md:p-6">
+                        <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+                            <div className="relative w-full md:w-96">
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <input
+                                    placeholder="Search by Temple, Place, or Contributor..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-transparent focus:ring-2 focus:ring-orange-500 transition-all outline-none"
+                                />
+                            </div>
+                            
+                            <div className="flex gap-2 w-full md:w-auto">
+                                <Button variant="outline" className="flex-1 md:flex-none">
+                                    <ListFilter className="w-4 h-4 mr-2" />
+                                    Filter Social
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Auto-refresh Controls - The "Thik" Bar */}
+                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-4 md:p-6">
+                        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        checked={isAutoSync}
+                                        onChange={(e) => {
+                                            setIsAutoSync(e.target.checked);
+                                            if (e.target.checked) setCountdown(refreshInterval);
+                                        }}
+                                        className="w-4 h-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500"
+                                    />
+                                    <span className="text-sm font-medium">Auto-refresh</span>
+                                </label>
+
+                                <Select
+                                    value={refreshInterval.toString()}
+                                    onValueChange={(val) => {
+                                        const newInterval = parseInt(val);
+                                        setRefreshInterval(newInterval);
+                                        setCountdown(newInterval);
+                                    }}
+                                    disabled={!isAutoSync}
+                                >
+                                    <SelectTrigger className="w-32">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="15">15s</SelectItem>
+                                        <SelectItem value="30">30s</SelectItem>
+                                        <SelectItem value="60">60s</SelectItem>
+                                        <SelectItem value="120">120s</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+
+                            <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                                {isAutoSync && (
+                                    <span className="text-sm text-orange-600 dark:text-orange-400 font-mono font-bold animate-pulse">
+                                        Next refresh in {countdown}s
+                                    </span>
+                                )}
+
+                                <Button
+                                    onClick={() => fetchTemples(user)}
+                                    disabled={isLoading}
+                                    variant="outline"
+                                    size="sm"
+                                    className="w-full md:w-auto border-orange-200 hover:bg-orange-50 text-orange-600"
+                                >
+                                    <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
+                                    Refresh Now
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
 
                         <div className="overflow-x-auto">
                             <Table>
@@ -142,12 +267,22 @@ const SuggestedTemplesCRM = () => {
                                         <TableRow>
                                             <TableCell colSpan={6} className="text-center py-20 text-gray-400">Loading sacred data...</TableCell>
                                         </TableRow>
-                                    ) : temples.length === 0 ? (
+                                    ) : temples.filter(temple => 
+                                        temple.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                        temple.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                        temple.addedByName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                        temple.addedByEmail?.toLowerCase().includes(searchTerm.toLowerCase())
+                                    ).length === 0 ? (
                                         <TableRow>
-                                            <TableCell colSpan={6} className="text-center py-20 text-gray-400 font-medium">No new suggestions found.</TableCell>
+                                            <TableCell colSpan={6} className="text-center py-20 text-gray-400 font-medium">No results match your search.</TableCell>
                                         </TableRow>
                                     ) : (
-                                        temples.map((temple) => (
+                                        temples.filter(temple => 
+                                            temple.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                            temple.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                            temple.addedByName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                            temple.addedByEmail?.toLowerCase().includes(searchTerm.toLowerCase())
+                                        ).map((temple) => (
                                             <TableRow key={temple.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-900/20 transition-colors">
                                                 <TableCell>
                                                     <div className="w-20 h-20 rounded-lg bg-orange-100 flex items-center justify-center overflow-hidden border border-orange-200">

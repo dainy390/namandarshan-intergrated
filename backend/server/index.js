@@ -154,6 +154,7 @@ const initializeRoutes = () => {
     app.use('/api/user-activity', require('../api/routes/user-activity'));
     app.use('/api/panchang', require('../api/routes/panchang'));
     app.use('/api/newsletter', require('../api/routes/newsletter'));
+    app.use('/api/posts', require('../api/routes/posts'));
 
     // CRM Routes
     app.use('/api/crm/auth', require('../api/routes/crm-auth'));
@@ -166,6 +167,7 @@ const initializeRoutes = () => {
     app.use('/api/crm/campaigns', require('../api/routes/campaigns'));
     app.use('/api/crm/search', require('../api/routes/crm-search'));
     app.use('/api/crm/consolidated', require('../api/routes/consolidated'));
+    app.use('/api/referrals', require('../api/routes/referrals'));
     app.use('/api/crm/whatsapp', require('../api/routes/whatsapp-crm'));
     
     // Health Check Endpoint
