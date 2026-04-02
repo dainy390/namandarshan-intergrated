@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Download } from "lucide-react";
+import { Download, Plus, Trash2 } from "lucide-react";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { getCRMHeaders } from "@/utils/crm";
@@ -31,11 +31,34 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
     const [email, setEmail] = useState(
         lead?.userDetails?.email || lead?.customerDetails?.email || lead?.leadInformation?.email || ''
     );
-    const [serviceDescription, setServiceDescription] = useState(
-        lead?.serviceName || lead?.templeAndDate?.serviceType || 'darshan'
-    );
-    const [amount, setAmount] = useState(lead?.bookingDetails?.amount || 700);
+    const [items, setItems] = useState([
+        { 
+            name: lead?.serviceName || lead?.templeAndDate?.serviceType || 'darshan',
+            quantity: 1,
+            unitPrice: lead?.bookingDetails?.amount || 700
+        }
+    ]);
     const [isGenerating, setIsGenerating] = useState(false);
+
+    const addItem = () => {
+        setItems([...items, { name: '', quantity: 1, unitPrice: 0 }]);
+    };
+
+    const removeItem = (index: number) => {
+        if (items.length > 1) {
+            setItems(items.filter((_, i) => i !== index));
+        }
+    };
+
+    const updateItem = (index: number, field: string, value: any) => {
+        const newItems = [...items];
+        newItems[index] = { ...newItems[index], [field]: value };
+        setItems(newItems);
+    };
+
+    const calculateGrandTotal = () => {
+        return items.reduce((sum, item) => sum + (item.quantity * item.unitPrice), 0);
+    };
 
     const generateInvoiceNumber = () => {
         const date = new Date();
@@ -84,6 +107,14 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
             const id = lead._id || lead.leadId;
             const endpoint = lead._id ? `/api/crm/bookings/${id}` : `/api/crm/leads/${id}`;
 
+            const grandTotal = calculateGrandTotal();
+            const charges = items.map(item => ({
+                name: item.name,
+                quantity: item.quantity,
+                unitPrice: item.unitPrice,
+                total: item.quantity * item.unitPrice
+            }));
+
             await fetch(getApiUrl(endpoint), {
                 method: 'PUT',
                 headers: getCRMHeaders(user, true),
@@ -96,14 +127,14 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                             customerId,
                             contactNumber,
                             email,
-                            serviceDescription,
-                            totalAmount: amount,
+                            charges,
+                            totalAmount: grandTotal,
                             generatedBy: user.userId,
                             generatedByName: user.agentName || user.userId
                         },
                         activityLog: {
                             action: 'invoice_generated',
-                            description: `Invoice ${invoiceNumber} generated for ₹${amount}`,
+                            description: `Invoice ${invoiceNumber} generated for ₹${grandTotal} (${items.length} items)`,
                             changedBy: user.userId,
                             changedByName: user.agentName || user.userId,
                             timestamp: new Date()
@@ -132,7 +163,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                 {/* Editable Fields Section */}
                 <div className="p-6 bg-gray-50 border-b space-y-4">
                     <h2 className="text-lg font-semibold">Invoice Details</h2>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-4 mb-4">
                         <div>
                             <Label>Customer Name *</Label>
                             <Input value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
@@ -149,14 +180,58 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                             <Label>Email</Label>
                             <Input value={email} onChange={(e) => setEmail(e.target.value)} />
                         </div>
-                        <div>
-                            <Label>Service Description</Label>
-                            <Input value={serviceDescription} onChange={(e) => setServiceDescription(e.target.value)} />
+                    </div>
+
+                    <div className="space-y-3">
+                        <div className="flex justify-between items-center">
+                            <Label className="text-sm font-bold text-orange-700">SERVICE ITEMS</Label>
+                            <Button type="button" variant="outline" size="sm" onClick={addItem} className="h-7 text-xs">
+                                <Plus className="w-3 h-3 mr-1" /> Add Service
+                            </Button>
                         </div>
-                        <div>
-                            <Label>Amount (₹)</Label>
-                            <Input type="number" value={amount} onChange={(e) => setAmount(parseFloat(e.target.value) || 0)} />
-                        </div>
+                        
+                        {items.map((item, index) => (
+                            <div key={index} className="grid grid-cols-12 gap-2 items-end bg-white p-2 rounded-md border shadow-sm">
+                                <div className="col-span-6">
+                                    <Label className="text-[10px]">Description</Label>
+                                    <Input 
+                                        value={item.name} 
+                                        onChange={(e) => updateItem(index, 'name', e.target.value)}
+                                        className="h-8 text-sm"
+                                    />
+                                </div>
+                                <div className="col-span-2">
+                                    <Label className="text-[10px]">Qty</Label>
+                                    <Input 
+                                        type="number" 
+                                        value={item.quantity} 
+                                        onChange={(e) => updateItem(index, 'quantity', parseInt(e.target.value) || 0)}
+                                        className="h-8 text-sm"
+                                    />
+                                </div>
+                                <div className="col-span-3">
+                                    <Label className="text-[10px]">Price (₹)</Label>
+                                    <Input 
+                                        type="number" 
+                                        value={item.unitPrice} 
+                                        onChange={(e) => updateItem(index, 'unitPrice', parseFloat(e.target.value) || 0)}
+                                        className="h-8 text-sm"
+                                    />
+                                </div>
+                                <div className="col-span-1 pb-1">
+                                    <Button 
+                                        type="button" 
+                                        variant="ghost" 
+                                        size="icon" 
+                                        onClick={() => removeItem(index)}
+                                        className="h-8 w-8 text-red-500 hover:text-red-700 hover:bg-red-50"
+                                        disabled={items.length === 1}
+                                    >
+                                        <Trash2 className="w-4 h-4" />
+                                    </Button>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
@@ -199,14 +274,20 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                         <thead>
                             <tr className="border-b-2 border-gray-300">
                                 <th className="text-left py-3 text-sm font-semibold text-gray-700">SERVICE DESCRIPTION</th>
-                                <th className="text-right py-3 text-sm font-semibold text-gray-700">AMOUNT</th>
+                                <th className="text-center py-3 text-sm font-semibold text-gray-700">QTY</th>
+                                <th className="text-right py-3 text-sm font-semibold text-gray-700">UNIT PRICE</th>
+                                <th className="text-right py-3 text-sm font-semibold text-gray-700">TOTAL</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr className="border-b border-gray-200">
-                                <td className="py-6 text-sm">{serviceDescription}</td>
-                                <td className="text-right py-6 text-sm">₹ {(Number(amount) || 0).toFixed(2)}</td>
-                            </tr>
+                            {items.map((item, index) => (
+                                <tr key={index} className="border-b border-gray-200">
+                                    <td className="py-4 text-sm">{item.name}</td>
+                                    <td className="text-center py-4 text-sm">{item.quantity}</td>
+                                    <td className="text-right py-4 text-sm">₹ {(Number(item.unitPrice) || 0).toFixed(2)}</td>
+                                    <td className="text-right py-4 text-sm font-medium">₹ {(item.quantity * item.unitPrice).toFixed(2)}</td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
 
@@ -214,7 +295,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                     <div className="flex justify-end mb-12">
                         <div className="text-right">
                             <p className="text-xl font-bold mb-1">TOTAL:</p>
-                            <p className="text-2xl font-bold text-green-600">₹ {(Number(amount) || 0).toFixed(2)}</p>
+                            <p className="text-2xl font-bold text-green-600">₹ {calculateGrandTotal().toFixed(2)}</p>
                         </div>
                     </div>
 
