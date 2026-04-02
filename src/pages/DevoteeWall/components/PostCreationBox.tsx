@@ -94,7 +94,8 @@ const PostCreationBox: React.FC = () => {
             data.append("userName", userName);
             data.append("userAvatar", userAvatar);
 
-            const response = await fetch(getApiUrl("/api/posts"), {
+            const targetUrl = getApiUrl("/api/posts");
+            const response = await fetch(targetUrl, {
                 method: "POST",
                 body: data
             });
@@ -110,11 +111,18 @@ const PostCreationBox: React.FC = () => {
                 toast.success("🙏 Your sacred journey has been shared with the community!");
             } else {
                 const errData = await response.json();
-                toast.error(errData.message || "Failed to share post.");
+                console.error(`[API Error] Status: ${response.status} at ${targetUrl}:`, errData);
+                toast.error(errData.message || `Failed to connect to the sacred gateway (Status ${response.status}).`);
             }
         } catch (err) {
-            console.error("Post error:", err);
-            toast.error("Something went wrong. Please check your connection.");
+            const currentApi = getApiUrl("/api/posts");
+            console.error(`[Network Error] Failed to reach ${currentApi}:`, err);
+            
+            if (window.location.protocol === "https:" && currentApi.startsWith("http://")) {
+                toast.error("Blocked: Mixed Content. Your production site is HTTPS but your API is HTTP. Please contact support.");
+            } else {
+                toast.error(`Divine Connection Interrupted. Unable to reach ${currentApi}. check your console for details.`);
+            }
         } finally {
             setIsSubmitting(false);
         }

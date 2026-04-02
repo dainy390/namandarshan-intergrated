@@ -208,7 +208,14 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
             {/* 1. Profile Section (Visible on Desktop OR when showProfileOnly is true) */}
             {(!showCommunityOnly) && (
                 <div className="min-h-[420px] transition-all duration-300">
-                    {!isUserAuthenticated ? (
+                    {isAuthLoading ? (
+                        // Loader placeholder while checking auth status
+                        <Card className="card-light-sacred border-none bg-white p-8 animate-pulse h-full flex flex-col justify-center items-center gap-4">
+                            <div className="w-20 h-20 bg-gray-100 rounded-full" />
+                            <div className="w-48 h-6 bg-gray-100 rounded-lg" />
+                            <div className="w-full h-24 bg-gray-50 rounded-2xl" />
+                        </Card>
+                    ) : !isUserAuthenticated ? (
                         <Card className="card-light-sacred border-none bg-white p-8 text-center space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 h-full flex flex-col justify-center">
                             <div className="mx-auto w-20 h-20 bg-orange-50 rounded-full flex items-center justify-center text-3xl shadow-inner border border-orange-100/50">✨</div>
                             <div className="space-y-2">

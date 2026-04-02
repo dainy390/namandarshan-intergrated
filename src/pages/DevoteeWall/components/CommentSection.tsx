@@ -7,6 +7,7 @@ import { getApiUrl } from "@/utils/api";
 
 interface Comment {
     _id?: string;
+    userId?: string;
     userName: string;
     userAvatar?: string;
     text: string;
@@ -15,18 +16,30 @@ interface Comment {
 
 interface CommentSectionProps {
     postId: string;
+    postOwnerId: string;
+    currentUserId: string | null;
     initialComments: Comment[];
+    onCommentDeleted: (commentId: string) => void;
     onCommentAdded: (newComment: Comment) => void;
 }
 
-const CommentSection: React.FC<CommentSectionProps> = ({ postId, initialComments, onCommentAdded }) => {
+const CommentSection: React.FC<CommentSectionProps> = ({ 
+    postId, 
+    postOwnerId, 
+    currentUserId,
+    initialComments, 
+    onCommentAdded,
+    onCommentDeleted 
+}) => {
     const [commentText, setCommentText] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isDeleting, setIsDeleting] = useState<string | null>(null);
 
     const handleAddComment = async () => {
         if (!commentText.trim()) return;
 
         const userName = localStorage.getItem("devotee_name") || "Devotee";
+        const userId = localStorage.getItem("devotee_id") || "";
         const userAvatar = localStorage.getItem("user.profileImage") || "";
 
         setIsSubmitting(true);
@@ -37,6 +50,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ postId, initialComments
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
+                    userId,
                     userName,
                     userAvatar,
                     text: commentText.trim()
@@ -46,7 +60,8 @@ const CommentSection: React.FC<CommentSectionProps> = ({ postId, initialComments
             if (!response.ok) throw new Error('Failed to post comment');
             
             const data = await response.json(); 
-            const newComment = data ? data[0] : {
+            const newComment = (Array.isArray(data) ? data[0] : data) || {
+                userId,
                 userName,
                 userAvatar,
                 text: commentText.trim(),
@@ -58,18 +73,31 @@ const CommentSection: React.FC<CommentSectionProps> = ({ postId, initialComments
         } catch (error) {
             console.error("Error adding comment:", error);
             toast.error("Failed to share comment. Please try again.");
-            
-            // Fallback for demo if API isn't running
-            const fallbackComment: Comment = {
-                userName,
-                userAvatar,
-                text: commentText.trim(),
-                createdAt: new Date()
-            };
-            onCommentAdded(fallbackComment);
-            setCommentText("");
         } finally {
             setIsSubmitting(false);
+        }
+    };
+
+    const handleDeleteComment = async (commentId: string) => {
+        if (!commentId) return;
+        
+        setIsDeleting(commentId);
+        try {
+            const response = await fetch(getApiUrl(`/api/posts/${postId}/comment/${commentId}`), {
+                method: 'DELETE'
+            });
+
+            if (response.ok) {
+                onCommentDeleted(commentId);
+                toast.success("🙏 Comment removed.");
+            } else {
+                throw new Error('Failed to delete');
+            }
+        } catch (error) {
+            console.error("Error deleting comment:", error);
+            toast.error("Could not remove comment. Please try again.");
+        } finally {
+            setIsDeleting(null);
         }
     };
 
@@ -101,6 +129,22 @@ const CommentSection: React.FC<CommentSectionProps> = ({ postId, initialComments
                                     </div>
                                     <p className="text-[13px] text-gray-700 leading-snug">{comment.text}</p>
                                 </div>
+                                
+                                {/* Delete Action - Visible for Author or Post Owner (Enhanced for owner visibility) */}
+                                {(comment.userId === currentUserId || postOwnerId === currentUserId) && (
+                                    <button 
+                                        onClick={() => comment._id ? handleDeleteComment(comment._id!) : onCommentDeleted(index.toString())}
+                                        disabled={!!isDeleting}
+                                        className="opacity-40 hover:opacity-100 p-1.5 text-gray-400 hover:text-red-500 transition-all self-center ml-1"
+                                        title="Remove comment"
+                                    >
+                                        {isDeleting === comment._id ? (
+                                            <div className="w-3.5 h-3.5 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
+                                        ) : (
+                                            <Trash2 className="w-4 h-4" />
+                                        )}
+                                    </button>
+                                )}
                             </div>
                         </div>
                     ))

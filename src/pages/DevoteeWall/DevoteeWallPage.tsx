@@ -4,7 +4,7 @@ import { useAuth } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getApiBaseUrl } from "@/utils/api";
 import PostCreationBox from "./components/PostCreationBox";
 import RealDevoteeSidebar from "./components/RealDevoteeSidebar";
 import { 
@@ -86,8 +86,13 @@ const DevoteeWallPage: React.FC = () => {
                 location: p.placeName ? `${p.placeName}${p.stateName ? ', ' + p.stateName : ''}` : (p.location || "Sacred Space"),
                 templeName: p.templeName || "Sacred Temple",
                 date: p.createdAt ? (new Date(p.createdAt).toLocaleDateString() === new Date().toLocaleDateString() ? 'Today' : new Date(p.createdAt).toLocaleDateString()) : 'Recently',
-                likes: p.likes || Math.floor(Math.random() * 50) + 10,
-                targetLikes: p.targetLikes || Math.floor(Math.random() * 101) + 400 
+                likes: p.likes || 0, // No more randomness - show real DB value
+                targetLikes: p.targetLikes || 500,
+                comments: (p.comments || []).map((c: any) => ({
+                   ...c,
+                   userName: c.userName || c.user || "Devotee",
+                   userAvatar: c.userAvatar || ""
+                }))
             })) : [];
             
             // 3. Merge with Mocks (DB posts at the top)
@@ -106,7 +111,8 @@ const DevoteeWallPage: React.FC = () => {
         loadAllPosts();
 
         // Socket.io for Real-time Global Updates
-        const socket = io(window.location.origin.replace('3000', '5001')); // Assuming server on 5001
+        const apiBaseUrl = getApiBaseUrl();
+        const socket = io(apiBaseUrl); 
         
         socket.on('wall_post_global', (newPost) => {
             setPosts(prev => [newPost, ...prev]);
@@ -119,6 +125,12 @@ const DevoteeWallPage: React.FC = () => {
         socket.on('wall_comment_global', ({ postId, comment }) => {
             setPosts(prev => prev.map(p => 
                 p.id === postId ? { ...p, comments: [comment, ...(p.comments || [])] } : p
+            ));
+        });
+
+        socket.on('wall_comment_deleted', ({ postId, commentId }) => {
+            setPosts(prev => prev.map(p => 
+                p.id === postId ? { ...p, comments: (p.comments || []).filter((c: any) => c._id !== commentId) } : p
             ));
         });
 
@@ -141,7 +153,10 @@ const DevoteeWallPage: React.FC = () => {
             setPosts(currentPosts => {
                 let hasChanges = false;
                 const nextPosts = currentPosts.map(post => {
-                    if (post.likes < (post.targetLikes || 500)) {
+                    // Only simulate visual growth for mock posts (real posts are handled by server cron)
+                    const isMockPost = !post._id; 
+                    
+                    if (isMockPost && post.likes < (post.targetLikes || 500)) {
                         hasChanges = true;
                         const increment = Math.floor(Math.random() * 4) + 1;
                         return { 
@@ -455,8 +470,26 @@ const DevoteeWallPage: React.FC = () => {
                                             {expandedComments.has(post.id) && (
                                                 <CommentSection 
                                                     postId={post.id} 
+                                                    postOwnerId={post.userId}
+                                                    currentUserId={(user as any)?._id || (user as any)?.id || null}
                                                     initialComments={post.comments || []} 
                                                     onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                    onCommentDeleted={(commentId) => {
+                                                        const isIndex = !isNaN(Number(commentId));
+                                                        setPosts(prev => prev.map(p => {
+                                                            if (p.id !== post.id) return p;
+                                                            
+                                                            const currentComments = [...(p.comments || [])];
+                                                            if (isIndex) {
+                                                                // Remove by index for mock comments
+                                                                currentComments.splice(Number(commentId), 1);
+                                                            } else {
+                                                                // Remove by real MongoDB ID
+                                                                return { ...p, comments: currentComments.filter((c: any) => (c._id || c.id) !== commentId) };
+                                                            }
+                                                            return { ...p, comments: currentComments };
+                                                        }));
+                                                    }}
                                                 />
                                             )}
                                         </div>

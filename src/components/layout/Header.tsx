@@ -9,7 +9,7 @@ import TopBar from "./TopBar";
 import GlobalSearch from "@/components/common/GlobalSearch";
 
 const Header = () => {
-  const { isUserAuthenticated, logoutUser, user } = useAuth();
+  const { isUserAuthenticated, isLoading, logoutUser, user } = useAuth();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -74,7 +74,10 @@ const Header = () => {
                 Join Naman Parivaar
               </a>
 
-              {isUserAuthenticated ? (
+              {isLoading ? (
+                // Subtle placeholder while auth is loading
+                <div className="w-24 h-9 bg-gray-100 animate-pulse rounded-full" />
+              ) : isUserAuthenticated ? (
                 <>
                   <Link to="/my-trips">
                     <Button variant="outline" size="sm" className="rounded-full gap-2">

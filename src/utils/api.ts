@@ -7,38 +7,24 @@ const trimTrailingSlash = (value: string) => value.replace(/\/$/, "");
 const isAbsoluteUrl = (value: string) => /^https?:\/\//i.test(value);
 
 export const getApiBaseUrl = () => {
-    // Priority: VITE_API_URL (as requested by user) > VITE_API_BASE_URL > Defaults
+    // Current environment check
+    const isProd = !import.meta.env.DEV;
     const envBaseUrl = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL)?.trim();
 
-    if (import.meta.env.DEV) {
-        return trimTrailingSlash(envBaseUrl || DEFAULT_DEV_API_BASE_URL);
-    }
-
-    if (!envBaseUrl) {
-        return ""; // Relative URL
-    }
-
-    if (!isAbsoluteUrl(envBaseUrl)) {
+    // 1. Production Mode - Strict Domain Fallbacks
+    if (isProd) {
+        // Priority: Environment Variable > Sacred Production Domain
+        if (envBaseUrl && isAbsoluteUrl(envBaseUrl)) {
+            return trimTrailingSlash(envBaseUrl);
+        }
+        
+        // If we are on Amplify or the main domain, return the official backend
         return DEFAULT_PROD_API_BASE_URL;
     }
 
-    try {
-        const resolvedUrl = new URL(envBaseUrl);
-        const normalizedBaseUrl = trimTrailingSlash(resolvedUrl.toString());
-
-        if (normalizedBaseUrl === LEGACY_PROD_API_BASE_URL) {
-            return DEFAULT_PROD_API_BASE_URL;
-        }
-
-        if (typeof window !== "undefined" && resolvedUrl.origin === window.location.origin) {
-            return DEFAULT_PROD_API_BASE_URL;
-        }
-
-        return normalizedBaseUrl;
-    } catch (error) {
-        console.warn("Invalid VITE_API_BASE_URL detected. Falling back to default production API.", error);
-        return DEFAULT_PROD_API_BASE_URL;
-    }
+    // 2. Development Mode (Localhost)
+    const devUrl = trimTrailingSlash(envBaseUrl || DEFAULT_DEV_API_BASE_URL);
+    return devUrl;
 };
 
 /**
