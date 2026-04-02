@@ -12,5 +12,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /feed/
+Disallow: /*/feed/
 
 Sitemap: https://namandarshan.com/sitemap.xml
