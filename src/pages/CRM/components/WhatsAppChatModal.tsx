@@ -1,11 +1,21 @@
 import { getApiUrl, readJsonResponse } from "@/utils/api";
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { RefreshCw, MessageSquare, Send, User, Bot, ShieldCheck, Clock } from "lucide-react";
+import { RefreshCw, Send, User, Bot, ShieldCheck, Clock, X, Trash2 } from "lucide-react";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import { useSocket } from "@/context/SocketContext";
@@ -25,20 +35,45 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
     const [isSending, setIsSending] = useState(false);
     const [chatMode, setChatMode] = useState<string>("ai");
     const [isAgentActive, setIsAgentActive] = useState(false);
+    const [agentCountdown, setAgentCountdown] = useState(0);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const user = getCRMUser();
     const { socket } = useSocket();
     const scrollRef = useRef<HTMLDivElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
 
-    const effectiveUserId = userId || lead?.userId || lead?.userDetails?.whatsapp?.replace(/[^0-9]/g, '') || lead?.userDetails?.mobile?.replace(/[^0-9]/g, '');
+    const normalizePhone = (phone: string | number | undefined | null) => {
+        if (!phone) return "";
+        const cleaned = phone.toString().replace(/[^0-9]/g, '');
+        // Standardize on the last 10 digits for comparison and merging
+        if (cleaned.length >= 10) {
+            return cleaned.substring(cleaned.length - 10);
+        }
+        return cleaned;
+    };
 
-    // Flatten chats into individual message objects for chronological rendering
+    const effectiveUserId = useMemo(() => {
+        const raw = userId || 
+                    lead?.userId || 
+                    lead?.userDetails?.whatsapp || 
+                    lead?.userDetails?.mobile || 
+                    lead?.leadInformation?.whatsapp || 
+                    lead?.leadInformation?.mobile || 
+                    lead?.whatsapp || 
+                    lead?.mobile || "";
+        const cleaned = raw.toString().replace(/[^0-9]/g, '');
+        return cleaned.length >= 10 ? cleaned.slice(-10) : cleaned;
+    }, [userId, lead]);
+
+    /* ================================================================ */
+    /*  FLATTEN MESSAGES                                                 */
+    /* ================================================================ */
     const messages = useMemo(() => {
         const flattened: any[] = [];
         
         rawChats.forEach(chat => {
             const timestamp = new Date(chat.timestamp).getTime();
-            
-            // Check if it's a staff reply
             const isStaff = chat.intent === 'staff_reply' || chat.user_message === '[Manual Staff Message]';
             
             if (isStaff) {
@@ -50,7 +85,6 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                     intent: chat.intent
                 });
             } else {
-                // User Question
                 flattened.push({
                     id: `${chat._id}-user`,
                     text: chat.user_message || chat.userMessage,
@@ -59,18 +93,15 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                     intent: chat.intent
                 });
                 
-                // AI Answer (if exists)
-                if (chat.bot_response || chat.botResponse) {
-                    if (chat.bot_response !== "[Manual Agent Mode active - AI Paused]" && 
-                        !chat.bot_response.includes("Auto-Pause")) {
-                        flattened.push({
-                            id: `${chat._id}-ai`,
-                            text: chat.bot_response || chat.botResponse,
-                            sender: 'ai',
-                            timestamp: timestamp + 100, // Small offset for sorting
-                            intent: chat.intent
-                        });
-                    }
+                const botRes = chat.bot_response || chat.botResponse;
+                if (botRes && !botRes.includes("AI Paused")) {
+                    flattened.push({
+                        id: `${chat._id}-ai`,
+                        text: botRes,
+                        sender: 'ai',
+                        timestamp: timestamp + 100,
+                        intent: chat.intent
+                    });
                 }
             }
         });
@@ -78,25 +109,38 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
         return flattened.sort((a, b) => a.timestamp - b.timestamp);
     }, [rawChats]);
 
-    const scrollToBottom = () => {
+    /* ================================================================ */
+    /*  AUTO-SCROLL                                                     */
+    /* ================================================================ */
+    const scrollToBottom = useCallback(() => {
         if (scrollRef.current) {
-            const scrollContainer = scrollRef.current.querySelector('[data-radix-scroll-area-viewport]');
-            if (scrollContainer) {
-                scrollContainer.scrollTo({
-                    top: scrollContainer.scrollHeight,
-                    behavior: 'smooth'
-                });
-            }
+            const vp = scrollRef.current.querySelector('[data-radix-scroll-area-viewport]');
+            if (vp) vp.scrollTo({ top: vp.scrollHeight, behavior: 'smooth' });
         }
-    };
+    }, []);
 
     useEffect(() => {
-        if (messages.length > 0) {
-            setTimeout(scrollToBottom, 100);
-        }
-    }, [messages, isOpen]);
+        if (messages.length > 0) setTimeout(scrollToBottom, 120);
+    }, [messages, isOpen, scrollToBottom]);
 
-    const fetchChats = async () => {
+    /* ================================================================ */
+    /*  AGENT COUNTDOWN TIMER                                            */
+    /* ================================================================ */
+    useEffect(() => {
+        if (!isAgentActive || agentCountdown <= 0) return;
+        const t = setInterval(() => {
+            setAgentCountdown(prev => {
+                if (prev <= 1) { setIsAgentActive(false); clearInterval(t); return 0; }
+                return prev - 1;
+            });
+        }, 1000);
+        return () => clearInterval(t);
+    }, [isAgentActive, agentCountdown]);
+
+    /* ================================================================ */
+    /*  FETCH CHATS & LEAD INFO                                          */
+    /* ================================================================ */
+    const fetchChats = useCallback(async () => {
         if (!effectiveUserId || !user) return;
         setIsChatsLoading(true);
         try {
@@ -114,7 +158,7 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
         } finally {
             setIsChatsLoading(false);
         }
-    };
+    }, [effectiveUserId, user]);
 
     const fetchLeadInfo = async () => {
         if (!effectiveUserId || !user) return;
@@ -126,11 +170,14 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
             if (data.success && data.data.length > 0) {
                 const leadData = data.data[0];
                 setChatMode(leadData.chat_mode || "ai");
-                
                 if (leadData.last_agent_chat) {
-                    const lastChat = new Date(leadData.last_agent_chat).getTime();
-                    const now = new Date().getTime();
-                    setIsAgentActive(now - lastChat < 65000);
+                    const elapsed = Date.now() - new Date(leadData.last_agent_chat).getTime();
+                    const remaining = Math.max(0, 65000 - elapsed);
+                    setIsAgentActive(remaining > 0);
+                    setAgentCountdown(Math.ceil(remaining / 1000));
+                } else {
+                    setIsAgentActive(false);
+                    setAgentCountdown(0);
                 }
             }
         } catch (error) {
@@ -139,30 +186,22 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
     };
 
     useEffect(() => {
-        if (isOpen && effectiveUserId) {
-            fetchChats();
-        }
+        if (isOpen && effectiveUserId) fetchChats();
     }, [isOpen, effectiveUserId]);
 
+    /* ================================================================ */
+    /*  SOCKET.IO REAL-TIME                                              */
+    /* ================================================================ */
     useEffect(() => {
         if (!socket || !effectiveUserId || !isOpen) return;
 
         const handleNewMessage = (data: any) => {
-            if (data.userId === effectiveUserId) {
-                if (data.message && data.message._id) {
-                    setRawChats(prev => {
-                        const index = prev.findIndex(c => c._id === data.message._id);
-                        if (index !== -1) {
-                            const updated = [...prev];
-                            updated[index] = data.message;
-                            return updated;
-                        }
-                        return [...prev, data.message];
-                    });
-                }
-                if (data.source === 'crm' || data.source === 'bot') {
-                    fetchLeadInfo();
-                }
+            // Use last 10 digits for comparison to ensure merged chat updates in real-time
+            if (normalizePhone(data.userId) === effectiveUserId && data.message?._id) {
+                setRawChats(prev => {
+                    if (prev.some(c => c._id === data.message._id)) return prev;
+                    return [...prev, data.message];
+                });
             }
         };
 
@@ -170,11 +209,12 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
         return () => { socket.off("whatsapp_message", handleNewMessage); };
     }, [socket, effectiveUserId, isOpen]);
 
-    const handleSendManualMessage = async () => {
+    /* ================================================================ */
+    /*  SEND MESSAGE                                                     */
+    /* ================================================================ */
+    const handleSendMessage = async () => {
         if (!newMessage.trim() || !effectiveUserId || !user) return;
-        
-        const tempId = Date.now().toString();
-        const optimizedMsg = newMessage.trim();
+        const msgText = newMessage.trim();
         setNewMessage("");
         setIsSending(true);
 
@@ -182,29 +222,29 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
             const response = await fetch(getApiUrl("/api/crm/whatsapp/send-message"), {
                 method: "POST",
                 headers: getCRMHeaders(user, true),
-                body: JSON.stringify({
-                    userId: effectiveUserId,
-                    message: optimizedMsg
-                })
+                body: JSON.stringify({ userId: effectiveUserId, message: msgText })
             });
-            
             const data = await readJsonResponse(response);
             if (!data.success) throw new Error(data.message);
-            
+
             setIsAgentActive(true);
-            setTimeout(() => fetchChats(), 1000);
+            setAgentCountdown(65);
+            setTimeout(() => fetchChats(), 2000);
         } catch (error: any) {
             toast({ variant: "destructive", title: "Failed to Send", description: error.message });
-            setNewMessage(optimizedMsg);
+            setNewMessage(msgText);
         } finally {
             setIsSending(false);
+            inputRef.current?.focus();
         }
     };
 
+    /* ================================================================ */
+    /*  TOGGLE CHAT MODE                                                 */
+    /* ================================================================ */
     const handleToggleChatMode = async () => {
         if (!user || !effectiveUserId) return;
         const newMode = chatMode === 'ai' ? 'agent' : 'ai';
-        setIsSending(true);
         try {
             const response = await fetch(getApiUrl(`/api/crm/whatsapp/mode/${effectiveUserId}`), {
                 method: "PATCH",
@@ -218,101 +258,158 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
             }
         } catch (error) {
             toast({ variant: "destructive", title: "Error", description: "Failed to switch mode" });
-        } finally {
-            setIsSending(false);
         }
     };
 
+    /* ================================================================ */
+    /*  DELETE CHAT                                                     */
+    /* ================================================================ */
+    const handleDeleteChat = async () => {
+        if (!effectiveUserId || !user) return;
+        setIsDeleting(true);
+        try {
+            const response = await fetch(getApiUrl(`/api/crm/whatsapp/leads/${effectiveUserId}`), {
+                method: "DELETE",
+                headers: getCRMHeaders(user, true),
+            });
+            const data = await readJsonResponse(response);
+            if (data.success) {
+                toast({ title: "Success", description: "Chat history deleted" });
+                onClose();
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error: any) {
+            toast({ variant: "destructive", title: "Error", description: error.message || "Failed to delete" });
+        } finally {
+            setIsDeleting(false);
+            setShowDeleteConfirm(false);
+        }
+    };
+
+    /* ================================================================ */
+    /*  RENDER                                                           */
+    /* ================================================================ */
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="max-w-3xl h-[85vh] flex flex-col p-0 overflow-hidden rounded-xl border-none shadow-2xl">
-                {/* Header Section */}
-                <DialogHeader className="px-6 py-4 border-b bg-emerald-600 dark:bg-emerald-700 text-white flex-row items-center justify-between space-y-0">
-                    <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-md">
-                            <MessageSquare className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                            <DialogTitle className="text-xl font-bold flex items-center gap-2">
-                                +{effectiveUserId}
-                            </DialogTitle>
-                            <p className="text-white/70 text-xs flex items-center gap-1">
-                                <span className="inline-block w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                                Active Connection
-                            </p>
-                        </div>
+            <DialogContent className="max-w-3xl h-[85vh] flex flex-col p-0 overflow-hidden rounded-xl border-none shadow-2xl gap-0">
+                {/* ---- WhatsApp-style Header ---- */}
+                <div className="px-4 py-3 bg-[#075E54] dark:bg-[#1F2C33] flex items-center gap-3 flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center">
+                        <User className="w-5 h-5 text-white" />
                     </div>
-                    
-                    <div className="flex items-center gap-3">
-                        <div className="flex flex-col items-end">
-                            <Badge variant="outline" className={`text-[10px] font-bold border-white/30 text-white ${chatMode === 'agent' || isAgentActive ? 'bg-blue-500/50' : 'bg-emerald-500/50'}`}>
-                                {chatMode === 'agent' ? 'MANUAL OVERRIDE' : isAgentActive ? 'AGENT ACTIVE' : 'AI ASSISTANT'}
-                            </Badge>
-                            {isAgentActive && !chatMode.includes('agent') && (
-                                <span className="text-[9px] text-white/60 font-medium">Reverting in ~60s</span>
+
+                    <div className="flex-1 min-w-0">
+                        <h3 className="text-white font-semibold text-sm">+{effectiveUserId}</h3>
+                        <p className="text-emerald-200/70 text-[11px] flex items-center gap-1">
+                            {isAgentActive ? (
+                                <><span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" /> Agent active · AI resumes in {agentCountdown}s</>
+                            ) : chatMode === "agent" ? (
+                                <><span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-400" /> Manual Agent Mode</>
+                            ) : (
+                                <><span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> AI Assistant Active</>
                             )}
-                        </div>
-                        <Button 
-                            size="sm" 
-                            variant="secondary"
-                            className="bg-white text-emerald-700 hover:bg-emerald-50 h-8 font-semibold"
+                        </p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                        <Badge
+                            variant="outline"
+                            className={`text-[9px] font-bold border-white/20 text-white cursor-default
+                                ${chatMode === "agent" || isAgentActive ? "bg-blue-500/30" : "bg-emerald-500/30"}
+                            `}
+                        >
+                            {chatMode === "agent" ? "MANUAL" : isAgentActive ? "PAUSED" : "AI"}
+                        </Badge>
+                        <Button
+                            size="sm"
+                            className="bg-white/15 hover:bg-white/25 text-white border-none h-7 text-[11px] font-semibold backdrop-blur-sm"
                             onClick={handleToggleChatMode}
                         >
                             {chatMode === 'agent' ? 'Enable AI' : 'Take Control'}
                         </Button>
+                        <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-white/50 hover:text-red-400 hover:bg-white/10 h-7 w-7 p-0"
+                            onClick={() => setShowDeleteConfirm(true)}
+                            title="Delete Chat"
+                        >
+                            <Trash2 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-white/70 hover:text-white hover:bg-white/10 h-7 w-7 p-0"
+                            onClick={onClose}
+                        >
+                            <X className="w-4 h-4" />
+                        </Button>
                     </div>
-                </DialogHeader>
-                
-                {/* Chat Area */}
-                <div className="flex-1 overflow-hidden relative bg-[#efe7dd] dark:bg-zinc-950 chat-background">
+                </div>
+
+                {/* ---- Chat Messages ---- */}
+                <div className="flex-1 overflow-hidden relative bg-[#ECE5DD] dark:bg-[#0B141A]">
+                    {/* WhatsApp wallpaper pattern */}
+                    <div className="absolute inset-0 opacity-[0.04] dark:opacity-[0.02]"
+                        style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }}
+                    />
+
                     {isChatsLoading && (
                         <div className="absolute inset-0 bg-white/30 dark:bg-black/30 backdrop-blur-sm z-20 flex items-center justify-center">
                             <RefreshCw className="w-8 h-8 text-emerald-600 animate-spin" />
                         </div>
                     )}
-                    
-                    <ScrollArea className="h-full px-6 py-6" ref={scrollRef}>
-                        <div className="space-y-4 max-w-2xl mx-auto">
+
+                    <ScrollArea className="h-full px-4 md:px-6 py-4" ref={scrollRef}>
+                        <div className="space-y-2 max-w-2xl mx-auto">
                             {messages.length === 0 && !isChatsLoading ? (
-                                <div className="flex flex-col items-center justify-center h-64 text-zinc-500">
+                                <div className="flex flex-col items-center justify-center py-20 text-zinc-400">
                                     <Bot className="w-12 h-12 mb-2 opacity-20" />
-                                    <p className="text-sm italic">Starting a new conversation...</p>
+                                    <p className="text-sm italic">No messages yet</p>
                                 </div>
                             ) : (
                                 messages.map((msg) => (
-                                    <div 
-                                        key={msg.id} 
-                                        className={`flex w-full ${msg.sender === 'staff' ? 'justify-end' : 'justify-start'}`}
+                                    <div
+                                        key={msg.id}
+                                        className={`flex w-full ${msg.sender === "user" ? "justify-start" : "justify-end"}`}
                                     >
-                                        <div className={`
-                                            relative max-w-[85%] px-4 py-3 rounded-2xl shadow-sm
-                                            ${msg.sender === 'staff' ? 'bg-emerald-600 text-white rounded-tr-none' : 
-                                              msg.sender === 'ai' ? 'bg-white dark:bg-zinc-900 border-l-4 border-l-emerald-500 rounded-tl-none' : 
-                                              'bg-white dark:bg-zinc-800 rounded-tl-none'}
-                                        `}>
-                                            {/* Entity Badge */}
-                                            <div className={`flex items-center gap-1.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider
-                                                ${msg.sender === 'staff' ? 'text-emerald-100' : 
-                                                  msg.sender === 'ai' ? 'text-emerald-600' : 'text-zinc-500'}
-                                            `}>
-                                                {msg.sender === 'staff' ? <ShieldCheck className="w-3 h-3" /> : 
-                                                 msg.sender === 'ai' ? <Bot className="w-3 h-3" /> : <User className="w-3 h-3" />}
-                                                {msg.sender === 'staff' ? 'CRM Agent' : 
-                                                 msg.sender === 'ai' ? 'Namandarshan AI' : 'User'}
+                                        <div
+                                            className={`
+                                                relative max-w-[80%] px-3 py-2 rounded-lg shadow-sm
+                                                ${msg.sender === "staff"
+                                                    ? "bg-[#D9FDD3] dark:bg-[#005C4B] text-zinc-800 dark:text-zinc-100 rounded-tr-none"
+                                                    : msg.sender === "ai"
+                                                        ? "bg-[#E3F0FF] dark:bg-[#1A2B3D] text-zinc-800 dark:text-zinc-100 rounded-tr-none border-r-4 border-r-blue-400"
+                                                        : "bg-white dark:bg-[#1F2C33] rounded-tl-none"
+                                                }
+                                            `}
+                                        >
+                                            {/* Sender badge */}
+                                            <div className={`flex items-center gap-1 mb-1 text-[10px] font-bold uppercase tracking-wider
+                                                ${msg.sender === "staff" ? "text-emerald-700 dark:text-emerald-300"
+                                                    : msg.sender === "ai" ? "text-blue-600 dark:text-blue-400"
+                                                        : "text-zinc-500 dark:text-zinc-400"
+                                                }`}
+                                            >
+                                                {msg.sender === "staff" ? <ShieldCheck className="w-3 h-3" />
+                                                    : msg.sender === "ai" ? <Bot className="w-3 h-3" />
+                                                        : <User className="w-3 h-3" />}
+                                                {msg.sender === "staff" ? "CRM Agent" : msg.sender === "ai" ? "Namandarshan AI" : "User"}
                                             </div>
 
-                                            <div className="text-[13.5px] leading-relaxed whitespace-pre-wrap">
+                                            {/* Message text */}
+                                            <div className="text-[13px] leading-relaxed whitespace-pre-wrap">
                                                 {msg.text}
                                             </div>
 
-                                            <div className={`mt-2 flex items-center justify-end gap-1 text-[9px] opacity-60
-                                                ${msg.sender === 'staff' ? 'text-white' : 'text-zinc-500'}
+                                            {/* Timestamp */}
+                                            <div className={`mt-1 flex items-center justify-end gap-1 text-[9px]
+                                                ${msg.sender === "user" ? "text-zinc-400 dark:text-zinc-500" : "text-zinc-500 dark:text-zinc-400"}
                                             `}>
                                                 <Clock className="w-2.5 h-2.5" />
                                                 {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                             </div>
-
-                                            {/* Tail Decoration for bubbles Can be added for more "Pro" Look */}
                                         </div>
                                     </div>
                                 ))
@@ -321,31 +418,55 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                     </ScrollArea>
                 </div>
 
-                {/* Input Area */}
-                <div className="p-4 bg-white dark:bg-zinc-900 border-t flex flex-col gap-2">
-                    <div className="flex gap-2">
+                {/* ---- Input Bar ---- */}
+                <div className="px-4 py-3 bg-[#F0F2F5] dark:bg-[#1F2C33] border-t border-zinc-200 dark:border-zinc-700 flex-shrink-0">
+                    <div className="flex items-center gap-2 max-w-2xl mx-auto">
                         <Input
-                            placeholder={chatMode === 'agent' || isAgentActive ? "Reply to the user..." : "AI is active. Type here to take over..."}
+                            ref={inputRef}
+                            placeholder={chatMode === 'agent' || isAgentActive ? "Reply to user..." : "AI is active. Type to take over..."}
                             value={newMessage}
                             onChange={(e) => setNewMessage(e.target.value)}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' && !e.shiftKey) {
                                     e.preventDefault();
-                                    handleSendManualMessage();
+                                    handleSendMessage();
                                 }
                             }}
-                            className="bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 h-11"
+                            className="flex-1 h-10 bg-white dark:bg-[#2A3942] border-none rounded-lg text-sm shadow-sm focus-visible:ring-1 focus-visible:ring-emerald-500"
                             disabled={isSending}
                         />
-                        <Button 
-                            onClick={handleSendManualMessage} 
+                        <Button
+                            onClick={handleSendMessage}
                             disabled={!newMessage.trim() || isSending}
-                            className="bg-emerald-600 hover:bg-emerald-700 h-11 px-6 text-white font-bold transition-all shadow-md active:scale-95"
+                            className="bg-[#00A884] hover:bg-[#008c6e] h-10 w-10 p-0 rounded-full text-white shadow-md transition-all active:scale-95 disabled:opacity-50"
                         >
                             {isSending ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
                         </Button>
                     </div>
                 </div>
+
+                {/* Deletion Dialog */}
+                <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Delete conversation?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                This will permanently delete all chat history and lead records for {effectiveUserId}.
+                                This action cannot be undone.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                            <AlertDialogAction 
+                                onClick={handleDeleteChat}
+                                disabled={isDeleting}
+                                className="bg-red-600 hover:bg-red-700"
+                            >
+                                {isDeleting ? "Deleting..." : "Delete Permanently"}
+                            </AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
             </DialogContent>
         </Dialog>
     );

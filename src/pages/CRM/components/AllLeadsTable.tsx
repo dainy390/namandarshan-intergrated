@@ -1,5 +1,5 @@
 import { getApiUrl, readJsonResponse } from "@/utils/api";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
     Table,
