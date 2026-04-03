@@ -9,6 +9,7 @@ const PostCreationBox: React.FC = () => {
     const [inputText, setInputText] = useState("");
     const [selectedImage, setSelectedImage] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
+    const [compressedFile, setCompressedFile] = useState<File | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { user } = useAuth();
     const [userProfileImage, setUserProfileImage] = useState<string | null>(user?.avatar || localStorage.getItem("user.profileImage"));
@@ -52,9 +53,14 @@ const PostCreationBox: React.FC = () => {
                     const ctx = canvas.getContext('2d');
                     ctx?.drawImage(img, 0, 0, width, height);
                     
-                    // Convert to compressed JPG base64 for preview
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-                    setImagePreview(dataUrl);
+                    // Convert to compressed JPG for submission and preview
+                    canvas.toBlob((blob) => {
+                        if (blob) {
+                            const sacredFile = new File([blob], "spiritual-journey.jpg", { type: 'image/jpeg' });
+                            setCompressedFile(sacredFile);
+                            setImagePreview(URL.createObjectURL(sacredFile));
+                        }
+                    }, 'image/jpeg', 0.7);
                 };
                 img.src = reader.result as string;
             };
@@ -65,6 +71,7 @@ const PostCreationBox: React.FC = () => {
     const removeImage = () => {
         setSelectedImage(null);
         setImagePreview(null);
+        setCompressedFile(null);
         if (fileInputRef.current) fileInputRef.current.value = "";
     };
 
@@ -79,11 +86,9 @@ const PostCreationBox: React.FC = () => {
             const data = new FormData();
             data.append("description", inputText);
             
-            if (imagePreview && imagePreview.startsWith('data:')) {
-                // Sacred Compression: Convert the compressed dataUrl to a Blob for upload
-                const response = await fetch(imagePreview);
-                const blob = await response.blob();
-                data.append("image", blob, "spiritual-journey.jpg");
+            if (compressedFile) {
+                // Sacred Compression: Convert the compressed file for upload
+                data.append("image", compressedFile);
             } else if (selectedImage) {
                 // Fallback for non-compressed images
                 data.append("image", selectedImage);
@@ -101,6 +106,7 @@ const PostCreationBox: React.FC = () => {
             data.append("userId", user?._id || "");
             data.append("userName", userName);
             data.append("userAvatar", userAvatar);
+            data.append("userEmail", user?.email || "");
 
             const targetUrl = getApiUrl("/api/posts");
             const response = await fetch(targetUrl, {
