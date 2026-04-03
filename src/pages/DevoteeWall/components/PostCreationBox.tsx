@@ -52,7 +52,7 @@ const PostCreationBox: React.FC = () => {
                     const ctx = canvas.getContext('2d');
                     ctx?.drawImage(img, 0, 0, width, height);
                     
-                    // Convert to compressed JPG base64
+                    // Convert to compressed JPG base64 for preview
                     const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
                     setImagePreview(dataUrl);
                 };
@@ -79,13 +79,13 @@ const PostCreationBox: React.FC = () => {
             const data = new FormData();
             data.append("description", inputText);
             
-            if (imagePreview) {
-                // Sacred Compression: Convert the already compressed preview to a Blob for upload
-                const fetchRes = await fetch(imagePreview);
-                const blob = await fetchRes.blob();
-                data.append("image", blob, "compressed-journey.jpg");
+            if (imagePreview && imagePreview.startsWith('data:')) {
+                // Sacred Compression: Convert the compressed dataUrl to a Blob for upload
+                const response = await fetch(imagePreview);
+                const blob = await response.blob();
+                data.append("image", blob, "spiritual-journey.jpg");
             } else if (selectedImage) {
-                // Fallback for non-compressed images (if any)
+                // Fallback for non-compressed images
                 data.append("image", selectedImage);
             }
             
@@ -128,8 +128,10 @@ const PostCreationBox: React.FC = () => {
             
             if (window.location.protocol === "https:" && currentApi.startsWith("http://")) {
                 toast.error("Blocked: Mixed Content. Your production site is HTTPS but your API is HTTP. Please contact support.");
+            } else if (err instanceof TypeError && err.message.includes('Content Security Policy')) {
+                toast.error("Content Security Policy Blocked the request. Please check your browser or contact the divine administrator.");
             } else {
-                toast.error(`Divine Connection Interrupted. Unable to reach ${currentApi}. check your console for details.`);
+                toast.error(`Divine Connection Error. The sacred gateway at namandarshan.com could not be reached. (Details in Console)`);
             }
         } finally {
             setIsSubmitting(false);

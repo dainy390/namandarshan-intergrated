@@ -57,6 +57,8 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                 mobile: formData.phone,
                 email: formData.email // Use form (which matches user.email if auto-filled)
             },
+            referredBy: localStorage.getItem("naman_referral_code") || undefined,
+            source: localStorage.getItem("naman_referral_code") ? "referral" : "website",
             status: "pending"
         };
 
