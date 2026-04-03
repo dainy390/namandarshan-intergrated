@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Download, Plus, Trash2 } from "lucide-react";
+import { Download, Plus, Trash2, Send } from "lucide-react";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { getCRMHeaders } from "@/utils/crm";
@@ -39,6 +39,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
         }
     ]);
     const [isGenerating, setIsGenerating] = useState(false);
+    const [currentAction, setCurrentAction] = useState<'download' | 'send' | null>(null);
 
     const addItem = () => {
         setItems([...items, { name: '', quantity: 1, unitPrice: 0 }]);
@@ -69,13 +70,14 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
     const [invoiceNumber] = useState(generateInvoiceNumber());
     const [invoiceDate] = useState(new Date().toLocaleDateString('en-GB').replace(/\//g, '/'));
 
-    const downloadPDF = async () => {
+    const handleInvoiceAction = async (actionType: 'download' | 'send') => {
         if (!customerName || !contactNumber) {
             toast({ variant: "destructive", title: "Validation Error", description: "Customer name and contact number are required" });
             return;
         }
 
         setIsGenerating(true);
+        setCurrentAction(actionType);
         try {
             const element = invoiceRef.current;
             if (!element) throw new Error("Invoice element not found");
@@ -121,7 +123,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
             if (lead.source === 'order') {
                 endpoint = `/api/orders/${id}`;
             } else if (lead.source === 'lead') {
-                endpoint = `/api/leads/${lead.leadId || id}`;
+                endpoint = `/api/crm/leads/${lead.leadId || id}`;
             } else {
                 endpoint = `/api/crm/bookings/${id}`;
             }
@@ -163,28 +165,35 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                 })
             });
 
-            // Send notification
-            let notificationEndpoint = '';
-            if (lead.source === 'order') {
-                notificationEndpoint = `/api/orders/${id}/send-invoice-notification`;
-            } else if (lead.source === 'lead') {
-                notificationEndpoint = `/api/leads/${lead.leadId || id}/send-invoice-notification`;
+            if (actionType === 'send') {
+                // Send notification
+                let notificationEndpoint = '';
+                if (lead.source === 'order') {
+                    notificationEndpoint = `/api/orders/${id}/send-invoice-notification`;
+                } else if (lead.source === 'lead') {
+                    notificationEndpoint = `/api/crm/leads/${lead.leadId || id}/send-invoice-notification`;
+                } else {
+                    notificationEndpoint = `/api/crm/bookings/${id}/send-invoice-notification`;
+                }
+
+                await fetch(getApiUrl(notificationEndpoint), {
+                    method: 'POST',
+                    headers: getCRMHeaders(user, true),
+                    body: JSON.stringify({ invoiceUrl, contactNumber, email })
+                });
+
+                toast({
+                    title: "Invoice Sent",
+                    description: `Invoice ${invoiceNumber} saved and sent to customer`
+                });
             } else {
-                notificationEndpoint = `/api/crm/bookings/${id}/send-invoice-notification`;
+                pdf.save(`${invoiceNumber.replace(/\//g, '-')}.pdf`);
+                
+                toast({
+                    title: "Invoice Downloaded",
+                    description: `Invoice ${invoiceNumber} saved locally`
+                });
             }
-
-            await fetch(getApiUrl(notificationEndpoint), {
-                method: 'POST',
-                headers: getCRMHeaders(user, true),
-                body: JSON.stringify({ invoiceUrl })
-            });
-
-            pdf.save(`${invoiceNumber.replace(/\//g, '-')}.pdf`);
-
-            toast({
-                title: "Invoice Generated",
-                description: `Invoice ${invoiceNumber} saved and sent to customer`
-            });
 
             onSuccess();
         } catch (error) {
@@ -192,6 +201,7 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
             toast({ variant: "destructive", title: "Error", description: "Failed to generate PDF" });
         } finally {
             setIsGenerating(false);
+            setCurrentAction(null);
         }
     };
 
@@ -354,15 +364,26 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                 </div>
 
                 {/* Action Button */}
-                <div className="p-6 bg-gray-50 border-t flex justify-center">
+                <div className="p-6 bg-gray-50 border-t flex justify-center gap-4">
                     <Button
-                        onClick={downloadPDF}
+                        onClick={() => handleInvoiceAction('download')}
+                        disabled={isGenerating}
+                        variant="outline"
+                        className="px-8"
+                        size="lg"
+                    >
+                        <Download className="w-5 h-5 mr-2" />
+                        {isGenerating && currentAction === 'download' ? 'Generating PDF...' : 'Print / Download PDF'}
+                    </Button>
+
+                    <Button
+                        onClick={() => handleInvoiceAction('send')}
                         disabled={isGenerating}
                         className="bg-blue-600 hover:bg-blue-700 text-white px-8"
                         size="lg"
                     >
-                        <Download className="w-5 h-5 mr-2" />
-                        {isGenerating ? 'Generating PDF...' : 'Print / Download PDF'}
+                        <Send className="w-5 h-5 mr-2" />
+                        {isGenerating && currentAction === 'send' ? 'Sending...' : 'Verify and Send'}
                     </Button>
                 </div>
             </DialogContent>

@@ -224,7 +224,7 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
             if (lead.source === 'order') {
                 endpoint = `/api/orders/${id}/send-feedback`;
             } else if (lead.source === 'lead') {
-                endpoint = `/api/leads/${lead.leadId || id}/send-feedback`;
+                endpoint = `/api/crm/leads/${lead.leadId || id}/send-feedback`;
             } else {
                 endpoint = `/api/crm/bookings/${id}/send-feedback`;
             }
