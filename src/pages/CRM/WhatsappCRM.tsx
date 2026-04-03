@@ -330,6 +330,18 @@ const WhatsappCRM = () => {
 
       setIsAgentActive(true);
       setAgentCountdown(65);
+      
+      // Immediately add the new message to the local state for instant feedback
+      if (data.chat) {
+        setRawChats(prev => {
+          if (prev.some(c => c._id === data.chat._id)) return prev;
+          return [...prev, data.chat];
+        });
+      }
+      
+      // Refresh contacts list to show the new message in the sidebar
+      fetchContacts();
+      
       // Fallback fetch in case socket is delayed
       setTimeout(() => fetchChats(), 2000);
     } catch (error: any) {

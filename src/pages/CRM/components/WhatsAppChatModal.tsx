@@ -229,6 +229,15 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
 
             setIsAgentActive(true);
             setAgentCountdown(65);
+            
+            // Immediately add the new message to the local state for instant feedback
+            if (data.chat) {
+                setRawChats(prev => {
+                    if (prev.some(c => c._id === data.chat._id)) return prev;
+                    return [...prev, data.chat];
+                });
+            }
+            
             setTimeout(() => fetchChats(), 2000);
         } catch (error: any) {
             toast({ variant: "destructive", title: "Failed to Send", description: error.message });
