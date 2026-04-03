@@ -201,6 +201,10 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                                 onUpdate={onRefresh}
                                                 type="merged"
                                                 leadName={lead.userDetails?.name}
+                                                serviceType={lead.serviceName || lead.prasadamTitle || lead.type}
+                                                bookingType={lead.source}
+                                                contactNumber={lead.userDetails?.mobile || lead.userDetails?.whatsapp}
+                                                currentStatus={lead.status}
                                                 modelType={lead.source === 'lead' ? 'lead' : 'booking'}
                                                 endpoint={
                                                     lead.source === 'order'

@@ -223,6 +223,10 @@ const OpsTable = ({ data, onRefresh, onEdit, onView, sortConfig, onSort, paginat
                                                 onUpdate={onRefresh}
                                                 type="merged"
                                                 leadName={item.userDetails?.name}
+                                                serviceType={item.serviceName || item.type}
+                                                bookingType={item.source || item.leadInformation?.source || "CRM"}
+                                                contactNumber={item.userDetails?.whatsapp || item.userDetails?.mobile}
+                                                currentStatus={item.status}
                                                 modelType="booking"
                                             />
                                         </TableCell>

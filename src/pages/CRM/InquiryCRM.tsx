@@ -234,6 +234,10 @@ const InquiryCRM = () => {
                                                             onUpdate={fetchData}
                                                             type="merged"
                                                             leadName={item.leadInformation?.name || item.userDetails?.name}
+                                                            serviceType={item.templeAndDate?.serviceType || item.serviceName || "General Inquiry"}
+                                                            bookingType={item.contactDetails?.source || "Inquiry"}
+                                                            contactNumber={item.contactDetails?.mobile || item.userDetails?.mobile}
+                                                            currentStatus={item.currentStage || item.status}
                                                             modelType="booking"
                                                         />
                                                     </TableCell>
