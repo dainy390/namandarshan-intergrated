@@ -269,6 +269,10 @@ const ChadhawaCRM = () => {
                                                         onUpdate={fetchLeads}
                                                         type="merged"
                                                         leadName={lead.userDetails?.name}
+                                                        serviceType={lead.serviceName || "Chadhawa Offering"}
+                                                        bookingType={lead.bookingDetails?.darshanType || lead.type || "Standard"}
+                                                        contactNumber={lead.userDetails?.mobile || lead.userDetails?.whatsapp}
+                                                        currentStatus={lead.status}
                                                         modelType="booking"
                                                     />
                                                 </TableCell>

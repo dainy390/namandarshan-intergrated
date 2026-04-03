@@ -337,6 +337,10 @@ const PujaCRM = () => {
                                                     onUpdate={fetchLeads}
                                                     type="merged"
                                                     leadName={lead.userDetails?.name}
+                                                    serviceType={lead.serviceName || "Puja Service"}
+                                                    bookingType={lead.bookingDetails?.darshanType || lead.type || "General Puja"}
+                                                    contactNumber={lead.userDetails?.mobile || lead.userDetails?.whatsapp}
+                                                    currentStatus={lead.status}
                                                     modelType="booking"
                                                 />
                                             </TableCell>

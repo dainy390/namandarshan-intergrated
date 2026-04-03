@@ -166,6 +166,10 @@ const PackageTable = ({ packages, onRefresh, onEdit, onView, sortConfig, onSort,
                                         onUpdate={onRefresh}
                                         type="merged"
                                         leadName={pkg.userDetails?.name}
+                                        serviceType={pkg.serviceName || "Yatra Package"}
+                                        bookingType={pkg.source || "Website"}
+                                        contactNumber={pkg.userDetails?.mobile || pkg.userDetails?.whatsapp}
+                                        currentStatus={pkg.status}
                                         modelType="booking"
                                     />
                                 </TableCell>

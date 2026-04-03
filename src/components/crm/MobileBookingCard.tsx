@@ -109,6 +109,10 @@ const MobileBookingCard: React.FC<MobileBookingCardProps> = ({ item, onEdit, onV
                         onUpdate={onRefresh}
                         type="action"
                         leadName={item.userDetails?.name}
+                        serviceType={item.serviceName || item.type}
+                        bookingType={item.source || "Website"}
+                        contactNumber={item.userDetails?.mobile || item.userDetails?.whatsapp}
+                        currentStatus={item.status}
                         modelType={item.source === 'lead' ? 'lead' : 'booking'}
                     />
                     <NotesDialog

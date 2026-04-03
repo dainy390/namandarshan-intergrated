@@ -186,9 +186,6 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
     };
 
     const handleLogout = () => {
-        localStorage.removeItem("devotee_name");
-        localStorage.removeItem("user.profileImage");
-        localStorage.removeItem("user.banner");
         setUserPhotos([]);
         logoutUser();
         toast.success("Logged out successfully. Om Shanti! 🙏");

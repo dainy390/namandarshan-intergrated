@@ -19,9 +19,10 @@ const Referral = () => {
     const [referrerName, setReferrerName] = useState("");
     const [generatedCode, setGeneratedCode] = useState("");
     const [isGenerating, setIsGenerating] = useState(false);
+    const baseUrl = window.location.origin;
     const referralLink = generatedCode 
-        ? `https://namandarshan.com?ref=${generatedCode}` 
-        : "https://namandarshan.com";
+        ? `${baseUrl}?ref=${generatedCode}` 
+        : baseUrl;
     const namasteChar = String.fromCharCode(0xD83D, 0xDE4F);
     const flagChar = String.fromCharCode(0xD83D, 0xDEA9);
     

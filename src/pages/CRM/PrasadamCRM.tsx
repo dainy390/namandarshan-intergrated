@@ -380,6 +380,10 @@ const PrasadamCRM = () => {
                                                     onUpdate={fetchLeads}
                                                     type="merged"
                                                     leadName={lead.userDetails?.name}
+                                                    serviceType={lead.serviceName || lead.prasadamTitle || "Prasadam Order"}
+                                                    bookingType={lead.source || "Website"}
+                                                    contactNumber={lead.userDetails?.mobile || lead.userDetails?.whatsapp}
+                                                    currentStatus={lead.status}
                                                     modelType="booking"
                                                     endpoint={lead.source === 'order' ? `/api/orders/${lead._id}` : `/api/crm/bookings/${lead._id}`}
                                                 />

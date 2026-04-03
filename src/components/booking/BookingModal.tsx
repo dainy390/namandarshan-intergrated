@@ -77,6 +77,8 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, i
             referredBy: localStorage.getItem("naman_referral_code") || undefined,
             source: localStorage.getItem("naman_referral_code") ? "referral" : "website"
         };
+        
+        console.log("[Referral Debug] Sending booking with data:", bookingData);
 
         try {
             const res = await fetch(getApiUrl("/api/bookings"), {

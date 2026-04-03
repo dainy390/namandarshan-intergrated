@@ -205,8 +205,8 @@ const TempleDetails = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-foreground font-medium">{temple.name}</span>
                         </div>
-                        <ShareGuide 
-                            pageTitle={temple.name} 
+                        <ShareGuide
+                            pageTitle={temple.name}
                             description={temple.seoDescription || temple.description?.slice(0, 160)}
                         />
                     </div>
@@ -227,7 +227,7 @@ const TempleDetails = () => {
                             {temple.historyArchitectureDesc && (
                                 <div className="mt-12 bg-orange-50/50 p-6 rounded-2xl border border-orange-100">
                                     <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                                        Historical background and Architectural splendor
+                                        The Story of {temple.name} and Its Notable Features
                                     </h2>
                                     <div className="clearfix">
                                         {temple.historyArchitectureImage && temple.historyArchitectureImage.trim() !== "" && (
@@ -271,7 +271,7 @@ const TempleDetails = () => {
                             {temple.festivalCelebrationsDesc && (
                                 <div className="mt-12 bg-green-50/50 p-6 rounded-2xl border border-green-100">
                                     <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                                        Festival and Celebrations
+                                        Festivals Celebrated at {temple.name}
                                     </h2>
                                     <div className="flex flex-col md:flex-row-reverse gap-8 items-start">
                                         <div className="flex-1 text-lg leading-relaxed text-muted-foreground">
@@ -318,8 +318,8 @@ const TempleDetails = () => {
                                 <div className="mt-12 mb-12">
                                     <div className="flex items-center gap-4 mb-8">
                                         <div className="w-1.5 h-10 bg-orange-500 rounded-full"></div>
-                                        <h2 className="font-display text-3xl font-bold uppercase text-gray-900">
-                                            FAQ
+                                        <h2 className="font-display text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
+                                            Common Questions About Visiting {temple.name}
                                         </h2>
                                     </div>
                                     <Accordion type="single" collapsible className="w-full">
@@ -346,7 +346,7 @@ const TempleDetails = () => {
                             className="bg-card border rounded-xl p-6 shadow-sm sticky top-36"
                         >
                             <div className="flex justify-between items-start gap-4 mb-6">
-                                <h3 className="font-display text-2xl font-bold">Visitor Information</h3>
+                                <h2 className="font-display text-2xl font-bold">Visitor Information</h2>
                             </div>
 
                             {temple.liveDarshanUrl && (
@@ -429,7 +429,7 @@ const TempleDetails = () => {
                                     <div className="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                                         <MapPin className="w-5 h-5 text-primary mt-1" />
                                         <div className="w-full">
-                                            <p className="font-semibold mb-1">Connectivity:</p>
+                                            <h3 className="font-bold mb-1 text-base">How to reach the temple:</h3>
                                             <div className="text-sm text-muted-foreground space-y-2">
                                                 {temple.connectivity.split('\n').map((line: string, index: number) => (
                                                     line.trim() && <p key={index}>{line}</p>
