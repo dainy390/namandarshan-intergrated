@@ -100,12 +100,31 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
             const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
             pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
-            pdf.save(`${invoiceNumber.replace(/\//g, '-')}.pdf`);
+
+            // Upload PDF to server
+            const pdfBlob = pdf.output('blob');
+            const formData = new FormData();
+            formData.append('file', pdfBlob, `${invoiceNumber.replace(/\//g, '-')}.pdf`);
+
+            const uploadRes = await fetch(getApiUrl('/api/upload'), {
+                method: 'POST',
+                body: formData
+            });
+            if (!uploadRes.ok) throw new Error("Failed to upload Invoice PDF");
+            const uploadData = await uploadRes.json();
+            const invoiceUrl = getApiUrl(uploadData.url);
 
             // Save invoice to backend
             const user = JSON.parse(localStorage.getItem('crmUser') || '{}');
             const id = lead._id || lead.leadId;
-            const endpoint = lead._id ? `/api/crm/bookings/${id}` : `/api/crm/leads/${id}`;
+            let endpoint = '';
+            if (lead.source === 'order') {
+                endpoint = `/api/orders/${id}`;
+            } else if (lead.source === 'lead') {
+                endpoint = `/api/leads/${lead.leadId || id}`;
+            } else {
+                endpoint = `/api/crm/bookings/${id}`;
+            }
 
             const grandTotal = calculateGrandTotal();
             const charges = items.map(item => ({
@@ -130,7 +149,8 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                             charges,
                             totalAmount: grandTotal,
                             generatedBy: user.userId,
-                            generatedByName: user.agentName || user.userId
+                            generatedByName: user.agentName || user.userId,
+                            invoiceUrl
                         },
                         activityLog: {
                             action: 'invoice_generated',
@@ -143,9 +163,27 @@ const InvoiceGeneratorModal = ({ isOpen, onClose, lead, onSuccess }: InvoiceGene
                 })
             });
 
+            // Send notification
+            let notificationEndpoint = '';
+            if (lead.source === 'order') {
+                notificationEndpoint = `/api/orders/${id}/send-invoice-notification`;
+            } else if (lead.source === 'lead') {
+                notificationEndpoint = `/api/leads/${lead.leadId || id}/send-invoice-notification`;
+            } else {
+                notificationEndpoint = `/api/crm/bookings/${id}/send-invoice-notification`;
+            }
+
+            await fetch(getApiUrl(notificationEndpoint), {
+                method: 'POST',
+                headers: getCRMHeaders(user, true),
+                body: JSON.stringify({ invoiceUrl })
+            });
+
+            pdf.save(`${invoiceNumber.replace(/\//g, '-')}.pdf`);
+
             toast({
-                title: "Invoice Downloaded",
-                description: `Invoice ${invoiceNumber} has been saved successfully`
+                title: "Invoice Generated",
+                description: `Invoice ${invoiceNumber} saved and sent to customer`
             });
 
             onSuccess();
