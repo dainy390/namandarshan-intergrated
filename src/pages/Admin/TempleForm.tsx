@@ -408,10 +408,10 @@ const TempleForm = () => {
                     </div>
                 )}
 
-                <MediaUploader 
-                    label="Main Temple Image" 
-                    value={formData.image} 
-                    onChange={(url) => setFormData({ ...formData, image: url })} 
+                <MediaUploader
+                    label="Main Temple Image"
+                    value={formData.image}
+                    onChange={(url) => setFormData({ ...formData, image: url })}
                 />
 
                 <div className="border-t pt-4 mt-4">
@@ -488,10 +488,10 @@ const TempleForm = () => {
                             </div>
                         )}
                         {category !== "International" && (
-                            <MediaUploader 
-                                label="History & Architecture Image" 
-                                value={formData.historyArchitectureImage} 
-                                onChange={(url) => setFormData({ ...formData, historyArchitectureImage: url })} 
+                            <MediaUploader
+                                label="History & Architecture Image"
+                                value={formData.historyArchitectureImage}
+                                onChange={(url) => setFormData({ ...formData, historyArchitectureImage: url })}
                             />
                         )}
                     </div>
@@ -499,7 +499,7 @@ const TempleForm = () => {
 
                 <div className="border-t pt-4 mt-4">
                     <h2 className="text-xl font-bold mb-4">
-                        {category === "International" ? "Darshan Experience Section" : "Religious Significance"}
+                        {category === "International" ? "Darshan Experience Section" : "What Makes Temple Sacred for Devotees"}
                     </h2>
 
                     {category === "International" && (
@@ -571,10 +571,10 @@ const TempleForm = () => {
                             )}
                         </div>
                         {category !== "International" && (
-                            <MediaUploader 
-                                label="Religious Significance Image" 
-                                value={formData.religiousSignificanceImage} 
-                                onChange={(url) => setFormData({ ...formData, religiousSignificanceImage: url })} 
+                            <MediaUploader
+                                label="What Makes Temple Sacred Image"
+                                value={formData.religiousSignificanceImage}
+                                onChange={(url) => setFormData({ ...formData, religiousSignificanceImage: url })}
                             />
                         )}
                     </div>
@@ -582,7 +582,7 @@ const TempleForm = () => {
 
                 <div className="border-t pt-4 mt-4">
                     <h2 className="text-xl font-bold mb-4">
-                        {category === "International" ? "Why Visit Section" : "Surroundings Area & Attractions"}
+                        {category === "International" ? "Why Visit Section" : "Sacred Places to Visit Near Temple"}
                     </h2>
 
                     {category === "International" && (
@@ -640,10 +640,10 @@ const TempleForm = () => {
                                     placeholder="Enter details about festivals..."
                                 />
                             </div>
-                            <MediaUploader 
-                                label="Festival & Celebrations Image" 
-                                value={formData.festivalCelebrationsImage} 
-                                onChange={(url) => setFormData({ ...formData, festivalCelebrationsImage: url })} 
+                            <MediaUploader
+                                label="Festival & Celebrations Image"
+                                value={formData.festivalCelebrationsImage}
+                                onChange={(url) => setFormData({ ...formData, festivalCelebrationsImage: url })}
                             />
                         </div>
                     </div>
