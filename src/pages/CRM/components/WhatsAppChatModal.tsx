@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { RefreshCw, Send, User, Bot, ShieldCheck, Clock, X, Trash2 } from "lucide-react";
+import { RefreshCw, Send, User, Bot, ShieldCheck, Clock, X, Trash2, Paperclip, FileText, Image as ImageIcon, Film } from "lucide-react";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -42,6 +42,8 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
     const { socket } = useSocket();
     const scrollRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [isUploading, setIsUploading] = useState(false);
 
     const normalizePhone = (phone: string | number | undefined | null) => {
         if (!phone) return "";
@@ -82,7 +84,9 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                     text: chat.bot_response || chat.botResponse,
                     sender: 'staff',
                     timestamp,
-                    intent: chat.intent
+                    intent: chat.intent,
+                    mediaUrl: chat.media_url || chat.mediaUrl,
+                    mediaType: chat.media_type || chat.mediaType
                 });
             } else {
                 flattened.push({
@@ -90,7 +94,9 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                     text: chat.user_message || chat.userMessage,
                     sender: 'user',
                     timestamp,
-                    intent: chat.intent
+                    intent: chat.intent,
+                    mediaUrl: chat.media_url || chat.mediaUrl,
+                    mediaType: chat.media_type || chat.mediaType
                 });
                 
                 const botRes = chat.bot_response || chat.botResponse;
@@ -212,17 +218,31 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
     /* ================================================================ */
     /*  SEND MESSAGE                                                     */
     /* ================================================================ */
-    const handleSendMessage = async () => {
-        if (!newMessage.trim() || !effectiveUserId || !user) return;
+    /* ================================================================ */
+    /*  SEND MESSAGE                                                     */
+    /* ================================================================ */
+    const handleSendMessage = async (providedMedia: { url: string, type: string } | null = null) => {
+        if (!newMessage.trim() && !providedMedia && !effectiveUserId || !user) return;
+        
         const msgText = newMessage.trim();
-        setNewMessage("");
+        if (!providedMedia) setNewMessage("");
         setIsSending(true);
 
         try {
+            const payload: any = { 
+                userId: effectiveUserId, 
+                message: msgText || (providedMedia ? `Sent ${providedMedia.type}` : "")
+            };
+            
+            if (providedMedia) {
+                payload.mediaUrl = providedMedia.url;
+                payload.mediaType = providedMedia.type;
+            }
+
             const response = await fetch(getApiUrl("/api/crm/whatsapp/send-message"), {
                 method: "POST",
                 headers: getCRMHeaders(user, true),
-                body: JSON.stringify({ userId: effectiveUserId, message: msgText })
+                body: JSON.stringify(payload)
             });
             const data = await readJsonResponse(response);
             if (!data.success) throw new Error(data.message);
@@ -230,7 +250,7 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
             setIsAgentActive(true);
             setAgentCountdown(65);
             
-            // Immediately add the new message to the local state for instant feedback
+            // Immediately add the new message to the local state
             if (data.chat) {
                 setRawChats(prev => {
                     if (prev.some(c => c._id === data.chat._id)) return prev;
@@ -241,10 +261,42 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
             setTimeout(() => fetchChats(), 2000);
         } catch (error: any) {
             toast({ variant: "destructive", title: "Failed to Send", description: error.message });
-            setNewMessage(msgText);
+            if (!providedMedia) setNewMessage(msgText);
         } finally {
             setIsSending(false);
             inputRef.current?.focus();
+        }
+    };
+
+    /* ================================================================ */
+    /*  FILE UPLOAD                                                      */
+    /* ================================================================ */
+    const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file || !user) return;
+
+        setIsUploading(true);
+        const formData = new FormData();
+        formData.append("file", file);
+
+        try {
+            const response = await fetch(getApiUrl("/api/crm/whatsapp/upload"), {
+                method: "POST",
+                headers: getCRMHeaders(user, false), // Multer needs no Content-Type header to set boundary
+                body: formData
+            });
+            const data = await readJsonResponse(response);
+            if (!data.success) throw new Error(data.message);
+
+            // Successfully uploaded, now send the message with the media URL
+            await handleSendMessage({ url: data.url, type: data.mediaType });
+            toast({ title: "Success", description: "File sent successfully" });
+        } catch (error: any) {
+            console.error("Upload error:", error);
+            toast({ variant: "destructive", title: "Upload Failed", description: error.message });
+        } finally {
+            setIsUploading(false);
+            if (fileInputRef.current) fileInputRef.current.value = "";
         }
     };
 
@@ -407,6 +459,41 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                                                 {msg.sender === "staff" ? "CRM Agent" : msg.sender === "ai" ? "Namandarshan AI" : "User"}
                                             </div>
 
+                                            {/* Media Content */}
+                                            {msg.mediaUrl && (
+                                                <div className="mb-2 rounded overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-black/5">
+                                                    {msg.mediaType === "image" ? (
+                                                        <img 
+                                                            src={msg.mediaUrl} 
+                                                            alt="WhatsApp Attachment" 
+                                                            className="max-w-full h-auto cursor-pointer hover:opacity-90 transition-opacity"
+                                                            onClick={() => window.open(msg.mediaUrl, '_blank')}
+                                                        />
+                                                    ) : msg.mediaType === "video" ? (
+                                                        <video 
+                                                            src={msg.mediaUrl} 
+                                                            controls 
+                                                            className="max-w-full h-auto"
+                                                        />
+                                                    ) : (
+                                                        <a 
+                                                            href={msg.mediaUrl} 
+                                                            target="_blank" 
+                                                            rel="noopener noreferrer"
+                                                            className="flex items-center gap-3 p-3 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+                                                        >
+                                                            <div className="w-10 h-10 rounded bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center">
+                                                                <FileText className="w-6 h-6" />
+                                                            </div>
+                                                            <div className="flex-1 min-w-0">
+                                                                <p className="text-xs font-bold truncate">Document Attachment</p>
+                                                                <p className="text-[10px] opacity-70">Click to view/download</p>
+                                                            </div>
+                                                        </a>
+                                                    )}
+                                                </div>
+                                            )}
+
                                             {/* Message text */}
                                             <div className="text-[13px] leading-relaxed whitespace-pre-wrap">
                                                 {msg.text}
@@ -430,6 +517,23 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                 {/* ---- Input Bar ---- */}
                 <div className="px-4 py-3 bg-[#F0F2F5] dark:bg-[#1F2C33] border-t border-zinc-200 dark:border-zinc-700 flex-shrink-0">
                     <div className="flex items-center gap-2 max-w-2xl mx-auto">
+                        <input
+                            type="file"
+                            className="hidden"
+                            ref={fileInputRef}
+                            onChange={handleFileSelect}
+                            accept="image/*,video/*,application/pdf,.doc,.docx,.xls,.xlsx"
+                        />
+                        <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-10 w-10 p-0 text-zinc-500 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 rounded-full"
+                            onClick={() => fileInputRef.current?.click()}
+                            disabled={isSending || isUploading}
+                        >
+                            {isUploading ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Paperclip className="w-5 h-5" />}
+                        </Button>
+
                         <Input
                             ref={inputRef}
                             placeholder={chatMode === 'agent' || isAgentActive ? "Reply to user..." : "AI is active. Type to take over..."}
@@ -442,11 +546,11 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                                 }
                             }}
                             className="flex-1 h-10 bg-white dark:bg-[#2A3942] border-none rounded-lg text-sm shadow-sm focus-visible:ring-1 focus-visible:ring-emerald-500"
-                            disabled={isSending}
+                            disabled={isSending || isUploading}
                         />
                         <Button
-                            onClick={handleSendMessage}
-                            disabled={!newMessage.trim() || isSending}
+                            onClick={() => handleSendMessage()}
+                            disabled={(!newMessage.trim() && !isUploading) || isSending || isUploading}
                             className="bg-[#00A884] hover:bg-[#008c6e] h-10 w-10 p-0 rounded-full text-white shadow-md transition-all active:scale-95 disabled:opacity-50"
                         >
                             {isSending ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
