@@ -56,16 +56,16 @@ const heroSlides: HeroSlide[] = [
   //   hideOverlay: true,
   // },
   // New: Ram Navmi Special Banner (updated)
-  {
-    image: "/assets/Home_page_banner/ram-navami-offer-banner.png",
-    mobileImage: "/assets/ram_navami_mobile_banner.webp",
-    tagline: "Celebrate the birth of Lord Ram with devotion",
-    heading: "Ram Navmi Special Darshan",
-    cta: "Celebrate Now",
-    path: "/darshan/ram-mandir-vipdarshan",
-    hideOverlay: true,
-    imageClassName: "object-cover object-[center_top] md:object-[center_15%]"
-  },
+  // {
+  //   image: "/assets/Home_page_banner/ram-navami-offer-banner.png",
+  //   mobileImage: "/assets/ram_navami_mobile_banner.webp",
+  //   tagline: "Celebrate the birth of Lord Ram with devotion",
+  //   heading: "Ram Navmi Special Darshan",
+  //   cta: "Celebrate Now",
+  //   path: "/darshan/ram-mandir-vipdarshan",
+  //   hideOverlay: true,
+  //   imageClassName: "object-cover object-[center_top] md:object-[center_15%]"
+  // },
   // // New: Mahashivratri Banner
   // {
   //   image: "/image1.jpg",
