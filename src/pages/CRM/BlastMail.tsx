@@ -9,9 +9,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/ui/tabs"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { Loader2, RefreshCw } from "lucide-react"
 import CRMHeader from "./components/CRMHeader";
 import CRMSidebar from "./components/CRMSidebar";
-import { useSidebar } from "@/hooks/useSidebar";
+import { useSidebar } from "@/hooks/useSidebar"; 
 
 const BlastMail = () => {
     const { toast } = useToast();
@@ -28,13 +43,19 @@ const BlastMail = () => {
         stage: "all",
         message: "",
     });
+    const [activeTab, setActiveTab] = useState<'campaigns' | 'unsubscribed' | 'stats'>('campaigns');
+    const [unsubUsers, setUnsubUsers] = useState([]);
+    const [weeklyStats, setWeeklyStats] = useState([]);
+    const [unsubLoading, setUnsubLoading] = useState(false);
+    const [statsLoading, setStatsLoading] = useState(false);
+    const [unsubPage, setUnsubPage] = useState(0);
 
     useEffect(() => {
         const crmUser = localStorage.getItem("crmUser");
         if (crmUser) {
             setUser(JSON.parse(crmUser));
         }
-    }, []);
+    }, []); 
 
     const handleLogout = () => {
         localStorage.removeItem("crmUser");
@@ -68,10 +89,63 @@ const BlastMail = () => {
             }
         };
 
-        // Debounce to prevent too many calls
+    // Debounce to prevent too many calls
         const timer = setTimeout(fetchCounts, 500);
         return () => clearTimeout(timer);
     }, [formData.recipientType, formData.serviceType, formData.stage, user]); // Add user to dependency array
+
+    // New fetch functions for tabs
+    const fetchUnsubUsers = async () => {
+      if (!user) return;
+      setUnsubLoading(true);
+      try {
+        const response = await fetch(`${getApiUrl('/api/crm/email/unsubscribed-users')}?page=${unsubPage}&limit=50`, {
+          headers: getCRMHeaders(user)
+        });
+        const data = await readJsonResponse(response);
+        if (data.success) {
+          setUnsubUsers(data.data);
+        }
+      } catch (error) {
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Failed to fetch unsubscribed users.",
+        });
+      } finally {
+        setUnsubLoading(false);
+      }
+    };
+
+    const fetchWeeklyStats = async () => {
+      if (!user) return;
+      setStatsLoading(true);
+      try {
+        const response = await fetch(getApiUrl('/api/crm/email/weekly-stats?limit=100'), {
+          headers: getCRMHeaders(user)
+        });
+        const data = await readJsonResponse(response);
+        if (data.success) {
+          setWeeklyStats(data.data);
+        }
+      } catch (error) {
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Failed to fetch weekly stats.",
+        });
+      } finally {
+        setStatsLoading(false);
+      }
+    };
+
+    // Fetch data for tabs
+    useEffect(() => {
+      if (activeTab === 'unsubscribed') fetchUnsubUsers();
+      if (activeTab === 'stats') fetchWeeklyStats();
+    }, [activeTab, unsubPage, user]);
+
+    const handleUnsubNextPage = () => setUnsubPage(p => p + 1);
 
     const handleSendTest = async () => {
         if (!testEmail || !formData.subject || !formData.message) {
@@ -201,8 +275,115 @@ const BlastMail = () => {
                         </div>
                     </div>
 
+                    <Tabs value={activeTab} onValueChange={(value: any) => setActiveTab(value)} className="w-full">
+                      <TabsList className="grid w-full grid-cols-3">
+                        <TabsTrigger value="campaigns" className="data-[state=active]:bg-indigo-600 data-[state=active]:text-white">
+                          Campaigns
+                        </TabsTrigger>
+                        <TabsTrigger value="unsubscribed" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                          Unsubscribed ({unsubUsers.length})
+                        </TabsTrigger>
+                        <TabsTrigger value="stats" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
+                          Weekly Stats ({weeklyStats.length})
+                        </TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="campaigns" className="mt-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                          {/* Campaign Form */}
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="unsubscribed" className="mt-6">
+                        <div className="flex justify-between items-center mb-6">
+                          <h2 className="text-2xl font-bold text-gray-900">🚫 Unsubscribed Users</h2>
+                          <Button onClick={fetchUnsubUsers} disabled={unsubLoading} variant="outline" size="sm">
+                            <RefreshCw className={`w-4 h-4 mr-2 ${unsubLoading ? 'animate-spin' : ''}`} />
+                            {unsubLoading ? 'Loading...' : 'Refresh'}
+                          </Button>
+                        </div>
+                        {unsubLoading ? (
+                          <div className="flex items-center justify-center py-12">
+                            <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+                          </div>
+                        ) : unsubUsers.length === 0 ? (
+                          <div className="text-center py-12 text-gray-500">
+                            No unsubscribed users yet
+                          </div>
+                        ) : (
+                          <div className="rounded-lg border bg-card overflow-hidden">
+                            <Table>
+                              <TableHeader>
+                                <TableRow>
+                                  <TableHead className="w-[250px]">Email</TableHead>
+                                  <TableHead>Unsubscribed At</TableHead>
+                                  <TableHead>Created</TableHead>
+                                </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                {unsubUsers.map((user: any) => (
+                                  <TableRow key={user.email}>
+                                    <TableCell className="font-medium">{user.email}</TableCell>
+                                    <TableCell>{new Date(user.unsubscribedAt).toLocaleString()}</TableCell>
+                                    <TableCell>{new Date(user.createdAt).toLocaleDateString()}</TableCell>
+                                  </TableRow>
+                                ))}
+                              </TableBody>
+                            </Table>
+                            {unsubUsers.length > 0 && (
+                              <div className="p-4 border-t bg-muted/50">
+                                <Button variant="outline" onClick={handleUnsubNextPage} size="sm">
+                                  Load More
+                                </Button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </TabsContent>
+
+                      <TabsContent value="stats" className="mt-6">
+                        <div className="flex justify-between items-center mb-6">
+                          <h2 className="text-2xl font-bold text-gray-900">📊 Weekly Email Stats</h2>
+                          <Button onClick={fetchWeeklyStats} disabled={statsLoading} variant="outline" size="sm">
+                            <RefreshCw className={`w-4 h-4 mr-2 ${statsLoading ? 'animate-spin' : ''}`} />
+                            {statsLoading ? 'Loading...' : 'Refresh'}
+                          </Button>
+                        </div>
+                        {statsLoading ? (
+                          <div className="flex items-center justify-center py-12">
+                            <Loader2 className="w-8 h-8 animate-spin text-green-600" />
+                          </div>
+                        ) : weeklyStats.length === 0 ? (
+                          <div className="text-center py-12 text-gray-500">
+                            No email stats for the last 7 days
+                          </div>
+                        ) : (
+                          <div className="rounded-lg border bg-card overflow-hidden">
+                            <Table>
+                              <TableHeader>
+                                <TableRow>
+                                  <TableHead className="w-[250px]">Email</TableHead>
+                                  <TableHead className="w-[100px]">Sent (7 days)</TableHead>
+                                  <TableHead>Last Sent</TableHead>
+                                </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                {weeklyStats.map((stat: any) => (
+                                  <TableRow key={stat.email}>
+                                    <TableCell className="font-medium">{stat.email}</TableCell>
+                                    <TableCell className="font-semibold text-green-600">{stat.count}</TableCell>
+                                    <TableCell>{new Date(stat.latestSent).toLocaleString()}</TableCell>
+                                  </TableRow>
+                                ))}
+                              </TableBody>
+                            </Table>
+                          </div>
+                        )}
+                      </TabsContent>
+                    </Tabs>
+
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        {/* Campaign Form */}
+                      {/* Campaign Form */} 
                         <div className="lg:col-span-2">
                             <div className="bg-white rounded-lg shadow p-6">
                                 <h2 className="text-xl font-semibold mb-6">Create Email Campaign</h2>

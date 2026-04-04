@@ -145,9 +145,12 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/50 text-sm text-center">
               Copyright 2026 by NAMANDARSHAN (Namandarshan is an alliance of Traininglobe Consultancy Private Limited)
+            </p>
+            <p className="text-white/50 text-xs text-center max-w-xl">
+              VIP Darshan is only used as a colloquial term for Special Priority Darshan.
             </p>
           </div>
         </div>

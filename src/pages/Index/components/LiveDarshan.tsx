@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Video, Users, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ayodhyaImg from "@/assets/ayodhya.jpg";
+import ayodhyaImg from "@/assets/ram_mandir_live.png";
 import kedarnathImg from "@/assets/kedarnath.jpg";
 import vrindavanImg from "@/assets/vrindavan.jpg";
 import badrinathImg from "@/assets/badrinath.jpg";
@@ -18,8 +18,8 @@ const LiveDarshan = () => {
       viewers: 1234,
       isLive: true,
       image: ayodhyaImg,
-      videoUrl: "https://www.youtube.com/embed/s8TUOyVqZpY?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0",
-      externalUrl: "https://www.youtube.com/watch?v=s8TUOyVqZpY"
+      videoUrl: "https://www.youtube.com/embed/xBwfbsv3WjU?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0",
+      externalUrl: "https://www.youtube.com/live/xBwfbsv3WjU?si=4BgjGc2yh0CaFchI"
     },
     {
       id: "kedarnath",
@@ -71,7 +71,7 @@ const LiveDarshan = () => {
             <img
               src={stream.image}
               alt={stream.title}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              className={`w-full h-full transition-transform duration-700 group-hover:scale-110 ${stream.id === 'ram-mandir' ? 'object-contain pt-2' : 'object-cover'}`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           </>

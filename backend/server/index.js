@@ -169,6 +169,7 @@ const initializeRoutes = () => {
     app.use('/api/crm/consolidated', require('../api/routes/consolidated'));
     app.use('/api/referrals', require('../api/routes/referrals'));
     app.use('/api/crm/whatsapp', require('../api/routes/whatsapp-crm'));
+    app.use('/api/crm/email', require('../api/routes/blastmail'));
     
     // Health Check Endpoint
     app.get('/api/health', (req, res) => {

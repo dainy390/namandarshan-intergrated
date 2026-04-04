@@ -21,9 +21,9 @@ export const liveChannels: LiveChannel[] = [
         slug: "ram-mandir",
         name: "Ram Mandir",
         location: "Ayodhya, Uttar Pradesh",
-        videoUrl: "https://www.youtube.com/embed/s8TUOyVqZpY",
+        videoUrl: "https://www.youtube.com/embed/xBwfbsv3WjU?si=4BgjGc2yh0CaFchI",
         status: "Live Now",
-        customImage: "https://res.cloudinary.com/dryickpre/image/upload/v1770115084/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png",
+        customImage: "/assets/ram_mandir_live.png",
         description: "Experience the divine presence of Maryada Purushottam Prabhu Shri Ram. The Ram Janmabhoomi Teerth Kshetra in Ayodhya is the birthplace of Lord Ram, bringing millions of devotees together in prayer and devotion.",
         witnessPoints: [
             "Mangala, Bhog & Shringar Aarti",

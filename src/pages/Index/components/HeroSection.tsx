@@ -55,15 +55,15 @@ const heroSlides: HeroSlide[] = [
   //   path: "/darshan",
   //   hideOverlay: true,
   // },
-  // New: Ram Janmbhoomi VIP Darshan Banner
+  // New: Ram Navmi Special Banner (updated)
   {
-    image: "/assets/ram-mandir-banner.webp",
-    tagline: "",
-    heading: "",
-    cta: "Book Ram Lalla Darshan",
+    image: "/assets/Home_page_banner/ram-navami-offer-banner.png",
+    mobileImage: "/assets/ram_navami_mobile_banner.webp",
+    tagline: "Celebrate the birth of Lord Ram with devotion",
+    heading: "Ram Navmi Special Darshan",
+    cta: "Celebrate Now",
     path: "/darshan/ram-mandir-vipdarshan",
     hideOverlay: true,
-    mobileImage: "/assets/ram_navami_mobile_banner.webp",
     imageClassName: "object-cover object-[center_top] md:object-[center_15%]"
   },
   // // New: Mahashivratri Banner
