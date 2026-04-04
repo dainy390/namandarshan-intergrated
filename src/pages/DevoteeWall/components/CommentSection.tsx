@@ -3,6 +3,7 @@ import { Send, User, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { useAuth } from "@/context/AuthContext";
 import { getApiUrl } from "@/utils/api";
 
 interface Comment {
@@ -12,6 +13,7 @@ interface Comment {
     userAvatar?: string;
     text: string;
     createdAt: string | Date;
+    isOptimistic?: boolean;
 }
 
 interface CommentSectionProps {
@@ -31,16 +33,21 @@ const CommentSection: React.FC<CommentSectionProps> = ({
     onCommentAdded,
     onCommentDeleted 
 }) => {
+    const { user } = useAuth();
     const [commentText, setCommentText] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
 
     const handleAddComment = async () => {
         if (!commentText.trim()) return;
+        if (!currentUserId) {
+            toast.error("Please login to post comments 🙏");
+            return;
+        }
 
-        const userName = localStorage.getItem("devotee_name") || "Devotee";
-        const userId = localStorage.getItem("devotee_id") || "";
-        const userAvatar = localStorage.getItem("user.profileImage") || "";
+        const userName = user?.name || localStorage.getItem("devotee_name") || "Devotee";
+        const userId = currentUserId; 
+        const userAvatar = user?.avatar || localStorage.getItem("user.profileImage") || "";
 
         setIsSubmitting(true);
         try {
@@ -60,13 +67,18 @@ const CommentSection: React.FC<CommentSectionProps> = ({
             if (!response.ok) throw new Error('Failed to post comment');
             
             const data = await response.json(); 
-            const newComment = (Array.isArray(data) ? data[0] : data) || {
+            
+            // Extract new comment or use placeholder for optimistic UI
+            const newComment: Comment = (Array.isArray(data) ? data[0] : (data.comment || data)) || {
                 userId,
                 userName,
                 userAvatar,
                 text: commentText.trim(),
-                createdAt: new Date()
+                createdAt: new Date(),
+                _id: 'temp-' + Date.now(),
+                isOptimistic: true // Help the parent component identify this as optimistic
             };
+
             onCommentAdded(newComment);
             setCommentText("");
             toast.success("🙏 Your comment has been shared!");
@@ -113,7 +125,10 @@ const CommentSection: React.FC<CommentSectionProps> = ({
                     initialComments.map((comment, index) => (
                         <div key={comment._id || index} className="flex gap-3 group/comment animate-in fade-in slide-in-from-left-2 duration-300">
                             <div className="w-8 h-8 rounded-full bg-orange-100 flex-shrink-0 overflow-hidden border border-orange-50 flex items-center justify-center">
-                                {comment.userAvatar ? (
+                                {/* Live Identity Override for Comments: Always use current user avatar for their comments */}
+                                {(comment.userId === currentUserId && (user?.avatar || localStorage.getItem("user.profileImage"))) ? (
+                                    <img src={user?.avatar || localStorage.getItem("user.profileImage") || ""} alt={comment.userName} className="w-full h-full object-cover" />
+                                ) : comment.userAvatar ? (
                                     <img src={comment.userAvatar} alt={comment.userName} className="w-full h-full object-cover" />
                                 ) : (
                                     <User className="w-4 h-4 text-sacred-orange" />

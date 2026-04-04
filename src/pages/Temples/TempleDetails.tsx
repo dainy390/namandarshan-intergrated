@@ -249,7 +249,7 @@ const TempleDetails = () => {
                             {temple.religiousSignificanceDesc && (
                                 <div className="mt-12 bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
                                     <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                                        Religious Significance
+                                        What Makes {temple.name} Sacred for Devotees
                                     </h2>
                                     <div className="clearfix">
                                         {temple.religiousSignificanceImage && temple.religiousSignificanceImage.trim() !== "" && (
@@ -274,8 +274,23 @@ const TempleDetails = () => {
                                         Festivals Celebrated at {temple.name}
                                     </h2>
                                     <div className="flex flex-col md:flex-row-reverse gap-8 items-start">
-                                        <div className="flex-1 text-lg leading-relaxed text-muted-foreground">
-                                            {temple.festivalCelebrationsDesc}
+                                        <div className="flex-1 text-lg leading-relaxed text-muted-foreground space-y-6">
+                                            {temple.festivalCelebrationsDesc.split('\n').map((line: string, index: number) => {
+                                                const parts = line.split(':');
+                                                if (parts.length > 1) {
+                                                    const festivalName = parts[0].trim();
+                                                    const content = parts.slice(1).join(':').trim();
+                                                    return (
+                                                        <div key={index} className="mb-4">
+                                                            <h3 className="font-display text-xl font-bold text-gray-900 mb-2">
+                                                                {festivalName} Celebrations at the Temple
+                                                            </h3>
+                                                            <p>{content}</p>
+                                                        </div>
+                                                    );
+                                                }
+                                                return line.trim() ? <p key={index}>{line}</p> : null;
+                                            })}
                                         </div>
                                         {temple.festivalCelebrationsImage && (
                                             <div className="md:w-1/3 w-full shrink-0">
@@ -293,7 +308,7 @@ const TempleDetails = () => {
                             {temple.surroundingsDesc && (
                                 <div className="mt-12 mb-12">
                                     <h2 className="font-display text-3xl font-bold text-left mb-8 text-blue-600 uppercase">
-                                        Surroundings Area & <br /> <span className="text-orange-500">Attractions</span>
+                                        Sacred Places to Visit Near <br /> <span className="text-orange-500">{temple.name}</span>
                                     </h2>
                                     <div className="space-y-6">
                                         {temple.surroundingsDesc.split('\n').map((line: string, index: number) => {

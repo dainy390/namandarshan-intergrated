@@ -1,0 +1,716 @@
+﻿
+> vite_react_shadcn_ts@0.0.0 lint
+> eslint .
+
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\SEO.tsx
+    9:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   10:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   30:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  102:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\booking\BookingModal.tsx
+  59:8  warning  React Hook useEffect has a missing dependency: 'serviceName'. Either include it or remove the dependency array. If 'setFormData' needs the current value of 'serviceName', you can also switch to useReducer instead of useState and read 'serviceName' in the reducer  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\common\BlogShare.tsx
+  77:17  error  Unexpected lexical declaration in case block  no-case-declarations
+  81:17  error  Unexpected lexical declaration in case block  no-case-declarations
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\common\GlobalSearch.tsx
+  105:68  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  107:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\common\LinkifiedText.tsx
+  25:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  35:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\common\ShareGuide.tsx
+  78:17  error  Unexpected lexical declaration in case block  no-case-declarations
+  82:17  error  Unexpected lexical declaration in case block  no-case-declarations
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\crm\LeadAlertPopup.tsx
+  34:64  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\crm\MobileBookingCard.tsx
+  10:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  11:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  12:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  21:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\kundali\AIPanditChat.tsx
+  68:6   warning  React Hook useEffect has a missing dependency: 'INITIAL_MESSAGE'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  85:21  error    Unexpected any. Specify a different type                                                                            @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\kundali\KundaliSummary.tsx
+  23:6  warning  React Hook useEffect has missing dependencies: 'aiReading', 'handleGetAIReading', and 'isLoading'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\temples\DevoteeWall.tsx
+  11:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  22:90  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\theme-provider.tsx
+  84:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\RevealOnScroll.tsx
+  41:40  warning  The ref value 'ref.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'ref.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\badge.tsx
+  29:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\button.tsx
+  55:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\command.tsx
+  24:11  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\form.tsx
+  129:10  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\navigation-menu.tsx
+  111:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\sidebar.tsx
+  636:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\sonner.tsx
+  27:19  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\textarea.tsx
+  5:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\components\ui\toggle.tsx
+  37:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\context\AuthContext.tsx
+   58:8   warning  React Hook useEffect has a missing dependency: 'fetchUserFromToken'. Either include it or remove the dependency array           react-hooks/exhaustive-deps
+   80:44  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  100:23  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  115:23  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  130:23  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  145:23  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  160:23  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  197:23  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  231:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\context\SocketContext.tsx
+  15:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\hooks\useFormAbandonmentTracker.ts
+   8:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  41:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\hooks\useUserActivity.ts
+  11:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\lib\kundali\ai.ts
+  80:12  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  85:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\lib\kundali\kundali.ts
+  131:7   error  'lon' is never reassigned. Use 'const' instead  prefer-const
+  418:61  error  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\lib\kundali\kundaliExtended.ts
+  125:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\AdminActivityPanel.tsx
+  34:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\ChadhavaForm.tsx
+  52:8   warning  React Hook useEffect has a missing dependency: 'fetchChadhava'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  80:82  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  81:47  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  93:54  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  94:62  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  98:47  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\ChadhavaList.tsx
+  49:59  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  95:59  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\DarshanForm.tsx
+   90:8   warning  React Hook useEffect has a missing dependency: 'fetchDarshan'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+  114:17  error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  200:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  215:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  263:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  278:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  293:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  308:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  395:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  468:25  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\DarshanList.tsx
+  50:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  57:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  61:65  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  68:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  96:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\PrasadamForm.tsx
+  42:8   warning  React Hook useEffect has a missing dependency: 'fetchPrasadam'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  70:82  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  71:47  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  80:54  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  81:62  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  85:47  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\PrasadamList.tsx
+  49:59  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  95:59  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\PujaForm.tsx
+  43:8  warning  React Hook useEffect has a missing dependency: 'fetchPuja'. Either include it or remove the dependency array         react-hooks/exhaustive-deps
+  81:9  error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\PujaList.tsx
+   50:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  108:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\TempleForm.tsx
+  67:8  warning  React Hook useEffect has a missing dependency: 'fetchTemple'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\TempleList.tsx
+   50:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  116:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Admin\components\MediaUploader.tsx
+  65:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\AiKundali\KundaliReport.tsx
+  64:112  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  83:98   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  93:106  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  97:32   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\AdminPanel.tsx
+  185:8   warning  React Hook useEffect has missing dependencies: 'fetchAll', 'navigate', and 'toast'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  385:80  warning  React Hook useMemo has a missing dependency: 'getReportsToOptions'. Either include it or remove the dependency array                    react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\AllLeadsCRM.tsx
+   22:38  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   23:40  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   31:54  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   33:46  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   88:8   warning  React Hook useEffect has a missing dependency: 'fetchAllLeads'. Either include it or remove the dependency array                  react-hooks/exhaustive-deps
+   93:44  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   97:44  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  100:8   warning  React Hook useEffect has missing dependencies: 'selectedLead' and 'viewLead'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\AstroCRM.tsx
+   38:38  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   63:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+  107:52  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  110:8   warning  React Hook useEffect has a missing dependency: 'selectedLead'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  112:49  warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array     react-hooks/exhaustive-deps
+  125:8   warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array     react-hooks/exhaustive-deps
+  276:51  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  315:63  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\BlastMail.tsx
+   19:38  error    Unexpected any. Specify a different type                                                                                   @typescript-eslint/no-explicit-any
+   74:8   warning  React Hook useEffect has missing dependencies: 'formData' and 'toast'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  113:25  error    Unexpected any. Specify a different type                                                                                   @typescript-eslint/no-explicit-any
+  161:25  error    Unexpected any. Specify a different type                                                                                   @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\CRMDashboard.tsx
+   26:38  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+   31:48  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+   34:58  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+   36:54  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+   38:46  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+   49:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array                                    react-hooks/exhaustive-deps
+   56:8   warning  React Hook useEffect has missing dependencies: 'fetchAnalytics' and 'fetchDashboardLeads'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+   69:29  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+   72:88  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+   76:88  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+  236:49  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+  244:49  error    Unexpected any. Specify a different type                                                                                                       @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\ChadhawaCRM.tsx
+   24:38  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   42:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+   46:8   warning  React Hook useEffect has a missing dependency: 'fetchLeads'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   51:44  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   54:8   warning  React Hook useEffect has a missing dependency: 'viewLead'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+   59:44  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   62:8   warning  React Hook useEffect has a missing dependency: 'viewLead'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+  122:23  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  200:50  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  240:58  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\DarshanCRM.tsx
+   29:38  error    Unexpected any. Specify a different type                                                                                                 @typescript-eslint/no-explicit-any
+   57:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array                              react-hooks/exhaustive-deps
+  112:8   warning  React Hook useEffect has a missing dependency: 'fetchDarshanBookings'. Either include it or remove the dependency array                  react-hooks/exhaustive-deps
+  117:54  error    Unexpected any. Specify a different type                                                                                                 @typescript-eslint/no-explicit-any
+  121:54  error    Unexpected any. Specify a different type                                                                                                 @typescript-eslint/no-explicit-any
+  124:8   warning  React Hook useEffect has missing dependencies: 'selectedBooking' and 'selectedLead'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  141:8   warning  React Hook useEffect has a missing dependency: 'fetchDarshanBookings'. Either include it or remove the dependency array                  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\DevoteeTrackingCRM.tsx
+  17:38  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  18:46  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  21:60  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  32:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array       react-hooks/exhaustive-deps
+  91:8   warning  React Hook useEffect has a missing dependency: 'fetchDevotees'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\FormDumpsCRM.tsx
+   19:30  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+   31:38  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+   48:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array   react-hooks/exhaustive-deps
+  141:8   warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  173:48  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\InquiryCRM.tsx
+   25:38  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   43:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+  102:49  warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array     react-hooks/exhaustive-deps
+  107:48  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  110:8   warning  React Hook useEffect has a missing dependency: 'selectedLead'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  113:23  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  175:59  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  206:67  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\LeadTransfers.tsx
+   20:38  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   21:40  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   25:44  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   65:25  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   96:25  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  113:8   warning  React Hook useEffect has a missing dependency: 'fetchUsers'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+  122:8   warning  React Hook useEffect has a missing dependency: 'fetchPreview'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  181:25  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  323:78  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\MasterAnalytics.tsx
+   24:38  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   27:48  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   65:25  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   81:8   warning  React Hook useEffect has a missing dependency: 'fetchAnalytics'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  273:60  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\NewsletterManager.tsx
+   36:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   59:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  102:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  150:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  190:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  219:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  378:66  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\OpsCRM.tsx
+   25:38  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+   52:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array   react-hooks/exhaustive-deps
+   85:29  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+   92:74  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  102:67  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  126:43  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  178:49  warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  192:8   warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  397:73  error    Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\PackageCRM.tsx
+   30:38  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+   57:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array       react-hooks/exhaustive-deps
+  102:53  warning  React Hook useEffect has a missing dependency: 'fetchPackages'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  107:47  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  110:8   warning  React Hook useEffect has a missing dependency: 'viewLead'. Either include it or remove the dependency array       react-hooks/exhaustive-deps
+  124:8   warning  React Hook useEffect has a missing dependency: 'fetchPackages'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\PrasadamCRM.tsx
+   38:38  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   65:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array                       react-hooks/exhaustive-deps
+   69:8   warning  React Hook useEffect has a missing dependency: 'fetchLeads'. Either include it or remove the dependency array                     react-hooks/exhaustive-deps
+   74:44  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   78:44  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   81:8   warning  React Hook useEffect has missing dependencies: 'selectedLead' and 'viewLead'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  105:30  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  111:82  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  119:84  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  136:37  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  190:23  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  215:45  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  313:43  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  352:54  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\PujaCRM.tsx
+   36:38  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   63:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array                       react-hooks/exhaustive-deps
+   67:8   warning  React Hook useEffect has a missing dependency: 'fetchLeads'. Either include it or remove the dependency array                     react-hooks/exhaustive-deps
+   72:44  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   76:44  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   79:8   warning  React Hook useEffect has missing dependencies: 'selectedLead' and 'viewLead'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  151:23  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  267:43  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  308:54  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\ReferralsCRM.tsx
+   33:38  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   34:48  error    Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+   82:8   warning  React Hook useEffect has a missing dependency: 'fetchReferrals'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   96:8   warning  React Hook useEffect has a missing dependency: 'fetchReferrals'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  113:8   warning  React Hook useEffect has a missing dependency: 'fetchReferrals'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\SuggestedTemplesCRM.tsx
+   26:38  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+   27:44  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+   42:8   warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   64:46  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+   74:45  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  115:42  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\TeamStats.tsx
+  13:40  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  24:35  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  25:42  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  48:8   warning  React Hook useEffect has a missing dependency: 'fetchStats'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\WhatsappCRM.tsx
+   80:36  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   93:44  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  160:21  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  190:6   warning  React Hook useCallback has missing dependencies: 'fetchLeadInfo' and 'toast'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  297:37  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  335:21  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\AIChatbot.tsx
+  12:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  16:13  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\AIInsightsSection.tsx
+   8:14  error    Unexpected any. Specify a different type                                                                                                  @typescript-eslint/no-explicit-any
+  10:13  error    Unexpected any. Specify a different type                                                                                                  @typescript-eslint/no-explicit-any
+  22:6   warning  React Hook useEffect has a missing dependency: 'generateInsight'. Either include it or remove the dependency array                        react-hooks/exhaustive-deps
+  22:29  warning  React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\AllLeadsTable.tsx
+  48:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  66:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\CRMDataTable.tsx
+   58:21  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+   66:23  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+   97:8   warning  React Hook useEffect has a missing dependency: 'editingLead'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  119:28  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  365:81  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\CRMHeader.tsx
+   31:12  error    Unexpected any. Specify a different type                                                                 @typescript-eslint/no-explicit-any
+   39:44  error    Unexpected any. Specify a different type                                                                 @typescript-eslint/no-explicit-any
+  101:8   warning  React Hook useEffect has a missing dependency: 'user'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  103:33  error    Unexpected any. Specify a different type                                                                 @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\CRMSidebar.tsx
+   9:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\CSVImportModal.tsx
+   22:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   23:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   54:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   83:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  214:81  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  252:75  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\ConversionDetailsModal.tsx
+  14:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  15:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\DarshanFormModal.tsx
+   28:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  100:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\DarshanTable.tsx
+   43:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   64:12  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  157:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\DevoteeActivityTimeline.tsx
+  8:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\FollowUpRadar.tsx
+   60:47  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   76:53  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  139:8   warning  React Hook useEffect has a missing dependency: 'fetchTasks'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\InvoiceGeneratorModal.tsx
+  16:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  54:62  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\LeadDetailsModal.tsx
+   21:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   71:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   98:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  156:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  475:70  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\LeadFormModal.tsx
+   30:12  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  201:8   warning  React Hook useEffect has a missing dependency: 'serviceType'. Either include it or remove the dependency array. If 'setFormData' needs the current value of 'serviceType', you can also switch to useReducer instead of useState and read 'serviceType' in the reducer  react-hooks/exhaustive-deps
+  242:40  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  254:23  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\LeadStatusChart.tsx
+  60:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\OpsFormModal.tsx
+   17:12  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   52:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\OpsSidebar.tsx
+  7:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\OpsTable.tsx
+   18:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   20:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   21:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   30:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   35:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   58:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  101:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  181:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\PackageFormModal.tsx
+  13:73  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  75:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\PackageTable.tsx
+   16:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   18:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   19:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   28:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   59:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   92:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  124:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\CRM\components\WhatsAppChatModal.tsx
+   27:12  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   32:46  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+   73:26  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  161:8   warning  React Hook useCallback has missing dependencies: 'fetchLeadInfo' and 'toast'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  190:8   warning  React Hook useEffect has a missing dependency: 'fetchChats'. Either include it or remove the dependency array                     react-hooks/exhaustive-deps
+  198:41  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  233:25  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+  282:25  error    Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Chadhava\data.ts
+  19:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\DarshanBookingPage.tsx
+   26:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  350:72  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  370:75  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  385:75  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  436:65  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  507:68  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  557:67  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  583:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  639:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\NestedDarshan\DarshanNestedLayout.tsx
+  18:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\NestedDarshan\sections\ChadhavaSection.tsx
+  7:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\NestedDarshan\sections\DarshanSection.tsx
+   6:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  17:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  41:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\NestedDarshan\sections\PrasadamSection.tsx
+  7:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\NestedDarshan\sections\PujaSection.tsx
+  7:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\NestedDarshan\sections\TempleSection.tsx
+   6:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  60:68  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  79:71  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  93:71  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Darshan\index.tsx
+  65:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  74:85  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\DevoteeWall\DevoteeWallPage.tsx
+   57:40   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   77:76   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   91:54   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  133:83   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  209:61   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  234:58   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  259:50   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  260:41   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  474:77   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  474:99   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  488:117  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\DevoteeWall\components\RealDevoteeSidebar.tsx
+  27:12  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  57:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  68:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  73:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  74:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\HinduCalendar\index.tsx
+    9:11   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   10:15   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   11:10   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   12:12   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   15:16   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   16:10   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   17:12   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   18:15   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  132:73   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  132:109  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:77   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:115  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Index\components\AajKiTithiWidget.tsx
+   9:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  77:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  77:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Index\components\HeroSection.tsx
+  276:6   warning  React Hook useEffect has a missing dependency: 'handleNext'. Either include it or remove the dependency array                                         react-hooks/exhaustive-deps
+  552:46  error    React Hook "useCountUp" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Index\components\LiveDarshan.tsx
+   56:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  147:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Index\components\PremiumTemples.tsx
+  51:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\InternationalTemple.tsx
+   69:53  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+   73:57  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+   89:8   warning  React Hook useEffect has a missing dependency: 'initialData'. Either include it or remove the dependency array. If 'setTemple' needs the current value of 'initialData', you can also switch to useReducer instead of useState and read 'initialData' in the reducer  react-hooks/exhaustive-deps
+  176:76  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  197:75  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  406:81  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  467:72  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  467:80  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  473:62  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Login\index.tsx
+   41:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   41:80  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  121:57  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  133:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\MyTrips\index.tsx
+   15:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   62:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  168:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  215:97  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\PanditPortalAdmin\Dashboard.tsx
+   34:42  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   43:52  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   45:56  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   56:6   warning  React Hook useEffect has a missing dependency: 'fetchPandits'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   67:19  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+   90:19  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  113:19  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  139:19  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  162:19  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  500:81  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  548:70  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\PanditPortal\Dashboard.tsx
+   28:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   29:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   30:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   34:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   71:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  117:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  391:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\PanditPortal\Login.tsx
+  46:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\PanditPortal\Register.tsx
+   79:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   92:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  143:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Prasadam\PrasadamDetails.tsx
+   27:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  235:72  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  257:74  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  445:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  446:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Prasadam\components\PrasadamCard.tsx
+  7:11  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Prasadam\index.tsx
+  35:57  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  37:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  83:62  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Puja\PujaDetails.tsx
+  19:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Puja\index.tsx
+  29:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Temples\NewTemplesPage.tsx
+   12:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  117:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Temples\SuggestTemple.tsx
+  114:8  warning  React Hook useEffect has an unnecessary dependency: 'location.pathname'. Either exclude it or remove the dependency array. Outer scope values like 'location.pathname' aren't valid dependencies because mutating them doesn't re-render the component  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Temples\TempleDetails.tsx
+   25:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  326:64  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  389:88  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Temples\index.tsx
+   73:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   74:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   77:68  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   82:89  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   89:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  190:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\ThankYou.tsx
+  44:8  warning  React Hook useEffect has a missing dependency: 'handleRedirect'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Yatra\components\RegionTabs.tsx
+  12:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  19:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\pages\Yatra\index.tsx
+  291:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\types\darshan.ts
+  72:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\utils\api.ts
+  46:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\src\utils\crm.ts
+  22:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  36:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  38:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  40:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\roya6\OneDrive\Desktop\Naman-newfront\namandarshan\tailwind.config.ts
+  137:13  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+Γ£û 460 problems (379 errors, 81 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

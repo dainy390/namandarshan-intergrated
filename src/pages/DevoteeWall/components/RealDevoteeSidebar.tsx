@@ -100,6 +100,14 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            
+            // Limit to 2MB
+            if (file.size > 2 * 1024 * 1024) {
+                toast.error("Sacred photos must be smaller than 2MB for the wall 🙏");
+                return;
+            }
+
             const reader = new FileReader();
             reader.onloadend = async () => {
                 const base64String = reader.result as string;
@@ -117,12 +125,20 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                     setIsSaving(false);
                 }
             };
-            reader.readAsDataURL(e.target.files[0]);
+            reader.readAsDataURL(file);
         }
     };
 
     const handleBannerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+
+            // Limit to 2MB
+            if (file.size > 2 * 1024 * 1024) {
+                toast.error("Banners must be smaller than 2MB 🙏");
+                return;
+            }
+
             const reader = new FileReader();
             reader.onloadend = async () => {
                 const base64String = reader.result as string;
@@ -139,7 +155,7 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                     setIsSaving(false);
                 }
             };
-            reader.readAsDataURL(e.target.files[0]);
+            reader.readAsDataURL(file);
         }
     };
 
