@@ -206,6 +206,7 @@ const TempleDetails = () => {
               </div>
             </div>
           </div>
+        </div>
 
 
         {/* Breadcrumb and Share */}
