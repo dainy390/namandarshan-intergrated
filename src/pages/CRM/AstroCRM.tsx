@@ -343,6 +343,10 @@ const AstroCRM = () => {
                                                     onUpdate={fetchData}
                                                     type="merged"
                                                     leadName={item.userDetails?.name}
+                                                    serviceType={item.serviceName || "Astro Consultation"}
+                                                    bookingType={item.type || "Astro"}
+                                                    contactNumber={item.userDetails?.whatsapp || item.userDetails?.mobile}
+                                                    currentStatus={item.status}
                                                     modelType="booking"
                                                 />
                                             </TableCell>

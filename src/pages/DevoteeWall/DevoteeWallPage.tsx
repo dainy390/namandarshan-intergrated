@@ -4,20 +4,20 @@ import { useAuth } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getApiBaseUrl } from "@/utils/api";
 import PostCreationBox from "./components/PostCreationBox";
 import RealDevoteeSidebar from "./components/RealDevoteeSidebar";
-import { 
-    devoteeContributions as initialMockPosts, 
-    devoteeJourneys, 
-    devoteeReviews 
+import {
+    devoteeContributions as initialMockPosts,
+    devoteeJourneys,
+    devoteeReviews
 } from "@/data/devoteeWallData";
-import { 
-    Heart, 
-    MessageCircle, 
-    Share2, 
-    MoreHorizontal, 
-    ChevronDown, 
+import {
+    Heart,
+    MessageCircle,
+    Share2,
+    MoreHorizontal,
+    ChevronDown,
     Search,
     MapPin,
     Calendar,
@@ -29,21 +29,21 @@ import { Button } from "@/components/ui/button";
 import CommentSection from "./components/CommentSection";
 import ShareWaveMenu from "./components/ShareWaveMenu";
 import { io } from "socket.io-client";
-import { 
-    DropdownMenu, 
-    DropdownMenuTrigger, 
-    DropdownMenuContent, 
-    DropdownMenuItem 
+import {
+    DropdownMenu,
+    DropdownMenuTrigger,
+    DropdownMenuContent,
+    DropdownMenuItem
 } from "@/components/ui/dropdown-menu";
-import { 
-    AlertDialog, 
-    AlertDialogAction, 
-    AlertDialogCancel, 
-    AlertDialogContent, 
-    AlertDialogDescription, 
-    AlertDialogFooter, 
-    AlertDialogHeader, 
-    AlertDialogTitle 
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle
 } from "@/components/ui/alert-dialog";
 import { Trash2, Edit3 } from "lucide-react";
 import { toast } from "sonner";
@@ -65,31 +65,36 @@ const DevoteeWallPage: React.FC = () => {
         try {
             // 1. Fetch from New Dedicated Dedicated Posts API
             const response = await fetch(getApiUrl('/api/posts'));
-            
+
             let dbPosts = [];
             if (response.ok) {
                 dbPosts = await response.json();
             } else {
                 console.warn(`[API] Posts fetch failed with status ${response.status}`);
             }
-            
+
             // 2. Map DB posts to our UI structure
-            const mappedDbPosts = Array.isArray(dbPosts) ? dbPosts.map((p: any) => ({ 
-                ...p, 
+            const mappedDbPosts = Array.isArray(dbPosts) ? dbPosts.map((p: any) => ({
+                ...p,
                 id: p._id || p.id,
-                userName: p.userName || "Blessed Devotee", 
+                userName: p.userName || "Blessed Devotee",
                 userAvatar: p.userAvatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p._id || 'spiritual'}`,
                 comment: p.description || "",
-                image: (p.image && typeof p.image === 'string') 
-                    ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image)) 
+                image: (p.image && typeof p.image === 'string')
+                    ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image))
                     : null,
                 location: p.placeName ? `${p.placeName}${p.stateName ? ', ' + p.stateName : ''}` : (p.location || "Sacred Space"),
                 templeName: p.templeName || "Sacred Temple",
                 date: p.createdAt ? (new Date(p.createdAt).toLocaleDateString() === new Date().toLocaleDateString() ? 'Today' : new Date(p.createdAt).toLocaleDateString()) : 'Recently',
-                likes: p.likes || Math.floor(Math.random() * 50) + 10,
-                targetLikes: p.targetLikes || Math.floor(Math.random() * 101) + 400 
+                likes: p.likes || 0, // No more randomness - show real DB value
+                targetLikes: p.targetLikes || 500,
+                comments: (p.comments || []).map((c: any) => ({
+                    ...c,
+                    userName: c.userName || c.user || "Devotee",
+                    userAvatar: c.userAvatar || ""
+                }))
             })) : [];
-            
+
             // 3. Merge with Mocks (DB posts at the top)
             const allPosts = [...mappedDbPosts, ...initialMockPosts];
             setPosts(allPosts);
@@ -106,8 +111,9 @@ const DevoteeWallPage: React.FC = () => {
         loadAllPosts();
 
         // Socket.io for Real-time Global Updates
-        const socket = io(window.location.origin.replace('3000', '5001')); // Assuming server on 5001
-        
+        const apiBaseUrl = getApiBaseUrl();
+        const socket = io(apiBaseUrl);
+
         socket.on('wall_post_global', (newPost) => {
             setPosts(prev => [newPost, ...prev]);
         });
@@ -117,8 +123,38 @@ const DevoteeWallPage: React.FC = () => {
         });
 
         socket.on('wall_comment_global', ({ postId, comment }) => {
-            setPosts(prev => prev.map(p => 
-                p.id === postId ? { ...p, comments: [comment, ...(p.comments || [])] } : p
+            setPosts(prev => prev.map(p => {
+                if (p.id !== postId) return p;
+                
+                // 1. Check if the comment already exists by real ID (standard check)
+                const alreadyExists = p.comments?.some((existing: any) => 
+                    (existing._id && existing._id === comment._id) || 
+                    (existing.id && existing.id === comment.id)
+                );
+                if (alreadyExists) return p;
+
+                // 2. Optimistic Sync: Check for a matching temporary comment from the same user
+                const optimisticMatchIndex = (p.comments || []).findIndex((c: any) => 
+                    c.isOptimistic && 
+                    c.userId === comment.userId && 
+                    c.text === comment.text
+                );
+
+                if (optimisticMatchIndex !== -1) {
+                    // Replace the optimistic comment with the real one from the server
+                    const updatedComments = [...(p.comments || [])];
+                    updatedComments[optimisticMatchIndex] = { ...comment, isOptimistic: false };
+                    return { ...p, comments: updatedComments };
+                }
+
+                // 3. New comment from another user (or non-optimistic local)
+                return { ...p, comments: [comment, ...(p.comments || [])] };
+            }));
+        });
+
+        socket.on('wall_comment_deleted', ({ postId, commentId }) => {
+            setPosts(prev => prev.map(p =>
+                p.id === postId ? { ...p, comments: (p.comments || []).filter((c: any) => c._id !== commentId) } : p
             ));
         });
 
@@ -135,18 +171,21 @@ const DevoteeWallPage: React.FC = () => {
 
         window.addEventListener("naman_post_created", handleNewPost);
         window.addEventListener("naman_post_deleted", handleNewPost);
-        
+
         // Auto-like Simulation Interval (Every 3 seconds)
         const autoLikeInterval = setInterval(() => {
             setPosts(currentPosts => {
                 let hasChanges = false;
                 const nextPosts = currentPosts.map(post => {
-                    if (post.likes < (post.targetLikes || 500)) {
+                    // Only simulate visual growth for mock posts (real posts are handled by server cron)
+                    const isMockPost = !post._id;
+
+                    if (isMockPost && post.likes < (post.targetLikes || 500)) {
                         hasChanges = true;
                         const increment = Math.floor(Math.random() * 4) + 1;
-                        return { 
-                            ...post, 
-                            likes: Math.min(post.likes + increment, post.targetLikes || 500) 
+                        return {
+                            ...post,
+                            likes: Math.min(post.likes + increment, post.targetLikes || 500)
                         };
                     }
                     return post;
@@ -171,7 +210,7 @@ const DevoteeWallPage: React.FC = () => {
         }
 
         // Optimistic UI update
-        setPosts(prev => prev.map(p => 
+        setPosts(prev => prev.map(p =>
             p.id === postId ? { ...p, likes: p.likes + 1, isLiked: true } : p
         ));
 
@@ -192,7 +231,7 @@ const DevoteeWallPage: React.FC = () => {
     };
 
     const handleCommentAdded = (postId: string, newComment: any) => {
-        setPosts(prev => prev.map(p => 
+        setPosts(prev => prev.map(p =>
             p.id === postId ? { ...p, comments: [newComment, ...(p.comments || [])] } : p
         ));
     };
@@ -203,11 +242,11 @@ const DevoteeWallPage: React.FC = () => {
             navigate("/login", { state: { from: location.pathname } });
             return;
         }
-        
+
         if (!postToDelete) return;
 
         const id = postToDelete;
-        
+
         // Optimistic UI update
         setPosts(prev => prev.filter(p => p.id !== id));
         setPostToDelete(null);
@@ -252,15 +291,15 @@ const DevoteeWallPage: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-[#FAFAFA] flex flex-col font-sans">
-            <SEO 
-                title="Devotee Wall | Connect with Spiritual Community" 
+            <SEO
+                title="Devotee Wall | Connect with Spiritual Community"
                 description="Share your darshan experiences, photos, and connect with millions of devotees on NamanDarshan."
             />
             <Header />
 
             <main className="flex-grow pt-48 md:pt-[240px] pb-20">
                 <div className="container max-w-[1400px] mx-auto px-4 md:px-6">
-                    
+
                     {/* Welcome Header */}
                     <div className="mb-8 space-y-4 animate-in fade-in slide-in-from-top-4 duration-700 text-center flex flex-col items-center">
                         <div className="flex items-center gap-3 justify-center">
@@ -272,12 +311,12 @@ const DevoteeWallPage: React.FC = () => {
                             Welcome to <span className="text-gradient-sacred">Devotee Wall</span>
                         </h1>
                         <p className="text-base md:text-lg text-muted-foreground font-medium max-w-2xl leading-relaxed mx-auto">
-                            A sacred space for the Naman Parivaar to share their divine experiences, DARSHAN journeys, and spiritual breakthroughs with 40 million+ devotees across the globe.
+                            A sacred space for the Naman Parivaar to share their divine experiences, DARSHAN journeys, and spiritual breakthroughs with 4 million+ devotees across the globe.
                         </p>
                     </div>
 
                     <div className="grid lg:grid-cols-12 gap-10">
-                        
+
                         {/* Mobile Profile & Photos (Top) */}
                         <div className="lg:hidden flex flex-col gap-8 order-1">
                             <RealDevoteeSidebar journeys={devoteeJourneys} reviews={devoteeReviews} posts={posts} showProfileOnly />
@@ -285,7 +324,7 @@ const DevoteeWallPage: React.FC = () => {
 
                         {/* Left Feed Section (col-span-8) */}
                         <div className="lg:col-span-8 space-y-8 order-2">
-                            
+
                             {/* Layout-stable container for PostCreationBox */}
                             <div className={`transition-all duration-500 ease-in-out ${isUserAuthenticated ? 'min-h-[160px] opacity-100 mb-8' : 'min-h-0 h-0 opacity-0 mb-0 overflow-hidden'}`}>
                                 {isUserAuthenticated && <PostCreationBox />}
@@ -321,7 +360,14 @@ const DevoteeWallPage: React.FC = () => {
                                         <div className="flex items-center justify-between mb-5">
                                             <div className="flex items-center gap-4">
                                                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-orange-50 shadow-sm flex items-center justify-center bg-sacred-orange">
-                                                    {post.userAvatar ? (
+                                                    {/* Live Identity Override: Always show current user's latest avatar on their own posts */}
+                                                    {((user?._id === post.userId || post.isLocal) && (user?.avatar || localStorage.getItem("user.profileImage"))) ? (
+                                                        <img 
+                                                            src={user?.avatar || localStorage.getItem("user.profileImage") || ""} 
+                                                            alt={post.userName} 
+                                                            className="w-full h-full object-cover" 
+                                                        />
+                                                    ) : post.userAvatar ? (
                                                         <img src={post.userAvatar} alt={post.userName} className="w-full h-full object-cover" />
                                                     ) : (
                                                         <span className="text-white text-lg font-bold">ॐ</span>
@@ -345,7 +391,7 @@ const DevoteeWallPage: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            
+
                                             {/* Post Options Menu (Only for owner or local posts) */}
                                             {(user?._id === post.userId || post.isLocal) && (
                                                 <DropdownMenu>
@@ -359,7 +405,7 @@ const DevoteeWallPage: React.FC = () => {
                                                             <Edit3 className="w-4 h-4" />
                                                             Edit Post
                                                         </DropdownMenuItem>
-                                                        <DropdownMenuItem 
+                                                        <DropdownMenuItem
                                                             onClick={() => setPostToDelete(post.id)}
                                                             className="flex items-center gap-2 p-3 text-sm font-bold text-red-500 hover:text-red-600 rounded-xl focus:bg-red-50 cursor-pointer"
                                                         >
@@ -386,10 +432,10 @@ const DevoteeWallPage: React.FC = () => {
                                         {/* Post Image */}
                                         {post.image && (
                                             <div className="relative rounded-[28px] overflow-hidden mb-6 border border-orange-50/50 group/image">
-                                                <img 
-                                                    src={post.image} 
-                                                    alt={post.templeName} 
-                                                    className="w-full h-auto max-h-[500px] object-cover transition-transform duration-700 group-hover/image:scale-[1.02]" 
+                                                <img
+                                                    src={post.image}
+                                                    alt={post.templeName}
+                                                    className="w-full h-auto max-h-[500px] object-cover transition-transform duration-700 group-hover/image:scale-[1.02]"
                                                 />
                                                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover/image:opacity-100 transition-opacity" />
                                             </div>
@@ -399,7 +445,7 @@ const DevoteeWallPage: React.FC = () => {
                                         <div className="flex flex-col pt-4 border-t border-orange-50">
                                             <div className="flex items-center justify-between">
                                                 <div className="flex items-center gap-6">
-                                                    <button 
+                                                    <button
                                                         onClick={() => handleLike(post.id)}
                                                         className="flex items-center gap-2 text-gray-500 hover:text-sacred-orange transition-colors group/btn"
                                                     >
@@ -408,7 +454,7 @@ const DevoteeWallPage: React.FC = () => {
                                                         </div>
                                                         <span className="text-sm font-black tracking-tight">{post.likes}</span>
                                                     </button>
-                                                    <button 
+                                                    <button
                                                         onClick={() => toggleComments(post.id)}
                                                         className={`flex items-center gap-2 transition-colors group/btn-c ${expandedComments.has(post.id) ? 'text-blue-500' : 'text-gray-500 hover:text-blue-500'}`}
                                                     >
@@ -417,17 +463,17 @@ const DevoteeWallPage: React.FC = () => {
                                                         </div>
                                                         <span className="text-sm font-black tracking-tight">{post.commentsCount || (post.comments ? post.comments.length : 0)}</span>
                                                     </button>
-                                                    
+
                                                     {activeShareId === post.id ? (
                                                         <div className="relative animate-in slide-in-from-left-4 duration-300">
-                                                            <ShareWaveMenu 
-                                                                postId={post.id} 
-                                                                postTitle={post.templeName} 
+                                                            <ShareWaveMenu
+                                                                postId={post.id}
+                                                                postTitle={post.templeName}
                                                                 onClose={() => setActiveShareId(null)}
                                                             />
                                                         </div>
                                                     ) : (
-                                                        <button 
+                                                        <button
                                                             onClick={() => setActiveShareId(post.id)}
                                                             className="flex items-center gap-2 text-gray-500 hover:text-green-500 transition-colors group/btn-s"
                                                         >
@@ -438,9 +484,9 @@ const DevoteeWallPage: React.FC = () => {
                                                         </button>
                                                     )}
                                                 </div>
-                                                
+
                                                 <div className="hidden sm:flex -space-x-2">
-                                                    {[1,2,3].map(i => (
+                                                    {[1, 2, 3].map(i => (
                                                         <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-orange-100 p-0.5">
                                                             <div className="w-full h-full rounded-full bg-orange-200" />
                                                         </div>
@@ -453,10 +499,28 @@ const DevoteeWallPage: React.FC = () => {
 
                                             {/* Comment Section (Expanding) */}
                                             {expandedComments.has(post.id) && (
-                                                <CommentSection 
-                                                    postId={post.id} 
-                                                    initialComments={post.comments || []} 
+                                                <CommentSection
+                                                    postId={post.id}
+                                                    postOwnerId={post.userId}
+                                                    currentUserId={(user as any)?._id || (user as any)?.id || null}
+                                                    initialComments={post.comments || []}
                                                     onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                    onCommentDeleted={(commentId) => {
+                                                        const isIndex = !isNaN(Number(commentId));
+                                                        setPosts(prev => prev.map(p => {
+                                                            if (p.id !== post.id) return p;
+
+                                                            const currentComments = [...(p.comments || [])];
+                                                            if (isIndex) {
+                                                                // Remove by index for mock comments
+                                                                currentComments.splice(Number(commentId), 1);
+                                                            } else {
+                                                                // Remove by real MongoDB ID
+                                                                return { ...p, comments: currentComments.filter((c: any) => (c._id || c.id) !== commentId) };
+                                                            }
+                                                            return { ...p, comments: currentComments };
+                                                        }));
+                                                    }}
                                                 />
                                             )}
                                         </div>
@@ -466,8 +530,8 @@ const DevoteeWallPage: React.FC = () => {
                                 {/* Load More Button */}
                                 {visibleItems < posts.length && (
                                     <div className="flex justify-center pt-8">
-                                        <Button 
-                                            onClick={loadMore} 
+                                        <Button
+                                            onClick={loadMore}
                                             disabled={isLoading}
                                             className="h-14 px-10 rounded-[20px] bg-white border border-orange-100 text-sacred-orange font-black uppercase tracking-widest hover:bg-orange-50 hover:scale-105 transition-all shadow-sm"
                                         >
@@ -508,7 +572,7 @@ const DevoteeWallPage: React.FC = () => {
                         <AlertDialogCancel className="h-12 px-6 rounded-2xl border-orange-100 text-gray-500 font-bold hover:bg-orange-50 transition-all outline-none">
                             Keep Story
                         </AlertDialogCancel>
-                        <AlertDialogAction 
+                        <AlertDialogAction
                             onClick={handleDelete}
                             className="h-12 px-8 rounded-2xl bg-red-500 text-white font-bold hover:bg-red-600 transition-all border-none outline-none"
                         >

@@ -11,7 +11,7 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 
 const FloatingActionButtons = () => {
     const location = useLocation();
-    const whatsappUrl = "https://api.whatsapp.com/send/?phone=919311973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0";
+    const whatsappUrl = "https://api.whatsapp.com/send/?phone=918796973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0";
 
     // Hide on CRM and Ops pages
     const isHidden = location.pathname.startsWith('/crm') || location.pathname.startsWith('/ops') || location.pathname.startsWith('/admin');

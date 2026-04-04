@@ -262,7 +262,7 @@ const VedicConsultants = () => {
 
                                         <div className="flex gap-2">
                                             <a
-                                                href={`https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(`Namaste 🙏\n\nI would like to book a Consultation with ${pundit.name}.`)}&type=phone_number&app_absent=0`}
+                                                href={`https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(`Namaste 🙏\n\nI would like to book a Consultation with ${pundit.name}.`)}&type=phone_number&app_absent=0`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="flex-1 text-center bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5"

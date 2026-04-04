@@ -9,7 +9,7 @@ import TopBar from "./TopBar";
 import GlobalSearch from "@/components/common/GlobalSearch";
 
 const Header = () => {
-  const { isUserAuthenticated, logoutUser, user } = useAuth();
+  const { isUserAuthenticated, isLoading, logoutUser, user } = useAuth();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -74,7 +74,10 @@ const Header = () => {
                 Join Naman Parivaar
               </a>
 
-              {isUserAuthenticated ? (
+              {isLoading ? (
+                // Subtle placeholder while auth is loading
+                <div className="w-24 h-9 bg-gray-100 animate-pulse rounded-full" />
+              ) : isUserAuthenticated ? (
                 <>
                   <Link to="/my-trips">
                     <Button variant="outline" size="sm" className="rounded-full gap-2">
@@ -190,6 +193,19 @@ const Header = () => {
                 </div>
               </div>
             </div>
+
+            {/* Devotee Wall Link */}
+            <Link
+              to="/devotee-wall"
+              className={`font-medium transition-colors ${location.pathname === "/devotee-wall"
+                ? "text-divine-blue font-semibold"
+                : isAtTop
+                  ? "text-primary-foreground hover:text-divine-blue"
+                  : "text-primary-foreground/90 hover:text-primary-foreground"
+                }`}
+            >
+              Devotee Wall
+            </Link>
           </div>
         </div>
       </div>
@@ -312,6 +328,18 @@ const Header = () => {
                   </Link>
                 </div>
               </div>
+
+              {/* Mobile Devotee Wall Link */}
+              <Link
+                to="/devotee-wall"
+                className={`px-4 py-3 rounded-lg transition-colors font-medium ${location.pathname === "/devotee-wall"
+                  ? "bg-secondary text-primary font-bold"
+                  : "text-foreground hover:bg-secondary"
+                  }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Devotee Wall
+              </Link>
 
               <hr className="my-2 border-border" />
               {isUserAuthenticated ? (

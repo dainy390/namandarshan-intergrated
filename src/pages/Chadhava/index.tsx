@@ -311,7 +311,7 @@ const Chadhava = () => {
                                 type="tel"
                                 value={formData.phone}
                                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                placeholder="+91 93119 73199"
+                                placeholder="+9187969 73199"
                             />
                         </div>
 

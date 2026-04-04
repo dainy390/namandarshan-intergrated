@@ -253,6 +253,10 @@ const DarshanTable = ({ bookings, onRefresh, onEdit, onView, user, sortConfig, o
                                             onUpdate={onRefresh}
                                             type="merged"
                                             leadName={booking.userDetails?.name}
+                                            serviceType={booking.serviceName || booking.type}
+                                            bookingType={booking.source || "Website"}
+                                            contactNumber={booking.userDetails?.whatsapp || booking.userDetails?.mobile}
+                                            currentStatus={booking.status}
                                             modelType="booking"
                                         />
                                     </TableCell>

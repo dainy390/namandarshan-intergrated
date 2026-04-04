@@ -9,6 +9,7 @@ const PostCreationBox: React.FC = () => {
     const [inputText, setInputText] = useState("");
     const [selectedImage, setSelectedImage] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
+    const [compressedFile, setCompressedFile] = useState<File | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { user } = useAuth();
     const [userProfileImage, setUserProfileImage] = useState<string | null>(user?.avatar || localStorage.getItem("user.profileImage"));
@@ -22,6 +23,13 @@ const PostCreationBox: React.FC = () => {
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
+            
+            // Limit to 2MB
+            if (file.size > 2 * 1024 * 1024) {
+                toast.error("Images must be smaller than 2MB 🙏");
+                return;
+            }
+
             setSelectedImage(file);
             
             const reader = new FileReader();
@@ -52,9 +60,14 @@ const PostCreationBox: React.FC = () => {
                     const ctx = canvas.getContext('2d');
                     ctx?.drawImage(img, 0, 0, width, height);
                     
-                    // Convert to compressed JPG base64
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-                    setImagePreview(dataUrl);
+                    // Convert to compressed JPG for submission and preview
+                    canvas.toBlob((blob) => {
+                        if (blob) {
+                            const sacredFile = new File([blob], "spiritual-journey.jpg", { type: 'image/jpeg' });
+                            setCompressedFile(sacredFile);
+                            setImagePreview(URL.createObjectURL(sacredFile));
+                        }
+                    }, 'image/jpeg', 0.7);
                 };
                 img.src = reader.result as string;
             };
@@ -65,6 +78,7 @@ const PostCreationBox: React.FC = () => {
     const removeImage = () => {
         setSelectedImage(null);
         setImagePreview(null);
+        setCompressedFile(null);
         if (fileInputRef.current) fileInputRef.current.value = "";
     };
 
@@ -78,9 +92,15 @@ const PostCreationBox: React.FC = () => {
         try {
             const data = new FormData();
             data.append("description", inputText);
-            if (selectedImage) {
+            
+            if (compressedFile) {
+                // Sacred Compression: Convert the compressed file for upload
+                data.append("image", compressedFile);
+            } else if (selectedImage) {
+                // Fallback for non-compressed images
                 data.append("image", selectedImage);
             }
+            
             data.append("postType", "devotee_story");
             
             // Add user identity
@@ -89,12 +109,25 @@ const PostCreationBox: React.FC = () => {
             // Prioritize the real profile image from user context or localStorage
             const userAvatar = user?.avatar || localStorage.getItem("user.profileImage") || 
                               (user?.email ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}` : "");
+
+            // Avoid sending huge base64 strings in the metadata if they exceed 2MB
+            const optimizedAvatar = (userAvatar?.startsWith('data:') && userAvatar.length > 2000000) 
+                ? (user?.email ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}` : "")
+                : userAvatar;
+
+            console.log(`[PostCreation] Payload breakdown:
+              - Image Blob Size: ${compressedFile ? (compressedFile.size / 1024).toFixed(2) : 0} KB
+              - Avatar Size: ${(optimizedAvatar?.length || 0) / 1024} KB
+              - Total Body Length: ~${(JSON.stringify({ description: inputText, userId: user?._id, userName, userAvatar: optimizedAvatar }).length / 1024).toFixed(2)} KB
+            `);
                 
             data.append("userId", user?._id || "");
             data.append("userName", userName);
-            data.append("userAvatar", userAvatar);
+            data.append("userAvatar", optimizedAvatar);
+            data.append("userEmail", user?.email || "");
 
-            const response = await fetch(getApiUrl("/api/posts"), {
+            const targetUrl = getApiUrl("/api/posts");
+            const response = await fetch(targetUrl, {
                 method: "POST",
                 body: data
             });
@@ -110,11 +143,20 @@ const PostCreationBox: React.FC = () => {
                 toast.success("🙏 Your sacred journey has been shared with the community!");
             } else {
                 const errData = await response.json();
-                toast.error(errData.message || "Failed to share post.");
+                console.error(`[API Error] Status: ${response.status} at ${targetUrl}:`, errData);
+                toast.error(errData.message || `Failed to connect to the sacred gateway (Status ${response.status}).`);
             }
         } catch (err) {
-            console.error("Post error:", err);
-            toast.error("Something went wrong. Please check your connection.");
+            const currentApi = getApiUrl("/api/posts");
+            console.error(`[Network Error] Failed to reach ${currentApi}:`, err);
+            
+            if (window.location.protocol === "https:" && currentApi.startsWith("http://")) {
+                toast.error("Blocked: Mixed Content. Your production site is HTTPS but your API is HTTP. Please contact support.");
+            } else if (err instanceof TypeError && err.message.includes('Content Security Policy')) {
+                toast.error("Content Security Policy Blocked the request. Please check your browser or contact the divine administrator.");
+            } else {
+                toast.error(`Divine Connection Error. The sacred gateway at namandarshan.com could not be reached. (Details in Console)`);
+            }
         } finally {
             setIsSubmitting(false);
         }

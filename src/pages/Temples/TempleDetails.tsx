@@ -206,7 +206,7 @@ const TempleDetails = () => {
               </div>
             </div>
           </div>
-        </div>
+
 
         {/* Breadcrumb and Share */}
         <div className="bg-muted py-4 border-b">

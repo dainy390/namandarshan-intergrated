@@ -14,6 +14,14 @@ interface TakeLeadCellProps {
     endpoint?: string; // Optional custom endpoint
     /** Lead/devotee name for display in the Next Action modal */
     leadName?: string;
+    /** Current service type */
+    serviceType?: string;
+    /** Current booking type */
+    bookingType?: string;
+    /** Contact number */
+    contactNumber?: string;
+    /** Current status */
+    currentStatus?: string;
     /**
      * Model type used to determine nextAction field shape.
      * "lead" → { action, dueDate, notes }
@@ -31,6 +39,10 @@ const TakeLeadCell = ({
     type,
     endpoint,
     leadName,
+    serviceType,
+    bookingType,
+    contactNumber,
+    currentStatus,
     modelType = "booking",
 }: TakeLeadCellProps) => {
     const { toast } = useToast();
@@ -157,6 +169,10 @@ const TakeLeadCell = ({
                         endpoint={nextActionEndpoint}
                         modelType={modelType}
                         leadName={leadName}
+                        serviceType={serviceType}
+                        bookingType={bookingType}
+                        contactNumber={contactNumber}
+                        currentStatus={currentStatus}
                         onSuccess={handleNextActionSuccess}
                     />
                 )}
@@ -179,6 +195,10 @@ const TakeLeadCell = ({
                     endpoint={nextActionEndpoint}
                     modelType={modelType}
                     leadName={leadName}
+                    serviceType={serviceType}
+                    bookingType={bookingType}
+                    contactNumber={contactNumber}
+                    currentStatus={currentStatus}
                     onSuccess={handleNextActionSuccess}
                 />
             )}

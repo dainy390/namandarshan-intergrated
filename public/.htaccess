@@ -14,9 +14,16 @@
     # Referrer Policy
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # Content Security Policy (Comprehensive)
-    # Added all external domains for Google Fonts, GTM, YouTube, Groq, Backend API, and images.
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google.com https://*.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gstatic.com; img-src 'self' data: https: https://res.cloudinary.com https://*.gstatic.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.namandarshan.com wss://api.namandarshan.com https://api.groq.com https://*.google-analytics.com https://*.googletagmanager.com https://*.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://*.googletagmanager.com https://naman-kheel.vercel.app; base-uri 'self'; object-src 'none'; frame-ancestors 'self';"
+   # Content Security Policy (Comprehensive)
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.google.com https://*.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gstatic.com; img-src 'self' data: blob: https: https://res.cloudinary.com https://*.gstatic.com https://*.google-analytics.com https://*.googletagmanager.com https://api.dicebear.com https://namandarshan-bucket.s3.ap-south-1.amazonaws.com; connect-src 'self' https://api.namandarshan.com wss://api.namandarshan.com https://api.groq.com https://*.google-analytics.com https://*.googletagmanager.com https://*.googleapis.com https://api.dicebear.com https://namandarshan-bucket.s3.ap-south-1.amazonaws.com; font-src 'self' https://fonts.gstatic.com data: https:; frame-src 'self' https://www.youtube.com https://*.googletagmanager.com https://naman-kheel.vercel.app; base-uri 'self'; object-src 'none'; frame-ancestors 'self';"
+
+    # Noindex specific page
+    SetEnvIf Request_URI "^/elementor-hf/packages-2/?$" noindex_page=1
+    Header set X-Robots-Tag "noindex, nofollow" env=noindex_page
+
+    # Noindex robots.txt
+    SetEnvIf Request_URI "^/robots\.txt$" noindex_robots=1
+    Header set X-Robots-Tag "noindex, nofollow" env=noindex_robots
 </IfModule>
 
 # ------------------------------------------------------------------------------
@@ -39,11 +46,10 @@
 
   # Block Common Scanner/Bot User-Agents
   RewriteCond %{HTTP_USER_AGENT} ^.(libwww-perl|curl|wget|python|nikto|scan|sqlmap|nmap). [NC,OR]
-  # Block requests with empty User-Agent
   RewriteCond %{HTTP_USER_AGENT} ^$
   RewriteRule ^(.*)$ - [F,L]
 
-  # Block HTTP Request Methods that shouldn't typically be used on a frontend app
+  # Block HTTP Request Methods
   RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|OPTIONS|HEAD) [NC]
   RewriteRule ^.* - [F,L]
 </IfModule>
@@ -122,6 +128,30 @@ Redirect 301 /vindhyachal-temple-mirzapur https://namandarshan.com/temples/vindh
 Redirect 301 /virupaksha-temple https://namandarshan.com/temples/virupaksha-temple
 Redirect 301 /yamunotri-temple https://namandarshan.com/temples/yamunotri-dham-temple
 Redirect 301 /temple https://namandarshan.com/temples
+Redirect 301 /tour/sai-baba-mandir https://namandarshan.com/temples/sai-baba-mandir
+Redirect 301 /travel/birla-mandir-hyderabad-telangana https://namandarshan.com/temples/birla-mandir-temple
+Redirect 301 /travel/palani-murugan-temple https://namandarshan.com/temples/palani-murugan-temple
+Redirect 301 /travel/ranganathaswamy-temple https://namandarshan.com/temples/ranganathaswamy-temple
+Redirect 301 /travel/ram-janmabhoomi https://namandarshan.com/temples/ram-janmabhoomi
+Redirect 301 /travel/the-golden-temple https://namandarshan.com/temples/the-golden-temple
+Redirect 301 /tour/kanyakumari-amman-temple https://namandarshan.com/temples/kanyakumari-amman-temple
+Redirect 301 /tour/belur-math https://namandarshan.com/temples/belur-math
+Redirect 301 /travel/kedarnath-temple https://namandarshan.com/temples/kedarnath-temple
+Redirect 301 /2024/02/14/vaishno-devi-yatra https://namandarshan.com/temples/vaishno-devi
+Redirect 301 /haridwar-maha-rudrabhishek https://namandarshan.com/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava
+Redirect 301 /travel/ram-janmabhoomi-2-2-2 https://namandarshan.com/temples/ram-janmabhoomi
+Redirect 301 /travel-category/trimbakeshwar-jyotirlinga https://namandarshan.com/temples/trimbakeshwar-jyotirlinga
+Redirect 301 /travel-category/mahakaleshwar-jyotirlinga https://namandarshan.com/temples/mahakaleshwar-jyotirlinga
+Redirect 301 /travel-category/trimbakeshwar-jyotirlinga https://namandarshan.com/temples/trimbakeshwar-jyotirlinga
+Redirect 301 /travel/kashi-vishwanath-temple https://namandarshan.com/temples/kashi-vishwanath-temple
+Redirect 301 /travel/gangotri-temple https://namandarshan.com/temples/gangotri-temple
+Redirect 301 /travel/iskcon-mayapur/ https://namandarshan.com/temples/iskcon-temple
+Redirect 301 /shirdi-yatra-package https://namandarshan.com/temples/sai-baba-mandir-temple
+Redirect 301 /travel-category/kashi-vishwanath-temple https://namandarshan.com/temples/kashi-vishwanath-temple
+Redirect 301 /bhimashankar-jyotirlinga/ https://namandarshan.com/temples/bhimashankar-jyotirlinga
+Redirect 301 /darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan https://namandarshan.com/temple/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan
+Redirect 301 /containers https://namandarshan.com/
+
 
 # Yatras / Packages
 Redirect 301 /ayodhya-yatra-package https://namandarshan.com/ayodhya-yatra

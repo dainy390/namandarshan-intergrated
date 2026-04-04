@@ -182,7 +182,7 @@ router.post('/send-message', requireAdminOrAbove, async (req, res) => {
         if (WhatsAppLead) {
             await WhatsAppLead.findOneAndUpdate(
                 { userId: userId },
-                { $set: { last_agent_chat: new Date() } },
+                { $set: { last_agent_chat: new Date() } }, // Stores as UTC in MongoDB
                 { upsert: true }
             );
         }
@@ -251,10 +251,16 @@ router.patch('/mode/:userId', requireAdminOrAbove, async (req, res) => {
             return res.status(400).json({ success: false, message: 'Invalid chat mode' });
         }
 
+        const update = { chat_mode: mode };
+        if (mode === 'ai') {
+            // "Stop the timer" by resetting last_agent_chat when giving control back to AI
+            update.last_agent_chat = null; 
+        }
+
         const lead = await WhatsAppLead.findOneAndUpdate(
             { userId },
-            { $set: { chat_mode: mode } },
-            { new: true, upsert: true } // Upsert if not exists just in case
+            { $set: update },
+            { new: true, upsert: true }
         );
 
         res.json({

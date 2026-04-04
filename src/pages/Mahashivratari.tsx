@@ -241,14 +241,14 @@ const Mahashivratri = () => {
 
         {/* Breadcrumbs and Share */}
         <div className="container mx-auto px-4 py-8">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-[#2a1205] p-4 rounded-2xl border border-[#d68c45]/20 shadow-lg">
-                <nav className="flex items-center space-x-2 text-sm text-[#deb887]/70">
-                    <a href="/" className="hover:text-[#d68c45] transition-colors">Home</a>
-                    <span>/</span>
-                    <span className="text-[#d68c45] font-medium">Mahashivratri</span>
-                </nav>
-                <ShareGuide />
-            </div>
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-[#2a1205] p-4 rounded-2xl border border-[#d68c45]/20 shadow-lg">
+            <nav className="flex items-center space-x-2 text-sm text-[#deb887]/70">
+              <a href="/" className="hover:text-[#d68c45] transition-colors">Home</a>
+              <span>/</span>
+              <span className="text-[#d68c45] font-medium">Mahashivratri</span>
+            </nav>
+            <ShareGuide />
+          </div>
         </div>
 
         {/* Intro Section */}
@@ -491,7 +491,7 @@ const Mahashivratri = () => {
                   <div className="flex items-center mt-6 pt-6 border-t border-[#d68c45]/20">
                     <Phone className="w-6 h-6 text-[#d68c45] mr-3" />
                     <span className="text-2xl font-bold text-white">
-                      +91 93119 73199
+                      +9187969 73199
                     </span>
                   </div>
                 </div>

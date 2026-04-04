@@ -30,7 +30,7 @@ const schemas = [
         "url": "https://namandarshan.com/",
         "logo": "https://namandarshan.com/assets/naman-3UcdtI2V.webp",
         "description": "Naman Darshan is India's trusted platform for VIP temple darshan booking, online puja services, prasadam delivery, and spiritual travel packages.",
-        "telephone": "+91 93119 73199",
+        "telephone": "+9187969 73199",
         "email": "sales@namandarshan.com",
         "sameAs": [
           "https://www.facebook.com/people/Naman-Darshan/61562897897801/",

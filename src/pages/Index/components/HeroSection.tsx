@@ -36,16 +36,16 @@ interface HeroSlide {
 
 const heroSlides: HeroSlide[] = [
   // New: Mahavir Jayanthi Banner
-  {
-    image: "/assets/mahavir-jayanthi-banner.png",
-    tagline: "",
-    heading: "",
-    cta: "Book Temple Now",
-    path: "/temples/palitana-jain-tirth-temple",
-    hideOverlay: true,
-    isExternal: false,
-    style: { backgroundPosition: "center center" },
-  },
+  // {
+  //   image: "/assets/mahavir-jayanthi-banner.png",
+  //   tagline: "",
+  //   heading: "",
+  //   cta: "Book Temple Now",
+  //   path: "/temples/palitana-jain-tirth-temple",
+  //   hideOverlay: true,
+  //   isExternal: false,
+  //   style: { backgroundPosition: "center center" },
+  // },
   // New: Ram Navami Special Offer Banner (25% OFF)
   // {
   //   image: "/assets/ram-navami-offer-banner.png",

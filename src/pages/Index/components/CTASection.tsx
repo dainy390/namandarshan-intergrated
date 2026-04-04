@@ -40,7 +40,7 @@ const CTASection = () => {
                 className="w-full sm:w-auto border-white/50 text-white hover:bg-white/10 gap-2"
               >
                 <Phone className="w-4 h-4" />
-                Call Us: +91 93119 73199
+                Call Us: +9187969 73199
               </Button>
             </a>
           </div>

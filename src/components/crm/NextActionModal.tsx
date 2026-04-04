@@ -32,6 +32,14 @@ interface NextActionModalProps {
     modelType: "lead" | "booking";
     /** Lead/devotee name for display */
     leadName?: string;
+    /** Current service type */
+    serviceType?: string;
+    /** Current booking type */
+    bookingType?: string;
+    /** Contact number */
+    contactNumber?: string;
+    /** Current status */
+    currentStatus?: string;
     onSuccess: () => void;
 }
 
@@ -45,12 +53,39 @@ const ACTION_TYPES = [
     { value: "other", label: "⚙️ Other" },
 ];
 
+const LEAD_STATUSES = [
+    { value: "new lead", label: "New Lead" },
+    { value: "contacted", label: "Contacted" },
+    { value: "not reachable", label: "Not Reachable" },
+    { value: "interested", label: "Interested" },
+    { value: "follow-up schedule", label: "Follow-up Schedule" },
+    { value: "proposal shared", label: "Proposal Shared" },
+    { value: "negotiation", label: "Negotiation" },
+    { value: "converted/won", label: "Converted/Won" },
+    { value: "not interested", label: "Not Interested" },
+    { value: "lost", label: "Lost" },
+    { value: "duplicate/invalid", label: "Duplicate/Invalid" },
+    { value: "maybe later", label: "Maybe Later" },
+];
+
+const BOOKING_STATUSES = [
+    ...LEAD_STATUSES,
+    { value: "pending", label: "Pending" },
+    { value: "confirmed", label: "Confirmed" },
+    { value: "completed", label: "Completed" },
+    { value: "cancelled", label: "Cancelled" },
+];
+
 const NextActionModal = ({
     isOpen,
     recordId,
     endpoint,
     modelType,
     leadName,
+    serviceType,
+    bookingType,
+    contactNumber,
+    currentStatus,
     onSuccess,
 }: NextActionModalProps) => {
     const { toast } = useToast();
@@ -58,6 +93,7 @@ const NextActionModal = ({
     const [actionType, setActionType] = useState("");
     const [actionDate, setActionDate] = useState("");
     const [notes, setNotes] = useState("");
+    const [status, setStatus] = useState(currentStatus || "new lead");
 
     // Get today's date in YYYY-MM-DD for min date
     const today = new Date().toISOString().split("T")[0];
@@ -96,7 +132,10 @@ const NextActionModal = ({
             const response = await fetch(getApiUrl(endpoint), {
                 method: "PUT",
                 headers: getCRMHeaders(user, true),
-                body: JSON.stringify({ nextAction }),
+                body: JSON.stringify({
+                    nextAction,
+                    [modelType === "lead" ? "currentStage" : "status"]: status,
+                }),
             });
 
             const data = await response.json();
@@ -164,8 +203,28 @@ const NextActionModal = ({
                         </div>
                     </div>
 
+                    {/* Lead Quick Details */}
+                    <div className="grid grid-cols-2 gap-3 mb-4 p-4 bg-gray-50 border border-gray-200 rounded-xl">
+                        <div className="space-y-1">
+                            <Label className="text-[10px] uppercase text-gray-500 font-bold tracking-wider">Devotee</Label>
+                            <p className="text-sm font-semibold truncate">{leadName || "N/A"}</p>
+                        </div>
+                        <div className="space-y-1">
+                            <Label className="text-[10px] uppercase text-gray-500 font-bold tracking-wider">Contact</Label>
+                            <p className="text-sm font-semibold">{contactNumber || "N/A"}</p>
+                        </div>
+                        <div className="space-y-1">
+                            <Label className="text-[10px] uppercase text-gray-500 font-bold tracking-wider">Service</Label>
+                            <p className="text-sm font-semibold">{serviceType || "N/A"}</p>
+                        </div>
+                        <div className="space-y-1">
+                            <Label className="text-[10px] uppercase text-gray-500 font-bold tracking-wider">Booking Type</Label>
+                            <p className="text-sm font-semibold capitalize font-mono text-xs">{bookingType || "N/A"}</p>
+                        </div>
+                    </div>
+
                     {/* Warning banner */}
-                    <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800 mt-2">
+                    <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800">
                         <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0 text-amber-600" />
                         <span>
                             You <strong>must</strong> fill this before continuing. Every lead requires a follow-up plan.
@@ -174,6 +233,24 @@ const NextActionModal = ({
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4 mt-2">
+                    {/* Lead Status */}
+                    <div className="space-y-1.5 p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                        <Label htmlFor="leadStatus" className="text-blue-900 font-bold">
+                            Update Lead Status <span className="text-red-500">*</span>
+                        </Label>
+                        <Select value={status} onValueChange={setStatus}>
+                            <SelectTrigger id="leadStatus" className="w-full bg-white border-blue-200">
+                                <SelectValue placeholder="Current Status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {(modelType === "lead" ? LEAD_STATUSES : BOOKING_STATUSES).map((s) => (
+                                    <SelectItem key={s.value} value={s.value}>
+                                        {s.label}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
                     {/* Action Type */}
                     <div className="space-y-1.5">
                         <Label htmlFor="nextActionType">

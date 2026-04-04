@@ -215,6 +215,38 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
         }
     };
 
+    const handleSendFeedback = async () => {
+        try {
+            const user = getCRMUser();
+            const id = lead._id || lead.leadId;
+            let endpoint = '';
+            
+            if (lead.source === 'order') {
+                endpoint = `/api/orders/${id}/send-feedback`;
+            } else if (lead.source === 'lead') {
+                endpoint = `/api/crm/leads/${lead.leadId || id}/send-feedback`;
+            } else {
+                endpoint = `/api/crm/bookings/${id}/send-feedback`;
+            }
+
+            const response = await fetch(getApiUrl(endpoint), {
+                method: 'POST',
+                headers: getCRMHeaders(user, true),
+                body: JSON.stringify({})
+            });
+
+            const data = await readJsonResponse(response);
+            if (data.success) {
+                toast({ title: "Feedback Sent", description: "Feedback request has been sent to the user via Email and WhatsApp." });
+            } else {
+                toast({ variant: "destructive", title: "Action failed", description: data.message || "Failed to send feedback" });
+            }
+        } catch (error) {
+            console.error("Feedback error:", error);
+            toast({ variant: "destructive", title: "Error", description: "Failed to send feedback request." });
+        }
+    };
+
     if (!lead) return null;
 
     // Helper to get safe values
@@ -615,6 +647,15 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
 
                     {/* Actions */}
                     <div className="flex gap-3 justify-end">
+                        {isOps && (
+                            <Button
+                                onClick={handleSendFeedback}
+                                className="bg-orange-600 hover:bg-orange-700"
+                            >
+                                <MessageSquare className="w-4 h-4 mr-2" />
+                                Send Feedback
+                            </Button>
+                        )}
                         <Button
                             onClick={() => setShowInvoiceModal(true)}
                             className="bg-green-600 hover:bg-green-700"
