@@ -146,12 +146,12 @@ const PrasadamDetails = () => {
             if (res.ok) {
                 toast.success(`Order for ${quantity} packs of ${prasadam.title} placed successfully!`);
                 const message = `Namaste 🙏\n\nI want to order Prasadam.\n\n*Name:* ${formData.name}\n*Prasadam:* ${prasadam.title}\n*Quantity:* ${quantity}\n*Address:* ${formData.address}\n\nPlease process my order.`;
-                const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+                const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
                 markConverted();
-                navigate("/thank-you", { 
+                navigate("/thank-you", {
                     state: { whatsappLink, returnUrl: window.location.pathname },
-                    replace: true 
+                    replace: true
                 });
                 setFormData({ name: "", mobile: "", email: "", whatsapp: "", address: "" });
                 setQuantity(1);
@@ -189,8 +189,8 @@ const PrasadamDetails = () => {
                             <ChevronRight className="w-4 h-4" />
                             <span className="text-stone-900 font-medium">{prasadam.title}</span>
                         </div>
-                        <ShareGuide 
-                            pageTitle={prasadam.title} 
+                        <ShareGuide
+                            pageTitle={prasadam.title}
                             description={prasadam.seoDescription || prasadam.description?.slice(0, 160)}
                         />
                     </div>

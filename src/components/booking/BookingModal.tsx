@@ -49,7 +49,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, i
                 // Pre-fill the specific request:
                 // 1. Priority to initialRequest (from AI Yatra Planner)
                 // 2. Default for Vedic Consultants
-                request: initialRequest 
+                request: initialRequest
                     ? initialRequest
                     : (serviceName && serviceName.startsWith("Consultation with")
                         ? `I would like to book a ${serviceName}.`
@@ -77,7 +77,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, i
             referredBy: localStorage.getItem("naman_referral_code") || undefined,
             source: localStorage.getItem("naman_referral_code") ? "referral" : "website"
         };
-        
+
         console.log("[Referral Debug] Sending booking with data:", bookingData);
 
         try {
@@ -91,12 +91,12 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, i
                 markConverted();
                 toast.success("Booking submitted successfully!", { description: "We will contact you shortly." });
                 const message = `Namaste \u{1F64F}\n\nI just booked a service using the form.\n\n*Name:* ${formData.name}\n*Service:* ${serviceName || title || "General Inquiry"}\n*Date:* ${formData.date}\n*Email:* ${formData.email}\n*Request:* ${formData.request}\n\nPlease confirm my booking.`;
-                const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                
+                const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+
                 onClose();
-                navigate("/thank-you", { 
+                navigate("/thank-you", {
                     state: { whatsappLink, returnUrl: window.location.pathname },
-                    replace: true 
+                    replace: true
                 });
                 setFormData({ name: "", whatsapp: "", email: "", date: "", request: "" });
             } else {

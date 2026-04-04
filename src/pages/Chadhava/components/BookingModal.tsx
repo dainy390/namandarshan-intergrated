@@ -81,13 +81,13 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
                     description: `Your chadhava request for ${selectedOffering?.name} has been received.`,
                 });
                 const message = `Namaste 🙏\n\nI want to offer Chadhava.\n\n*Name:* ${formData.name}\n*Seva:* ${selectedOffering?.name}\n*Gotra:* ${formData.gotra}\n*Message:* ${formData.message}\n\nPlease confirm.`;
-                const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                
+                const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+
                 markConverted();
                 onClose();
-                navigate("/thank-you", { 
+                navigate("/thank-you", {
                     state: { whatsappLink, returnUrl: window.location.pathname },
-                    replace: true 
+                    replace: true
                 });
                 setFormData({ name: "", whatsapp: "", email: "", gotra: "", message: "" });
             } else {

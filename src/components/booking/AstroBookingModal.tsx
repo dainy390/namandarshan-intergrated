@@ -119,13 +119,13 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
             if (res.ok) {
                 markConverted();
-                const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(`Namaste 🙏\n\nI want to book an Astro Consultation for ${formData.topic}.\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Phone:* ${formData.phone}\n\nPlease confirm my appointment.`)}&type=phone_number&app_absent=0`;
-                
+                const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(`Namaste 🙏\n\nI want to book an Astro Consultation for ${formData.topic}.\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Phone:* ${formData.phone}\n\nPlease confirm my appointment.`)}&type=phone_number&app_absent=0`;
+
                 onClose();
 
-                navigate("/thank-you", { 
+                navigate("/thank-you", {
                     state: { whatsappLink, returnUrl: window.location.pathname },
-                    replace: true 
+                    replace: true
                 });
             } else {
                 alert("Failed to submit request.");

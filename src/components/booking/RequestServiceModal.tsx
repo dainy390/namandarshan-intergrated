@@ -76,12 +76,12 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                     description: `We have noted your interest for ${serviceType} at ${templeName}. We will notify you soon.`,
                 });
                 const message = `Namaste 🙏\n\nI am interested in a service.\n\n*Name:* ${formData.name}\n*Request:* ${serviceType} at ${templeName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n\nPlease notify me when available.`;
-                const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                
+                const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+
                 onClose();
-                navigate("/thank-you", { 
+                navigate("/thank-you", {
                     state: { whatsappLink, returnUrl: window.location.pathname },
-                    replace: true 
+                    replace: true
                 });
                 setFormData({ name: "", phone: "", email: "" }); // Reverted to original fields as per initial state
             } else {

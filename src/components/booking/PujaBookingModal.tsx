@@ -101,12 +101,12 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                 markConverted();
                 toast.success("Puja Booking Submitted Successfully!");
                 const message = `Namaste 🙏\n\nI want to book a Puja.\n\n*Name:* ${bookingData.userDetails.name}\n*Puja:* ${bookingData.serviceName}\n*Date:* ${bookingData.bookingDetails.date}\n*Persons:* ${bookingData.bookingDetails.persons}\n*Email:* ${bookingData.userDetails.email}\n*Purpose:* ${bookingData.bookingDetails.message}\n\nPlease guide me further.`;
-                const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-                
+                const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+
                 onClose();
-                navigate("/thank-you", { 
+                navigate("/thank-you", {
                     state: { whatsappLink, returnUrl: window.location.pathname },
-                    replace: true 
+                    replace: true
                 });
                 setFormData({ name: "", email: "", mobile: "", date: "", persons: 1, message: "" });
             } else {

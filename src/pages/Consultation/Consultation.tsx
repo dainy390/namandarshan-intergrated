@@ -41,21 +41,21 @@ const Consultation = () => {
             await new Promise(resolve => setTimeout(resolve, 1500));
 
             // Success handling
-            toast.success("Consultation request submitted successfully!", { 
-                description: "Namaste! We will contact you shortly to confirm your session." 
+            toast.success("Consultation request submitted successfully!", {
+                description: "Namaste! We will contact you shortly to confirm your session."
             });
-            
+
             const message = `Namaste 🙏\n\nI just booked a Consultation using the form.\n\n*Name:* ${formData.fullName}\n*Date:* ${formData.preferredDate}\n*Email:* ${formData.email}\n*Request:* ${formData.specialRequest}\n\nPlease confirm my booking.`;
-            const whatsappLink = `https://api.whatsapp.com/send/?phone=919311973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-            
-            navigate("/thank-you", { 
+            const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+
+            navigate("/thank-you", {
                 state: { whatsappLink, returnUrl: "/blogs" },
-                replace: true 
+                replace: true
             });
         } catch (error) {
             console.error("Submission error:", error);
-            toast.error("Failed to submit consultation request.", { 
-                description: "Please check your connection and try again." 
+            toast.error("Failed to submit consultation request.", {
+                description: "Please check your connection and try again."
             });
         } finally {
             setIsLoading(false);
