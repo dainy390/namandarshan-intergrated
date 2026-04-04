@@ -23,6 +23,13 @@ const PostCreationBox: React.FC = () => {
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
+            
+            // Limit to 2MB
+            if (file.size > 2 * 1024 * 1024) {
+                toast.error("Images must be smaller than 2MB 🙏");
+                return;
+            }
+
             setSelectedImage(file);
             
             const reader = new FileReader();
@@ -103,8 +110,8 @@ const PostCreationBox: React.FC = () => {
             const userAvatar = user?.avatar || localStorage.getItem("user.profileImage") || 
                               (user?.email ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}` : "");
 
-            // Avoid sending huge base64 strings in the metadata if they exceed 100KB
-            const optimizedAvatar = (userAvatar?.startsWith('data:') && userAvatar.length > 100000) 
+            // Avoid sending huge base64 strings in the metadata if they exceed 2MB
+            const optimizedAvatar = (userAvatar?.startsWith('data:') && userAvatar.length > 2000000) 
                 ? (user?.email ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}` : "")
                 : userAvatar;
 

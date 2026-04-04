@@ -123,9 +123,33 @@ const DevoteeWallPage: React.FC = () => {
         });
 
         socket.on('wall_comment_global', ({ postId, comment }) => {
-            setPosts(prev => prev.map(p =>
-                p.id === postId ? { ...p, comments: [comment, ...(p.comments || [])] } : p
-            ));
+            setPosts(prev => prev.map(p => {
+                if (p.id !== postId) return p;
+                
+                // 1. Check if the comment already exists by real ID (standard check)
+                const alreadyExists = p.comments?.some((existing: any) => 
+                    (existing._id && existing._id === comment._id) || 
+                    (existing.id && existing.id === comment.id)
+                );
+                if (alreadyExists) return p;
+
+                // 2. Optimistic Sync: Check for a matching temporary comment from the same user
+                const optimisticMatchIndex = (p.comments || []).findIndex((c: any) => 
+                    c.isOptimistic && 
+                    c.userId === comment.userId && 
+                    c.text === comment.text
+                );
+
+                if (optimisticMatchIndex !== -1) {
+                    // Replace the optimistic comment with the real one from the server
+                    const updatedComments = [...(p.comments || [])];
+                    updatedComments[optimisticMatchIndex] = { ...comment, isOptimistic: false };
+                    return { ...p, comments: updatedComments };
+                }
+
+                // 3. New comment from another user (or non-optimistic local)
+                return { ...p, comments: [comment, ...(p.comments || [])] };
+            }));
         });
 
         socket.on('wall_comment_deleted', ({ postId, commentId }) => {
@@ -336,7 +360,14 @@ const DevoteeWallPage: React.FC = () => {
                                         <div className="flex items-center justify-between mb-5">
                                             <div className="flex items-center gap-4">
                                                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-orange-50 shadow-sm flex items-center justify-center bg-sacred-orange">
-                                                    {post.userAvatar ? (
+                                                    {/* Live Identity Override: Always show current user's latest avatar on their own posts */}
+                                                    {((user?._id === post.userId || post.isLocal) && (user?.avatar || localStorage.getItem("user.profileImage"))) ? (
+                                                        <img 
+                                                            src={user?.avatar || localStorage.getItem("user.profileImage") || ""} 
+                                                            alt={post.userName} 
+                                                            className="w-full h-full object-cover" 
+                                                        />
+                                                    ) : post.userAvatar ? (
                                                         <img src={post.userAvatar} alt={post.userName} className="w-full h-full object-cover" />
                                                     ) : (
                                                         <span className="text-white text-lg font-bold">ॐ</span>
