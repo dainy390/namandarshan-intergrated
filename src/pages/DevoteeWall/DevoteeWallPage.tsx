@@ -99,17 +99,19 @@ const DevoteeWallPage: React.FC = () => {
     const location = useLocation();
     const [visibleItems, setVisibleItems] = useState(6);
     
-    // Instant Initialization: Map likes from localStorage immediately for mock posts
-    const initialPosts = initialMockPosts.map(p => {
-        const currentUserId = user?._id || localStorage.getItem('temp_user_id');
-        const storageKey = `liked_posts_${currentUserId || 'guest'}`;
-        const stored = localStorage.getItem(storageKey);
-        const localLikes = stored ? JSON.parse(stored) : [];
-        return { ...p, isLiked: localLikes.includes(p.id) };
-    });
-
     const [isLoading, setIsLoading] = useState(false);
-    const [posts, setPosts] = useState<any[]>(initialPosts);
+    
+    // Stale-While-Revalidate: Initialize from cache if possible
+    const [posts, setPosts] = useState<any[]>(() => {
+        try {
+            const cached = localStorage.getItem('naman_wall_cache');
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            }
+        } catch (e) { console.error("Cache init failed", e); }
+        return []; // Start empty if no cache
+    });
     const [expandedComments, setExpandedComments] = useState<Set<string>>(new Set());
     const [activeShareId, setActiveShareId] = useState<string | null>(null);
     const [postToDelete, setPostToDelete] = useState<string | null>(null);
@@ -164,15 +166,16 @@ const DevoteeWallPage: React.FC = () => {
                 };
             }) : [];
 
-            // Mapping mock posts with local persistence check
-            const mappedMockPosts = initialMockPosts.map(p => ({
-                ...p,
-                isLiked: localLikes.includes(p.id)
-            }));
-
-            // 3. Merge with Mocks (DB posts at the top)
-            const allPosts = [...mappedDbPosts, ...mappedMockPosts];
+            // 3. Use real DB posts ONLY
+            const allPosts = mappedDbPosts;
             setPosts(allPosts);
+
+            // 4. Update cache with top 30 posts for next visit
+            try {
+                localStorage.setItem('naman_wall_cache', JSON.stringify(allPosts.slice(0, 30)));
+            } catch (e) {
+                console.warn("Failed to update wall cache", e);
+            }
         } catch (err) {
             console.error("Failed to load spiritual wall:", err);
             // Fallback to mock data on network error
@@ -203,11 +206,19 @@ const DevoteeWallPage: React.FC = () => {
             setPosts(prev => prev.map(p => {
                 if (p.id !== postId) return p;
 
-                const alreadyExists = p.comments?.some((existing: any) =>
-                    (existing._id && existing._id === comment._id) ||
-                    (existing.id && existing.id === comment.id)
-                );
-                if (alreadyExists) return p;
+                const alreadyExists = p.comments?.some((existing: any) => {
+                    const eid = String(existing._id || existing.id || '');
+                    const cid = String(comment._id || comment.id || '');
+                    const isSameId = eid !== '' && cid !== '' && eid === cid;
+                    const isSameContent = existing.text === comment.text && 
+                                        existing.userId === comment.userId &&
+                                        Math.abs(new Date(existing.createdAt).getTime() - new Date(comment.createdAt).getTime()) < 5000;
+                    return isSameId || isSameContent;
+                });
+                if (alreadyExists) {
+                    console.log("[Socket] Duplicate comment detected, skipping", comment.text);
+                    return p;
+                }
 
                 const optimisticMatchIndex = (p.comments || []).findIndex((c: any) =>
                     c.isOptimistic &&
@@ -240,30 +251,9 @@ const DevoteeWallPage: React.FC = () => {
         window.addEventListener("naman_post_created", handleNewPost);
         window.addEventListener("naman_post_deleted", handleNewPost);
 
-        const autoLikeInterval = setInterval(() => {
-            setPosts(currentPosts => {
-                let hasChanges = false;
-                const nextPosts = currentPosts.map(post => {
-                    const isMockPost = !post._id;
-
-                    if (isMockPost && post.likes < (post.targetLikes || 500)) {
-                        hasChanges = true;
-                        const increment = Math.floor(Math.random() * 4) + 1;
-                        return {
-                            ...post,
-                            likes: Math.min(post.likes + increment, post.targetLikes || 500)
-                        };
-                    }
-                    return post;
-                });
-                return hasChanges ? nextPosts : currentPosts;
-            });
-        }, 3000);
-
         return () => {
             window.removeEventListener("naman_post_created", handleNewPost);
             window.removeEventListener("naman_post_deleted", handleNewPost);
-            clearInterval(autoLikeInterval);
             socket.disconnect();
         };
     }, [user, authLoading]);
@@ -323,9 +313,26 @@ const DevoteeWallPage: React.FC = () => {
     };
 
     const handleCommentAdded = (postId: string, newComment: any) => {
-        setPosts(prev => prev.map(p =>
-            p.id === postId ? { ...p, comments: [newComment, ...(p.comments || [])] } : p
-        ));
+        setPosts(prev => prev.map(p => {
+            if (p.id !== postId) return p;
+
+            // Check if already added by socket to prevent double-posting
+            const alreadyExists = p.comments?.some((existing: any) => {
+                const eid = String(existing._id || existing.id || '');
+                const cid = String(newComment._id || newComment.id || '');
+                const isSameId = eid !== '' && cid !== '' && eid === cid;
+                const isSameContent = existing.text === newComment.text && 
+                                    existing.userId === newComment.userId &&
+                                    Math.abs(new Date(existing.createdAt).getTime() - new Date(newComment.createdAt).getTime()) < 5000;
+                return isSameId || isSameContent;
+            });
+
+            if (alreadyExists) {
+                console.log("[API] Duplicate comment detected, skipping", newComment.text);
+                return p;
+            }
+            return { ...p, comments: [newComment, ...(p.comments || [])] };
+        }));
     };
 
     const handleDelete = async () => {
@@ -482,10 +489,11 @@ const DevoteeWallPage: React.FC = () => {
                                             <ExpandableText text={post.comment} />
 
                                             {post.image && (
-                                                <div className="relative rounded-[28px] overflow-hidden mb-6 border border-orange-50/50 group/image">
+                                                <div className="relative rounded-[28px] overflow-hidden mb-6 border border-orange-50/50 group/image bg-orange-50/20 aspect-video md:aspect-auto">
                                                     <img
                                                         src={post.image}
                                                         alt={post.templeName}
+                                                        loading={posts.indexOf(post) < 2 ? "eager" : "lazy"}
                                                         className="w-full h-auto max-h-[500px] object-cover transition-transform duration-700 group-hover/image:scale-[1.02]"
                                                     />
                                                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover/image:opacity-100 transition-opacity" />
