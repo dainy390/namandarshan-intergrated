@@ -232,7 +232,7 @@ const SuggestTemple = () => {
             if (response.ok) {
                 const savedPost = await response.json();
                 window.dispatchEvent(new CustomEvent("naman_post_created", { detail: savedPost }));
-                toast.success("🙏 Your sacred story has been shared on the Devotee Wall!");
+                toast.success("🙏 Your sacred story has been shared on the Sanatan Wall!");
                 navigate("/devotee-wall");
             } else {
                 const errData = await response.json();
@@ -276,7 +276,7 @@ const SuggestTemple = () => {
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <h2 className="text-4xl font-bold font-display text-gray-900">The Devotee Wall</h2>
+                                        <h2 className="text-4xl font-bold font-display text-gray-900">Sanatan Wall</h2>
                                         <div className="text-muted-foreground leading-relaxed text-base">
                                             Journey through the eyes of the community.<br />
                                             See real moments, shared devotion, and<br />
@@ -351,9 +351,6 @@ const SuggestTemple = () => {
                                                             <span className="text-[11px] text-muted-foreground font-medium">{dev.temples}</span>
                                                         </div>
                                                     </div>
-                                                    <Button variant="outline" className="h-9 px-6 rounded-lg border-orange-100/50 text-gray-300 text-xs font-bold bg-white/50 cursor-not-allowed">
-                                                        Follow
-                                                    </Button>
                                                 </div>
                                             ))}
                                         </div>
@@ -454,7 +451,7 @@ const SuggestTemple = () => {
                                                 <Zap className="w-4 h-4 text-sacred-orange" /> Live 24h
                                             </div>
                                             <div className="flex items-center gap-2 text-[11px] font-black text-muted-foreground uppercase tracking-widest">
-                                                <Globe className="w-4 h-4 text-sacred-orange" /> 40M+ reach
+                                                <Globe className="w-4 h-4 text-sacred-orange" /> 4M+ reach
                                             </div>
                                         </div>
 

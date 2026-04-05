@@ -190,7 +190,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             });
             const data = await res.json();
             if (data.success) {
-                setUser(data.user);
+                // Combine existing user with updates for absolute immediate feedback 
+                // in case the server response is missing fields we just updated.
+                setUser(prev => prev ? { ...prev, ...updates } : null);
+                
+                // Then sync with whatever server definitely has
+                if (data.user) {
+                    setUser(data.user);
+                }
+                
                 return { success: true, message: "Profile updated successfully" };
             }
             return { success: false, message: data.message || "Update failed" };

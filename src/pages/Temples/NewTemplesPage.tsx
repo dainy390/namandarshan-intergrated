@@ -69,7 +69,7 @@ const NewTemplesPage = () => {
                     {/* Stats / Ticker Row */}
                     <div className="bg-white rounded-[32px] border border-orange-100 shadow-sm p-8 mb-16 grid grid-cols-1 md:grid-cols-3 gap-10 divide-y md:divide-y-0 md:divide-x divide-orange-50">
                         <div className="flex flex-col items-center justify-center p-4">
-                            <span className="text-4xl font-black text-sacred-orange">40M+</span>
+                            <span className="text-4xl font-black text-sacred-orange">4M+</span>
                             <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mt-1 text-center">Devoted Daily Visitors</span>
                         </div>
                         <div className="flex flex-col items-center justify-center p-4">

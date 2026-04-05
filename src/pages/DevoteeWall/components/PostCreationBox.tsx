@@ -34,6 +34,9 @@ const PostCreationBox: React.FC = () => {
             
             const reader = new FileReader();
             reader.onloadend = () => {
+                const result = reader.result as string;
+                setImagePreview(result); // Set preview immediately for reliability
+                
                 const img = new Image();
                 img.onload = () => {
                     // Create a canvas for compression
@@ -60,16 +63,15 @@ const PostCreationBox: React.FC = () => {
                     const ctx = canvas.getContext('2d');
                     ctx?.drawImage(img, 0, 0, width, height);
                     
-                    // Convert to compressed JPG for submission and preview
+                    // Convert to compressed Blob for submission only
                     canvas.toBlob((blob) => {
                         if (blob) {
                             const sacredFile = new File([blob], "spiritual-journey.jpg", { type: 'image/jpeg' });
                             setCompressedFile(sacredFile);
-                            setImagePreview(URL.createObjectURL(sacredFile));
                         }
-                    }, 'image/jpeg', 0.7);
+                    }, 'image/jpeg', 0.82); // High quality compression
                 };
-                img.src = reader.result as string;
+                img.src = result;
             };
             reader.readAsDataURL(file);
         }
@@ -175,18 +177,24 @@ const PostCreationBox: React.FC = () => {
                 </div>
 
                 {/* Input Bar */}
-                <div className="flex-grow relative flex items-center">
-                    <Input 
+                <div className="flex-grow relative flex flex-col justify-center">
+                    <textarea 
                         value={inputText}
-                        onChange={(e) => setInputText(e.target.value)}
+                        onChange={(e) => {
+                            setInputText(e.target.value);
+                            // Auto-resize logic
+                            e.target.style.height = 'auto';
+                            e.target.style.height = e.target.scrollHeight + 'px';
+                        }}
                         placeholder="Share your darshan experience..." 
-                        className="h-14 bg-gray-50/50 border-none rounded-2xl pl-6 pr-24 text-gray-700 font-medium placeholder:text-gray-400 focus-visible:ring-1 focus-visible:ring-sacred-orange"
+                        className="w-full min-h-[56px] max-h-[200px] bg-gray-50/50 border-none rounded-2xl pl-6 pr-24 py-4 text-gray-700 font-medium placeholder:text-gray-400 focus:ring-1 focus:ring-sacred-orange outline-none resize-none overflow-y-auto transition-all"
                         onKeyDown={(e) => {
                             if (e.key === 'Enter' && !e.shiftKey) {
                                 e.preventDefault();
                                 handlePost();
                             }
                         }}
+                        rows={1}
                     />
                     
                     <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -230,21 +238,20 @@ const PostCreationBox: React.FC = () => {
 
             {/* Image Preview Area */}
             {imagePreview && (
-                <div className="relative mt-2 ml-18 animate-in fade-in zoom-in duration-300 lg:ml-[72px]">
-                    <div className="relative rounded-[24px] overflow-hidden border-2 border-orange-100 shadow-inner group/preview max-w-[400px]">
+                <div className="relative mt-2 ml-1 animate-in fade-in zoom-in duration-300 lg:ml-[72px]">
+                    <div className="relative rounded-[24px] overflow-hidden border-2 border-orange-100 shadow-xl group/preview max-w-full lg:max-w-[500px] bg-gray-50/50">
                         <img 
                             src={imagePreview} 
                             alt="Selected preview" 
-                            className="w-full h-auto max-h-[300px] object-cover"
+                            className="w-full h-auto max-h-[450px] object-contain block" // Changed to object-contain for full image
                         />
                         <button 
                             onClick={removeImage}
-                            className="absolute top-3 right-3 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-colors shadow-lg"
+                            className="absolute top-4 right-4 w-10 h-10 bg-black/40 backdrop-blur-md text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-all shadow-2xl scale-90 hover:scale-100"
                         >
-                            <X className="w-5 h-5" />
+                            <X className="w-6 h-6" />
                         </button>
                     </div>
-                    <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-white rotate-45 border-l border-b border-orange-50/50 hidden lg:block" />
                 </div>
             )}
         </div>

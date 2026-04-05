@@ -127,7 +127,7 @@ export const devoteeReviews: DevoteeReview[] = [
     id: "r2",
     name: "Meera Iyer",
     rating: 5,
-    text: "The community here is so supportive. Loving the new Devotee Wall feature!",
+    text: "The community here is so supportive. Loving the new Sanatan Wall feature!",
     date: "Mar 22, 2026"
   }
 ];

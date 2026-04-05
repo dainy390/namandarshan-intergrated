@@ -15,6 +15,38 @@ import CommentModal from "./CommentModal";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
 
+
+const ExpandableText: React.FC<{ text: string, userName: string }> = ({ text, userName }) => {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const words = text.split(/\s+/);
+    
+    if (words.length <= 30) {
+        return (
+            <p className="text-gray-700 leading-relaxed text-[15px] font-medium">
+                <span className="font-black text-gray-900 mr-2 uppercase tracking-wide">{userName}</span>
+                {text}
+            </p>
+        );
+    }
+    
+    const displayedText = isExpanded ? text : words.slice(0, 30).join(" ") + "...";
+    
+    return (
+        <div className="mb-2">
+            <p className="text-gray-700 leading-relaxed text-[15px] font-medium inline">
+                <span className="font-black text-gray-900 mr-2 uppercase tracking-wide">{userName}</span>
+                {displayedText}
+            </p>
+            <button
+                onClick={() => setIsExpanded(!isExpanded)}
+                className="text-sacred-orange font-bold text-sm ml-2 hover:underline transition-all"
+            >
+                {isExpanded ? "Show Less" : "See More"}
+            </button>
+        </div>
+    );
+};
+
 interface DevoteeContributionCardProps {
     userName: string;
     userAvatar?: string;
@@ -182,23 +214,14 @@ const DevoteeContributionCard: React.FC<DevoteeContributionCardProps> = ({
                 {/* Engagement Stats */}
                 <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                        <div className="flex -space-x-2.5">
-                            {[1, 2, 3].map(i => (
-                                <div key={i} className="w-7 h-7 rounded-full border-2 border-white bg-orange-100 overflow-hidden shadow-sm">
-                                    <img src={`https://i.pravatar.cc/100?u=${i + initialLikes}`} alt="avatar" />
-                                </div>
-                            ))}
-                        </div>
+
                         <span className="text-[15px] font-black text-gray-900 tracking-tight">
                             {likes.toLocaleString()} blessings
                         </span>
                     </div>
 
                     <div className="space-y-1.5">
-                        <p className="text-gray-700 leading-relaxed text-[15px] font-medium">
-                            <span className="font-black text-gray-900 mr-2 uppercase tracking-wide">{userName}</span>
-                            {comment}
-                        </p>
+                        <ExpandableText text={comment} userName={userName} />
                         <button 
                             onClick={() => setIsCommentModalOpen(true)}
                             className="text-[13px] font-bold text-muted-foreground hover:text-sacred-orange transition-colors uppercase tracking-widest pt-1"
