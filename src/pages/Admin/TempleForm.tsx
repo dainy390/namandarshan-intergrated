@@ -848,7 +848,7 @@ const TempleForm = () => {
                                 />
                             </div>
                             <div className="md:col-span-2">
-                                <label className="block text-sm font-medium mb-2">Connectivity</label>
+                                <label className="block text-sm font-medium mb-2">How to reach the temple</label>
                                 <Textarea
                                     name="connectivity"
                                     value={formData.connectivity}

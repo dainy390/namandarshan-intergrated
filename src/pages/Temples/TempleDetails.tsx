@@ -254,7 +254,7 @@ const TempleDetails = () => {
                 {temple.historyArchitectureDesc && (
                   <div className="mt-12 bg-orange-50/50 p-6 rounded-2xl border border-orange-100">
                     <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                      Historical background and Architectural splendor
+                      The Story of {temple.name} and Its Notable Features
                     </h2>
                     <div className="clearfix">
                       {temple.historyArchitectureImage &&
@@ -277,7 +277,7 @@ const TempleDetails = () => {
                 {temple.religiousSignificanceDesc && (
                   <div className="mt-12 bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
                     <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                      Religious Significance
+                      What Makes {temple.name} Sacred for Devotees
                     </h2>
                     <div className="clearfix">
                       {temple.religiousSignificanceImage &&
@@ -285,7 +285,7 @@ const TempleDetails = () => {
                           <div className="md:float-right md:w-1/3 w-full md:ml-8 mb-6">
                             <img
                               src={temple.religiousSignificanceImage}
-                              alt="Religious Significance"
+                              alt={`What Makes ${temple.name} Sacred for Devotees`}
                               className="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500"
                             />
                           </div>
@@ -300,17 +300,34 @@ const TempleDetails = () => {
                 {temple.festivalCelebrationsDesc && (
                   <div className="mt-12 bg-green-50/50 p-6 rounded-2xl border border-green-100">
                     <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                      Festival and Celebrations
+                      Festivals Celebrated at {temple.name}
                     </h2>
                     <div className="flex flex-col md:flex-row-reverse gap-8 items-start">
-                      <div className="flex-1 text-lg leading-relaxed text-muted-foreground">
-                        {temple.festivalCelebrationsDesc}
+                      <div className="flex-1 text-lg leading-relaxed text-muted-foreground space-y-6">
+                        {temple.festivalCelebrationsDesc
+                          .split("\n")
+                          .map((line: string, index: number) => {
+                            const parts = line.split(":");
+                            if (parts.length > 1) {
+                              const festivalName = parts[0].trim();
+                              const festivalDesc = parts.slice(1).join(":").trim();
+                              return (
+                                <div key={index} className="mb-4">
+                                  <h3 className="text-xl font-bold text-black mb-2">
+                                    {festivalName} Celebrations at the Temple
+                                  </h3>
+                                  <p>{festivalDesc}</p>
+                                </div>
+                              );
+                            }
+                            return <p key={index} className="mb-2">{line}</p>;
+                          })}
                       </div>
                       {temple.festivalCelebrationsImage && (
                         <div className="md:w-1/3 w-full shrink-0">
                           <img
                             src={temple.festivalCelebrationsImage}
-                            alt="Festival and Celebrations"
+                            alt={`Festivals Celebrated at ${temple.name}`}
                             className="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500"
                           />
                         </div>
@@ -321,9 +338,8 @@ const TempleDetails = () => {
 
                 {temple.surroundingsDesc && (
                   <div className="mt-12 mb-12">
-                    <h2 className="font-display text-3xl font-bold text-left mb-8 text-blue-600 uppercase">
-                      Surroundings Area & <br />{" "}
-                      <span className="text-orange-500">Attractions</span>
+                    <h2 className="font-display text-3xl font-bold text-left mb-8 text-orange-600 italic">
+                      Sacred Places to Visit Near {temple.name}
                     </h2>
                     <div className="space-y-6">
                       {temple.surroundingsDesc
@@ -504,7 +520,7 @@ const TempleDetails = () => {
                     <div className="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                       <MapPin className="w-5 h-5 text-primary mt-1" />
                       <div className="w-full">
-                        <p className="font-semibold mb-1">Connectivity:</p>
+                        <h3 className="font-semibold mb-1">How to reach the temple</h3>
                         <div className="text-sm text-muted-foreground space-y-2">
                           {temple.connectivity
                             .split("\n")

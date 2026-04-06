@@ -11,10 +11,10 @@ const GoldenTempleBlog = () => {
     const tableOfContents = [
         { id: "intro", title: "Introduction" },
         { id: "history", title: "History & Architecture" },
-        { id: "significance", title: "Religious Significance" },
+        { id: "significance", title: "What Makes Golden Temple Sacred for Devotees" },
         { id: "festivals", title: "Festivals" },
         { id: "visitor-info", title: "Visitor Information" },
-        { id: "surrounding", title: "Surrounding Attractions" }
+        { id: "surrounding", title: "Sacred Places to Visit Near Golden Temple" }
     ];
 
     const recentPosts = [
@@ -98,7 +98,7 @@ const GoldenTempleBlog = () => {
                                     </p>
 
                                     <section id="history">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">Historical Background and Architectural Splendor</h2>
+                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">The Story of Golden Temple and Its Notable Features</h2>
                                         <p className="mb-4">
                                             Guru Nanak, the first Sikh guru, is said to meditate at the holy site where Harmandir Sahib was built. The sacred tank **Amrit Sarovar** was founded in 1577 by Guru Ram Das, the fourth Sikh guru. The construction of the gurudwara was initiated by the fifth Sikh guru – Guru Arjan.
                                         </p>
@@ -114,7 +114,7 @@ const GoldenTempleBlog = () => {
                                     </section>
 
                                     <section id="significance">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">Religious Significance</h2>
+                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">What Makes Golden Temple Sacred for Devotees</h2>
                                         <p>
                                             For many people, the Golden Temple is like a spiritual heart. It’s the holiest place for Sikhs. Sikhs believe in treating everyone equally, spreading love, and helping others. The temple represents these ideas, and inside, they keep their special holy book, the **Guru Granth Sahib**.
                                         </p>
@@ -155,7 +155,7 @@ const GoldenTempleBlog = () => {
                                     </section>
 
                                     <section id="surrounding">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">Surrounding Attractions</h2>
+                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display text-left">Sacred Places to Visit Near Golden Temple</h2>
                                         <ul className="space-y-4 text-slate-700">
                                             <li><strong>1. Jallianwala Bagh:</strong> A poignant memorial of the 1919 massacre, steps away from the temple.</li>
                                             <li><strong>2. Akal Takht:</strong> One of the five seats of authority for Sikhs, located within the complex.</li>

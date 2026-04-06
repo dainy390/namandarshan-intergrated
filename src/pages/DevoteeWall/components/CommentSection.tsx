@@ -49,6 +49,26 @@ const CommentSection: React.FC<CommentSectionProps> = ({
         const userId = currentUserId; 
         const userAvatar = user?.avatar || localStorage.getItem("user.profileImage") || "";
 
+        // Check if this is a demo post (IDs are short or numeric)
+        const isDemoPost = postId.length < 10;
+
+        if (isDemoPost) {
+            // Sacred Simulation: Allow commenting on demo posts for testing/visuals
+            const newComment: Comment = {
+                userId,
+                userName,
+                userAvatar,
+                text: commentText.trim(),
+                createdAt: new Date(),
+                _id: 'demo-' + Date.now(),
+                isOptimistic: false // Treat as permanent for the current session
+            };
+            onCommentAdded(newComment);
+            setCommentText("");
+            toast.success("🙏 Your blessings have been shared (Demo Post)!");
+            return;
+        }
+
         setIsSubmitting(true);
         try {
             const response = await fetch(getApiUrl(`/api/posts/${postId}/comment`), {

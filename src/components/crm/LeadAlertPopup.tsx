@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { useLocation } from "react-router-dom";
 import { getCRMHeaders, getCRMUser, getCRMUserId } from "@/utils/crm";
 
 interface NewLeadData {
@@ -20,8 +21,16 @@ interface NewLeadData {
 export const LeadAlertPopup = () => {
     const { socket, isConnected } = useSocket();
     const queryClient = useQueryClient();
+    const location = useLocation();
+    
+    // Check if CRM user is logged in
     const crmUser = getCRMUser();
     const currentUserId = getCRMUserId(crmUser);
+    
+    // Only render for CRM agents/admins when they are in the CRM or Ops section
+    const isCRMRoute = location.pathname.startsWith('/crm') || location.pathname.startsWith('/ops');
+    
+    if (!crmUser || !isCRMRoute) return null;
 
     const [activeLead, setActiveLead] = useState<NewLeadData | null>(null);
     const [timeLeft, setTimeLeft] = useState(30);
@@ -60,10 +69,18 @@ export const LeadAlertPopup = () => {
     }, []);
 
     useEffect(() => {
-        if (!socket || !isConnected) return;
+        if (!socket || !isConnected) {
+            console.log("[LeadAlertPopup] Socket not ready yet...", { socket: !!socket, isConnected });
+            return;
+        }
+
+        console.log("[LeadAlertPopup] Socket ready. Initializing listeners and joining crm room...");
+        
+        // Ensure we are in the crm room to receive targeted lead broadcasts
+        socket.emit("join_crm");
 
         const handleNewLead = (data: NewLeadData) => {
-            console.log("[LeadAlertPopup] Displaying new lead:", data);
+            console.log("[LeadAlertPopup] >>> NEW LEAD EVENT RECEIVED:", data);
             setActiveLead(data);
             setTimeLeft(30);
             setIsAccepting(false);
@@ -73,28 +90,59 @@ export const LeadAlertPopup = () => {
 
             toast.info(`New ${data.service} Lead!`, {
                 description: `Devotee: ${data.name} just booked.`,
-                icon: <BellRing className="w-5 h-5 text-saffron" />
+                icon: <BellRing className="w-5 h-5 text-orange-500" />
             });
         };
 
         const handleLeadAccepted = (data: { leadId: string; agentName: string; agentId?: string }) => {
-            if (activeLead && activeLead.id === data.leadId) {
-                setActiveLead(null);
-                if (currentUserId && currentUserId !== (data.agentId || data.agentName)) {
-                    toast.success(`Lead claimed by ${data.agentId || data.agentName}`);
+            console.log("[LeadAlertPopup] Lead accepted by:", data.agentName);
+            // Use locally captured info to check if we should dismiss
+            setActiveLead(prev => {
+                if (prev && prev.id === data.leadId) {
+                    if (currentUserId && currentUserId !== (data.agentId || data.agentName)) {
+                        toast.success(`Lead claimed by ${data.agentId || data.agentName}`);
+                    }
+                    return null;
                 }
-            }
+                return prev;
+            });
             queryClient.invalidateQueries();
         };
 
         socket.on("new_lead", handleNewLead);
         socket.on("lead_accepted", handleLeadAccepted);
+        
+        socket.on("connect", () => {
+             console.log("[LeadAlertPopup] Socket re-connected, re-joining crm...");
+             socket.emit("join_crm");
+        });
 
         return () => {
+            console.log("[LeadAlertPopup] Cleaning up socket listeners...");
             socket.off("new_lead", handleNewLead);
             socket.off("lead_accepted", handleLeadAccepted);
         };
-    }, [socket, isConnected, activeLead, currentUserId, queryClient, playSound]);
+    }, [socket, isConnected]); 
+
+    // Separate Debug Event Listener for Verification (works even if socket is down)
+    useEffect(() => {
+        const handleDebugLead = (e: any) => {
+            console.log("[LeadAlertPopup] DEBUG TRIGGERED via window event:", e.detail);
+            setActiveLead(e.detail);
+            setTimeLeft(30);
+            setIsAccepting(false);
+            setTimeout(() => playSound(), 100);
+
+            toast.info(`New ${e.detail.service} Lead!`, {
+                description: `Devotee: ${e.detail.name} just booked.`,
+                icon: <BellRing className="w-5 h-5 text-orange-500" />
+            });
+        };
+
+        window.addEventListener('debug_new_lead', handleDebugLead);
+        return () => window.removeEventListener('debug_new_lead', handleDebugLead);
+    }, [playSound]);
+ // Removed activeLead, currentUserId, etc. to keep listeners stable
 
     // Timer Logic
     useEffect(() => {

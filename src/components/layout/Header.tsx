@@ -204,7 +204,7 @@ const Header = () => {
                   : "text-primary-foreground/90 hover:text-primary-foreground"
                 }`}
             >
-              Devotee Wall
+              Sanatan Wall
             </Link>
           </div>
         </div>
@@ -217,7 +217,7 @@ const Header = () => {
             {/* Set 1 */}
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
-              <span className="text-xs font-medium whitespace-nowrap">Trusted by 40 million+ people</span>
+
             </div>
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
@@ -231,7 +231,7 @@ const Header = () => {
             {/* Set 2 */}
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
-              <span className="text-xs font-medium whitespace-nowrap">Trusted by 40 million+ people</span>
+
             </div>
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
@@ -245,7 +245,7 @@ const Header = () => {
             {/* Set 3 */}
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
-              <span className="text-xs font-medium whitespace-nowrap">Trusted by 40 million+ people</span>
+
             </div>
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
@@ -259,7 +259,7 @@ const Header = () => {
             {/* Set 4 */}
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
-              <span className="text-xs font-medium whitespace-nowrap">Trusted by 40 million+ people</span>
+
             </div>
             <div className="flex items-center gap-2 pr-12">
               <CreditCard className="w-4 h-4" />
@@ -338,7 +338,7 @@ const Header = () => {
                   }`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Devotee Wall
+                Sanatan Wall
               </Link>
 
               <hr className="my-2 border-border" />

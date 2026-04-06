@@ -17,12 +17,11 @@ import {
     MessageCircle,
     Share2,
     MoreHorizontal,
-    ChevronDown,
-    Search,
     MapPin,
     Calendar,
     BadgeCheck,
-    ArrowLeft
+    Trash2,
+    Edit3
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -45,23 +44,81 @@ import {
     AlertDialogHeader,
     AlertDialogTitle
 } from "@/components/ui/alert-dialog";
-import { Trash2, Edit3 } from "lucide-react";
 import { toast } from "sonner";
 
+const ExpandableText: React.FC<{ text: string }> = ({ text }) => {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const words = text.split(/\s+/);
+
+    if (words.length <= 30) {
+        return <p className="text-gray-600 text-[15px] leading-relaxed mb-6">{text}</p>;
+    }
+
+    const displayedText = isExpanded ? text : words.slice(0, 30).join(" ") + "...";
+
+    return (
+        <div className="mb-6">
+            <p className="text-gray-600 text-[15px] leading-relaxed inline">
+                {displayedText}
+            </p>
+            <button
+                onClick={() => setIsExpanded(!isExpanded)}
+                className="text-sacred-orange font-bold text-sm ml-2 hover:underline transition-all"
+            >
+                {isExpanded ? "Show Less" : "See More"}
+            </button>
+        </div>
+    );
+};
+
+const PostSkeleton: React.FC = () => (
+    <Card className="border-none bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.02)] rounded-[32px] animate-pulse">
+        <div className="flex items-center gap-4 mb-5">
+            <div className="w-12 h-12 rounded-full bg-gray-100" />
+            <div className="flex flex-col gap-2">
+                <div className="w-24 h-4 bg-gray-100 rounded-lg" />
+                <div className="w-32 h-3 bg-gray-50 rounded-lg" />
+            </div>
+        </div>
+        <div className="space-y-3 mb-6">
+            <div className="w-full h-4 bg-gray-100 rounded-lg" />
+            <div className="w-5/6 h-4 bg-gray-100 rounded-lg" />
+        </div>
+        <div className="w-full h-64 bg-gray-50 rounded-[28px]" />
+        <div className="flex items-center gap-8 mt-6 pt-6 border-t border-gray-50">
+            <div className="w-12 h-8 bg-gray-50 rounded-full" />
+            <div className="w-12 h-8 bg-gray-50 rounded-full" />
+            <div className="w-12 h-8 bg-gray-50 rounded-full" />
+        </div>
+    </Card>
+);
+
 const DevoteeWallPage: React.FC = () => {
-    const { isUserAuthenticated, user } = useAuth();
+    const { isUserAuthenticated, user, isLoading: authLoading } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
     const [visibleItems, setVisibleItems] = useState(6);
+    
     const [isLoading, setIsLoading] = useState(false);
-    const [posts, setPosts] = useState<any[]>([]);
+    
+    // Stale-While-Revalidate: Initialize from cache if possible
+    const [posts, setPosts] = useState<any[]>(() => {
+        try {
+            const cached = localStorage.getItem('naman_wall_cache');
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            }
+        } catch (e) { console.error("Cache init failed", e); }
+        return []; // Start empty if no cache
+    });
     const [expandedComments, setExpandedComments] = useState<Set<string>>(new Set());
     const [activeShareId, setActiveShareId] = useState<string | null>(null);
     const [postToDelete, setPostToDelete] = useState<string | null>(null);
 
     // Function to load all posts (DB + Mock + LocalStorage)
-    const loadAllPosts = async () => {
-        setIsLoading(true);
+    const loadAllPosts = async (silent = false) => {
+        if (!silent) setIsLoading(true);
         try {
             // 1. Fetch from New Dedicated Dedicated Posts API
             const response = await fetch(getApiUrl('/api/posts'));
@@ -73,31 +130,52 @@ const DevoteeWallPage: React.FC = () => {
                 console.warn(`[API] Posts fetch failed with status ${response.status}`);
             }
 
-            // 2. Map DB posts to our UI structure
-            const mappedDbPosts = Array.isArray(dbPosts) ? dbPosts.map((p: any) => ({
-                ...p,
-                id: p._id || p.id,
-                userName: p.userName || "Blessed Devotee",
-                userAvatar: p.userAvatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p._id || 'spiritual'}`,
-                comment: p.description || "",
-                image: (p.image && typeof p.image === 'string')
-                    ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image))
-                    : null,
-                location: p.placeName ? `${p.placeName}${p.stateName ? ', ' + p.stateName : ''}` : (p.location || "Sacred Space"),
-                templeName: p.templeName || "Sacred Temple",
-                date: p.createdAt ? (new Date(p.createdAt).toLocaleDateString() === new Date().toLocaleDateString() ? 'Today' : new Date(p.createdAt).toLocaleDateString()) : 'Recently',
-                likes: p.likes || 0, // No more randomness - show real DB value
-                targetLikes: p.targetLikes || 500,
-                comments: (p.comments || []).map((c: any) => ({
-                    ...c,
-                    userName: c.userName || c.user || "Devotee",
-                    userAvatar: c.userAvatar || ""
-                }))
-            })) : [];
+            // Helper to get consistent User ID for storage
+            const currentUserId = user?._id || localStorage.getItem('temp_user_id');
+            const storageKey = `liked_posts_${currentUserId || 'guest'}`;
 
-            // 3. Merge with Mocks (DB posts at the top)
-            const allPosts = [...mappedDbPosts, ...initialMockPosts];
+            const getLikedPosts = () => {
+                const stored = localStorage.getItem(storageKey);
+                return stored ? JSON.parse(stored) : [];
+            };
+            const localLikes = getLikedPosts();
+
+            const mappedDbPosts = Array.isArray(dbPosts) ? dbPosts.map((p: any) => {
+                const pid = p._id || p.id;
+                return {
+                    ...p,
+                    id: pid,
+                    userName: p.userName || "Blessed Devotee",
+                    userAvatar: p.userAvatar || "",
+                    comment: p.description || "",
+                    image: (p.image && typeof p.image === 'string')
+                        ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image))
+                        : null,
+                    location: p.placeName ? `${p.placeName}${p.stateName ? ', ' + p.stateName : ''}` : (p.location || "Sacred Space"),
+                    templeName: p.templeName || "Sacred Temple",
+                    date: p.createdAt ? (new Date(p.createdAt).toLocaleDateString() === new Date().toLocaleDateString() ? 'Today' : new Date(p.createdAt).toLocaleDateString()) : 'Recently',
+                    likes: p.likes || 0,
+                    // Check server-side likedBy OR local persistent storage
+                    isLiked: (Array.isArray(p.likedBy) && currentUserId && p.likedBy.includes(currentUserId)) || localLikes.includes(pid),
+                    targetLikes: p.targetLikes || 500,
+                    comments: (p.comments || []).map((c: any) => ({
+                        ...c,
+                        userName: c.userName || c.user || "Devotee",
+                        userAvatar: c.userAvatar || ""
+                    }))
+                };
+            }) : [];
+
+            // 3. Use real DB posts ONLY
+            const allPosts = mappedDbPosts;
             setPosts(allPosts);
+
+            // 4. Update cache with top 30 posts for next visit
+            try {
+                localStorage.setItem('naman_wall_cache', JSON.stringify(allPosts.slice(0, 30)));
+            } catch (e) {
+                console.warn("Failed to update wall cache", e);
+            }
         } catch (err) {
             console.error("Failed to load spiritual wall:", err);
             // Fallback to mock data on network error
@@ -108,116 +186,120 @@ const DevoteeWallPage: React.FC = () => {
     };
 
     useEffect(() => {
-        loadAllPosts();
+        // High Speed Background Sync:
+        // We already have mock data in our initial state.
+        // This call will silently fetch DB posts and update the feed.
+        loadAllPosts(true); 
 
-        // Socket.io for Real-time Global Updates
         const apiBaseUrl = getApiBaseUrl();
         const socket = io(apiBaseUrl);
 
-        socket.on('wall_post_global', (newPost) => {
+        socket.on('wall_post_global', (newPost: any) => {
             setPosts(prev => [newPost, ...prev]);
         });
 
-        socket.on('wall_post_deleted', (postId) => {
+        socket.on('wall_post_deleted', (postId: string) => {
             setPosts(prev => prev.filter(p => p.id !== postId));
         });
 
-        socket.on('wall_comment_global', ({ postId, comment }) => {
+        socket.on('wall_comment_global', ({ postId, comment }: any) => {
             setPosts(prev => prev.map(p => {
                 if (p.id !== postId) return p;
-                
-                // 1. Check if the comment already exists by real ID (standard check)
-                const alreadyExists = p.comments?.some((existing: any) => 
-                    (existing._id && existing._id === comment._id) || 
-                    (existing.id && existing.id === comment.id)
-                );
-                if (alreadyExists) return p;
 
-                // 2. Optimistic Sync: Check for a matching temporary comment from the same user
-                const optimisticMatchIndex = (p.comments || []).findIndex((c: any) => 
-                    c.isOptimistic && 
-                    c.userId === comment.userId && 
+                const alreadyExists = p.comments?.some((existing: any) => {
+                    const eid = String(existing._id || existing.id || '');
+                    const cid = String(comment._id || comment.id || '');
+                    const isSameId = eid !== '' && cid !== '' && eid === cid;
+                    const isSameContent = existing.text === comment.text && 
+                                        existing.userId === comment.userId &&
+                                        Math.abs(new Date(existing.createdAt).getTime() - new Date(comment.createdAt).getTime()) < 5000;
+                    return isSameId || isSameContent;
+                });
+                if (alreadyExists) {
+                    console.log("[Socket] Duplicate comment detected, skipping", comment.text);
+                    return p;
+                }
+
+                const optimisticMatchIndex = (p.comments || []).findIndex((c: any) =>
+                    c.isOptimistic &&
+                    c.userId === comment.userId &&
                     c.text === comment.text
                 );
 
                 if (optimisticMatchIndex !== -1) {
-                    // Replace the optimistic comment with the real one from the server
                     const updatedComments = [...(p.comments || [])];
                     updatedComments[optimisticMatchIndex] = { ...comment, isOptimistic: false };
                     return { ...p, comments: updatedComments };
                 }
 
-                // 3. New comment from another user (or non-optimistic local)
                 return { ...p, comments: [comment, ...(p.comments || [])] };
             }));
         });
 
-        socket.on('wall_comment_deleted', ({ postId, commentId }) => {
+        socket.on('wall_comment_deleted', ({ postId, commentId }: any) => {
             setPosts(prev => prev.map(p =>
-                p.id === postId ? { ...p, comments: (p.comments || []).filter((c: any) => c._id !== commentId) } : p
+                p.id === postId ? { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) } : p
             ));
         });
 
-        socket.on('wall_like_global', ({ postId, likes }) => {
+        socket.on('wall_like_global', ({ postId, likes }: any) => {
             setPosts(prev => prev.map(p => p.id === postId ? { ...p, likes } : p));
         });
 
-        socket.on('wall_post_deleted', (postId) => {
-            setPosts(prev => prev.filter(p => p.id !== postId));
-        });
-
-        // Listen for new posts from PostCreationBox
         const handleNewPost = () => loadAllPosts();
 
         window.addEventListener("naman_post_created", handleNewPost);
         window.addEventListener("naman_post_deleted", handleNewPost);
 
-        // Auto-like Simulation Interval (Every 3 seconds)
-        const autoLikeInterval = setInterval(() => {
-            setPosts(currentPosts => {
-                let hasChanges = false;
-                const nextPosts = currentPosts.map(post => {
-                    // Only simulate visual growth for mock posts (real posts are handled by server cron)
-                    const isMockPost = !post._id;
-
-                    if (isMockPost && post.likes < (post.targetLikes || 500)) {
-                        hasChanges = true;
-                        const increment = Math.floor(Math.random() * 4) + 1;
-                        return {
-                            ...post,
-                            likes: Math.min(post.likes + increment, post.targetLikes || 500)
-                        };
-                    }
-                    return post;
-                });
-                return hasChanges ? nextPosts : currentPosts;
-            });
-        }, 3000);
-
         return () => {
             window.removeEventListener("naman_post_created", handleNewPost);
             window.removeEventListener("naman_post_deleted", handleNewPost);
-            clearInterval(autoLikeInterval);
             socket.disconnect();
         };
-    }, []);
+    }, [user, authLoading]);
 
     const handleLike = async (postId: string) => {
         if (!user) {
-            alert("Please login first");
+            toast.error("Please login to share your blessings 🙏");
             navigate("/login", { state: { from: location.pathname } });
             return;
         }
 
-        // Optimistic UI update
-        setPosts(prev => prev.map(p =>
-            p.id === postId ? { ...p, likes: p.likes + 1, isLiked: true } : p
-        ));
+        const currentId = user?._id || localStorage.getItem('temp_user_id');
+        const storageKey = `liked_posts_${currentId || 'guest'}`;
+        const storedLikes = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        const alreadyLiked = storedLikes.includes(postId);
+
+        // Optimistic UI update and toggle logic
+        setPosts(prev => prev.map(p => {
+            if (p.id !== postId) return p;
+
+            if (alreadyLiked) {
+                return { ...p, likes: Math.max(0, p.likes - 1), isLiked: false };
+            } else {
+                return { ...p, likes: p.likes + 1, isLiked: true };
+            }
+        }));
+
+        // Persist locally
+        let nextLikes;
+        if (alreadyLiked) {
+            nextLikes = storedLikes.filter((id: string) => id !== postId);
+        } else {
+            nextLikes = [...storedLikes, postId];
+        }
+        localStorage.setItem(storageKey, JSON.stringify(nextLikes));
 
         try {
-            await fetch(getApiUrl(`/api/posts/${postId}/like`), { method: 'PATCH' });
+            await fetch(getApiUrl(`/api/posts/${postId}/like`), {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`
+                }
+            });
         } catch (err) {
-            console.error("Failed to sync like globally");
+            console.error("Failed to sync like globally:", err);
         }
     };
 
@@ -231,43 +313,48 @@ const DevoteeWallPage: React.FC = () => {
     };
 
     const handleCommentAdded = (postId: string, newComment: any) => {
-        setPosts(prev => prev.map(p =>
-            p.id === postId ? { ...p, comments: [newComment, ...(p.comments || [])] } : p
-        ));
+        setPosts(prev => prev.map(p => {
+            if (p.id !== postId) return p;
+
+            // Check if already added by socket to prevent double-posting
+            const alreadyExists = p.comments?.some((existing: any) => {
+                const eid = String(existing._id || existing.id || '');
+                const cid = String(newComment._id || newComment.id || '');
+                const isSameId = eid !== '' && cid !== '' && eid === cid;
+                const isSameContent = existing.text === newComment.text && 
+                                    existing.userId === newComment.userId &&
+                                    Math.abs(new Date(existing.createdAt).getTime() - new Date(newComment.createdAt).getTime()) < 5000;
+                return isSameId || isSameContent;
+            });
+
+            if (alreadyExists) {
+                console.log("[API] Duplicate comment detected, skipping", newComment.text);
+                return p;
+            }
+            return { ...p, comments: [newComment, ...(p.comments || [])] };
+        }));
     };
 
     const handleDelete = async () => {
-        if (!user) {
-            alert("Please login first");
-            navigate("/login", { state: { from: location.pathname } });
-            return;
-        }
-
+        if (!user) return;
         if (!postToDelete) return;
 
         const id = postToDelete;
-
-        // Optimistic UI update
         setPosts(prev => prev.filter(p => p.id !== id));
         setPostToDelete(null);
 
-        // Update localStorage
-        const storedPostsRaw = localStorage.getItem("devotee_posts");
-        if (storedPostsRaw) {
-            const storedPosts = JSON.parse(storedPostsRaw);
-            const filteredPosts = storedPosts.filter((p: any) => p.id !== id);
-            localStorage.setItem("devotee_posts", JSON.stringify(filteredPosts));
-        }
-
         try {
-            const response = await fetch(getApiUrl(`/api/posts/${id}`), { method: 'DELETE' });
+            const response = await fetch(getApiUrl(`/api/posts/${id}`), {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`
+                }
+            });
             if (response.ok) {
                 toast.success("🙏 Post removed from the sacred wall.");
-            } else {
-                console.error("Failed to sync delete globally");
             }
         } catch (err) {
-            console.error("Failed to sync delete globally");
+            console.error("Failed to sync delete globally:", err);
         }
     };
 
@@ -279,20 +366,10 @@ const DevoteeWallPage: React.FC = () => {
         }, 800);
     };
 
-    const handleBack = () => {
-        if (location.state && (location.state as any).from) {
-            navigate((location.state as any).from);
-        } else if (window.history.length > 1) {
-            navigate(-1);
-        } else {
-            navigate("/", { replace: true });
-        }
-    };
-
     return (
         <div className="min-h-screen bg-[#FAFAFA] flex flex-col font-sans">
             <SEO
-                title="Devotee Wall | Connect with Spiritual Community"
+                title="Sanatan Wall | Connect with Spiritual Community"
                 description="Share your darshan experiences, photos, and connect with millions of devotees on NamanDarshan."
             />
             <Header />
@@ -308,7 +385,7 @@ const DevoteeWallPage: React.FC = () => {
                             <div className="h-px w-8 bg-gradient-to-r from-sacred-orange to-transparent" />
                         </div>
                         <h1 className="text-4xl md:text-7xl font-black text-gray-900 tracking-tighter leading-tight max-w-4xl">
-                            Welcome to <span className="text-gradient-sacred">Devotee Wall</span>
+                            Welcome to <span className="text-gradient-sacred">Sanatan Wall</span>
                         </h1>
                         <p className="text-base md:text-lg text-muted-foreground font-medium max-w-2xl leading-relaxed mx-auto">
                             A sacred space for the Naman Parivaar to share their divine experiences, DARSHAN journeys, and spiritual breakthroughs with 4 million+ devotees across the globe.
@@ -325,12 +402,10 @@ const DevoteeWallPage: React.FC = () => {
                         {/* Left Feed Section (col-span-8) */}
                         <div className="lg:col-span-8 space-y-8 order-2">
 
-                            {/* Layout-stable container for PostCreationBox */}
                             <div className={`transition-all duration-500 ease-in-out ${isUserAuthenticated ? 'min-h-[160px] opacity-100 mb-8' : 'min-h-0 h-0 opacity-0 mb-0 overflow-hidden'}`}>
                                 {isUserAuthenticated && <PostCreationBox />}
                             </div>
 
-                            {/* Spiritual Feed Header */}
                             <div className="flex items-center justify-between pt-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
@@ -341,138 +416,123 @@ const DevoteeWallPage: React.FC = () => {
                                     </div>
                                     <p className="text-sm text-muted-foreground font-medium">Recently updated stories from the community</p>
                                 </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="hidden md:flex items-center bg-white border border-orange-50 rounded-full px-4 py-2 shadow-sm">
-                                        <Search className="w-4 h-4 text-gray-400 mr-2" />
-                                        <input type="text" placeholder="Search experiences..." className="bg-transparent border-none text-xs focus:ring-0 w-40" />
-                                    </div>
-                                    <Button variant="ghost" className="rounded-full w-10 h-10 p-0 hover:bg-orange-50">
-                                        <ChevronDown className="w-5 h-5 text-gray-400" />
-                                    </Button>
-                                </div>
                             </div>
 
-                            {/* Posts List */}
-                            <div className="space-y-8">
-                                {posts.slice(0, visibleItems).map((post) => (
-                                    <Card key={post._id || post.id} className="card-light-sacred border-none bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.02)] transition-all card-sacred-hover group">
-                                        {/* Post Header */}
-                                        <div className="flex items-center justify-between mb-5">
-                                            <div className="flex items-center gap-4">
-                                                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-orange-50 shadow-sm flex items-center justify-center bg-sacred-orange">
-                                                    {/* Live Identity Override: Always show current user's latest avatar on their own posts */}
-                                                    {((user?._id === post.userId || post.isLocal) && (user?.avatar || localStorage.getItem("user.profileImage"))) ? (
-                                                        <img 
-                                                            src={user?.avatar || localStorage.getItem("user.profileImage") || ""} 
-                                                            alt={post.userName} 
-                                                            className="w-full h-full object-cover" 
-                                                        />
-                                                    ) : post.userAvatar ? (
-                                                        <img src={post.userAvatar} alt={post.userName} className="w-full h-full object-cover" />
-                                                    ) : (
-                                                        <span className="text-white text-lg font-bold">ॐ</span>
-                                                    )}
-                                                </div>
-                                                <div className="flex flex-col">
-                                                    <div className="flex items-center gap-1.5">
-                                                        <span className="font-bold text-gray-900 text-base">{post.userName}</span>
-                                                        <BadgeCheck className="w-4 h-4 text-[#3897f0] fill-current border-2 border-white" />
-                                                    </div>
-                                                    <div className="flex items-center gap-2">
-                                                        <div className="flex items-center text-[11px] text-muted-foreground font-black uppercase tracking-widest gap-1">
-                                                            <MapPin className="w-3 h-3 text-sacred-orange" />
-                                                            {post.location}
-                                                        </div>
-                                                        <span className="text-[10px] text-gray-300">•</span>
-                                                        <div className="flex items-center text-[10px] text-gray-400 font-bold gap-1">
-                                                            <Calendar className="w-3 h-3" />
-                                                            {post.date}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            {/* Post Options Menu (Only for owner or local posts) */}
-                                            {(user?._id === post.userId || post.isLocal) && (
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild>
-                                                        <Button variant="ghost" size="icon" className="text-gray-400 rounded-full hover:bg-orange-50 outline-none">
-                                                            <MoreHorizontal className="w-5 h-5" />
-                                                        </Button>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent align="end" className="w-48 p-2 rounded-2xl border-orange-50 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
-                                                        <DropdownMenuItem className="flex items-center gap-2 p-3 text-sm font-bold text-gray-700 hover:text-sacred-orange rounded-xl focus:bg-orange-50 cursor-pointer">
-                                                            <Edit3 className="w-4 h-4" />
-                                                            Edit Post
-                                                        </DropdownMenuItem>
-                                                        <DropdownMenuItem
-                                                            onClick={() => setPostToDelete(post.id)}
-                                                            className="flex items-center gap-2 p-3 text-sm font-bold text-red-500 hover:text-red-600 rounded-xl focus:bg-red-50 cursor-pointer"
-                                                        >
-                                                            <Trash2 className="w-4 h-4" />
-                                                            Delete Forever
-                                                        </DropdownMenuItem>
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
-                                            )}
-                                        </div>
-
-                                        {/* Post Title/Temple */}
-                                        <div className="mb-4">
-                                            <h3 className="text-lg font-black text-gray-900 tracking-tight leading-snug group-hover:text-sacred-orange transition-colors">
-                                                {post.templeName ? `My Divine visit to ${post.templeName}` : "My Sacred Experience"}
-                                            </h3>
-                                        </div>
-
-                                        {/* Post Content */}
-                                        <p className="text-gray-600 text-[15px] leading-relaxed mb-6">
-                                            {post.comment}
-                                        </p>
-
-                                        {/* Post Image */}
-                                        {post.image && (
-                                            <div className="relative rounded-[28px] overflow-hidden mb-6 border border-orange-50/50 group/image">
-                                                <img
-                                                    src={post.image}
-                                                    alt={post.templeName}
-                                                    className="w-full h-auto max-h-[500px] object-cover transition-transform duration-700 group-hover/image:scale-[1.02]"
-                                                />
-                                                <div className="absolute inset-0 bg-black/5 opacity-0 group-hover/image:opacity-100 transition-opacity" />
-                                            </div>
-                                        )}
-
-                                        {/* Interaction Bar */}
-                                        <div className="flex flex-col pt-4 border-t border-orange-50">
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center gap-6">
-                                                    <button
-                                                        onClick={() => handleLike(post.id)}
-                                                        className="flex items-center gap-2 text-gray-500 hover:text-sacred-orange transition-colors group/btn"
-                                                    >
-                                                        <div className="p-2 rounded-full group-hover/btn:bg-orange-50 transition-all">
-                                                            <Heart className={`w-6 h-6 ${post.isLiked ? 'fill-sacred-orange text-sacred-orange' : ''}`} />
-                                                        </div>
-                                                        <span className="text-sm font-black tracking-tight">{post.likes}</span>
-                                                    </button>
-                                                    <button
-                                                        onClick={() => toggleComments(post.id)}
-                                                        className={`flex items-center gap-2 transition-colors group/btn-c ${expandedComments.has(post.id) ? 'text-blue-500' : 'text-gray-500 hover:text-blue-500'}`}
-                                                    >
-                                                        <div className="p-2 rounded-full group-hover/btn-c:bg-blue-50 transition-all">
-                                                            <MessageCircle className={`w-6 h-6 ${expandedComments.has(post.id) ? 'fill-blue-50' : ''}`} />
-                                                        </div>
-                                                        <span className="text-sm font-black tracking-tight">{post.commentsCount || (post.comments ? post.comments.length : 0)}</span>
-                                                    </button>
-
-                                                    {activeShareId === post.id ? (
-                                                        <div className="relative animate-in slide-in-from-left-4 duration-300">
-                                                            <ShareWaveMenu
-                                                                postId={post.id}
-                                                                postTitle={post.templeName}
-                                                                onClose={() => setActiveShareId(null)}
+                            <div className="space-y-8 min-h-[500px]">
+                                {isLoading && posts.length === 0 ? (
+                                    <>
+                                        <PostSkeleton />
+                                        <PostSkeleton />
+                                        <PostSkeleton />
+                                    </>
+                                ) : (
+                                    posts.slice(0, visibleItems).map((post) => (
+                                        <Card key={post._id || post.id} className="card-light-sacred border-none bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.02)] transition-all card-sacred-hover group animate-in fade-in duration-500">
+                                            <div className="flex items-center justify-between mb-5">
+                                                <div className="flex items-center gap-4">
+                                                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-orange-50 shadow-sm flex items-center justify-center bg-sacred-orange">
+                                                        {(user?._id === post.userId || post.isLocal) && (localStorage.getItem("user.profileImage") === "DELETED") ? (
+                                                            <span className="text-white text-lg font-bold uppercase" id={`avatar-initial-${post.id}`}>
+                                                                {post.userName ? post.userName.charAt(0) : "ॐ"}
+                                                            </span>
+                                                        ) : (user?._id === post.userId || post.isLocal) && (user?.avatar && user.avatar.trim() !== "") ? (
+                                                            <img
+                                                                src={user.avatar}
+                                                                alt={post.userName}
+                                                                className="w-full h-full object-cover"
                                                             />
+                                                        ) : (user?._id === post.userId || post.isLocal) && (localStorage.getItem("user.profileImage") && localStorage.getItem("user.profileImage") !== "" && localStorage.getItem("user.profileImage") !== "DELETED") ? (
+                                                            <img
+                                                                src={localStorage.getItem("user.profileImage") || ""}
+                                                                alt={post.userName}
+                                                                className="w-full h-full object-cover"
+                                                            />
+                                                        ) : (post.userAvatar && post.userAvatar.trim() !== "" && post.userAvatar !== "DELETED") ? (
+                                                            <img src={post.userAvatar} alt={post.userName} className="w-full h-full object-cover" />
+                                                        ) : (
+                                                            <span className="text-white text-lg font-bold uppercase" id={`avatar-initial-${post.id}`}>
+                                                                {post.userName ? post.userName.charAt(0) : "ॐ"}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <div className="flex flex-col">
+                                                        <div className="flex items-center gap-1.5">
+                                                            <span className="font-bold text-gray-900 text-base">{post.userName}</span>
+                                                            <BadgeCheck className="w-4 h-4 text-[#3897f0] fill-current border-2 border-white" />
                                                         </div>
-                                                    ) : (
+                                                        <div className="flex items-center gap-2">
+                                                            <div className="flex items-center text-[11px] text-muted-foreground font-black uppercase tracking-widest gap-1">
+                                                                <MapPin className="w-3 h-3 text-sacred-orange" />
+                                                                {post.location}
+                                                            </div>
+                                                            <span className="text-[10px] text-gray-300">•</span>
+                                                            <div className="flex items-center text-[10px] text-gray-400 font-bold gap-1">
+                                                                <Calendar className="w-3 h-3" />
+                                                                {post.date}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                {(user?._id === post.userId || post.isLocal) && (
+                                                    <DropdownMenu>
+                                                        <DropdownMenuTrigger asChild>
+                                                            <Button variant="ghost" size="icon" className="text-gray-400 rounded-full hover:bg-orange-50 outline-none">
+                                                                <MoreHorizontal className="w-5 h-5" />
+                                                            </Button>
+                                                        </DropdownMenuTrigger>
+                                                        <DropdownMenuContent align="end" className="w-48 p-2 rounded-2xl border-orange-50 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+                                                            <DropdownMenuItem className="flex items-center gap-2 p-3 text-sm font-bold text-gray-700 hover:text-sacred-orange rounded-xl focus:bg-orange-50 cursor-pointer">
+                                                                <Edit3 className="w-4 h-4" />
+                                                                Edit Post
+                                                            </DropdownMenuItem>
+                                                            <DropdownMenuItem
+                                                                onClick={() => setPostToDelete(post.id)}
+                                                                className="flex items-center gap-2 p-3 text-sm font-bold text-red-500 hover:text-red-600 rounded-xl focus:bg-red-50 cursor-pointer"
+                                                            >
+                                                                <Trash2 className="w-4 h-4" />
+                                                                Delete Forever
+                                                            </DropdownMenuItem>
+                                                        </DropdownMenuContent>
+                                                    </DropdownMenu>
+                                                )}
+                                            </div>
+
+                                            <ExpandableText text={post.comment} />
+
+                                            {post.image && (
+                                                <div className="relative rounded-[28px] overflow-hidden mb-6 border border-orange-50/50 group/image bg-orange-50/20 aspect-video md:aspect-auto">
+                                                    <img
+                                                        src={post.image}
+                                                        alt={post.templeName}
+                                                        loading={posts.indexOf(post) < 2 ? "eager" : "lazy"}
+                                                        className="w-full h-auto max-h-[500px] object-cover transition-transform duration-700 group-hover/image:scale-[1.02]"
+                                                    />
+                                                    <div className="absolute inset-0 bg-black/5 opacity-0 group-hover/image:opacity-100 transition-opacity" />
+                                                </div>
+                                            )}
+
+                                            <div className="flex flex-col pt-4 border-t border-orange-50">
+                                                <div className="flex items-center justify-between">
+                                                    <div className="flex items-center gap-6">
+                                                        <button
+                                                            onClick={() => handleLike(post.id)}
+                                                            className="flex items-center gap-2 text-gray-500 hover:text-sacred-orange transition-colors group/btn"
+                                                        >
+                                                            <div className="p-2 rounded-full group-hover/btn:bg-orange-50 transition-all">
+                                                                <Heart className={`w-6 h-6 ${post.isLiked ? 'fill-sacred-orange text-sacred-orange' : ''}`} />
+                                                            </div>
+                                                            <span className="text-sm font-black tracking-tight">{post.likes}</span>
+                                                        </button>
+                                                        <button
+                                                            onClick={() => toggleComments(post.id)}
+                                                            className={`flex items-center gap-2 transition-colors group/btn-c ${expandedComments.has(post.id) ? 'text-blue-500' : 'text-gray-500 hover:text-blue-500'}`}
+                                                        >
+                                                            <div className="p-2 rounded-full group-hover/btn-c:bg-blue-50 transition-all">
+                                                                <MessageCircle className={`w-6 h-6 ${expandedComments.has(post.id) ? 'fill-blue-50' : ''}`} />
+                                                            </div>
+                                                            <span className="text-sm font-black tracking-tight">{post.commentsCount || (post.comments ? post.comments.length : 0)}</span>
+                                                        </button>
                                                         <button
                                                             onClick={() => setActiveShareId(post.id)}
                                                             className="flex items-center gap-2 text-gray-500 hover:text-green-500 transition-colors group/btn-s"
@@ -482,52 +542,29 @@ const DevoteeWallPage: React.FC = () => {
                                                             </div>
                                                             <span className="text-[11px] font-black uppercase tracking-widest">Share</span>
                                                         </button>
-                                                    )}
-                                                </div>
-
-                                                <div className="hidden sm:flex -space-x-2">
-                                                    {[1, 2, 3].map(i => (
-                                                        <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-orange-100 p-0.5">
-                                                            <div className="w-full h-full rounded-full bg-orange-200" />
-                                                        </div>
-                                                    ))}
-                                                    <div className="w-6 h-6 rounded-full border-2 border-white bg-gray-50 flex items-center justify-center text-[8px] font-black text-gray-400">
-                                                        +2
                                                     </div>
                                                 </div>
+
+                                                {expandedComments.has(post.id) && (
+                                                    <CommentSection
+                                                        postId={post.id}
+                                                        postOwnerId={post.userId}
+                                                        currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
+                                                        initialComments={Array.isArray(post.comments) ? post.comments : []}
+                                                        onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                        onCommentDeleted={(commentId) => {
+                                                            setPosts(prev => prev.map(p => {
+                                                                if (p.id !== post.id) return p;
+                                                                return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
+                                                            }));
+                                                        }}
+                                                    />
+                                                )}
                                             </div>
+                                        </Card>
+                                    ))
+                                )}
 
-                                            {/* Comment Section (Expanding) */}
-                                            {expandedComments.has(post.id) && (
-                                                <CommentSection
-                                                    postId={post.id}
-                                                    postOwnerId={post.userId}
-                                                    currentUserId={(user as any)?._id || (user as any)?.id || null}
-                                                    initialComments={post.comments || []}
-                                                    onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
-                                                    onCommentDeleted={(commentId) => {
-                                                        const isIndex = !isNaN(Number(commentId));
-                                                        setPosts(prev => prev.map(p => {
-                                                            if (p.id !== post.id) return p;
-
-                                                            const currentComments = [...(p.comments || [])];
-                                                            if (isIndex) {
-                                                                // Remove by index for mock comments
-                                                                currentComments.splice(Number(commentId), 1);
-                                                            } else {
-                                                                // Remove by real MongoDB ID
-                                                                return { ...p, comments: currentComments.filter((c: any) => (c._id || c.id) !== commentId) };
-                                                            }
-                                                            return { ...p, comments: currentComments };
-                                                        }));
-                                                    }}
-                                                />
-                                            )}
-                                        </div>
-                                    </Card>
-                                ))}
-
-                                {/* Load More Button */}
                                 {visibleItems < posts.length && (
                                     <div className="flex justify-center pt-8">
                                         <Button
@@ -542,12 +579,10 @@ const DevoteeWallPage: React.FC = () => {
                             </div>
                         </div>
 
-                        {/* Mobile Community Stats (Bottom) */}
                         <div className="lg:hidden flex flex-col gap-8 order-3">
                             <RealDevoteeSidebar journeys={devoteeJourneys} reviews={devoteeReviews} posts={posts} showCommunityOnly />
                         </div>
 
-                        {/* Desktop Sidebar Section (col-span-4) */}
                         <div className="hidden lg:block lg:col-span-4">
                             <RealDevoteeSidebar journeys={devoteeJourneys} reviews={devoteeReviews} posts={posts} />
                         </div>
@@ -557,7 +592,6 @@ const DevoteeWallPage: React.FC = () => {
 
             <Footer />
 
-            {/* Deletion Confirmation Dialog */}
             <AlertDialog open={!!postToDelete} onOpenChange={() => setPostToDelete(null)}>
                 <AlertDialogContent className="rounded-[32px] border-none shadow-2xl p-8 max-w-md">
                     <AlertDialogHeader>
@@ -565,7 +599,7 @@ const DevoteeWallPage: React.FC = () => {
                             Delete Spiritual Story?
                         </AlertDialogTitle>
                         <AlertDialogDescription className="text-gray-600 text-base leading-relaxed">
-                            Are you sure you want to remove this experience from the sacred wall? This action cannot be undone and the story will be removed for all devotees.
+                            Are you sure you want to remove this experience from the sacred wall? This action cannot be undone.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter className="mt-8 gap-3">
@@ -581,7 +615,18 @@ const DevoteeWallPage: React.FC = () => {
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
-        </div>
+
+            {activeShareId && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-300">
+                    <div className="w-full max-w-md bg-white rounded-[32px] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+                        <ShareWaveMenu
+                            postId={activeShareId}
+                            postTitle={posts.find(p => p.id === activeShareId)?.templeName || "Sacred Story"}
+                            onClose={() => setActiveShareId(null)}
+                        />
+                    </div>
+                </div>
+            )}        </div>
     );
 };
 

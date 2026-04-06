@@ -59,7 +59,7 @@ const DevoteeWall = () => {
                         <span className="text-orange-600 font-bold tracking-widest text-[10px] uppercase">Community Impact</span>
                     </div>
                     <h2 className="font-display text-4xl font-extrabold text-[#5d1414] mb-2 leading-tight">
-                        The Devotee Wall
+                        Sanatan Wall
                     </h2>
                     <p className="text-gray-500 max-w-md text-[14px] leading-relaxed">
                         Journey through the eyes of the community. See real moments, shared devotion, and sacred stories.
@@ -116,7 +116,7 @@ const DevoteeWall = () => {
                                 <Button 
                                     className="bg-white border-2 border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white hover:border-orange-600 rounded-full px-10 py-4 h-auto font-black transition-all duration-500 shadow-sm"
                                 >
-                                    View All Devotee Stories
+                                    View All Sanatan Stories
                                 </Button>
                             </Link>
                         </div>

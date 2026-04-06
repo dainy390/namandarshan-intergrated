@@ -22,7 +22,6 @@ import {
 import { useNavigate } from "react-router-dom";
 import { DialogTitle } from "@/components/ui/dialog";
 import FollowUpRadar from "./FollowUpRadar";
-import { LeadAlertPopup } from "@/components/crm/LeadAlertPopup";
 import { useSocket } from "@/context/SocketContext";
 import { getCRMHeaders } from "@/utils/crm";
 
@@ -228,8 +227,6 @@ const CRMHeader = ({ toggleSidebar, user }: CRMHeaderProps) => {
                 </CommandList>
             </CommandDialog>
 
-            {/* Global CRM Live Lead Popup */}
-            <LeadAlertPopup />
         </header >
     );
 };

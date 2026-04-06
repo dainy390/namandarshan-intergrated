@@ -24,12 +24,18 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
         const socketInstance = io(socketServerOrigin, {
             reconnectionAttempts: 5,
             reconnectionDelay: 1000,
-            transports: ['websocket', 'polling'] // Force try websocket first
+            transports: ['websocket', 'polling'], // Force try websocket first
+            withCredentials: true
         });
 
         socketInstance.on("connect", () => {
             setIsConnected(true);
             console.log("[SocketContext] Connected to server:", socketInstance.id);
+        });
+
+        socketInstance.on("connect_error", (error) => {
+            console.error("[SocketContext] Connection Error:", error.message);
+            setIsConnected(false);
         });
 
         socketInstance.on("disconnect", () => {

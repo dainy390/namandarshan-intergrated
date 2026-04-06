@@ -60,6 +60,8 @@ const AiKundali = React.lazy(() => import('./pages/AiKundali'));
 const KundaliReport = React.lazy(() => import('./pages/AiKundali/KundaliReport').then(m => ({ default: m.default })));
 const ResetPassword = React.lazy(() => import("./pages/Login/ResetPassword"));
 const DevoteeWallPage = React.lazy(() => import('./pages/DevoteeWall/DevoteeWallPage'));
+const ProfilePage = React.lazy(() => import('./pages/DevoteeWall/ProfilePage'));
+
 
 const DarshanBookingPage = React.lazy(() => import('./pages/Darshan/DarshanBookingPage'));
 const DarshanNestedLayout = React.lazy(() => import('./pages/Darshan/NestedDarshan/DarshanNestedLayout'));
@@ -156,15 +158,35 @@ const queryClient = new QueryClient();
 
 import UserActivityTracker from "./components/common/UserActivityTracker";
 import ReferralTracker from "./components/common/ReferralTracker";
+import { LeadAlertPopup } from "./components/crm/LeadAlertPopup";
 
-const App = () => (
+const App = () => {
+  React.useEffect(() => {
+    // Debug Helper for Lead Popup Verification
+    (window as any).triggerTestLead = () => {
+      const event = new CustomEvent('debug_new_lead', {
+        detail: {
+          id: 'test-' + Date.now(),
+          name: 'Test Devotee',
+          service: 'Special Puja',
+          location: 'Kashi Vishwanath',
+          timestamp: new Date().toISOString(),
+          type: 'test'
+        }
+      });
+      window.dispatchEvent(event);
+      console.log('Test lead event dispatched to window...');
+    };
+  }, []);
+
+  return (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'dummy_client_id_please_configure'}>
         <AuthProvider>
-          <SocketProvider>
-            <BrowserRouter>
-              <UserActivityTracker />
+  <SocketProvider>
+    <BrowserRouter>
+      <UserActivityTracker />
               <ReferralTracker />
               <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
                 <TooltipProvider>
@@ -173,6 +195,7 @@ const App = () => (
                   <ScrollToTop />
                   <BackButtonListener />
                   <FloatingActionButtons />
+                  <LeadAlertPopup />
                   <Suspense fallback={<div className="flex h-screen w-screen items-center justify-center">Loading...</div>}>
                     <Routes>
                       <Route path="/" element={<Index />} />
@@ -199,6 +222,7 @@ const App = () => (
                       <Route path="/suggest-temple" element={<SuggestTemple />} />
                       <Route path="/temples/new" element={<NewTemplesPage />} />
                       <Route path="/devotee-wall" element={<DevoteeWallPage />} />
+                      <Route path="/profile" element={<ProfilePage />} />
                       <Route path="/darshan" element={<Darshan />} />
                       <Route path="/darshan/:slug" element={<DarshanBookingPage />} />
                       <Route path="/nested" element={<DarshanNestedLayout />}>
@@ -342,7 +366,8 @@ const App = () => (
         </AuthProvider>
       </GoogleOAuthProvider>
     </QueryClientProvider>
-  </HelmetProvider>
-);
+    </HelmetProvider>
+  );
+};
 
 export default App;
