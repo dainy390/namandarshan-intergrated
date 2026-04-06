@@ -182,7 +182,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                     icon: <Info className="w-5 h-5 text-gray-400" />,
                 }] : []),
                 ...(temple.connectivity ? [{
-                    label: "Connectivity",
+                    label: "How to reach the temple",
                     text: temple.connectivity,
                     icon: <MapPin className="w-5 h-5 text-gray-400" />,
                 }] : []),
