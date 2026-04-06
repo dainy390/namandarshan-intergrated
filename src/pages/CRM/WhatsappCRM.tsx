@@ -241,12 +241,12 @@ const WhatsappCRM = () => {
         description: `Successfully pushed to ${serviceType.toUpperCase()} CRM.` 
       });
       
-      setTimeout(() => {
-        if (serviceType === 'darshan') navigate("/crm/darshan");
-        else if (serviceType === 'puja') navigate("/crm/puja");
-        else if (serviceType === 'prasadam') navigate("/crm/prasadam");
-        else navigate("/crm/leads"); 
-      }, 1000);
+      // setTimeout(() => {
+      //   if (serviceType === 'darshan') navigate("/crm/darshan");
+      //   else if (serviceType === 'puja') navigate("/crm/puja");
+      //   else if (serviceType === 'prasadam') navigate("/crm/prasadam");
+      //   else navigate("/crm/leads"); 
+      // }, 1000);
     } catch (error: any) {
       toast({ variant: "destructive", title: "Conversion Failed", description: error.message });
     } finally {
