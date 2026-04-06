@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   RefreshCw, Search, MessageSquare, Send, User, Bot,
-  ShieldCheck, Clock, ArrowLeft, Phone, Trash2, Paperclip, FileText, Image as ImageIcon, Film
+  ShieldCheck, Clock, ArrowLeft, Phone, Trash2, Paperclip, FileText, Image as ImageIcon, Film, UserPlus
 } from "lucide-react";
 import {
   AlertDialog,
@@ -38,6 +38,7 @@ interface Contact {
   last_agent_chat: string | null;
   status: string;
   isStaffMessage: boolean;
+  intent?: string; // Added intent
 }
 
 interface FlatMessage {
@@ -72,6 +73,29 @@ const normalizePhone = (phone: string | number | undefined | null) => {
   }
   return cleaned;
 };
+
+const getIntentColor = (intent: string) => {
+  const i = (intent || "").toLowerCase();
+  if (i.includes("darshan")) return "bg-orange-500 text-white shadow-sm border-orange-600";
+  if (i.includes("puja")) return "bg-purple-600 text-white shadow-sm border-purple-700";
+  if (i.includes("prasadam")) return "bg-emerald-600 text-white shadow-sm border-emerald-700";
+  if (i.includes("chadhava")) return "bg-amber-600 text-white shadow-sm border-amber-700";
+  if (i.includes("packages")) return "bg-blue-600 text-white shadow-sm border-blue-700";
+  if (i.includes("other")) return "bg-zinc-500 text-white shadow-sm border-zinc-600";
+  return "bg-zinc-400 text-white shadow-sm border-zinc-500";
+};
+
+const detectIntent = (text: string) => {
+  if (!text) return null;
+  const t = text.toLowerCase();
+  if (t.includes("darshan") || t.includes("mandir") || t.includes("temple")) return "Darshan Related";
+  if (t.includes("puja") || t.includes("booking") || t.includes("book")) return "Puja Related";
+  if (t.includes("prasad")) return "Prasadam";
+  if (t.includes("yatra") || t.includes("package")) return "Yatra/Package";
+  return "Other";
+};
+
+
 
 /* ================================================================== */
 /*  MAIN COMPONENT                                                     */
@@ -193,6 +217,43 @@ const WhatsappCRM = () => {
     }
   }, [selectedUserId, user]);
 
+  const handleConvertLead = async (cid: string, intent?: string) => {
+    if (!user) return;
+    setIsChatsLoading(true);
+    try {
+      const i = (intent || "").toLowerCase();
+      let serviceType = 'other';
+      if (i.includes("darshan")) serviceType = 'darshan';
+      else if (i.includes("puja")) serviceType = 'puja';
+      else if (i.includes("prasadam")) serviceType = 'prasadam';
+      else if (i.includes("yatra") || i.includes("package")) serviceType = 'yatra';
+
+      const response = await fetch(getApiUrl(`/api/crm/whatsapp/convert/${cid}`), {
+        method: "POST",
+        headers: getCRMHeaders(user, true),
+        body: JSON.stringify({ serviceType })
+      });
+      const data = await readJsonResponse(response);
+      if (!data.success) throw new Error(data.message);
+
+      toast({ 
+        title: "Lead Converted", 
+        description: `Successfully pushed to ${serviceType.toUpperCase()} CRM.` 
+      });
+      
+      setTimeout(() => {
+        if (serviceType === 'darshan') navigate("/crm/darshan");
+        else if (serviceType === 'puja') navigate("/crm/puja");
+        else if (serviceType === 'prasadam') navigate("/crm/prasadam");
+        else navigate("/crm/leads"); 
+      }, 1000);
+    } catch (error: any) {
+      toast({ variant: "destructive", title: "Conversion Failed", description: error.message });
+    } finally {
+      setIsChatsLoading(false);
+    }
+  };
+
   const fetchLeadInfo = async (userId: string) => {
     if (!user) return;
     try {
@@ -284,6 +345,18 @@ const WhatsappCRM = () => {
     return flattened.sort((a, b) => a.timestamp - b.timestamp);
   }, [rawChats]);
 
+  const overallIntent = useMemo(() => {
+    // Find latest valid intent from bot/AI or detect from user messages
+    const lastUserMsg = messages.filter(m => m.sender === 'user').pop();
+    if (lastUserMsg?.intent && !['template_reply', 'staff_reply'].includes(lastUserMsg.intent)) {
+      return lastUserMsg.intent;
+    }
+    // Fallback to keyword detection on last user message
+    if (lastUserMsg?.text) return detectIntent(lastUserMsg.text);
+    return "Unknown";
+  }, [messages]);
+
+
   /* ---- auto-scroll ---- */
   const scrollToBottom = useCallback(() => {
     if (scrollRef.current) {
@@ -323,17 +396,17 @@ const WhatsappCRM = () => {
   /* ================================================================ */
   const handleSendMessage = async (providedMedia: { url: string, type: string } | null = null) => {
     if (!newMessage.trim() && !providedMedia && !selectedUserId || !user) return;
-    
+
     const msgText = newMessage.trim();
     if (!providedMedia) setNewMessage("");
     setIsSending(true);
 
     try {
-      const payload: any = { 
-        userId: selectedUserId, 
+      const payload: any = {
+        userId: selectedUserId,
         message: msgText || (providedMedia ? `Sent ${providedMedia.type}` : "")
       };
-      
+
       if (providedMedia) {
         payload.mediaUrl = providedMedia.url;
         payload.mediaType = providedMedia.type;
@@ -349,7 +422,7 @@ const WhatsappCRM = () => {
 
       setIsAgentActive(true);
       setAgentCountdown(65);
-      
+
       // Immediately add the new message to the local state
       if (data.chat) {
         setRawChats(prev => {
@@ -357,10 +430,10 @@ const WhatsappCRM = () => {
           return [...prev, data.chat];
         });
       }
-      
+
       // Refresh contacts list to show the new message in the sidebar
       fetchContacts();
-      
+
       // Fallback fetch in case socket is delayed
       setTimeout(() => fetchChats(), 2000);
     } catch (error: any) {
@@ -511,11 +584,16 @@ const WhatsappCRM = () => {
 
                     {/* Info */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
                         <span className="font-semibold text-sm truncate text-zinc-800 dark:text-zinc-200">
                           +{contact.userId}
                         </span>
-                        <span className="text-[10px] text-zinc-400 flex-shrink-0">
+                        {(contact.intent || detectIntent(contact.lastMessage)) && (
+                          <Badge className={`text-[9px] px-1.5 h-4.5 font-bold border uppercase tracking-tighter flex-shrink-0 ${getIntentColor(contact.intent || detectIntent(contact.lastMessage) || "")}`}>
+                            {(contact.intent || detectIntent(contact.lastMessage) || "").split(' ')[0]}
+                          </Badge>
+                        )}
+                        <span className="text-[10px] text-zinc-400 ml-auto flex-shrink-0">
                           {formatTime(contact.lastTimestamp)}
                         </span>
                       </div>
@@ -524,8 +602,19 @@ const WhatsappCRM = () => {
                           {contact.isStaffMessage && <ShieldCheck className="w-3 h-3 text-emerald-500 flex-shrink-0" />}
                           {contact.lastMessage}
                         </p>
-                        <div className="flex items-center gap-2 flex-shrink-0">
+                        <div className="flex items-center gap-2 flex-shrink-0 ml-auto">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleConvertLead(contact.userId, contact.intent || detectIntent(contact.lastMessage) || "other");
+                            }}
+                            className="md:opacity-0 group-hover:opacity-100 text-emerald-500 hover:text-emerald-600 transition-all p-1"
+                            title="Convert to Lead"
+                          >
+                            <UserPlus className="w-3.5 h-3.5" />
+                          </button>
                           {contact.chat_mode === "agent" && (
+
                             <span className="w-2 h-2 rounded-full bg-blue-500" title="Agent Mode" />
                           )}
                           <button
@@ -546,6 +635,7 @@ const WhatsappCRM = () => {
                         </div>
                       </div>
                     </div>
+
                   </div>
                 ))
               )}
@@ -586,7 +676,23 @@ const WhatsappCRM = () => {
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-white font-semibold text-sm">+{selectedUserId}</h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-white font-semibold text-sm">+{selectedUserId}</h3>
+                      {overallIntent && (
+                        <Badge className={`text-[9px] px-1.5 h-4.5 font-bold border-none ${getIntentColor(overallIntent)}`}>
+                          {overallIntent}
+                        </Badge>
+                      )}
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-7 w-7 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-400/10 ml-1"
+                        title="Convert to Lead"
+                        onClick={() => handleConvertLead(selectedUserId, overallIntent || "other")}
+                      >
+                        <UserPlus className="w-4 h-4" />
+                      </Button>
+                    </div>
                     <p className="text-emerald-200/70 text-[11px] flex items-center gap-1">
                       {isAgentActive ? (
                         <><span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" /> Agent active · AI resumes in {agentCountdown}s</>
@@ -665,28 +771,33 @@ const WhatsappCRM = () => {
                                   : msg.sender === "ai" ? <Bot className="w-3 h-3" />
                                     : <User className="w-3 h-3" />}
                                 {msg.sender === "staff" ? "CRM Agent" : msg.sender === "ai" ? "Namandarshan AI" : "User"}
+                                {msg.intent && (
+                                  <span className={`ml-auto text-[9px] px-1.5 py-0.5 rounded-full font-bold ${getIntentColor(msg.intent)}`}>
+                                    {msg.intent}
+                                  </span>
+                                )}
                               </div>
 
                               {/* Media Content */}
                               {msg.mediaUrl && (
                                 <div className="mb-2 rounded overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-black/5">
                                   {msg.mediaType === "image" ? (
-                                    <img 
-                                      src={msg.mediaUrl} 
-                                      alt="WhatsApp Attachment" 
+                                    <img
+                                      src={msg.mediaUrl}
+                                      alt="WhatsApp Attachment"
                                       className="max-w-full h-auto cursor-pointer hover:opacity-90 transition-opacity"
                                       onClick={() => window.open(msg.mediaUrl, '_blank')}
                                     />
                                   ) : msg.mediaType === "video" ? (
-                                    <video 
-                                      src={msg.mediaUrl} 
-                                      controls 
+                                    <video
+                                      src={msg.mediaUrl}
+                                      controls
                                       className="max-w-full h-auto"
                                     />
                                   ) : (
-                                    <a 
-                                      href={msg.mediaUrl} 
-                                      target="_blank" 
+                                    <a
+                                      href={msg.mediaUrl}
+                                      target="_blank"
                                       rel="noopener noreferrer"
                                       className="flex items-center gap-3 p-3 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
                                     >

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock, ArrowRightLeft, ListFilter } from "lucide-react";
+import { Menu, X, LayoutDashboard, Users, Mail, Home, Moon, Package, MessageSquare, Settings, LogOut, Shield, FileWarning, Activity, RefreshCw, Search, User, Eye, Clock, ArrowRightLeft, ListFilter, BarChart3 } from "lucide-react";
 import AIChatbot from "./AIChatbot";
 import { normalizeCRMRole } from "@/utils/crm";
 
@@ -31,6 +31,7 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
         { path: "/crm/prasadam", icon: Package, label: "PRASADAM", emoji: "🍜" },
         { path: "/crm/inquiry", icon: MessageSquare, label: "INQUIRY", emoji: "" },
         { path: "/crm/whatsapp", icon: MessageSquare, label: "WHATSAPP LEADS", emoji: "💬" },
+        { path: "/crm/whatsapp/analytics", icon: BarChart3, label: "WHATSAPP ANALYTICS", emoji: "📊" },
         { path: "/crm/referrals", icon: ListFilter, label: "REFERRALS", emoji: "🔗" },
         { path: "/crm/form-dumps", icon: FileWarning, label: "FORM DUMPS", emoji: "📋" },
     ];
