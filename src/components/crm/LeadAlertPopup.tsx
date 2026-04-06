@@ -108,13 +108,6 @@ export const LeadAlertPopup = () => {
         socket.on("new_lead", handleNewLead);
         socket.on("lead_accepted", handleLeadAccepted);
         
-        // Debug Event Listener for Verification
-        const handleDebugLead = (e: any) => {
-            console.log("[LeadAlertPopup] DEBUG TRIGGERED via window event:", e.detail);
-            handleNewLead(e.detail);
-        };
-        window.addEventListener('debug_new_lead', handleDebugLead);
-
         socket.on("connect", () => {
              console.log("[LeadAlertPopup] Socket re-connected, re-joining crm...");
              socket.emit("join_crm");
@@ -125,7 +118,27 @@ export const LeadAlertPopup = () => {
             socket.off("new_lead", handleNewLead);
             socket.off("lead_accepted", handleLeadAccepted);
         };
-    }, [socket, isConnected]); // Removed activeLead, currentUserId, etc. to keep listeners stable
+    }, [socket, isConnected]); 
+
+    // Separate Debug Event Listener for Verification (works even if socket is down)
+    useEffect(() => {
+        const handleDebugLead = (e: any) => {
+            console.log("[LeadAlertPopup] DEBUG TRIGGERED via window event:", e.detail);
+            setActiveLead(e.detail);
+            setTimeLeft(30);
+            setIsAccepting(false);
+            setTimeout(() => playSound(), 100);
+
+            toast.info(`New ${e.detail.service} Lead!`, {
+                description: `Devotee: ${e.detail.name} just booked.`,
+                icon: <BellRing className="w-5 h-5 text-orange-500" />
+            });
+        };
+
+        window.addEventListener('debug_new_lead', handleDebugLead);
+        return () => window.removeEventListener('debug_new_lead', handleDebugLead);
+    }, [playSound]);
+ // Removed activeLead, currentUserId, etc. to keep listeners stable
 
     // Timer Logic
     useEffect(() => {
