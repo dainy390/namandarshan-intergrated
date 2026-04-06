@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { useLocation } from "react-router-dom";
 import { getCRMHeaders, getCRMUser, getCRMUserId } from "@/utils/crm";
 
 interface NewLeadData {
@@ -20,13 +21,16 @@ interface NewLeadData {
 export const LeadAlertPopup = () => {
     const { socket, isConnected } = useSocket();
     const queryClient = useQueryClient();
+    const location = useLocation();
     
     // Check if CRM user is logged in
     const crmUser = getCRMUser();
     const currentUserId = getCRMUserId(crmUser);
     
-    // Only render for CRM agents/admins
-    if (!crmUser) return null;
+    // Only render for CRM agents/admins when they are in the CRM or Ops section
+    const isCRMRoute = location.pathname.startsWith('/crm') || location.pathname.startsWith('/ops');
+    
+    if (!crmUser || !isCRMRoute) return null;
 
     const [activeLead, setActiveLead] = useState<NewLeadData | null>(null);
     const [timeLeft, setTimeLeft] = useState(30);
