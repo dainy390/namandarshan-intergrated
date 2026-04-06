@@ -19,6 +19,16 @@ import { DevoteeJourney, DevoteeReview } from "@/data/devoteeWallData";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 
 interface RealDevoteeSidebarProps {
@@ -41,12 +51,23 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
     const [userTempleCount, setUserTempleCount] = useState(0);
     const [userPhotos, setUserPhotos] = useState<any[]>([]);
     const [previewAvatar, setPreviewAvatar] = useState<string | null>(null);
+    const [isRemoveConfirmOpen, setIsRemoveConfirmOpen] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const bannerInputRef = useRef<HTMLInputElement>(null);
     
     // Source of truth for identity
     const profileName = user?.name || localStorage.getItem("devotee_name") || "";
-    const profileAvatar = previewAvatar || user?.avatar || localStorage.getItem("user.profileImage") || null;
+    
+    // Robust Avatar logic: Treat '""' or 'DELETED' as explicitly empty to prevent accidental fallbacks
+    const localAvatar = localStorage.getItem("user.profileImage");
+    
+    // Hard Override: If anyone (local, server, or current session) says it's deleted, show initials
+    const isExplicitlyDeleted = previewAvatar === "DELETED" || localAvatar === "DELETED" || (user?.avatar === "");
+    
+    const profileAvatar = isExplicitlyDeleted
+        ? null 
+        : (previewAvatar && previewAvatar !== "DELETED" ? previewAvatar : (user?.avatar && user.avatar.trim() !== "" ? user.avatar : (localAvatar && localAvatar !== "DELETED" ? localAvatar : null)));
+    
     const profileBanner = user?.banner || localStorage.getItem("user.banner") || null;
     
     const currentUserName = profileName;
@@ -117,9 +138,11 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                         const result = await updateUserProfile({ avatar: base64String });
                         if (result.success) {
                             localStorage.setItem("user.profileImage", base64String);
+                            setPreviewAvatar(base64String);
                             toast.success("Profile photo updated! ✨");
                             window.dispatchEvent(new Event("storage_sync"));
                             window.dispatchEvent(new Event("profile_update"));
+                            window.dispatchEvent(new CustomEvent("avatar_changed", { detail: base64String }));
                         } else {
                             toast.error(result.message || "Failed to update profile image.");
                         }
@@ -130,6 +153,47 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                 }
             };
             reader.readAsDataURL(file);
+        }
+    };
+
+    const handleRemoveAvatar = async (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setIsRemoveConfirmOpen(true);
+    };
+
+    const confirmRemoveAvatar = async () => {
+        setIsSaving(true);
+        setIsRemoveConfirmOpen(false);
+        try {
+            // 1. Force local state to 'DELETED' immediately for instant UI feedback
+            setPreviewAvatar("DELETED");
+            
+            // 2. Clear all local storage variants
+            localStorage.removeItem("user.profileImage");
+            localStorage.removeItem("profileImage"); // possible variant
+            // We set it to a specific marker instead of REMOVE to avoid any truthy string issues
+            localStorage.setItem("user.profileImage", "DELETED"); 
+            
+            if (isUserAuthenticated) {
+                // 3. Try to clear on server - Using null as it's more likely to be accepted as 'delete'
+                // than an empty string in many backends.
+                const result = await updateUserProfile({ avatar: null as any });
+                if (!result.success) {
+                    // Fallback to empty string if null fails or is rejected
+                    await updateUserProfile({ avatar: "" });
+                }
+            }
+            
+            toast.success("Profile photo removed! ✨");
+            
+            // 4. Force a global sync
+            window.dispatchEvent(new Event("storage_sync"));
+            window.dispatchEvent(new Event("profile_update"));
+            window.dispatchEvent(new CustomEvent("avatar_changed", { detail: null }));
+        } catch (err) {
+            toast.error("Failed to remove profile photo.");
+        } finally {
+            setIsSaving(false);
         }
     };
 
@@ -252,13 +316,40 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                                     <h3 className="text-xl font-black text-gray-900 tracking-tight">Setup Your Profile</h3>
                                     <p className="text-sm text-muted-foreground">Complete these quick steps to start sharing.</p>
                                 </div>
-                                <div className="flex justify-center">
-                                    <div onClick={() => fileInputRef.current?.click()} className="relative w-28 h-28 rounded-full border-4 border-dashed border-orange-100 bg-orange-50/30 group cursor-pointer hover:border-sacred-orange transition-all overflow-hidden shadow-inner">
-                                        {profileAvatar ? <img src={profileAvatar} alt="preview" className="w-full h-full object-cover" /> : <div className="absolute inset-0 flex flex-col items-center justify-center text-sacred-orange/30 group-hover:text-sacred-orange"><Camera className="w-8 h-8 mb-1" /><span className="text-[9px] font-black uppercase tracking-widest">Avatar</span></div>}
-                                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-bold">Change</div>
+                                    <div className="flex flex-col items-center gap-3">
+                                        <div className="relative w-28 h-28 rounded-full border-4 border-dashed border-orange-100 bg-orange-50/30 group cursor-pointer hover:border-sacred-orange transition-all overflow-hidden shadow-inner">
+                                            {profileAvatar ? (
+                                                <img src={profileAvatar} alt="preview" className="w-full h-full object-cover" />
+                                            ) : (
+                                                <div onClick={() => fileInputRef.current?.click()} className="absolute inset-0 flex flex-col items-center justify-center text-sacred-orange/30 group-hover:text-sacred-orange">
+                                                    <Camera className="w-8 h-8 mb-1" />
+                                                    <span className="text-[9px] font-black uppercase tracking-widest">Avatar</span>
+                                                </div>
+                                            )}
+                                            <div onClick={() => fileInputRef.current?.click()} className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-bold">Update</div>
+                                        </div>
+                                        
+                                        <div className="flex items-center gap-4">
+                                            <button 
+                                                onClick={() => fileInputRef.current?.click()}
+                                                className="text-[10px] font-black uppercase tracking-widest text-sacred-orange hover:underline flex items-center gap-1.5"
+                                            >
+                                                <Camera className="w-3 h-3" />
+                                                Add / Change
+                                            </button>
+                                            
+                                            {profileAvatar && (
+                                                <button 
+                                                    onClick={handleRemoveAvatar}
+                                                    className="text-[10px] font-black uppercase tracking-widest text-red-500 hover:underline flex items-center gap-1.5"
+                                                >
+                                                    <Trash2 className="w-3 h-3" />
+                                                    Remove Photo
+                                                </button>
+                                            )}
+                                        </div>
                                     </div>
                                     <input type="file" ref={fileInputRef} className="hidden" onChange={handleImageChange} accept="image/*" />
-                                </div>
                                 <div className="space-y-4">
                                     <div className="text-left">
                                         <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Your Devotee Name</label>
@@ -304,13 +395,17 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                                 </button>
                                 
                                 <div className="px-6 pb-8 text-center -mt-14 relative z-10">
-                                    <div className="mx-auto w-24 h-24 rounded-full p-1 bg-white shadow-xl">
-                                        <div className="w-full h-full rounded-full bg-sacred-orange overflow-hidden border-4 border-white flex items-center justify-center text-white text-4xl font-bold relative group shadow-inner">
-                                            {profileAvatar ? <img src={profileAvatar} alt="avatar" className="w-full h-full object-cover" /> : profileName.charAt(0)}
-                                            <button onClick={() => fileInputRef.current?.click()} className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Camera className="w-6 h-6 text-white" /></button>
+                                        <div className="mx-auto w-24 h-24 rounded-full p-1 bg-white shadow-xl">
+                                            <div className="w-full h-full rounded-full bg-sacred-orange overflow-hidden border-4 border-white flex items-center justify-center text-white text-4xl font-bold relative group shadow-inner">
+                                                {profileAvatar ? (
+                                                    <img src={profileAvatar} alt="avatar" className="w-full h-full object-cover" />
+                                                ) : (
+                                                    <span className="uppercase">{profileName ? profileName.charAt(0) : "ॐ"}</span>
+                                                )}
+                                                <button onClick={() => fileInputRef.current?.click()} className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Camera className="w-6 h-6 text-white" /></button>
+                                            </div>
+                                            <input type="file" ref={fileInputRef} className="hidden" onChange={handleImageChange} accept="image/*" />
                                         </div>
-                                        <input type="file" ref={fileInputRef} className="hidden" onChange={handleImageChange} accept="image/*" />
-                                    </div>
                                     <div className="mt-4 space-y-1">
                                         <h3 className="text-xl font-black text-gray-900 tracking-tight">{profileName}</h3>
                                         <p className="text-sm font-bold text-sacred-orange tracking-widest lowercase">@{profileName.toLowerCase().replace(/\s/g, '')}.devotee</p>
@@ -381,6 +476,30 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                     </div>
                 </div>
             )}
+
+            <AlertDialog open={isRemoveConfirmOpen} onOpenChange={setIsRemoveConfirmOpen}>
+                <AlertDialogContent className="rounded-[32px] border-none shadow-2xl p-8 max-w-sm">
+                    <AlertDialogHeader>
+                        <AlertDialogTitle className="text-2xl font-black text-gray-900 tracking-tight mb-2">
+                            Remove Photo?
+                        </AlertDialogTitle>
+                        <AlertDialogDescription className="text-gray-600 text-[15px] leading-relaxed">
+                            Are you sure you want to remove your sacred profile photo? You will still be identified by your initials. 🙏
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter className="mt-8 gap-3">
+                        <AlertDialogCancel className="h-12 px-6 rounded-2xl border-orange-100 text-gray-400 font-bold hover:bg-orange-50 transition-all outline-none">
+                            Keep it
+                        </AlertDialogCancel>
+                        <AlertDialogAction
+                            onClick={confirmRemoveAvatar}
+                            className="h-12 px-8 rounded-2xl bg-red-500 text-white font-bold hover:bg-red-600 transition-all border-none outline-none"
+                        >
+                            Confirm Remove
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </div>
     );
 };

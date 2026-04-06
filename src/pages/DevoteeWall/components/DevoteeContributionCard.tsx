@@ -111,7 +111,9 @@ const DevoteeContributionCard: React.FC<DevoteeContributionCardProps> = ({
                                 {userAvatar ? (
                                     <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
                                 ) : (
-                                    <span className="text-orange-600 font-bold text-xl">{userName.charAt(0)}</span>
+                                    <span className="text-orange-600 font-bold text-xl uppercase">
+                                        {userName ? userName.charAt(0) : "ॐ"}
+                                    </span>
                                 )}
                             </div>
                         </div>

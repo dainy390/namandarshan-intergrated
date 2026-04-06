@@ -12,12 +12,34 @@ const PostCreationBox: React.FC = () => {
     const [compressedFile, setCompressedFile] = useState<File | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { user } = useAuth();
-    const [userProfileImage, setUserProfileImage] = useState<string | null>(user?.avatar || localStorage.getItem("user.profileImage"));
+    const [userProfileImage, setUserProfileImage] = useState<string | null>(
+        (user?.avatar && user.avatar.trim() !== "") ? user.avatar : localStorage.getItem("user.profileImage")
+    );
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     // Synchronize avatar when updated in user context or local
     useEffect(() => {
-        setUserProfileImage(user?.avatar || localStorage.getItem("user.profileImage"));
+        const updateAvatar = () => {
+            const avatar = user?.avatar;
+            const local = localStorage.getItem("user.profileImage");
+            
+            // Strictly check for empty strings or 'DELETED' sentinel
+            if (avatar === "" || local === "" || local === "DELETED") {
+                setUserProfileImage("");
+            } else {
+                setUserProfileImage((avatar && avatar.trim() !== "") ? avatar : ((local && local !== "DELETED") ? local : ""));
+            }
+        };
+
+        updateAvatar();
+
+        window.addEventListener("avatar_changed", updateAvatar);
+        window.addEventListener("profile_update", updateAvatar);
+        
+        return () => {
+            window.removeEventListener("avatar_changed", updateAvatar);
+            window.removeEventListener("profile_update", updateAvatar);
+        };
     }, [user?.avatar]);
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -109,12 +131,11 @@ const PostCreationBox: React.FC = () => {
             const userName = user?.name || localStorage.getItem("devotee_name") || "Blessed Devotee";
             
             // Prioritize the real profile image from user context or localStorage
-            const userAvatar = user?.avatar || localStorage.getItem("user.profileImage") || 
-                              (user?.email ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}` : "");
+            const userAvatar = user?.avatar || localStorage.getItem("user.profileImage") || "";
 
             // Avoid sending huge base64 strings in the metadata if they exceed 2MB
             const optimizedAvatar = (userAvatar?.startsWith('data:') && userAvatar.length > 2000000) 
-                ? (user?.email ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}` : "")
+                ? ""
                 : userAvatar;
 
             console.log(`[PostCreation] Payload breakdown:
@@ -172,7 +193,9 @@ const PostCreationBox: React.FC = () => {
                     {userProfileImage ? (
                         <img src={userProfileImage} alt="avatar" className="w-full h-full object-cover" />
                     ) : (
-                        <span className="mb-1 leading-none">ॐ</span>
+                        <span className="mb-0.5 leading-none uppercase">
+                            {user?.name ? user.name.charAt(0) : "ॐ"}
+                        </span>
                     )}
                 </div>
 

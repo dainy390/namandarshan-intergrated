@@ -146,7 +146,7 @@ const DevoteeWallPage: React.FC = () => {
                     ...p,
                     id: pid,
                     userName: p.userName || "Blessed Devotee",
-                    userAvatar: p.userAvatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${pid || 'spiritual'}`,
+                    userAvatar: p.userAvatar || "",
                     comment: p.description || "",
                     image: (p.image && typeof p.image === 'string')
                         ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image))
@@ -431,16 +431,28 @@ const DevoteeWallPage: React.FC = () => {
                                             <div className="flex items-center justify-between mb-5">
                                                 <div className="flex items-center gap-4">
                                                     <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-orange-50 shadow-sm flex items-center justify-center bg-sacred-orange">
-                                                        {((user?._id === post.userId || post.isLocal) && (user?.avatar || localStorage.getItem("user.profileImage"))) ? (
+                                                        {(user?._id === post.userId || post.isLocal) && (localStorage.getItem("user.profileImage") === "DELETED") ? (
+                                                            <span className="text-white text-lg font-bold uppercase" id={`avatar-initial-${post.id}`}>
+                                                                {post.userName ? post.userName.charAt(0) : "ॐ"}
+                                                            </span>
+                                                        ) : (user?._id === post.userId || post.isLocal) && (user?.avatar && user.avatar.trim() !== "") ? (
                                                             <img
-                                                                src={user?.avatar || localStorage.getItem("user.profileImage") || ""}
+                                                                src={user.avatar}
                                                                 alt={post.userName}
                                                                 className="w-full h-full object-cover"
                                                             />
-                                                        ) : post.userAvatar ? (
+                                                        ) : (user?._id === post.userId || post.isLocal) && (localStorage.getItem("user.profileImage") && localStorage.getItem("user.profileImage") !== "" && localStorage.getItem("user.profileImage") !== "DELETED") ? (
+                                                            <img
+                                                                src={localStorage.getItem("user.profileImage") || ""}
+                                                                alt={post.userName}
+                                                                className="w-full h-full object-cover"
+                                                            />
+                                                        ) : (post.userAvatar && post.userAvatar.trim() !== "" && post.userAvatar !== "DELETED") ? (
                                                             <img src={post.userAvatar} alt={post.userName} className="w-full h-full object-cover" />
                                                         ) : (
-                                                            <span className="text-white text-lg font-bold">ॐ</span>
+                                                            <span className="text-white text-lg font-bold uppercase" id={`avatar-initial-${post.id}`}>
+                                                                {post.userName ? post.userName.charAt(0) : "ॐ"}
+                                                            </span>
                                                         )}
                                                     </div>
                                                     <div className="flex flex-col">
