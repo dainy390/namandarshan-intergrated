@@ -241,7 +241,7 @@ const WhatsappCRM = () => {
 
       toast({
         title: "Lead Converted",
-        description: `Successfully pushed to ${serviceType.toUpperCase()} CRM.`
+        description: `Successfully pushed to All leads CRM.`
       });
 
       // setTimeout(() => {
