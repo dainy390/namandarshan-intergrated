@@ -3,6 +3,7 @@ import { Check, Calendar, MapPin } from "lucide-react";
 
 import BookingModal from "@/components/booking/BookingModal";
 import { Link, useSearchParams } from "react-router-dom";
+import { getApiUrl } from "@/utils/api";
 
 interface YatraPackageProps {
     title: string;
@@ -49,9 +50,9 @@ const YatraPackageCard = ({ title, image, duration, location, description, slug 
                 {/* Image - Rounded Rect */}
                 <div className="relative h-64 overflow-hidden m-3 rounded-xl">
                     <img
-                        src={image}
+                        src={getApiUrl(image)}
                         alt={title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                 </div>
 

@@ -121,7 +121,7 @@ const ChadhavaDetails = () => {
                     <div className="space-y-8 animate-fade-in">
                         <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
                             <img
-                                src={offering.image}
+                                src={getApiUrl(offering.image)}
                                 alt={offering.name}
                                 className="w-full h-full object-cover"
                             />

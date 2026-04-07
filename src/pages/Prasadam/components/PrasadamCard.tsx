@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin } from "lucide-react";
 import { PrasadamData } from "../data";
 import { useNavigate } from "react-router-dom";
+import { getApiUrl } from "@/utils/api";
 
 interface PrasadamCardProps extends PrasadamData { }
 
@@ -14,7 +15,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
             {/* Image Container */}
             <div className="relative h-64 overflow-hidden bg-stone-100">
                 <img
-                    src={image}
+                    src={getApiUrl(image)}
                     alt={title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />

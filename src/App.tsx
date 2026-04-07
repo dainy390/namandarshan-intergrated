@@ -111,7 +111,16 @@ const queryClient = new QueryClient();
 import UserActivityTracker from "./components/common/UserActivityTracker";
 import ReferralTracker from "./components/common/ReferralTracker";
 
+const ExternalRedirect = ({ url }: { url: string }) => {
+  React.useEffect(() => {
+    window.location.replace(url);
+  }, [url]);
+  return <div className="flex h-screen w-screen items-center justify-center text-muted-foreground italic">Redirecting to NamanDarshan Admin Portal...</div>;
+};
+
 const App = () => {
+  const AMPLIFY_URL = "https://main.d2j2dgxrbts39r.amplifyapp.com";
+
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
@@ -229,6 +238,12 @@ const App = () => {
                         <Route path="/gallery" element={<Gallery />} />
                         <Route path="/terms-conditions" element={<TermsConditions />} />
                         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                        <Route path="/crm" element={<ExternalRedirect url={`${AMPLIFY_URL}/crm`} />} />
+                        <Route path="/admin" element={<ExternalRedirect url={`${AMPLIFY_URL}/admin`} />} />
+                        <Route path="/admin/login" element={<ExternalRedirect url={`${AMPLIFY_URL}/admin/login`} />} />
+                        <Route path="/pandit-portal" element={<ExternalRedirect url={`${AMPLIFY_URL}/pandit-portal`} />} />
+                        <Route path="/pandit-portal/login" element={<ExternalRedirect url={`${AMPLIFY_URL}/pandit-portal/login`} />} />
+                        <Route path="/pandit-portal-admin" element={<ExternalRedirect url={`${AMPLIFY_URL}/pandit-portal-admin`} />} />
                         <Route path="*" element={<NotFound />} />
                       </Routes>
                     </Suspense>

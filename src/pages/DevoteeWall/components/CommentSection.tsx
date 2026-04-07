@@ -147,9 +147,9 @@ const CommentSection: React.FC<CommentSectionProps> = ({
                             <div className="w-8 h-8 rounded-full bg-orange-100 flex-shrink-0 overflow-hidden border border-orange-50 flex items-center justify-center">
                                 {/* Live Identity Override for Comments: Always use current user avatar for their comments */}
                                 {(comment.userId === currentUserId && (user?.avatar || localStorage.getItem("user.profileImage"))) ? (
-                                    <img src={user?.avatar || localStorage.getItem("user.profileImage") || ""} alt={comment.userName} className="w-full h-full object-cover" />
+                                    <img src={getApiUrl(user?.avatar || localStorage.getItem("user.profileImage") || "")} alt={comment.userName} className="w-full h-full object-cover" />
                                 ) : comment.userAvatar ? (
-                                    <img src={comment.userAvatar} alt={comment.userName} className="w-full h-full object-cover" />
+                                    <img src={getApiUrl(comment.userAvatar)} alt={comment.userName} className="w-full h-full object-cover" />
                                 ) : (
                                     <User className="w-4 h-4 text-sacred-orange" />
                                 )}

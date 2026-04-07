@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { getApiUrl } from "@/utils/api";
 import kedarnathImg from "@/assets/blogs/kedarnath.jpg";
 import jagannathImg from "@/assets/blogs/jagannath.jpg";
 
@@ -33,9 +34,9 @@ const SpiritualReads = () => {
                         <div key={blog.id} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 items-center group`}>
                             <div className="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-lg relative">
                                 <img
-                                    src={blog.image}
+                                    src={getApiUrl(blog.image)}
                                     alt={blog.title}
-                                    className="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
+                                    className="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
                             </div>
                             <div className="w-full md:w-1/2 space-y-4">

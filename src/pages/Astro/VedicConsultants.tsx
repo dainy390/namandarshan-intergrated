@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
+import { getApiUrl } from "@/utils/api";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { ShareGuide } from "@/components/common/ShareGuide";
@@ -202,9 +203,9 @@ const VedicConsultants = () => {
                                 <div className="relative h-64 overflow-hidden bg-white">
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10" />
                                     <img
-                                        src={pundit.image}
+                                        src={getApiUrl(pundit.image)}
                                         alt={pundit.name}
-                                        className="w-full h-full object-contain object-bottom group-hover:scale-105 transition-transform duration-500"
+                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                     />
                                     <div className="absolute bottom-4 left-4 right-4 z-20 text-white">
                                         <h2 className="text-2xl font-bold font-display leading-tight mb-1 drop-shadow-md">

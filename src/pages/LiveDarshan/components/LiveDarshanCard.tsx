@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Wifi, Play } from "lucide-react";
+import { Play, MapPin, Loader2 } from "lucide-react";
+import { getApiUrl } from "@/utils/api";
 import { Link } from "react-router-dom";
 
 interface LiveDarshanCardProps {
@@ -22,7 +23,7 @@ const LiveDarshanCard = ({ slug, name, location, videoUrl, status, customImage }
             {/* Image Container */}
             <div className="relative aspect-video bg-gray-100 overflow-hidden">
                 <img
-                    src={customImage || `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
+                    src={getApiUrl(customImage || `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`)}
                     alt={name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
