@@ -24,6 +24,10 @@ const WhatsAppLeadSchema = new mongoose.Schema({
         type: Date,
         default: null
     },
+    unreadCount: {
+        type: Number,
+        default: 0
+    },
     timestamp: {
         type: Date,
         default: Date.now
