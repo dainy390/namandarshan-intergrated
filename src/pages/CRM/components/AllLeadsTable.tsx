@@ -85,7 +85,7 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
         const endpoint = lead.source === 'order'
             ? `/api/orders/${id}`
             : lead.source === 'lead'
-                ? `/api/leads/${id}`
+                ? `/api/crm/leads/${lead.leadId || id}`
                 : `/api/crm/bookings/${id}`;
 
         try {

@@ -109,7 +109,7 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
 
             const user = getCRMUser();
             const id = lead._id || lead.leadId;
-            const endpoint = lead.source === 'order' ? `/api/orders/${id}` : lead.source === 'lead' ? `/api/leads/${lead.leadId || id}` : `/api/crm/bookings/${id}`;
+            const endpoint = lead.source === 'order' ? `/api/orders/${id}` : lead.source === 'lead' ? `/api/crm/leads/${lead.leadId || id}` : `/api/crm/bookings/${id}`;
             const method = 'PUT';
             
             // Send standard update to existing APIs (leads/bookings routes handle arbitrary payload keys loosely in CRM)
@@ -166,7 +166,7 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
             if (lead.source === 'order') {
                 endpoint = `/api/orders/${id}`;
             } else if (lead.source === 'lead') {
-                endpoint = `/api/leads/${lead.leadId || id}`;
+                endpoint = `/api/crm/leads/${lead.leadId || id}`;
             } else {
                 endpoint = `/api/crm/bookings/${id}`;
             }
@@ -710,7 +710,7 @@ const LeadDetailsModal = ({ isOpen, onClose, lead, onUpdate, hideEdit = false, i
                         lead.source === 'order'
                             ? '/api/orders'
                             : lead.source === 'lead'
-                                ? '/api/leads'
+                                ? '/api/crm/leads'
                                 : '/api/crm/bookings'
                     }
                 />

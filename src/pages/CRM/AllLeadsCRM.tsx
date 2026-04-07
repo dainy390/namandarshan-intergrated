@@ -88,7 +88,11 @@ const AllLeadsCRM = () => {
     };
 
     useEffect(() => {
-        if (user) fetchAllLeads();
+        if (user) {
+            fetchAllLeads();
+            // Automatically trigger sync on refresh/load
+            handleBulkMerge();
+        }
     }, [user]);
 
     // Keep selected lead in sync with fetched data for auto-update
