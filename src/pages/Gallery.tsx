@@ -2,6 +2,7 @@ import React from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import SEO from "@/components/SEO";
 
 const GALLERY_IMAGES = [
     { url: "https://res.cloudinary.com/dryickpre/image/upload/v1770115968/neelkanth-3_gg9djt.jpg", alt: "Neelkanth Mahadev" },
@@ -21,6 +22,7 @@ const GALLERY_IMAGES = [
 const Gallery = () => {
     return (
         <Layout>
+            <SEO url="https://namandarshan.com/gallery/" />
             <Container className="py-12 md:py-20">
                 {/* Breadcrumbs and Share */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100 mb-12">

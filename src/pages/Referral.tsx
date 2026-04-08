@@ -10,6 +10,7 @@ import { ShareGuide } from "@/components/common/ShareGuide";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import { getApiUrl } from "@/utils/api";
 import { Loader2 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const Referral = () => {
 
@@ -20,16 +21,16 @@ const Referral = () => {
     const [generatedCode, setGeneratedCode] = useState("");
     const [isGenerating, setIsGenerating] = useState(false);
     const baseUrl = window.location.origin;
-    const referralLink = generatedCode 
-        ? `${baseUrl}?ref=${generatedCode}` 
+    const referralLink = generatedCode
+        ? `${baseUrl}?ref=${generatedCode}`
         : baseUrl;
     const namasteChar = String.fromCharCode(0xD83D, 0xDE4F);
     const flagChar = String.fromCharCode(0xD83D, 0xDEA9);
-    
+
     // For Clipboard (needs real characters)
     const clipboardMessage = `Namaste! ${namasteChar} I am sharing a divine opportunity with you. Join Namandarshan to experience seamless VIP Darshan and Puja services. Let's spread the light of Sanatan Dharma together. ${flagChar} Join here: ${referralLink}`;
     const shareMessage = clipboardMessage; // Alias for UI display
-    
+
     // For WhatsApp/Facebook (percent-encoded bytes for maximum safety)
     const getSafeEncodedMessage = () => {
         const base = `Namaste! [[NAMASTE]] I am sharing a divine opportunity with you. Join Namandarshan to experience seamless VIP Darshan and Puja services. Let's spread the light of Sanatan Dharma together. [[FLAG]] Join here: ${referralLink}`;
@@ -173,6 +174,7 @@ const Referral = () => {
 
     return (
         <div className="min-h-screen bg-background flex flex-col">
+            <SEO url="https://namandarshan.com/referral/" />
             <Header />
 
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
@@ -202,9 +204,9 @@ const Referral = () => {
                                 Welcome to Naman Parivar. Our vision goes beyond just a platform; it is a spiritual movement. By the grace of the Almighty, we provide free Darshan to devotees, especially our respected elderly who face difficulties in completing their dream pilgrimages.
                             </p>
                             <div className="flex flex-wrap justify-center gap-4">
-                                <Button 
-                                    size="lg" 
-                                    className="bg-gradient-to-r from-[#FF7A45] to-[#FF9D6C] hover:opacity-95 px-10 py-7 text-xl h-auto rounded-[24px] shadow-2xl shadow-orange-500/25 transition-all duration-300 hover:-translate-y-1.5 active:scale-95 group font-bold border-none text-white overflow-hidden relative" 
+                                <Button
+                                    size="lg"
+                                    className="bg-gradient-to-r from-[#FF7A45] to-[#FF9D6C] hover:opacity-95 px-10 py-7 text-xl h-auto rounded-[24px] shadow-2xl shadow-orange-500/25 transition-all duration-300 hover:-translate-y-1.5 active:scale-95 group font-bold border-none text-white overflow-hidden relative"
                                     onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth' })}
                                 >
                                     <span className="relative z-10 flex items-center">
@@ -320,10 +322,10 @@ const Referral = () => {
                                             <Copy className="w-4 h-4" />
                                         </Button>
                                     </div>
-                                    
+
                                     <div className="space-y-4">
                                         <p className="text-center text-sm text-stone-600 italic">"Spread the light of Dharma by sharing your link."</p>
-                                        
+
                                         <Button onClick={shareOnWhatsApp} className="w-full bg-[#25D366] hover:bg-[#128C7E] h-12 rounded-xl text-white flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                                             <WhatsAppIcon className="w-5 h-5" />
                                             WhatsApp
@@ -347,15 +349,15 @@ const Referral = () => {
                                         <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 group-focus-within/field:text-[#FF7A45] transition-colors duration-300 z-10">
                                             <User className="w-5 h-5" />
                                         </div>
-                                        <Input 
-                                            id="user-name" 
-                                            placeholder=" " 
+                                        <Input
+                                            id="user-name"
+                                            placeholder=" "
                                             value={referrerName}
                                             onChange={(e) => setReferrerName(e.target.value)}
                                             className="peer h-16 pl-12 pr-4 pt-6 pb-2 border-stone-200 rounded-2xl transition-all duration-300 focus-visible:ring-[#FF7A45]/20 focus-visible:border-[#FF7A45] bg-stone-50/30 text-stone-800 font-medium shadow-sm hover:border-stone-300"
                                         />
-                                        <Label 
-                                            htmlFor="user-name" 
+                                        <Label
+                                            htmlFor="user-name"
                                             className="absolute left-12 top-5 text-stone-400 transition-all duration-300 pointer-events-none text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-[#FF7A45] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs"
                                         >
                                             Your Full Name
@@ -366,24 +368,24 @@ const Referral = () => {
                                         <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 group-focus-within/field:text-[#FF7A45] transition-colors duration-300 z-10">
                                             <Mail className="w-5 h-5" />
                                         </div>
-                                        <Input 
-                                            id="user-email" 
+                                        <Input
+                                            id="user-email"
                                             type="email"
-                                            placeholder=" " 
+                                            placeholder=" "
                                             value={userEmail}
                                             onChange={(e) => setUserEmail(e.target.value)}
                                             required
                                             className="peer h-16 pl-12 pr-4 pt-6 pb-2 border-stone-200 rounded-2xl transition-all duration-300 focus-visible:ring-[#FF7A45]/20 focus-visible:border-[#FF7A45] bg-stone-50/30 text-stone-800 font-medium shadow-sm hover:border-stone-300"
                                         />
-                                        <Label 
-                                            htmlFor="user-email" 
+                                        <Label
+                                            htmlFor="user-email"
                                             className="absolute left-12 top-5 text-stone-400 transition-all duration-300 pointer-events-none text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-[#FF7A45] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs"
                                         >
                                             Email Address *
                                         </Label>
                                     </div>
-                                    <Button 
-                                        onClick={handleGenerateCode} 
+                                    <Button
+                                        onClick={handleGenerateCode}
                                         disabled={isGenerating || !userEmail}
                                         className="w-full bg-gradient-to-r from-[#FF7A45] to-[#FF9D6C] hover:opacity-90 hover:shadow-lg hover:shadow-orange-500/20 h-14 text-lg rounded-xl transition-all duration-300 text-white font-bold mt-4"
                                     >

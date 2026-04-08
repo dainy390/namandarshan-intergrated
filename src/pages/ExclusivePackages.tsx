@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import YatraPackageCard from "./Yatra/components/YatraPackageCard";
 import FilterBar from "@/components/common/FilterBar";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import SEO from "@/components/SEO";
 
 const yatraPackages = [
     {
@@ -74,6 +75,7 @@ const ExclusivePackages = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <Header />
+            <SEO url="https://namandarshan.com/exclusive-temple-darshan-packeges/" />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumbs and Share */}

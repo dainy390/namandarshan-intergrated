@@ -1,10 +1,11 @@
-import React from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
+import SEO from "@/components/SEO";
 
 const TermsConditions = () => {
     return (
         <Layout>
+            <SEO url="https://namandarshan.com/terms-conditions/" />
             <Container className="py-12 md:py-20">
                 <div className="max-w-4xl mx-auto space-y-8">
                     <div className="text-center space-y-4">

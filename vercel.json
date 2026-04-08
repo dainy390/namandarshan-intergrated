@@ -37,6 +37,28 @@
             ]
         }
     ],
+    "redirects": [
+        {
+            "source": "/sitemap_index.xml",
+            "destination": "/sitemap.xml",
+            "permanent": true
+        },
+        {
+            "source": "/product/(.*)",
+            "statusCode": 410,
+            "destination": "/"
+        },
+        {
+            "source": "/author/user/(.*)",
+            "statusCode": 404,
+            "destination": "/404"
+        },
+        {
+            "source": "/(.*)-sitemap.xml",
+            "statusCode": 404,
+            "destination": "/404"
+        }
+    ],
     "rewrites": [
         {
             "source": "/api/(.*)",
