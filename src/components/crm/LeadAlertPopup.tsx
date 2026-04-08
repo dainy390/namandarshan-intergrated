@@ -92,6 +92,9 @@ export const LeadAlertPopup = () => {
                 description: `Devotee: ${data.name} just booked.`,
                 icon: <BellRing className="w-5 h-5 text-orange-500" />
             });
+
+            // Trigger global refresh for CRM pages
+            window.dispatchEvent(new CustomEvent("crm_refresh_leads"));
         };
 
         const handleLeadAccepted = (data: { leadId: string; agentName: string; agentId?: string }) => {
@@ -207,6 +210,9 @@ export const LeadAlertPopup = () => {
 
                 toast.success("Successfully claimed lead!");
                 setActiveLead(null);
+                
+                // Trigger global refresh to update table status
+                window.dispatchEvent(new CustomEvent("crm_refresh_leads"));
             } else {
                 toast.error(data.message || "Failed to assign lead in DB.");
             }

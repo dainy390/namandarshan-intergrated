@@ -85,7 +85,7 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
         const endpoint = lead.source === 'order'
             ? `/api/orders/${id}`
             : lead.source === 'lead'
-                ? `/api/leads/${id}`
+                ? `/api/crm/leads/${lead.leadId || id}`
                 : `/api/crm/bookings/${id}`;
 
         try {
@@ -162,7 +162,15 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                             {lead.createdAt ? new Date(lead.createdAt).toLocaleString("en-IN") : "-"}
                                         </TableCell>
                                         <TableCell>
-                                            <div className="font-semibold">{lead.userDetails?.name || "N/A"}</div>
+                                            <div className="font-semibold flex items-center gap-2">
+                                                {lead.userDetails?.name || "N/A"}
+                                                {lead.source === 'lead' && lead.userDetails?.whatsapp && (
+                                                    <span className="bg-emerald-50 text-emerald-600 text-[9px] px-1.5 py-0.5 rounded flex items-center gap-1 border border-emerald-200">
+                                                        <WhatsAppIcon className="w-2.5 h-2.5" />
+                                                        WhatsApp
+                                                    </span>
+                                                )}
+                                            </div>
                                         </TableCell>
                                         <TableCell>
                                             <span className="text-sm">{lead.userDetails?.email || "N/A"}</span>
@@ -210,7 +218,7 @@ const AllLeadsTable = ({ leads, onRefresh, onEdit, onView, user, pagination }: A
                                                     lead.source === 'order'
                                                         ? `/api/orders/${lead._id}`
                                                         : lead.source === 'lead'
-                                                            ? `/api/leads/${lead.leadId || lead._id}`
+                                                            ? `/api/crm/leads/${lead.leadId || lead._id}`
                                                             : `/api/crm/bookings/${lead._id}`
                                                 }
                                             />

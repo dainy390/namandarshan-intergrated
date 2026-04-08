@@ -1,10 +1,21 @@
 const express = require('express');
 const router = express.Router();
-const { requireAdminOrAbove } = require('../middleware/auth');
+const { requireAuthenticated } = require('../middleware/auth');
+const mongoose = require('mongoose');
 const Lead = require('../models/Lead'); // Main Lead model for conversion
 
+// Helper to get a regex for matching the last 10 digits of a phone number
+const getPhoneMatchRegex = (phone) => {
+    if (!phone) return null;
+    const cleaned = phone.toString().replace(/[^0-9]/g, "");
+    if (cleaned.length >= 10) {
+        return new RegExp(`.*${cleaned.slice(-10)}.*`);
+    }
+    return new RegExp(`.*${cleaned}.*`);
+};
+
 // GET /api/crm/whatsapp/leads
-router.get('/leads', requireAdminOrAbove, async (req, res) => {
+router.get('/leads', requireAuthenticated, async (req, res) => {
     try {
         const WhatsAppLead = req.app.get('WhatsAppLead');
         if (!WhatsAppLead) {
@@ -48,15 +59,29 @@ router.get('/leads', requireAdminOrAbove, async (req, res) => {
 });
 
 // GET /api/crm/whatsapp/chats/:userId
-router.get('/chats/:userId', requireAdminOrAbove, async (req, res) => {
+router.get('/chats/:userId', requireAuthenticated, async (req, res) => {
     try {
         const ChatHistory = req.app.get('ChatHistory');
+        const WhatsAppLead = req.app.get('WhatsAppLead');
         if (!ChatHistory) {
             return res.status(500).json({ success: false, message: 'WhatsApp database not connected' });
         }
 
         const { userId } = req.params;
-        const chats = await ChatHistory.find({ userId }).sort({ timestamp: 1 });
+        const regex = getPhoneMatchRegex(userId);
+        
+        // Find chats
+        const query = regex ? { userId: { $regex: regex } } : { userId };
+        const chats = await ChatHistory.find(query).sort({ timestamp: 1 });
+
+        // Clear unread status when chat is viewed
+        if (WhatsAppLead && regex) {
+            // Mark ALL leads for this user as viewed/read for total synchronization
+            await WhatsAppLead.updateMany(
+                { userId: { $regex: regex } },
+                { $set: { unreadCount: 0, status: 'viewed' } }
+            );
+        }
 
         res.json({
             success: true,
@@ -69,7 +94,7 @@ router.get('/chats/:userId', requireAdminOrAbove, async (req, res) => {
 });
 
 // POST /api/crm/whatsapp/convert/:id
-router.post('/convert/:id', requireAdminOrAbove, async (req, res) => {
+router.post('/convert/:id', requireAuthenticated, async (req, res) => {
     try {
         const WhatsAppLead = req.app.get('WhatsAppLead');
         if (!WhatsAppLead) {
@@ -134,7 +159,7 @@ router.post('/convert/:id', requireAdminOrAbove, async (req, res) => {
 });
 
 // POST /api/crm/whatsapp/send-message
-router.post('/send-message', requireAdminOrAbove, async (req, res) => {
+router.post('/send-message', requireAuthenticated, async (req, res) => {
     try {
         const { userId, message } = req.body;
         if (!userId || !message) {
@@ -179,10 +204,12 @@ router.post('/send-message', requireAdminOrAbove, async (req, res) => {
         }
 
         // 3. Update last_agent_chat timestamp in WhatsAppLead to pause AI
+        // Also clear unread status as the agent has replied
         if (WhatsAppLead) {
-            await WhatsAppLead.findOneAndUpdate(
-                { userId: userId },
-                { $set: { last_agent_chat: new Date() } }, // Stores as UTC in MongoDB
+            const regex = getPhoneMatchRegex(userId);
+            await WhatsAppLead.updateMany(
+                { userId: { $regex: regex } },
+                { $set: { last_agent_chat: new Date(), unreadCount: 0 } },
                 { upsert: true }
             );
         }
@@ -237,7 +264,7 @@ router.post('/notify-message', async (req, res) => {
 });
 
 // PATCH /api/crm/whatsapp/mode/:userId
-router.patch('/mode/:userId', requireAdminOrAbove, async (req, res) => {
+router.patch('/mode/:userId', requireAuthenticated, async (req, res) => {
     try {
         const WhatsAppLead = req.app.get('WhatsAppLead');
         if (!WhatsAppLead) {
@@ -271,6 +298,93 @@ router.patch('/mode/:userId', requireAdminOrAbove, async (req, res) => {
     } catch (error) {
         console.error('Error switching chat mode:', error);
         res.status(500).json({ success: false, message: 'Error switching chat mode' });
+    }
+});
+
+// GET /api/crm/whatsapp/users - Aggregate unique users from chat history
+router.get('/users', requireAuthenticated, async (req, res) => {
+    try {
+        const ChatHistory = req.app.get('ChatHistory');
+        const WhatsAppLead = req.app.get('WhatsAppLead');
+        if (!ChatHistory) {
+            return res.status(500).json({ success: false, message: 'WhatsApp database not connected' });
+        }
+
+        const { search } = req.query;
+        const matchStage = {};
+        if (search) {
+            const cleanedSearch = search.replace(/[^0-9]/g, "");
+            matchStage.userId = { $regex: cleanedSearch, $options: 'i' };
+        }
+
+        const users = await ChatHistory.aggregate([
+            { $match: matchStage },
+            { $sort: { timestamp: -1 } },
+            {
+                $group: {
+                    _id: {
+                        $cond: [
+                            { $gte: [{ $strLenCP: "$userId" }, 10] },
+                            { $substrCP: ["$userId", { $subtract: [{ $strLenCP: "$userId" }, 10] }, 10] },
+                            "$userId"
+                        ]
+                    },
+                    originalUserId: { $first: "$userId" },
+                    lastMessage: { $first: "$bot_response" },
+                    lastUserMessage: { $first: "$user_message" },
+                    lastTimestamp: { $first: "$timestamp" },
+                    lastIntent: { $first: "$intent" },
+                    messageCount: { $sum: 1 }
+                }
+            },
+            { $sort: { lastTimestamp: -1 } }
+        ]);
+
+        const enriched = await Promise.all(users.map(async (user) => {
+            const normalizedId = user._id; // This is the 10-digit ID thanks to grouping
+            const regex = getPhoneMatchRegex(normalizedId);
+
+            let leadData = null;
+            if (WhatsAppLead && regex) {
+                // Find most recent lead data among variants
+                leadData = await WhatsAppLead.findOne({ userId: { $regex: regex } })
+                    .sort({ timestamp: -1 })
+                    .select('chat_mode last_agent_chat status unreadCount')
+                    .lean();
+                
+                if (leadData) console.log(`Unread count for ${normalizedId}:`, leadData.unreadCount);
+            }
+
+            const isStaffMsg = user.lastIntent === 'staff_reply';
+            let displayMessage = isStaffMsg ? user.lastMessage : user.lastUserMessage;
+            if (displayMessage === '[Manual Staff Message]') displayMessage = user.lastMessage;
+
+            return {
+                userId: normalizedId, // Use 10-digit ID for consistent sidebar grouping
+                lastMessage: displayMessage || 'No messages',
+                lastTimestamp: user.lastTimestamp,
+                messageCount: user.messageCount,
+                chat_mode: leadData?.chat_mode || 'ai',
+                last_agent_chat: leadData?.last_agent_chat || null,
+                status: leadData?.status || 'new',
+                isStaffMessage: isStaffMsg,
+                intent: user.lastIntent,
+                unreadCount: leadData?.unreadCount || 0
+            };
+
+        }));
+
+        // Sort: Unread first, then by timestamp descending
+        enriched.sort((a, b) => {
+            if (a.unreadCount > 0 && b.unreadCount === 0) return -1;
+            if (a.unreadCount === 0 && b.unreadCount > 0) return 1;
+            return new Date(b.lastTimestamp) - new Date(a.lastTimestamp);
+        });
+
+        res.json({ success: true, data: enriched });
+    } catch (error) {
+        console.error('Error fetching WhatsApp users:', error);
+        res.status(500).json({ success: false, message: 'Error fetching WhatsApp users' });
     }
 });
 

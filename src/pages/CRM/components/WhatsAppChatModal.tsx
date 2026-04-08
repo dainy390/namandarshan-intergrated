@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { RefreshCw, Send, User, Bot, ShieldCheck, Clock, X, Trash2, Paperclip, FileText, Image as ImageIcon, Film } from "lucide-react";
+import { RefreshCw, Send, User, Bot, ShieldCheck, Clock, X, Trash2, Paperclip, FileText, Image as ImageIcon, Film, UserPlus } from "lucide-react";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -19,6 +19,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { getCRMHeaders, getCRMUser } from "@/utils/crm";
 import { useSocket } from "@/context/SocketContext";
+import { useNavigate } from "react-router-dom";
 
 interface WhatsAppChatModalProps {
     isOpen: boolean;
@@ -29,6 +30,7 @@ interface WhatsAppChatModalProps {
 
 const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalProps) => {
     const { toast } = useToast();
+    const navigate = useNavigate();
     const [rawChats, setRawChats] = useState<any[]>([]);
     const [isChatsLoading, setIsChatsLoading] = useState(false);
     const [newMessage, setNewMessage] = useState("");
@@ -55,7 +57,30 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
         return cleaned;
     };
 
+    const getIntentColor = (intent: string) => {
+        const i = (intent || "").toLowerCase();
+        if (i.includes("darshan")) return "bg-orange-500 text-white shadow-sm border-orange-600";
+        if (i.includes("puja")) return "bg-purple-600 text-white shadow-sm border-purple-700";
+        if (i.includes("prasadam")) return "bg-emerald-600 text-white shadow-sm border-emerald-700";
+        if (i.includes("chadhava")) return "bg-amber-600 text-white shadow-sm border-amber-700";
+        if (i.includes("packages")) return "bg-blue-600 text-white shadow-sm border-blue-700";
+        if (i.includes("other")) return "bg-zinc-500 text-white shadow-sm border-zinc-600";
+        return "bg-zinc-400 text-white shadow-sm border-zinc-500";
+    };
+
+    const detectIntent = (text: string) => {
+        if (!text) return null;
+        const t = text.toLowerCase();
+        if (t.includes("darshan") || t.includes("mandir") || t.includes("temple")) return "Darshan Related";
+        if (t.includes("puja") || t.includes("booking") || t.includes("book")) return "Puja Related";
+        if (t.includes("prasad")) return "Prasadam";
+        if (t.includes("yatra") || t.includes("package")) return "Yatra/Package";
+        return "Other";
+    };
+
+
     const effectiveUserId = useMemo(() => {
+
         const raw = userId || 
                     lead?.userId || 
                     lead?.userDetails?.whatsapp || 
@@ -115,6 +140,16 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
         return flattened.sort((a, b) => a.timestamp - b.timestamp);
     }, [rawChats]);
 
+    const overallIntent = useMemo(() => {
+        const lastUserMsg = messages.filter(m => m.sender === 'user').pop();
+        if (lastUserMsg?.intent && !['template_reply', 'staff_reply'].includes(lastUserMsg.intent)) {
+            return lastUserMsg.intent;
+        }
+        if (lastUserMsg?.text) return detectIntent(lastUserMsg.text);
+        return null;
+    }, [messages]);
+
+
     /* ================================================================ */
     /*  AUTO-SCROLL                                                     */
     /* ================================================================ */
@@ -165,6 +200,40 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
             setIsChatsLoading(false);
         }
     }, [effectiveUserId, user]);
+
+    const handleConvertLead = async (cid: string, intent?: string) => {
+        if (!user) return;
+        setIsChatsLoading(true);
+        try {
+            const i = (intent || "").toLowerCase();
+            let serviceType = 'other';
+            if (i.includes("darshan")) serviceType = 'darshan';
+            else if (i.includes("puja")) serviceType = 'puja';
+            else if (i.includes("prasadam")) serviceType = 'prasadam';
+            else if (i.includes("yatra") || i.includes("package")) serviceType = 'yatra';
+
+            const response = await fetch(getApiUrl(`/api/crm/whatsapp/convert/${cid}`), {
+                method: "POST",
+                headers: getCRMHeaders(user, true),
+                body: JSON.stringify({ serviceType })
+            });
+            const data = await readJsonResponse(response);
+            if (!data.success) throw new Error(data.message);
+
+            toast({ title: "Lead Converted", description: `Successfully pushed to ${serviceType.toUpperCase()} CRM.` });
+            
+            setTimeout(() => {
+                if (serviceType === 'darshan') navigate("/crm/darshan");
+                else if (serviceType === 'puja') navigate("/crm/puja");
+                else if (serviceType === 'prasadam') navigate("/crm/prasadam");
+                else navigate("/crm/leads"); 
+            }, 1000);
+        } catch (error: any) {
+            toast({ variant: "destructive", title: "Conversion Failed", description: error.message });
+        } finally {
+            setIsChatsLoading(false);
+        }
+    };
 
     const fetchLeadInfo = async () => {
         if (!effectiveUserId || !user) return;
@@ -361,7 +430,25 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                     </div>
 
                     <div className="flex-1 min-w-0">
-                        <h3 className="text-white font-semibold text-sm">+{effectiveUserId}</h3>
+                        <div className="flex items-center gap-2">
+                            <h3 className="text-white font-semibold text-sm">+{effectiveUserId}</h3>
+                            {overallIntent && (
+                                <Badge className={`text-[9px] px-1.5 h-4.5 font-bold border-none ${getIntentColor(overallIntent)}`}>
+                                    {overallIntent}
+                                </Badge>
+                            )}
+                            <Button 
+                                variant="ghost" 
+                                size="icon" 
+                                className="h-7 w-7 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-400/10 ml-1"
+                                title="Convert to Lead"
+                                onClick={() => handleConvertLead(effectiveUserId, overallIntent || "other")}
+                            >
+                                <UserPlus className="w-4 h-4" />
+                            </Button>
+                        </div>
+
+
                         <p className="text-emerald-200/70 text-[11px] flex items-center gap-1">
                             {isAgentActive ? (
                                 <><span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" /> Agent active · AI resumes in {agentCountdown}s</>
@@ -457,7 +544,13 @@ const WhatsAppChatModal = ({ isOpen, onClose, userId, lead }: WhatsAppChatModalP
                                                     : msg.sender === "ai" ? <Bot className="w-3 h-3" />
                                                         : <User className="w-3 h-3" />}
                                                 {msg.sender === "staff" ? "CRM Agent" : msg.sender === "ai" ? "Namandarshan AI" : "User"}
+                                                {msg.sender === "user" && msg.intent && (
+                                                    <span className={`ml-auto text-[9px] px-1.5 py-0.5 rounded-full font-bold border ${getIntentColor(msg.intent)}`}>
+                                                        {msg.intent}
+                                                    </span>
+                                                )}
                                             </div>
+
 
                                             {/* Media Content */}
                                             {msg.mediaUrl && (

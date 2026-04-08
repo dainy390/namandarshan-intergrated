@@ -145,6 +145,7 @@ const DevoteeTrackingCRM = React.lazy(() => import('./pages/CRM').then(module =>
 const SuggestedTemplesCRM = React.lazy(() => import('./pages/CRM/SuggestedTemplesCRM'));
 const NewsletterManager = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.NewsletterManager })));
 const WhatsappCRM = React.lazy(() => import('./pages/CRM').then(module => ({ default: module.WhatsappCRM })));
+const WhatsappAnalytics = React.lazy(() => import('./pages/CRM/WhatsappAnalytics'));
 
 // Pandit Portal Pages
 const PanditLanding = React.lazy(() => import('./pages/PanditPortal/Landing'));
@@ -309,6 +310,7 @@ const App = () => {
                       <Route path="/crm/suggested-temples" element={<SuggestedTemplesCRM />} />
                       <Route path="/crm/newsletter" element={<NewsletterManager />} />
                       <Route path="/crm/whatsapp" element={<WhatsappCRM />} />
+                      <Route path="/crm/whatsapp/analytics" element={<WhatsappAnalytics />} />
 
                       {/* Ops Routes */}
                       <Route path="/ops" element={<Navigate to="/ops/login" replace />} />

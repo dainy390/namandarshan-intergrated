@@ -15,6 +15,8 @@ import { useSidebar } from "@/hooks/useSidebar";
 import { DateRangeFilter } from "./components/DateRangeFilter";
 import { DateRange } from "react-day-picker";
 import { getCRMHeaders, getCRMUser } from "@/utils/crm";
+import { useSocket } from "@/context/SocketContext";
+import { LeadAlertPopup } from "@/components/crm/LeadAlertPopup";
 
 const AllLeadsCRM = () => {
     const navigate = useNavigate();
@@ -32,6 +34,8 @@ const AllLeadsCRM = () => {
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
     const [viewLead, setViewLead] = useState<any>(null);
     const { isOpen: isSidebarOpen, toggle: toggleSidebar } = useSidebar();
+    const { socket } = useSocket();
+    const [isSyncing, setIsSyncing] = useState(false);
 
     // Pagination state
     const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 50, pages: 1 });
@@ -84,20 +88,39 @@ const AllLeadsCRM = () => {
     };
 
     useEffect(() => {
-        if (user) fetchAllLeads();
+        if (user) {
+            fetchAllLeads();
+            // Automatically trigger sync on refresh/load
+            handleBulkMerge();
+        }
     }, [user]);
 
     // Keep selected lead in sync with fetched data for auto-update
     useEffect(() => {
-        if (selectedLead) {
-            const updated = leads.find((l: any) => l._id === selectedLead._id || l.leadId === selectedLead.leadId);
-            if (updated) setSelectedLead(updated);
-        }
-        if (viewLead) {
-            const updated = leads.find((l: any) => l._id === viewLead._id || l.leadId === viewLead.leadId);
-            if (updated) setViewLead(updated);
+        if (leads.length > 0) {
+            if (selectedLead) {
+                const updated = leads.find((l: any) => l._id === selectedLead._id || l.leadId === selectedLead.leadId);
+                if (updated) setSelectedLead(updated);
+            }
+            if (viewLead) {
+                const updated = leads.find((l: any) => l._id === viewLead._id || l.leadId === viewLead.leadId);
+                if (updated) setViewLead(updated);
+            }
         }
     }, [leads]);
+
+    // Socket listener for real-time lead updates
+    useEffect(() => {
+        const handleRefreshLeads = () => {
+            console.log("[AllLeadsCRM] Refreshing leads due to custom event...");
+            fetchAllLeads();
+        };
+
+        window.addEventListener("crm_refresh_leads", handleRefreshLeads);
+        return () => {
+            window.removeEventListener("crm_refresh_leads", handleRefreshLeads);
+        };
+    }, [user]);
 
     const handleExportCSV = async () => {
         try {
@@ -131,6 +154,34 @@ const AllLeadsCRM = () => {
                 title: "Export Failed",
                 description: "Could not download CSV file"
             });
+        }
+    };
+
+    const handleBulkMerge = async () => {
+        setIsSyncing(true);
+        try {
+            const response = await fetch(getApiUrl('/api/crm/whatsapp/bulk-sync'), {
+                method: 'POST',
+                headers: getCRMHeaders(user)
+            });
+            const data = await readJsonResponse(response);
+            if (data.success) {
+                toast({
+                    title: "Sync Complete",
+                    description: `Processed ${data.count || 0} leads from WhatsApp.`,
+                });
+                fetchAllLeads();
+            } else {
+                throw new Error(data.message || 'Sync failed');
+            }
+        } catch (error: any) {
+            toast({
+                variant: "destructive",
+                title: "Sync Error",
+                description: error.message
+            });
+        } finally {
+            setIsSyncing(false);
         }
     };
 
@@ -169,15 +220,26 @@ const AllLeadsCRM = () => {
                             </h1>
                             <p className="text-orange-100 opacity-90 mt-1">Consolidated view of all services: Darshan, Puja, Astro, Prasadam, etc.</p>
                         </div>
-                        <Button
-                            onClick={fetchAllLeads}
-                            disabled={isLoading}
-                            variant="secondary"
-                            className="bg-white/20 hover:bg-white/30 border-none text-white backdrop-blur-sm"
-                        >
-                            <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
-                            Refresh Data
-                        </Button>
+                        <div className="flex items-center gap-3">
+                            <Button
+                                onClick={handleBulkMerge}
+                                disabled={isSyncing || isLoading}
+                                variant="outline"
+                                className="bg-white/10 hover:bg-white/20 border-white/30 text-white backdrop-blur-sm"
+                            >
+                                <RefreshCw className={`w-4 h-4 mr-2 ${isSyncing ? "animate-spin" : ""}`} />
+                                Merge WhatsApp Leads
+                            </Button>
+                            <Button
+                                onClick={fetchAllLeads}
+                                disabled={isLoading || isSyncing}
+                                variant="secondary"
+                                className="bg-white/20 hover:bg-white/30 border-none text-white backdrop-blur-sm"
+                            >
+                                <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
+                                Refresh Data
+                            </Button>
+                        </div>
                     </div>
                 </div>
 
@@ -269,6 +331,8 @@ const AllLeadsCRM = () => {
                         />
                     )}
                 </div>
+
+                <LeadAlertPopup />
 
                 {isFormOpen && (
                     <LeadFormModal
