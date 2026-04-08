@@ -79,7 +79,7 @@ const heroSlides: HeroSlide[] = [
   // New: Banke Bihari Banner
   // {
   //   image:
-  //     "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto:eco,w_1600/v1770900508/Textless_xjhkt4.jpg",
+  //     "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Textless_xjhkt4.jpg",
   //   tagline: (
   //     <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>
   //   ),
@@ -91,7 +91,7 @@ const heroSlides: HeroSlide[] = [
 
   // New: International Temple Darshan Banner 
   {
-    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+    image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     tagline: "",
     heading: "",
     cta: "Explore Temples",
@@ -374,7 +374,7 @@ const HeroSection = () => {
         <link
           rel="preload"
           as="image"
-          href="https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
+          href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
         />
       </Helmet>
 

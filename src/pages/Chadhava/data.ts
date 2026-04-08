@@ -27,7 +27,7 @@ export const offerings: Offering[] = [
         name: "Brahmin-Panda Seva",
         description: "On Jaya Ekadashi, Purohitji will offer Brahmin and Panda Seva at 4 moksha teerth locations.",
         longDescription: "Honor the guardians of our sacred pilgrimages with this special Seva on the auspicious occasion of Jaya Ekadashi. Our dedicated Purohits will perform a comprehensive Brahmin and Panda Seva across 4 key Moksha Teerth locations on your behalf.\n\nThis act of gratitude involves feeding, clothing, and offering Dakshina to the Brahmins who have preserved our Vedic traditions for generations. It is believed that serving them brings the direct blessings of the ancestors and ensures the flow of divine grace into your lineage.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114558/kashi-vishwanath_h25c9s.png",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kashi-vishwanath_h25c9s.png",
         tag: "SPECIAL",
         features: ["Traditional Vedic Rituals", "Sankalp in Your Name", "Prasadam Delivery", "Video Update"],
         significance: [
@@ -51,7 +51,7 @@ export const offerings: Offering[] = [
         name: "Triple Devi Blessings",
         description: "Gupt Navratri Mahanavami Chadhava at Kali, Lakshmi, and Saraswati temples.",
         longDescription: "Unlock the trifold power of the Divine Feminine during the secret and potent days of Gupt Navratri. This restricted offering allows you to send Chadhava to the three supreme forms of Shakti: Mahakali, Mahalakshmi, and Mahasaraswati.\n\nPerformed on Mahanavami, this ritual is designed to grant you strength, wealth, and wisdom. Your offerings of red chunri, fruits, and sweets will be presented at their respective temples, invoking protection against negativity, abundance in life, and clarity of mind.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114546/mata-vaishno-devi_k20q9o.png",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/mata-vaishno-devi_k20q9o.png",
         tag: "NAVRATRI",
         features: ["Traditional Vedic Rituals", "Sankalp in Your Name", "Prasadam Delivery", "Video Update"],
         significance: [
@@ -75,7 +75,7 @@ export const offerings: Offering[] = [
         name: "Kundali Grah Shanti",
         description: "Seek powerful blessings through Karma Shanti Chadhava offered at 6 sacred temples.",
         longDescription: "Balance the cosmic influences in your life with our comprehensive Kundali Grah Shanti Chadhava. This ritual is meticulously designed to pacify planetary disturbances by making offerings at 6 historically significant energy centers.\n\nWhether you are facing hurdles in career, health, or relationships, this multi-temple offering aims to neutralize negative karma and enhance positive planetary vibes. Our Purohits will chant specific mantras for your Gotra at each location, creating a protective shield of spiritual energy around you.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114505/3.2_d7t8tf.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
         tag: "6 TEMPLES",
         features: ["Traditional Vedic Rituals", "Sankalp in Your Name", "Prasadam Delivery", "Video Update"],
         significance: [
@@ -99,7 +99,7 @@ export const offerings: Offering[] = [
         name: "Khatu Shyam Aaradhana",
         description: "Worship Khatu Shyam Ji for protection. Includes Chadhava, Akhand Jyoti, Hawan & Abhishek.",
         longDescription: "Surrender to the grace of the 'God of the Losers' and find victory in your endeavors. This complete Khatu Shyam Aaradhana package is a powerful way to seek the support of Baba Shyam in times of distress.\n\nThe service includes a grand Chadhava offering, the lighting of an Akhand Jyoti in your name to dispel darkness, a purifying Hawan to cleanse the atmosphere, and a sacred Abhishek. It is a holistic approach to worship that promises protection, reversal of bad fortune, and the fulfillment of heartfelt wishes.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114541/tirumala_bzup4u.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/tirumala_bzup4u.jpg",
         tag: "PROTECTION",
         features: ["Traditional Vedic Rituals", "Sankalp in Your Name", "Prasadam Delivery", "Video Update"],
         significance: [
@@ -122,7 +122,7 @@ export const offerings: Offering[] = [
         name: "Shiv Mantra Jaap",
         description: "Align your zodiac with Rashi Anusaar Shiv Mantra Jaap at Pashupatinath Temple.",
         longDescription: "Align your spiritual energy with your Zodiac. This Maghi Purnima, seek the blessings of Lord Pashupatinath through a personalized Vedic Jaap ceremony. Lord Shiva is the controller of all planetary movements, and performing a Jaap specific to your Rashi (Zodiac) is believed to provide targeted relief from planetary afflictions.\n\nPerformed at the holy Pashupatinath temple circuit, our Purohits will identify the specific Shiv Mantra that resonates with your Rashi. A dedicated Sankalp will be taken using your Name, Gotra, and Date of Birth to ensure the vibrations of the Jaap directly benefit your astrological chart.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114558/kashi-vishwanath_h25c9s.png",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kashi-vishwanath_h25c9s.png",
         tag: "NAVGRAH",
         features: [
             "Rashi-Specific Mantra Selection",
@@ -151,7 +151,7 @@ export const offerings: Offering[] = [
         name: "Maghi Purnima Snan",
         description: "Offerings at Teerthraj Prayag's Sangam for peace and liberation. Includes Satyanarayan Katha.",
         longDescription: "Participate in the most meritorious bath of the year from the comfort of your home. The Maghi Purnima Snan at the Triveni Sangam in Prayagraj is legendary for washing away lifetimes of sins. We facilitate a symbolic offering and ritual on your behalf at this holy confluence.\n\nAlongside the Snan rituals, a Satyanarayan Katha will be recited in your name to invoke truth, abundance, and family well-being. This combination of purification and prayer is ideal for those seeking spiritual reset and the blessing of Moksha.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114519/Jagannath-Temple-Puri-Odisha-scaled_avinzs.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Jagannath-Temple-Puri-Odisha-scaled_avinzs.jpg",
         tag: "MOKSHA",
         features: ["Traditional Vedic Rituals", "Sankalp in Your Name", "Prasadam Delivery", "Video Update"],
         significance: [
@@ -174,7 +174,7 @@ export const offerings: Offering[] = [
         name: "Maha Shivratri Seva",
         description: "The night of Shiv-Shakti union. Purohitji will perform Mahamantra Sadhana at Pashupatinath.",
         longDescription: "Celebrate the 'Great Night of Shiva' with a powerful Mahamantra Sadhana at the ancient Pashupatinath Temple. Maha Shivratri is the most potent time for Shiva worship, representing the union of consciousness (Shiva) and energy (Shakti).\n\nOn this holy night, our learned Purohits will chant the Mahamritunjaya and other sacred mantras while performing Rudrabhishek in your name. This service is especially beneficial for health, longevity, and marital bliss. It is a unique opportunity to tap into the cosmic energy of Shiva.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114505/3.2_d7t8tf.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
         tag: "SHIVRATRI",
         features: ["Traditional Vedic Rituals", "Sankalp in Your Name", "Prasadam Delivery", "Video Update"],
         significance: [
@@ -197,7 +197,7 @@ export const offerings: Offering[] = [
         name: "Jyotirlinga Chadhava",
         description: "Offerings at Omkareshwar & Trimbakeshwar Jyotirlingas for spiritual growth.",
         longDescription: "Connect with the supreme light of Shiva through offerings at two of the twelve revered Jyotirlingas: Omkareshwar and Trimbakeshwar. These sites are powerful sources of cosmic radiation and are ancient centers of pilgrimage.\n\nYour Chadhava will include Bilva patra, Jal (water), and flowers offered directly to the Lingams. Worshipping at these Jyotirlingas is said to burn past karmas and illuminate the path to spiritual enlightenment. It is a profound way to seek inner peace and divine guidance.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114558/kashi-vishwanath_h25c9s.png",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kashi-vishwanath_h25c9s.png",
         tag: "2 TEMPLES",
         features: ["Traditional Vedic Rituals", "Sankalp in Your Name", "Prasadam Delivery", "Video Update"],
         significance: [
@@ -220,7 +220,7 @@ export const offerings: Offering[] = [
         name: "Mangalnath Mahadev",
         description: "Invoke Mangal's blessings and ease Mangal doshas at the Mangalnath Temple.",
         longDescription: "Heal your Mangal Dosha at the Center of the Earth.Located in Ujjain, the Mangalnath Temple is uniquely situated at the intersection of the Tropic of Cancer and the Earth’s center, making it the most spiritually potent site for rituals dedicated to the planet Mars (Mangal).\n\nOur Purohits will perform the Mangal Shanti Chadhava on your behalf.This ritual is specifically recommended for those facing delays in marriage, property disputes, or high levels of aggression.The Sankalp is taken in your Name and Gotra, invoking the cooling grace of Lord Shiva to pacify the fiery energy of Mars.",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114505/3.2_d7t8tf.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
         tag: "TUESDAY",
         features: [
             "Special Bhat Puja (Cooked Rice Offering)",
