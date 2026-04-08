@@ -83,7 +83,7 @@ const AyodhyaYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="https://res.cloudinary.com/dryickpre/image/upload/v1770115141/ram-murti_hlfmqw.jpg"
+                        src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/ram-murti_hlfmqw.jpg"
                         alt="Ayodhya Ram Mandir"
                         className="w-full h-full object-cover"
                     />

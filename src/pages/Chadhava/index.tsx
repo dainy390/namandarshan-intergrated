@@ -114,7 +114,7 @@ const Chadhava = () => {
                     <div className="flex-1 w-full max-w-lg">
                         <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
                             <img
-                                src="https://res.cloudinary.com/dryickpre/image/upload/v1770115108/chadhawa-banner_ufgxt2.png"
+                                src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/chadhawa-banner_ufgxt2.png"
                                 alt="Vedic Chadhava Offerings"
                                 className="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105"
                             />
@@ -182,7 +182,7 @@ const Chadhava = () => {
                         <div className="flex-1 w-full">
                             <div className="relative rounded-2xl overflow-hidden shadow-lg">
                                 <img
-                                    src="https://res.cloudinary.com/dryickpre/image/upload/v1770114496/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg"
+                                    src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg"
                                     alt="Temple Chadhava Ceremony"
                                     className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
                                 />

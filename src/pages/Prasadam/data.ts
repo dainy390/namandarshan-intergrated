@@ -23,7 +23,7 @@ export const prasadams: PrasadamData[] = [
         title: "Ram Mandir Prasad",
         templeName: "Ram Janmabhoomi",
         location: "Ayodhya",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114496/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg",
         description: "Receive the divine blessings of Lord Ram directly from Ayodhya. This prasadam includes dry sweets and sacred tulsi leaves offered at the feet of Ram Lalla.",
         inclusions: [
             { item: "Elaichi Dana (Cardamom Seeds)" },
@@ -62,7 +62,7 @@ export const prasadams: PrasadamData[] = [
         title: "Tirupati Balaji Laddu",
         templeName: "Tirumala Venkateswara Temple",
         location: "Tirupati",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114541/tirumala_bzup4u.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/tirumala_bzup4u.jpg",
         description: "The world-famous Tirupati Laddu, enriched with ghee, cashews, and raisins. A sweet symbol of Lord Venkateswara's grace.",
         inclusions: [
             { item: "Srivari Laddu (Big Size)" },
@@ -101,7 +101,7 @@ export const prasadams: PrasadamData[] = [
         title: "Mahakaleshwar Prasad",
         templeName: "Mahakaleshwar Jyotirlinga",
         location: "Ujjain",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114505/3.2_d7t8tf.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
         description: "Sacred Bhasma and dry prasad from the Mahakal Bhasma Aarti. A powerful blessing for protection and strength.",
         inclusions: [
             { item: "Sacred Bhasma" },
@@ -139,7 +139,7 @@ export const prasadams: PrasadamData[] = [
         title: "Kashi Vishwanath Prasad",
         templeName: "Kashi Vishwanath Temple",
         location: "Varanasi",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114558/kashi-vishwanath_h25c9s.png",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kashi-vishwanath_h25c9s.png",
         description: "Blessings from spiritual capital of India. Includes Vibhuti, Rudraksha, and dry sweets offered to Lord Shiva.",
         inclusions: [
             { item: "Bel Patra" },
@@ -177,7 +177,7 @@ export const prasadams: PrasadamData[] = [
         title: "Mata Vaishno Devi Prasad",
         templeName: "Vaishno Devi Shrine",
         location: "Katra",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114546/mata-vaishno-devi_k20q9o.png",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/mata-vaishno-devi_k20q9o.png",
         description: "Special dry fruits, mishri, and a sacred coin from the holy cave of Mata Vaishno Devi.",
         inclusions: [
             { item: "Premium Walnuts & Dry Apple" },
@@ -217,7 +217,7 @@ export const prasadams: PrasadamData[] = [
         title: "Jagannath Puri Khaja",
         templeName: "Jagannath Temple",
         location: "Puri",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770114519/Jagannath-Temple-Puri-Odisha-scaled_avinzs.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Jagannath-Temple-Puri-Odisha-scaled_avinzs.jpg",
         description: "Traditional crispy layered sweet (Khaja) offered as Mahaprasad to Lord Jagannath. Delivers the taste of devotion.",
         inclusions: [
             { item: "Khaja" },
