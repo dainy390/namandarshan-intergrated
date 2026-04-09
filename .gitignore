@@ -42,3 +42,28 @@ backend/*.log
 # Playwright
 playwright-report
 test-results
+
+# ── Debug & artifact files (do not commit) ──────────────────────────
+*.txt
+!public/**/*.txt
+!public/robots.txt
+audit_results.*
+backend_routes.*
+backend_tree.*
+build_error.*
+build_output*
+err.txt
+lint_output.*
+out.txt
+out2.txt
+git_status_output.*
+forms-results*.json
+test-results*.json
+refactor_app.*
+refactor_app_lazy.*
+add_share.cjs
+tmp_verify_referral.cjs
+old_app.tsx
+temples_list.*
+TODO_SES.md
+vite.config.ts.timestamp-*
