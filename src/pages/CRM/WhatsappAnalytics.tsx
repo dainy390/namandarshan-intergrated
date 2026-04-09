@@ -17,6 +17,7 @@ import { useNavigate } from "react-router-dom";
 import CRMSidebar from "./components/CRMSidebar";
 import CRMHeader from "./components/CRMHeader";
 import { useSidebar } from "@/hooks/useSidebar";
+import { getCRMHeaders, getCRMUser, isAdminOrAbove } from "@/utils/crm";
 
 // Chart.js imports
 import {
@@ -50,18 +51,29 @@ const WhatsappAnalytics = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) setUser(JSON.parse(storedUser));
-    else navigate("/login");
+    const crmUser = getCRMUser();
+    if (crmUser) {
+      if (!isAdminOrAbove(crmUser)) {
+        toast({
+          variant: "destructive",
+          title: "Access Denied",
+          description: "Only admins can view WhatsApp analytics."
+        });
+        navigate("/crm/whatsapp");
+        return;
+      }
+      setUser(crmUser);
+    } else {
+      navigate("/crm");
+    }
   }, [navigate]);
 
   const fetchAnalytics = async () => {
+    if (!user) return;
     setIsLoading(true);
     try {
       const response = await fetch(getApiUrl("/api/crm/whatsapp/analytics"), {
-        headers: {
-          "Authorization": `Bearer ${localStorage.getItem("token") || ""}`
-        }
+        headers: getCRMHeaders(user, true)
       });
       const result = await readJsonResponse(response);
       if (result.success) {
@@ -143,7 +155,7 @@ const WhatsappAnalytics = () => {
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 font-inter transition-colors duration-300">
       <CRMSidebar
         user={user}
-        onLogout={() => { localStorage.removeItem("user"); navigate("/login"); }}
+        onLogout={() => { localStorage.removeItem("crmUser"); localStorage.removeItem("crmToken"); navigate("/crm"); }}
         isOpen={isSidebarOpen}
         onToggle={toggleSidebar}
       />

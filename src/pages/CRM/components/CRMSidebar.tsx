@@ -38,6 +38,26 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
 
     const isActive = (path: string) => location.pathname === path;
     const normalizedRole = normalizeCRMRole(user?.role);
+    const [unreadTotal, setUnreadTotal] = useState(0);
+
+    const fetchUnreadTotal = async () => {
+        if (!user) return;
+        try {
+            const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/crm/whatsapp/unread-total`, {
+                headers: { 'Authorization': `Bearer ${user.token || localStorage.getItem('crmToken')}` }
+            });
+            const data = await response.json();
+            if (data.success) setUnreadTotal(data.count);
+        } catch (error) {
+            console.error("Error fetching unread total:", error);
+        }
+    };
+
+    useEffect(() => {
+        fetchUnreadTotal();
+        const interval = setInterval(fetchUnreadTotal, 30000); // Polling every 30s
+        return () => clearInterval(interval);
+    }, [user]);
 
     return (
         <>
@@ -52,18 +72,32 @@ const CRMSidebar = ({ user, onLogout, isOpen, onToggle, filters }: CRMSidebarPro
                         {navLinks.map((link) => {
                             const Icon = link.icon;
                             const active = isActive(link.path);
+                            const isWhatsApp = link.path === "/crm/whatsapp";
+                            const isAnalytics = link.path === "/crm/whatsapp/analytics";
+                            
+                            // Hide Analytics for non-admins
+                            if (isAnalytics && !["admin", "master_admin"].includes(normalizedRole)) return null;
+
                             return (
                                 <Link
                                     key={link.path}
                                     to={link.path}
-                                    className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors ${active
+                                    className={`flex items-center justify-between px-3 py-2.5 rounded-md transition-colors ${active
                                         ? "bg-yellow-600 text-white font-medium"
                                         : "hover:bg-gray-700 text-gray-300"
                                         }`}
                                 >
-                                    {link.emoji && <span className="text-lg">{link.emoji}</span>}
-                                    {!link.emoji && <Icon className="w-5 h-5 flex-shrink-0" />}
-                                    <span className="text-sm whitespace-nowrap">{link.label}</span>
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        {link.emoji && <span className="text-lg flex-shrink-0">{link.emoji}</span>}
+                                        {!link.emoji && <Icon className="w-5 h-5 flex-shrink-0" />}
+                                        <span className="text-sm whitespace-nowrap overflow-hidden text-ellipsis">{link.label}</span>
+                                    </div>
+                                    
+                                    {isWhatsApp && unreadTotal > 0 && (
+                                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white animate-pulse shadow-lg shrink-0 mr-1">
+                                            {unreadTotal > 99 ? "99+" : unreadTotal}
+                                        </span>
+                                    )}
                                 </Link>
                             );
                         })}

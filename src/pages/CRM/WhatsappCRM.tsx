@@ -384,6 +384,9 @@ const WhatsappCRM = () => {
     if (!socket || !user) return;
 
     const handleNewMessage = (data: any) => {
+      // Check if this is a message from a user (not our own automation/replies)
+      const isUserMessage = data.message?.user_message && !data.message?.bot_response;
+      
       // Use last 10 digits for comparison
       if (selectedUserId && normalizePhone(data.userId) === normalizePhone(selectedUserId) && data.message?._id) {
         setRawChats((prev) => {
@@ -391,12 +394,36 @@ const WhatsappCRM = () => {
           return [...prev, data.message];
         });
       }
-      // Refresh contacts list for latest message preview
+
+      // Show notification if it's a user message and not from the currently selected chat
+      if (isUserMessage && normalizePhone(data.userId) !== normalizePhone(selectedUserId)) {
+        const isNewLead = !contacts.some(c => normalizePhone(c.userId) === normalizePhone(data.userId));
+        
+        toast({
+          title: isNewLead ? "🔥 New Lead Detected!" : "📩 New Message",
+          description: `+${data.userId}: ${data.message.user_message.substring(0, 60)}${data.message.user_message.length > 60 ? '...' : ''}`,
+          variant: isNewLead ? "default" : "default",
+          duration: 5000,
+        });
+      }
+
+      // Refresh contacts list for latest message preview and unread counts
       fetchContacts();
     };
 
+    const handleUnreadReset = (data: any) => {
+      const normalizedResetId = normalizePhone(data.userId);
+      setContacts(prev => prev.map(c => 
+        normalizePhone(c.userId) === normalizedResetId ? { ...c, unreadCount: 0 } : c
+      ));
+    };
+
     socket.on("whatsapp_message", handleNewMessage);
-    return () => { socket.off("whatsapp_message", handleNewMessage); };
+    socket.on("whatsapp_unread_reset", handleUnreadReset);
+    return () => { 
+      socket.off("whatsapp_message", handleNewMessage);
+      socket.off("whatsapp_unread_reset", handleUnreadReset);
+    };
   }, [socket, user, selectedUserId, fetchContacts]);
 
   /* ================================================================ */
@@ -616,8 +643,8 @@ const WhatsappCRM = () => {
                         {/* Right: Unread Badge / Icons */}
                         <div className="flex flex-col items-end gap-1 flex-shrink-0 min-w-[50px] ml-2">
                           {contact.unreadCount > 0 && (
-                            <div className="bg-[#25D366] text-white text-[10px] font-bold rounded-full w-[19px] h-[19px] flex items-center justify-center shadow-sm -mt-1 scale-110">
-                              {contact.unreadCount}
+                            <div className="bg-red-500 text-white text-[10px] font-bold rounded-full min-w-[20px] h-[20px] px-1 flex items-center justify-center shadow-md -mt-1 scale-110 animate-pulse border-2 border-white dark:border-zinc-950">
+                              {contact.unreadCount > 99 ? "99+" : contact.unreadCount}
                             </div>
                           )}
 
