@@ -92,7 +92,7 @@ const ShirdiYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="https://res.cloudinary.com/dryickpre/image/upload/v1770198267/WhatsApp_Image_2026-02-04_at_15.05.09_o78rkp.jpg"
+                        src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp_Image_2026-02-04_at_15.05.09_o78rkp.jpg"
                         alt="Shirdi Sai Baba"
                         className="w-full h-full object-cover object-[center_32%]"
                     />

@@ -7,19 +7,17 @@ import {
   ShieldCheck,
   ChevronLeft,
   ChevronRight,
-  ArrowRight,
-  Play,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState, useRef } from "react";
-import { getApiUrl } from "@/utils/api";
-import { Link, useNavigate } from "react-router-dom";
 import kedarnathImage from "@/assets/kedarnath.jpg";
 import puja from "@/assets/puja image.jpg";
 import chadhava from "@/assets/chadhava image.jpg";
 import astrology from "@/assets/astrology.avif";
 import { openWhatsApp } from "@/services/native";
 import { Helmet } from "react-helmet-async";
+
+import { useNavigate } from "react-router-dom";
 
 interface HeroSlide {
   image: string;
@@ -37,9 +35,63 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
+  // New: Mahavir Jayanthi Banner
+  // {
+  //   image: "/assets/mahavir-jayanthi-banner.png",
+  //   tagline: "",
+  //   heading: "",
+  //   cta: "Book Temple Now",
+  //   path: "/temples/palitana-jain-tirth-temple",
+  //   hideOverlay: true,
+  //   isExternal: false,
+  //   style: { backgroundPosition: "center center" },
+  // },
+  // New: Ram Navami Special Offer Banner (25% OFF)
+  // {
+  //   image: "/assets/ram-navami-offer-banner.png",
+  //   tagline: "",
+  //   heading: "",
+  //   cta: "Book Darshan Now",
+  //   path: "/darshan",
+  //   hideOverlay: true,
+  // },
+  // New: Ram Navmi Special Banner (updated)
+  // {
+  //   image: "/assets/Home_page_banner/ram-navami-offer-banner.png",
+  //   mobileImage: "/assets/ram_navami_mobile_banner.webp",
+  //   tagline: "Celebrate the birth of Lord Ram with devotion",
+  //   heading: "Ram Navmi Special Darshan",
+  //   cta: "Celebrate Now",
+  //   path: "/darshan/ram-mandir-vipdarshan",
+  //   hideOverlay: true,
+  //   imageClassName: "object-cover object-[center_top] md:object-[center_15%]"
+  // },
+  // // New: Mahashivratri Banner
+  // {
+  //   image: "/image1.jpg",
+  //   tagline: "Celebrate the Grand Night of Lord Shiva. Experience Divine Blessings.",
+  //   heading: "Mahashivratri Special",
+  //   cta: "View Details",
+  //   path: "/mahashivratari",
+  //   style: { backgroundPosition: "center 5%" }
+  // },
+
+  // New: Banke Bihari Banner
+  // {
+  //   image:
+  //     "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Textless_xjhkt4.jpg",
+  //   tagline: (
+  //     <>Plan your Vrindavan darshan with guidance during peak Holi footfall</>
+  //   ),
+  //   heading: <>Holi Rush at Banke Bihari Temple?</>,
+  //   cta: "Speak With Our Team",
+  //   path: "/darshan/banke-bihari",
+  // },
+
+
   // New: International Temple Darshan Banner 
   {
-    image: "https://res.cloudinary.com/dryickpre/image/upload/f_auto,q_auto/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+    image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
     tagline: "",
     heading: "",
     cta: "Explore Temples",
@@ -290,6 +342,12 @@ const HeroSection = () => {
   return (
     <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
+        {/* <link
+          rel="preload"
+          as="image"
+          href="/assets/mahavir-jayanti-banner.jpg"
+          fetchPriority="high"
+        /> */}
         <link
           rel="preload"
           as="image"
@@ -316,7 +374,7 @@ const HeroSection = () => {
         <link
           rel="preload"
           as="image"
-          href="https://res.cloudinary.com/dryickpre/image/upload/v1770729635/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
+          href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
         />
       </Helmet>
 
@@ -334,11 +392,11 @@ const HeroSection = () => {
               {slide.mobileImage && (
                 <source
                   media="(max-width: 767px)"
-                  srcSet={getApiUrl(slide.mobileImage)}
+                  srcSet={slide.mobileImage}
                 />
               )}
               <img
-                src={getApiUrl(slide.image)}
+                src={slide.image}
                 alt={
                   typeof slide.heading === "string"
                     ? slide.heading

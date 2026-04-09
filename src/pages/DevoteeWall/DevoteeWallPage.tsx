@@ -146,9 +146,7 @@ const DevoteeWallPage: React.FC = () => {
                     ...p,
                     id: pid,
                     userName: p.userName || "Blessed Devotee",
-                    userAvatar: (p.userAvatar && typeof p.userAvatar === 'string' && p.userAvatar !== "DELETED")
-                        ? (p.userAvatar.startsWith('http') ? p.userAvatar : getApiUrl(p.userAvatar))
-                        : "",
+                    userAvatar: p.userAvatar || "",
                     comment: p.description || "",
                     image: (p.image && typeof p.image === 'string')
                         ? (p.image.startsWith('http') ? p.image : getApiUrl(p.image))
@@ -163,9 +161,7 @@ const DevoteeWallPage: React.FC = () => {
                     comments: (p.comments || []).map((c: any) => ({
                         ...c,
                         userName: c.userName || c.user || "Devotee",
-                        userAvatar: (c.userAvatar && typeof c.userAvatar === 'string' && c.userAvatar !== "DELETED")
-                            ? (c.userAvatar.startsWith('http') ? c.userAvatar : getApiUrl(c.userAvatar))
-                            : ""
+                        userAvatar: c.userAvatar || ""
                     }))
                 };
             }) : [];
@@ -441,13 +437,13 @@ const DevoteeWallPage: React.FC = () => {
                                                             </span>
                                                         ) : (user?._id === post.userId || post.isLocal) && (user?.avatar && user.avatar.trim() !== "") ? (
                                                             <img
-                                                                src={getApiUrl(user.avatar)}
+                                                                src={user.avatar}
                                                                 alt={post.userName}
                                                                 className="w-full h-full object-cover"
                                                             />
                                                         ) : (user?._id === post.userId || post.isLocal) && (localStorage.getItem("user.profileImage") && localStorage.getItem("user.profileImage") !== "" && localStorage.getItem("user.profileImage") !== "DELETED") ? (
                                                             <img
-                                                                src={getApiUrl(localStorage.getItem("user.profileImage") || "")}
+                                                                src={localStorage.getItem("user.profileImage") || ""}
                                                                 alt={post.userName}
                                                                 className="w-full h-full object-cover"
                                                             />

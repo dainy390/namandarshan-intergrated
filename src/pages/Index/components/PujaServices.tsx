@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getApiUrl } from "@/utils/api";
 import pujaImg from "@/assets/puja-items.jpg";
 
 const PujaServices = () => {
@@ -80,7 +79,7 @@ const PujaServices = () => {
             {/* Main Image */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl mb-6">
               <img
-                src={getApiUrl(pujaImg)}
+                src={pujaImg}
                 alt="Puja Items"
                 className="w-full h-64 md:h-80 object-cover"
               />

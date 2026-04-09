@@ -13,7 +13,7 @@ const PostCreationBox: React.FC = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { user } = useAuth();
     const [userProfileImage, setUserProfileImage] = useState<string | null>(
-        (user?.avatar && user.avatar.trim() !== "") ? getApiUrl(user.avatar) : (localStorage.getItem("user.profileImage") ? getApiUrl(localStorage.getItem("user.profileImage") || "") : null)
+        (user?.avatar && user.avatar.trim() !== "") ? user.avatar : localStorage.getItem("user.profileImage")
     );
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -27,8 +27,7 @@ const PostCreationBox: React.FC = () => {
             if (avatar === "" || local === "" || local === "DELETED") {
                 setUserProfileImage("");
             } else {
-                const rawAvatar = (avatar && avatar.trim() !== "") ? avatar : ((local && local !== "DELETED") ? local : "");
-                setUserProfileImage(rawAvatar ? getApiUrl(rawAvatar) : "");
+                setUserProfileImage((avatar && avatar.trim() !== "") ? avatar : ((local && local !== "DELETED") ? local : ""));
             }
         };
 

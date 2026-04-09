@@ -1,6 +1,5 @@
 import { Star, Quote } from "lucide-react";
 import { useEffect, useState } from "react";
-import { getApiUrl } from "@/utils/api";
 import {
   Carousel,
   CarouselContent,
@@ -75,7 +74,7 @@ const Testimonials = () => {
                     {/* Author */}
                     <div className="flex items-center gap-4 mt-auto">
                       <Avatar className="w-12 h-12 border-2 border-primary/20">
-                        <AvatarImage src={getApiUrl(testimonial.image)} alt={`${testimonial.name} sharing darshan experience at the temple`} className="object-cover" />
+                        <AvatarImage src={testimonial.image} alt={`${testimonial.name} sharing darshan experience at the temple`} className="object-cover" />
                         <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-white font-semibold">
                           {testimonial.avatar}
                         </AvatarFallback>

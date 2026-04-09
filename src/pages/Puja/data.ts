@@ -25,7 +25,7 @@ export const pujas: PujaData[] = [
         id: "sunderkand-path-puja",
         title: "Personalized Sunderkand Paath in Ayodhya",
         gloryTitle: "Sunderkand in Ayodhya",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115072/Gemini_Generated_Image_obzwdrobzwdrobzw_xff0xs.png", // Lord Hanuman/Ram related
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_obzwdrobzwdrobzw_xff0xs.png", // Lord Hanuman/Ram related
         description: "Experience the divine vibrations of Hanuman Ji at the holy birthplace of Shri Ram. We facilitate authentic Vedic recitations with your specific Name and Gotra to bring protection, peace, and prosperity to your home.",
         about: "Sunderkand is the most blessed segment of the Ramayana. It portrays the devotion of Lord Hanuman towards Lord Rama. Reciting it is believed to remove afflictions, obstacles, and bring peace and prosperity to the devotee's life.",
         benefits: "Removal of obstacles, strength, courage, peace of mind, and protection from negative energies.",
@@ -58,7 +58,7 @@ export const pujas: PujaData[] = [
     {
         id: "shiv-rudrabhishek-puja",
         title: "Shiv Rudrabhishek",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115078/Gemini_Generated_Image_y6utrty6utrty6ut_x8hlhj.png", // Lord Shiva related
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_y6utrty6utrty6ut_x8hlhj.png", // Lord Shiva related
         description: "A powerful Vedic ritual bathing the Shivling with sacred offerings while chanting the Rudra Suktam to please Lord Shiva.",
         about: "Rudrabhishek is one of the most significant rituals to please Lord Shiva. It involves bathing the Shivling with sacred materials like milk, honey, ghee, yogurt, and gangajal while chanting Rudra Suktam.",
         benefits: "Health, wealth, prosperity, removal of sins, and fulfillment of desires.",
@@ -78,7 +78,7 @@ export const pujas: PujaData[] = [
     {
         id: "maha-laxmi-mata-puja",
         title: "Maha Laxmi Mata Puja",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115084/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png", // Divine/Aarti related
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png", // Divine/Aarti related
         description: "Worship of Goddess Laxmi, the deity of wealth and prosperity, to invite abundance and financial stability into your life.",
         about: "Maha Laxmi Puja is performed to invoke the blessings of the Goddess of Wealth. It is especially auspicious on Fridays and festive occasions like Diwali.",
         benefits: "Financial stability, wealth accumulation, success in business, and overall abundance.",
@@ -98,7 +98,7 @@ export const pujas: PujaData[] = [
     {
         id: "panchamrut-abhishek-puja",
         title: "Panchamrut Abhishek",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115093/panc-main_t40eog.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/panc-main_t40eog.jpg",
         description: "Ceremonial bathing of the deity with a sacred mixture of five nectars: milk, curd, honey, ghee, and sugar.",
         about: "Panchamrut Abhishek involves bathing the deity with a mixture of five sacred liquids: milk, curd, honey, ghee, and sugar. Each ingredient holds deep spiritual significance.",
         benefits: "Purification of mind and body, health, vitality, and spiritual upliftment.",
@@ -118,7 +118,7 @@ export const pujas: PujaData[] = [
     {
         id: "shodashopachar-puja",
         title: "Shodashopachar Puja",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115096/sodh-main_zg2dc3.jpg",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/sodh-main_zg2dc3.jpg",
         description: "An elaborate 16-step worship ritual offering various sacred items to the deity for complete devotion and blessings.",
         about: "Shodashopachar Puja consists of sixteen necessary stages of worship. Offerings of flowers, incense, light, food, and other symbolic objects are made to the deity with specific mantras.",
         benefits: "Complete connection with the divine, fulfillment of all wishes, and deep spiritual satisfaction.",
@@ -138,7 +138,7 @@ export const pujas: PujaData[] = [
     {
         id: "maha-shakti-tridevi-puja",
         title: "Maha Shakti Tridevi Puja",
-        image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115090/Gemini_Generated_Image_2kqx2p2kqx2p2kqx_mz29pb.png",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_2kqx2p2kqx2p2kqx_mz29pb.png",
         description: "Worship of the three supreme Goddesses – Durga (Power), Laxmi (Wealth), and Saraswati (Knowledge) – for holistic wellbeing.",
         about: "This powerful puja invokes the blessings of the Tridevi. It combines the energies of strength, wealth, and wisdom.",
         benefits: "Overall success, power, protection, wisdom, and prosperity.",

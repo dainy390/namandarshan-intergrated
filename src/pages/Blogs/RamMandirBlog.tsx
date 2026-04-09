@@ -9,7 +9,7 @@ import CommentSection from "@/components/common/CommentSection";
 
 
 // Using the image URL directly as provided in the previous simple version
-const ramMandirImage = "https://res.cloudinary.com/dryickpre/image/upload/v1770198268/WhatsApp_Image_2026-02-04_at_15.12.54_uyqvre.jpg";
+const ramMandirImage = "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp_Image_2026-02-04_at_15.12.54_uyqvre.jpg";
 
 const RamMandirBlog = () => {
     const tableOfContents = [

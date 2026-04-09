@@ -218,7 +218,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                 title={pageTitle}
                 description={fixCase(temple.seoDescription || temple.description)}
                 keywords={temple.seoKeywords ? temple.seoKeywords.split(',') : [temple.name, "International Temple"]}
-                image={getApiUrl(content.hero.image)}
+                image={content.hero.image}
             />
             <Header />
 
@@ -242,7 +242,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                 <section className="relative h-[50vh] md:h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900">
                     <div className="absolute inset-0">
                         <img
-                            src={getApiUrl(content.hero.image)}
+                            src={content.hero.image}
                             alt={content.hero.title}
                             className="w-full h-full object-cover opacity-60"
                         />

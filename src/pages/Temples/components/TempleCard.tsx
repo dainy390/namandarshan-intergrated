@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import { MapPin } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
@@ -57,9 +56,9 @@ const TempleCard = ({ temple }: TempleCardProps) => {
                 {/* Image Container */}
                 <div className="relative h-64 overflow-hidden">
                     <img
-                        src={getApiUrl(temple.image)}
+                        src={temple.image}
                         alt={temple.name}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                 </div>
 

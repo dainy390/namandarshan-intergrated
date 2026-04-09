@@ -146,7 +146,7 @@ const TempleDetails = () => {
         {/* Hero Section */}
         <div className="relative h-[60vh] w-full mt-40 md:mt-44 lg:mt-48">
           <img
-            src={getApiUrl(temple.image)}
+            src={temple.image}
             alt={temple.name}
             className="w-full h-full object-cover"
           />
@@ -261,7 +261,7 @@ const TempleDetails = () => {
                         temple.historyArchitectureImage.trim() !== "" && (
                           <div className="md:float-right md:w-1/3 w-full md:ml-8 mb-6">
                             <img
-                              src={getApiUrl(temple.historyArchitectureImage)}
+                              src={temple.historyArchitectureImage}
                               alt="Historical Architecture"
                               className="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500"
                             />
@@ -284,7 +284,7 @@ const TempleDetails = () => {
                         temple.religiousSignificanceImage.trim() !== "" && (
                           <div className="md:float-right md:w-1/3 w-full md:ml-8 mb-6">
                             <img
-                              src={getApiUrl(temple.religiousSignificanceImage)}
+                              src={temple.religiousSignificanceImage}
                               alt={`What Makes ${temple.name} Sacred for Devotees`}
                               className="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500"
                             />
@@ -326,7 +326,7 @@ const TempleDetails = () => {
                       {temple.festivalCelebrationsImage && (
                         <div className="md:w-1/3 w-full shrink-0">
                           <img
-                            src={getApiUrl(temple.festivalCelebrationsImage)}
+                            src={temple.festivalCelebrationsImage}
                             alt={`Festivals Celebrated at ${temple.name}`}
                             className="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500"
                           />

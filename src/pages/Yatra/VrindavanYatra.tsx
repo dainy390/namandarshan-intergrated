@@ -79,7 +79,7 @@ const VrindavanYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="https://res.cloudinary.com/dryickpre/image/upload/v1770114989/Mathura-Vrindavan-Spiritual-haven-for-devotees-Prem-Mandir-Image-3-300x200_epa3t3.webp"
+                        src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Mathura-Vrindavan-Spiritual-haven-for-devotees-Prem-Mandir-Image-3-300x200_epa3t3.webp"
                         alt="Vrindavan Yatra"
                         className="w-full h-full object-cover"
                     />

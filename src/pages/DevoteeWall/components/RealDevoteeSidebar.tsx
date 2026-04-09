@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { DevoteeJourney, DevoteeReview } from "@/data/devoteeWallData";
 import { Card } from "@/components/ui/card";
-import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -252,6 +251,7 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
         if (!window.confirm("Remove this sacred moment from your journey? 🙏")) return;
 
         try {
+            // Import getApiUrl if necessary - it's already used in DevoteeWallPage
             const { getApiUrl } = await import("@/utils/api");
             const response = await fetch(getApiUrl(`/api/posts/${postId}`), { method: 'DELETE' });
             
@@ -319,7 +319,7 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                                     <div className="flex flex-col items-center gap-3">
                                         <div className="relative w-28 h-28 rounded-full border-4 border-dashed border-orange-100 bg-orange-50/30 group cursor-pointer hover:border-sacred-orange transition-all overflow-hidden shadow-inner">
                                             {profileAvatar ? (
-                                                <img src={getApiUrl(profileAvatar)} alt="preview" className="w-full h-full object-cover" />
+                                                <img src={profileAvatar} alt="preview" className="w-full h-full object-cover" />
                                             ) : (
                                                 <div onClick={() => fileInputRef.current?.click()} className="absolute inset-0 flex flex-col items-center justify-center text-sacred-orange/30 group-hover:text-sacred-orange">
                                                     <Camera className="w-8 h-8 mb-1" />
@@ -372,7 +372,7 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                                 {/* Banner Section */}
                                 <div className="h-32 relative bg-orange-50 overflow-hidden group/banner border-b border-orange-100">
                                     {profileBanner ? (
-                                        <img src={getApiUrl(profileBanner)} alt="Banner" className="w-full h-full object-cover transition-transform duration-700 group-hover/banner:scale-110" />
+                                        <img src={profileBanner} alt="Banner" className="w-full h-full object-cover transition-transform duration-700 group-hover/banner:scale-110" />
                                     ) : (
                                         <div className="w-full h-full flex flex-col items-center justify-center opacity-40">
                                             <Camera className="w-8 h-8 text-sacred-orange mb-1" />
@@ -432,7 +432,7 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                     <div className="grid grid-cols-3 gap-3">
                         {userPhotos.slice(0, 3).map((photo, i) => (
                             <div key={i} className="aspect-square rounded-2xl overflow-hidden shadow-sm group cursor-pointer border border-orange-50 relative">
-                                <img src={getApiUrl(photo.image)} alt={`My post ${i}`} className="w-full h-full object-cover transition-transform group-hover:scale-110" />
+                                <img src={photo.image} alt={`My post ${i}`} className="w-full h-full object-cover transition-transform group-hover:scale-110" />
                                 
                                 {/* Delete Overlay */}
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

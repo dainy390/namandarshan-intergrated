@@ -185,7 +185,7 @@ const PujaDetails = () => {
                         <div className="flex-1 w-full max-w-xl lg:max-w-none">
                             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl ring-1 ring-stone-900/5">
                                 <img
-                                    src={getApiUrl(puja.image)}
+                                    src={puja.image}
                                     alt={puja.title}
                                     className={`w-full h-full object-${puja.imageFit || 'cover'}`}
                                 />

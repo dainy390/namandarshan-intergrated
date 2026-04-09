@@ -201,7 +201,7 @@ const PrasadamDetails = () => {
                             {/* Product Image */}
                             <div className="rounded-3xl overflow-hidden shadow-xl bg-white relative aspect-square md:aspect-auto md:h-[500px] border border-stone-100">
                                 <img
-                                    src={getApiUrl(prasadam.image)}
+                                    src={prasadam.image}
                                     alt={prasadam.title}
                                     className="w-full h-full object-cover"
                                 />

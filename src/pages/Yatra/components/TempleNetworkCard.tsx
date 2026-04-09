@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { MapPin } from "lucide-react";
-import { getApiUrl } from "@/utils/api";
 
 interface TempleNetworkCardProps {
     id: number;
@@ -18,7 +17,7 @@ const TempleNetworkCard = ({ id, name, image, location, description, slug }: Tem
             {/* Image Container */}
             <div className="relative h-64 overflow-hidden">
                 <img
-                    src={getApiUrl(image)}
+                    src={image}
                     alt={name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import Header from "@/components/layout/Header";
-import { getApiUrl } from "@/utils/api";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { useParams, Link } from "react-router-dom";
@@ -41,7 +40,7 @@ const LiveDarshanDetail = () => {
                 title={channel.seoTitle || `Live: ${channel.name} Darshan`}
                 description={channel.seoDescription || `Watch live darshan of ${channel.name}. ${channel.devotionalMessage || "Experience the divine from home."}`}
                 keywords={channel.seoKeywords || ["Live Darshan", channel.name, "Temple Live", "Online Aarti"]}
-                image={getApiUrl(channel.customImage) || `https://img.youtube.com/vi/${channel.videoUrl.split('/').pop()?.split('?')[0]}/hqdefault.jpg`}
+                image={channel.customImage || `https://img.youtube.com/vi/${channel.videoUrl.split('/').pop()?.split('?')[0]}/hqdefault.jpg`}
             />
             <Header />
             <main className="flex-grow pt-32 pb-16">
@@ -113,7 +112,7 @@ const LiveDarshanDetail = () => {
                             ) : (
                                 <>
                                     <img
-                                        src={getApiUrl(channel.customImage)}
+                                        src={channel.customImage}
                                         alt={channel.name}
                                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                     />

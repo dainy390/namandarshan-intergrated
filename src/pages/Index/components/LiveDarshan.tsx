@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Video, Users, Clock } from "lucide-react";
-import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import ayodhyaImg from "@/assets/ram_mandir_live.png";
 import kedarnathImg from "@/assets/kedarnath.jpg";
@@ -70,7 +69,7 @@ const LiveDarshan = () => {
         ) : (
           <>
             <img
-              src={getApiUrl(stream.image)}
+              src={stream.image}
               alt={stream.title}
               className={`w-full h-full transition-transform duration-700 group-hover:scale-110 ${stream.id === 'ram-mandir' ? 'object-contain pt-2' : 'object-cover'}`}
             />

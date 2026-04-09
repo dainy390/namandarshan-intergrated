@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Flame } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { getApiUrl } from "@/utils/api";
 
 interface PujaCardProps {
     id: string;
@@ -20,7 +19,7 @@ const PujaCard = ({ id, slug, title, image, description, imageFit = "cover" }: P
             {/* Image */}
             <div className="relative h-64 overflow-hidden bg-black">
                 <img
-                    src={getApiUrl(image)}
+                    src={image}
                     alt={title}
                     className={`w-full h-full object-${imageFit} transition-transform duration-700 group-hover:scale-110 opacity-90`}
                 />

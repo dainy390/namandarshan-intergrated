@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { getApiUrl } from "@/utils/api";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { MapPin } from "lucide-react";
 import { Offering } from "../data";
@@ -14,9 +13,9 @@ const ChadhavaCard = ({ offering, onBook }: ChadhavaCardProps) => {
         <Card className="flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border-none group">
             <div className="relative h-56 overflow-hidden">
                 <img
-                    src={getApiUrl(offering.image)}
+                    src={offering.image}
                     alt={offering.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     onError={(e) => {
                         (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1605646199342-a6344d5a9b70?q=80&w=600&auto=format&fit=crop";
                     }}

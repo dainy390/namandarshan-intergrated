@@ -12,7 +12,6 @@ import {
     HeartOff
 } from "lucide-react";
 import CommentModal from "./CommentModal";
-import { getApiUrl } from "@/utils/api";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
 
@@ -110,7 +109,7 @@ const DevoteeContributionCard: React.FC<DevoteeContributionCardProps> = ({
                         <div className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-sacred-orange to-yellow-400">
                             <div className="w-full h-full rounded-full overflow-hidden border-2 border-white bg-orange-50 flex items-center justify-center">
                                 {userAvatar ? (
-                                    <img src={getApiUrl(userAvatar)} alt={userName} className="w-full h-full object-cover" />
+                                    <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
                                 ) : (
                                     <span className="text-orange-600 font-bold text-xl uppercase">
                                         {userName ? userName.charAt(0) : "ॐ"}
@@ -150,7 +149,7 @@ const DevoteeContributionCard: React.FC<DevoteeContributionCardProps> = ({
                 onDoubleClick={handleLike}
             >
                 <img
-                    src={getApiUrl(image)}
+                    src={image}
                     alt={`Post by ${userName}`}
                     className="w-full h-auto min-h-[400px] max-h-[600px] object-cover transition-transform duration-700 hover:scale-105"
                 />

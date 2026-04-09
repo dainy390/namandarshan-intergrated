@@ -3,7 +3,6 @@ import { MapPin, CheckCircle2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
-import { getApiUrl } from "@/utils/api";
 
 interface DarshanCardProps {
     name: string;
@@ -54,7 +53,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                 {/* Image */}
                 <div className="relative h-64 overflow-hidden">
                     <img
-                        src={getApiUrl(image)}
+                        src={image}
                         alt={name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
