@@ -56,28 +56,28 @@ const Puja = () => {
     const heroSlides = [
         {
             id: "shiv-rudrabhishek-puja",
-            image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115078/Gemini_Generated_Image_y6utrty6utrty6ut_x8hlhj.png",
+            image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_y6utrty6utrty6ut_x8hlhj.png",
             subtitle: "MAHADEV ARADHANA",
             title: "Shiv Rudrabhishek",
             buttonText: "SEEK DIVINE BLESSINGS"
         },
         {
             id: "sunderkand-path-puja",
-            image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115072/Gemini_Generated_Image_obzwdrobzwdrobzw_xff0xs.png",
+            image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_obzwdrobzwdrobzw_xff0xs.png",
             subtitle: "BAJRANG BALI KRIPA",
             title: "Shri Sunderkand Path",
             buttonText: "ENTER FOR SHUBH SANKALP"
         },
         {
             id: "maha-shakti-tridevi-puja",
-            image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115090/Gemini_Generated_Image_2kqx2p2kqx2p2kqx_mz29pb.png",
+            image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_2kqx2p2kqx2p2kqx_mz29pb.png",
             subtitle: "SHAKTI INVOCATION",
             title: "Maha Shakti Tridevi Puja",
             buttonText: "RECEIVE DIVINE PROTECTION"
         },
         {
             id: "maha-laxmi-mata-puja",
-            image: "https://res.cloudinary.com/dryickpre/image/upload/v1770115084/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png", // Using placeholder, can be updated if specific laxmi image exists
+            image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png", // Using placeholder, can be updated if specific laxmi image exists
             subtitle: "SHRI-ABUNDANCE",
             title: "Maha Laxmi Mata Puja",
             buttonText: "INVOKE PROSPERITY"

@@ -24,7 +24,7 @@ const FloatingActionButtons = () => {
     //             <Link to="/darshan/banke-bihari" className={className}>
     //                 <div className="h-20 w-20 md:h-24 md:w-24 rounded-full overflow-hidden shadow-2xl hover:scale-110 transition-all duration-300 cursor-pointer border-2 border-white/50 bg-white">
     //                     <img
-    //                         src="https://res.cloudinary.com/dryickpre/image/upload/v1770974184/IMG_3568_nfx6vm.png"
+    //                         src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/IMG_3568_nfx6vm.png"
     //                         alt="Holi Darshan"
     //                         className="w-full h-full object-cover"
     //                     />

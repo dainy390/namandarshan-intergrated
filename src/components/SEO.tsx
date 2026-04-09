@@ -14,8 +14,8 @@ const SEO = ({
     title,
     description,
     keywords,
-    image = '/og-image.png', // You might want to ensure this file exists or update it
-    url = window.location.href,
+    image = '/og-image.png',
+    url,
     schemas,
     structuredData
 }: SEOProps) => {
@@ -27,10 +27,74 @@ const SEO = ({
     const metaDescription = description || defaultDescription;
     const metaKeywords = Array.isArray(keywords) ? keywords.join(', ') : (keywords || defaultKeywords);
 
+    // Advanced Canonical Logic
+    const getCanonicalUrl = (): string | null => {
+        if (typeof window === 'undefined') return null;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const path = window.location.pathname;
+        const normPath = path.endsWith('/') ? path : `${path}/`;
+
+        // 1. Tracking Rule: If 'trk' parameter is present, canonical is the homepage
+        if (urlParams.has('trk')) {
+            return 'https://namandarshan.com/';
+        }
+
+        // 2. WordPress ID Rule: Omit canonical for numeric slugs (e.g., /temples/50)
+        if (/\/\d+\/?$/.test(path)) {
+            return null;
+        }
+
+        // 3. Mapping Rules from User Table
+        
+        // Root Pages
+        if (normPath === '/live-darshan/') return 'https://namandarshan.com/';
+        if (normPath === '/darshan/') return 'https://namandarshan.com/temples/';
+
+        // Darshan -> Temple Mappings
+        const darshanMappings: Record<string, string> = {
+            '/darshan/baidyanath-dham-temple-darshan/': '/temples/baidyanath-temple/',
+            '/darshan/dwarkadhish-darshan/': '/temples/dwarkadhish-temple/',
+            '/darshan/simhachalam-temple-vipdarshan/': '/temples/simhachalam-temple/',
+            '/darshan/mahakaleshwar-vipdarshan/': '/temples/mahakaleshwar-temple/',
+            '/darshan/kedarnath-dham-vipdarshan/': '/temples/kedarnath-temple/',
+            '/darshan/jagannath-temple-vipdarshan/': '/temples/jagannath-temple/',
+            '/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan/': '/temples/vontimitta-kodandarama-swamy-temple/',
+            '/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan/': '/temples/siddhivinayak-temple/',
+            '/darshan/yaganti-uma-maheswara-temple-vipdarshan/': '/temples/yaganti-uma-maheswara-temple/'
+        };
+
+        if (darshanMappings[normPath]) {
+            return `https://namandarshan.com${darshanMappings[normPath]}`;
+        }
+
+        // Live Darshan -> Temple Mappings
+        const liveMappings: Record<string, string> = {
+            '/live-darshan/somnath-temple/': '/temples/somnath-temple/',
+            '/live-darshan/kedarnath-temple/': '/temples/kedarnath-temple/',
+            '/live-darshan/tirupati-balaji/': '/temples/tirupati-balaji-temple/',
+            '/live-darshan/ram-mandir/': '/temples/ram-mandir/',
+            '/live-darshan/mahakaleshwar/': '/temples/mahakaleshwar-temple/'
+        };
+
+        if (liveMappings[normPath]) {
+            return `https://namandarshan.com${liveMappings[normPath]}`;
+        }
+
+        // 4. Default Clean URL Rule
+        let cleanPath = path;
+        if (!cleanPath.endsWith('/')) {
+            cleanPath += '/';
+        }
+
+        return `https://namandarshan.com${cleanPath}`;
+    };
+
+    const canonicalUrl = url || getCanonicalUrl();
+
     const renderStructuredData = (data: any) => {
         if (!data) return null;
 
-        // If it's already an object, wrap in script tag
         if (typeof data === 'object') {
             try {
                 return (
@@ -44,10 +108,8 @@ const SEO = ({
             }
         }
 
-        // If it's a string, check if it contains script tags
         if (typeof data === 'string' && data.trim()) {
             if (data.includes('<script')) {
-                // Extract content from all script tags
                 const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
                 const matches = [];
                 let match;
@@ -66,7 +128,6 @@ const SEO = ({
                 }
             }
 
-            // Otherwise, it's a raw JSON string
             return (
                 <script type="application/ld+json">
                     {data.trim()}
@@ -88,19 +149,17 @@ const SEO = ({
             <link rel="preconnect" href="https://fonts.googleapis.com" />
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-            {/* Preload critical fonts from Google Fonts */}
             <link
                 rel="preload"
                 as="style"
                 href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
             />
-            {/* Load fonts asynchronously - no render blocking */}
             <link
                 rel="stylesheet"
                 href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap"
                 media="print"
-                onLoad={(e: any) => { 
-                    if(e.target.media !== 'all') e.target.media = 'all'; 
+                onLoad={(e: any) => {
+                    if (e.target.media !== 'all') e.target.media = 'all';
                 }}
             />
             <noscript>
@@ -114,20 +173,20 @@ const SEO = ({
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="website" />
-            <meta property="og:url" content={url} />
+            <meta property="og:url" content={canonicalUrl || 'https://namandarshan.com/'} />
             <meta property="og:title" content={fullTitle} />
             <meta property="og:description" content={metaDescription} />
             <meta property="og:image" content={image} />
 
             {/* Twitter */}
             <meta property="twitter:card" content="summary_large_image" />
-            <meta property="twitter:url" content={url} />
+            <meta property="twitter:url" content={canonicalUrl || 'https://namandarshan.com/'} />
             <meta property="twitter:title" content={fullTitle} />
             <meta property="twitter:description" content={metaDescription} />
             <meta property="twitter:image" content={image} />
 
-            {/* Canonical */}
-            <link rel="canonical" href={url} />
+            {/* Canonical Tag - Dynamic Rules from Checklist */}
+            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
             {/* JSON-LD Schemas */}
             {schemas && schemas.map((schema, index) => (
@@ -136,7 +195,6 @@ const SEO = ({
                 </script>
             ))}
 
-            {/* Robust Structured Data handling */}
             {renderStructuredData(structuredData)}
         </Helmet>
     );

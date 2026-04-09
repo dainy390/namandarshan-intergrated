@@ -133,7 +133,7 @@ const Darshan = () => {
                 <div className="container mx-auto px-4 mb-12">
                     <div className="relative w-full h-[180px] md:h-[250px] rounded-3xl overflow-hidden shadow-lg border border-orange-100 group">
                         <img
-                            src="https://res.cloudinary.com/dryickpre/image/upload/v1770283579/WhatsApp_Image_2026-02-05_at_14.55.39_goqshj.jpg"
+                            src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp_Image_2026-02-05_at_14.55.39_goqshj.jpg"
                             alt="Darshan Cover"
                             className="w-full h-full object-fill object-center transform group-hover:scale-105 transition-transform duration-700"
                         />
