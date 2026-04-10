@@ -75,7 +75,14 @@ const DarshanBookingPage = () => {
                 }
                 setTemple(data);
                 setLoading(false);
-                // Removed manual SEO Updates inside useEffect since the <SEO /> component handles it
+
+                // Handle hash scroll after data is loaded and DOM is updated
+                const hash = window.location.hash.replace('#', '');
+                if (hash) {
+                    setTimeout(() => {
+                        scrollToSection(hash);
+                    }, 100);
+                }
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);

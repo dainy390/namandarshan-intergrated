@@ -102,6 +102,7 @@ const PinkMoon2026Blog = React.lazy(() => import('./pages/Blogs/PinkMoon2026Blog
 const SatyanarayanPoojaBlog = React.lazy(() => import('./pages/Blogs/SatyanarayanPoojaBlog'));
 const VastuShantiPujaBlog = React.lazy(() => import('./pages/Blogs/VastuShantiPujaBlog'));
 const GrahaShantiPujaBlog = React.lazy(() => import('./pages/Blogs/GrahaShantiPujaBlog'));
+const SabarimalaCaseBlog = React.lazy(() => import('./pages/Blogs/SabarimalaCaseBlog'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const Consultation = React.lazy(() => import('./pages/Consultation/Consultation'));
 const HinduCalendar = React.lazy(() => import('./pages/HinduCalendar'));
@@ -215,6 +216,7 @@ const App = () => {
                         <Route path="/blog/satyanarayan-pooja-peace-positivity-guide" element={<SatyanarayanPoojaBlog />} />
                         <Route path="/blog/vastu-shanti-puja-new-home-guide" element={<VastuShantiPujaBlog />} />
                         <Route path="/blog/graha-shanti-puja-planetary-balance-guide" element={<GrahaShantiPujaBlog />} />
+                        <Route path="/blog/sabarimala-case-explained-complete-story-legal-battle" element={<SabarimalaCaseBlog />} />
 
                         <Route path="/blog/phag-nimantran-barsana-holi-guide" element={<PhagNimantranBlog />} />
                         <Route path="/blog/laddu-mar-holi-barsana-guide" element={<LadduMarHoliBlog />} />

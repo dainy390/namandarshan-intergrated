@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { User } from "lucide-react";
+import { Trash2, User } from "lucide-react";
 
 const CommentSection = () => {
     const [comments, setComments] = useState([
@@ -25,7 +25,7 @@ const CommentSection = () => {
         // Simulate API call
         setTimeout(() => {
             const newComment = {
-                id: comments.length + 1,
+                id: Date.now(), // Using timestamp for better unique IDs
                 name: formData.name,
                 date: "Just now",
                 text: formData.comment
@@ -35,6 +35,10 @@ const CommentSection = () => {
             setFormData({ name: "", email: "", comment: "" });
             setIsSubmitting(false);
         }, 1000);
+    };
+
+    const handleDelete = (id: number) => {
+        setComments(comments.filter(comment => comment.id !== id));
     };
 
     return (
@@ -100,15 +104,24 @@ const CommentSection = () => {
 
                 <div className="space-y-6">
                     {comments.map((comment) => (
-                        <div key={comment.id} className="flex gap-4">
+                        <div key={comment.id} className="flex gap-4 group">
                             <div className="flex-shrink-0 w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
                                 <User className="w-5 h-5" />
                             </div>
                             <div className="flex-grow">
-                                <div className="flex items-center gap-2 mb-1">
-                                    <span className="font-bold text-stone-900">{comment.name}</span>
-                                    <span className="text-xs text-stone-400">•</span>
-                                    <span className="text-sm text-stone-500">{comment.date}</span>
+                                <div className="flex items-center justify-between gap-2 mb-1">
+                                    <div className="flex items-center gap-2">
+                                        <span className="font-bold text-stone-900">{comment.name}</span>
+                                        <span className="text-xs text-stone-400">•</span>
+                                        <span className="text-sm text-stone-500">{comment.date}</span>
+                                    </div>
+                                    <button
+                                        onClick={() => handleDelete(comment.id)}
+                                        className="opacity-0 group-hover:opacity-100 p-1.5 text-stone-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"
+                                        title="Delete comment"
+                                    >
+                                        <Trash2 className="w-4 h-4" />
+                                    </button>
                                 </div>
                                 <p className="text-stone-700 leading-relaxed">
                                     {comment.text}

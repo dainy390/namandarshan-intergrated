@@ -18,6 +18,14 @@ import SEO from "@/components/SEO";
 
 const blogs = [
     {
+        title: "Sabarimala Case Explained: Complete Story, Legal Battle, Timeline & Latest Updates (2026)",
+        excerpt: "A comprehensive guide to the Sabarimala case, exploring its historical background, legal journey, constitutional significance, and the ongoing debate in 2026.",
+        image: "/assets/sabarimala-case-main.png",
+        date: "09 April 2026",
+        link: "/blog/sabarimala-case-explained-complete-story-legal-battle",
+        readTime: "15 min read"
+    },
+    {
         title: "Graha Shanti Puja: Balance Planetary Energies & Bring Peace",
         excerpt: "Complete guide to Graha Shanti Puja. Learn about the rituals, timing, benefits, and how to book online Graha Shanti puja for planetary balance.",
         image: "/assets/GrahaShantiPujaBlog.png",

@@ -107,6 +107,12 @@ const TempleDetails = () => {
             });
     }, [slug]);
 
+    const baseRoute = temple?.darshan_cta_url 
+      ? temple.darshan_cta_url 
+      : (temple?.slug ? `/darshan/${temple.slug}` : `/darshan/${slug}`);
+
+    const darshanBookingRoute = baseRoute && baseRoute.includes('#') ? baseRoute : `${baseRoute}#Timings`;
+
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
     if (!temple) return <div className="min-h-screen flex items-center justify-center">Temple not found</div>;
 
@@ -489,6 +495,17 @@ const TempleDetails = () => {
                       </div>
                     </div>
                   )}
+
+                  <div className="mt-4">
+                    <Link to={darshanBookingRoute} className="block w-full">
+                      <Button
+                        size="lg"
+                        className="w-full bg-orange-600 text-white rounded-3xl py-4 font-semibold shadow-xl hover:bg-orange-700 transition-all"
+                      >
+                        View Detailed Darshan Timing
+                      </Button>
+                    </Link>
+                  </div>
 
                   {temple.address && (
                     <div className="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -6,7 +6,7 @@ import SEO from "@/components/SEO";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
 import AstroBookingModal from "@/components/booking/AstroBookingModal";
-import { ShieldCheck, UserCheck, FileText, Lock, ScrollText, Briefcase, Heart, Star, ChevronDown, ChevronUp } from "lucide-react";
+import { ShieldCheck, UserCheck, FileText, Lock, ScrollText, Briefcase, Heart, Star, ChevronDown, ChevronUp, Volume2, VolumeX } from "lucide-react";
 import panditjiImage from "../../assets/panditji.jpg";
 
 
@@ -38,6 +38,31 @@ const Astro = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const formId = "astro-booking";
     const isBookingOpen = searchParams.get("form") === formId;
+    const [isMuted, setIsMuted] = useState(false);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (videoRef.current) {
+                    if (entry.isIntersecting) {
+                        videoRef.current.play().catch(() => {
+                            if (videoRef.current) {
+                                videoRef.current.muted = true;
+                                setIsMuted(true);
+                            }
+                        });
+                    } else {
+                        videoRef.current.pause();
+                    }
+                }
+            },
+            { threshold: 0.3 }
+        );
+
+        if (videoRef.current) observer.observe(videoRef.current);
+        return () => observer.disconnect();
+    }, []);
 
     const handleOpen = () => {
         setSearchParams(prev => {
@@ -144,12 +169,23 @@ const Astro = () => {
 
                             {/* Image */}
                             <div className="w-full md:w-auto flex justify-center md:justify-end">
-                                <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-white/20 overflow-hidden shadow-2xl shrink-0">
-                                    <img
-                                        src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp_Image_2026-02-05_at_15.50.29_hog5dq.jpg"
-                                        alt="Temple"
+                                <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-white/20 overflow-hidden shadow-2xl shrink-0 group">
+                                    <video
+                                        ref={videoRef}
+                                        src="/assets/Moving_Wheel_Video_Ready.mp4"
+                                        autoPlay
+                                        loop
+                                        muted={isMuted}
+                                        playsInline
                                         className="w-full h-full object-cover"
                                     />
+                                    <button
+                                        onClick={() => setIsMuted(!isMuted)}
+                                        className="absolute bottom-4 right-4 p-2 bg-black/50 backdrop-blur-sm text-white rounded-full hover:bg-black/70 transition-colors z-20"
+                                        title={isMuted ? "Unmute" : "Mute"}
+                                    >
+                                        {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                                    </button>
                                 </div>
                             </div>
                         </div>
