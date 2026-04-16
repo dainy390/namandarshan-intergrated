@@ -6,6 +6,7 @@ const BlogSidebar = () => {
     // Get the latest 3 blogs
     // Specific blogs requested by the user
     const specificBlogLinks = [
+        "/blog/vedic-astrology-predictions-global-tensions-2026",
         "/blog/vedic-vs-western-astrology-difference",
         "/blog/sun-sign-vs-moon-sign-difference",
         "/blog/vedic-astrology-temple-remedies",

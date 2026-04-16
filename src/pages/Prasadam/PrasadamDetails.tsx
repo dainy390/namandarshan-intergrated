@@ -216,7 +216,9 @@ const PrasadamDetails = () => {
                             {/* Description */}
                             <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
                                 <div>
-                                    <h1 className="font-display text-4xl font-bold text-stone-900 mb-2">{prasadam.title}</h1>
+                                    <h1 className="font-display text-4xl font-bold text-stone-900 mb-2">
+                                        {prasadam.templeName} Prasadam Online &ndash; {prasadam.title}
+                                    </h1>
                                 </div>
                                 <p className="text-lg text-orange-600 font-medium mb-6">{prasadam.templeName}</p>
                                 <p className="text-stone-700 text-lg leading-relaxed mb-6">
@@ -229,7 +231,7 @@ const PrasadamDetails = () => {
                                 <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
                                     <h2 className="font-display text-2xl font-bold text-stone-900 mb-6 flex items-center gap-3">
                                         <ShoppingBag className="w-6 h-6 text-orange-600" />
-                                        What's Inside?
+                                        What's Inside {prasadam.templeName} Prasadam Package?
                                     </h2>
                                     <div className="space-y-6">
                                         {prasadam.inclusions.map((inc: any, idx: number) => (
@@ -238,7 +240,14 @@ const PrasadamDetails = () => {
                                                     <CheckCircle2 className="w-6 h-6 text-green-600" />
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-bold text-stone-900 text-lg">{inc.item}</h3>
+                                                    {inc.item.includes(':') ? (
+                                                        <div className="text-lg leading-relaxed">
+                                                            <h3 className="font-bold text-stone-900 inline">{inc.item.split(':')[0]}:</h3>
+                                                            <span className="text-stone-700 ml-1">{inc.item.split(':').slice(1).join(':')}</span>
+                                                        </div>
+                                                    ) : (
+                                                        <h3 className="font-bold text-stone-900 text-lg">{inc.item}</h3>
+                                                    )}
                                                 </div>
                                             </div>
                                         ))}
@@ -251,13 +260,13 @@ const PrasadamDetails = () => {
                                 <div className="bg-orange-50/50 rounded-xl p-8 border-l-4 border-orange-500 shadow-sm">
                                     <h2 className="font-display text-xl font-bold text-orange-700 mb-6 flex items-center gap-3 uppercase tracking-wide">
                                         <span className="text-2xl">🕉️</span>
-                                        Significance of the Offering
+                                        Significance of {prasadam.templeName}
                                     </h2>
                                     <div className="space-y-4">
                                         {prasadam.significance.map((sig: any, idx: number) => (
                                             <div key={idx}>
                                                 <p className="text-stone-700 text-lg leading-relaxed">
-                                                    <span className="font-bold text-stone-900">{sig.item}:</span> {sig.description}
+                                                    <h3 className="font-bold text-stone-900 inline">{sig.item}:</h3> {sig.description}
                                                 </p>
                                             </div>
                                         ))}
@@ -270,7 +279,7 @@ const PrasadamDetails = () => {
                         <div className="lg:sticky lg:top-32 h-fit">
                             <div className="bg-white rounded-3xl shadow-xl border border-stone-100 overflow-hidden">
                                 <div className="bg-orange-50 p-6 border-b border-orange-100">
-                                    <h2 className="font-display text-2xl font-bold text-stone-900 mb-1">Confirm Order 🛍️</h2>
+                                    <h2 className="font-display text-2xl font-bold text-stone-900 mb-1">Order {prasadam.templeName} Online 🛍️</h2>
                                     <p className="text-stone-600">Get divine blessings delivered home.</p>
                                 </div>
 
@@ -387,7 +396,7 @@ const PrasadamDetails = () => {
                 {/* Devotee Experiences */}
                 {prasadam.reviews && (
                     <div className="container mx-auto px-4 max-w-6xl mt-24">
-                        <h2 className="font-display text-3xl font-bold text-stone-900 mb-8">Devotee Experiences</h2>
+                        <h2 className="font-display text-3xl font-bold text-stone-900 mb-8"> Devotee Experiences</h2>
                         <div className="grid md:grid-cols-2 gap-6">
                             {prasadam.reviews.map((review, idx) => (
                                 <div key={idx} className="bg-stone-50 p-6 rounded-3xl border border-stone-100">
@@ -416,7 +425,7 @@ const PrasadamDetails = () => {
                 {/* Frequently Asked Questions */}
                 {prasadam.faqs && (
                     <div className="container mx-auto px-4 max-w-3xl mt-24">
-                        <h2 className="font-display text-3xl font-bold text-stone-900 mb-8 text-center">Frequently Asked Questions</h2>
+                        <h2 className="font-display text-3xl font-bold text-stone-900 mb-8 text-center">Common Questions About {prasadam.templeName}</h2>
                         <Accordion type="single" collapsible className="w-full">
                             {prasadam.faqs.map((faq, idx) => (
                                 <AccordionItem key={idx} value={`item-${idx}`} className="border-b border-stone-200">

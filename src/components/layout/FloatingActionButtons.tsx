@@ -86,8 +86,8 @@ const FloatingActionButtons = () => {
                 {isAstroPage && showPrompt && !showQuote && (
                     <motion.div
                         initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                        animate={{ 
-                            opacity: 1, 
+                        animate={{
+                            opacity: 1,
                             y: [0, -5, 0],
                             scale: 1,
                         }}
@@ -109,7 +109,7 @@ const FloatingActionButtons = () => {
                                     Discover today's inspiring quote 🌼
                                 </p>
                             </div>
-                            
+
                             {/* Cloud "Puffs" */}
                             <div className="absolute -bottom-1 right-8 w-4 h-4 bg-orange-600 border-2 border-white rounded-full z-0" />
                             <div className="absolute -bottom-3 right-5 w-3 h-3 bg-orange-600 border-2 border-white rounded-full z-0" />
@@ -132,11 +132,11 @@ const FloatingActionButtons = () => {
                             >
                                 <X size={14} />
                             </button>
-                            
+
                             <div className="flex items-start gap-3 min-h-[60px]">
                                 <Quote className="w-8 h-8 text-orange-200 shrink-0 rotate-180" />
                                 <AnimatePresence mode="wait">
-                                    <motion.p 
+                                    <motion.p
                                         key={currentQuote}
                                         initial={{ opacity: 0, x: 10 }}
                                         animate={{ opacity: 1, x: 0 }}
@@ -148,7 +148,7 @@ const FloatingActionButtons = () => {
                                     </motion.p>
                                 </AnimatePresence>
                             </div>
-                            
+
                             <div className="flex items-center justify-end gap-2 mt-1">
                                 <span className="text-[10px] uppercase tracking-widest text-orange-400 font-bold">- Pandit Ji</span>
                                 <div className="w-6 h-6 rounded-full overflow-hidden border border-orange-100">
@@ -164,7 +164,7 @@ const FloatingActionButtons = () => {
             </AnimatePresence>
 
             <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4 items-center md:items-center">
-                
+
                 {/* Pandit Button (Top of stack) - Only visible on Astro pages */}
                 {isAstroPage && (
                     <Tooltip>

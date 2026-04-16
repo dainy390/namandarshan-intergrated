@@ -12,6 +12,22 @@ export interface Blog {
 
 export const blogs: Blog[] = [
     {
+        title: "Shukra Gochar April 2026: Venus in Taurus Brings Wealth, Comfort & Lucky Breaks for 5 Zodiac Signs",
+        excerpt: "On April 19, 2026, Venus (Shukra) shifts from Aries into Taurus—its own sign. In Vedic astrology, this is a powerful placement forming Malavya Yoga.",
+        image: "/assets/shukra-gochar-april-2026.png",
+        date: "16 April 2026",
+        link: "/blog/shukra-gochar-april-2026-venus-in-taurus",
+        readTime: "5 min read"
+    },
+    {
+        title: "War, Power & Planets: A Vedic Astrology Analysis of Global Tensions in 2026",
+        excerpt: "Discover the astrological climate of 2026. Will global tensions escalate to World War III? An in-depth Vedic astrology prediction on Mars transits, Mercury retrogrades, and power dynamics.",
+        image: "/assets/global-tensions-2026.jpeg",
+        date: "15 April 2026",
+        link: "/blog/vedic-astrology-predictions-global-tensions-2026",
+        readTime: "8 min read"
+    },
+    {
         title: "Sabarimala Case Explained: Complete Story, Legal Battle, Timeline & Latest Updates (2026)",
         excerpt: "A comprehensive guide to the Sabarimala case, exploring its historical background, legal journey, constitutional significance, and the ongoing debate in 2026.",
         image: "/assets/sabarimala-case-main.png",

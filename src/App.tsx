@@ -95,6 +95,8 @@ const PhalenGaonHoliBlog = React.lazy(() => import('@/pages/Blogs/PhalenGaonHoli
 const DaujiHurangaBlog = React.lazy(() => import('@/pages/Blogs/DaujiHurangaBlog'));
 const SunMoonSignBlog = React.lazy(() => import('@/pages/Blogs/SunMoonSignBlog'));
 const AstrologyComparisonBlog = React.lazy(() => import('./pages/Blogs/AstrologyComparisonBlog'));
+const GlobalTensions2026Blog = React.lazy(() => import('./pages/Blogs/GlobalTensions2026Blog'));
+const ShukraGocharApril2026Blog = React.lazy(() => import('./pages/Blogs/ShukraGocharApril2026Blog'));
 const HanumanJayanti2026Blog = React.lazy(() => import('./pages/Blogs/HanumanJayanti2026Blog'));
 const ChaitraNavratri2026Blog = React.lazy(() => import('./pages/Blogs/ChaitraNavratri2026Blog'));
 const KrishnaJanmashtami2026Blog = React.lazy(() => import('./pages/Blogs/KrishnaJanmashtami2026Blog'));
@@ -229,6 +231,8 @@ const App = () => {
                         <Route path="/blog/dauji-huranga-2026-baldeo-darshan-guide-tips" element={<DaujiHurangaBlog />} />
                         <Route path="/blog/sun-sign-vs-moon-sign-difference" element={<SunMoonSignBlog />} />
                         <Route path="/blog/vedic-vs-western-astrology-difference" element={<AstrologyComparisonBlog />} />
+                        <Route path="/blog/vedic-astrology-predictions-global-tensions-2026" element={<GlobalTensions2026Blog />} />
+                        <Route path="/blog/shukra-gochar-april-2026-venus-in-taurus" element={<ShukraGocharApril2026Blog />} />
 
                         <Route path="/game" element={<Game />} />
                         <Route path="/mahashivratari" element={<Mahashivratri />} />
