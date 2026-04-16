@@ -49,19 +49,19 @@ const SEO = ({
         
         // Root Pages
         if (normPath === '/live-darshan/') return 'https://namandarshan.com/';
-        if (normPath === '/darshan/') return 'https://namandarshan.com/temples/';
+        if (normPath === '/darshan/') return 'https://namandarshan.com/temples';
 
         // Darshan -> Temple Mappings
         const darshanMappings: Record<string, string> = {
-            '/darshan/baidyanath-dham-temple-darshan/': '/temples/baidyanath-temple/',
-            '/darshan/dwarkadhish-darshan/': '/temples/dwarkadhish-temple/',
-            '/darshan/simhachalam-temple-vipdarshan/': '/temples/simhachalam-temple/',
-            '/darshan/mahakaleshwar-vipdarshan/': '/temples/mahakaleshwar-temple/',
-            '/darshan/kedarnath-dham-vipdarshan/': '/temples/kedarnath-temple/',
-            '/darshan/jagannath-temple-vipdarshan/': '/temples/jagannath-temple/',
-            '/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan/': '/temples/vontimitta-kodandarama-swamy-temple/',
-            '/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan/': '/temples/siddhivinayak-temple/',
-            '/darshan/yaganti-uma-maheswara-temple-vipdarshan/': '/temples/yaganti-uma-maheswara-temple/'
+            '/darshan/baidyanath-dham-temple-darshan/': '/temples/baidyanath-temple',
+            '/darshan/dwarkadhish-darshan/': '/temples/dwarkadhish-temple',
+            '/darshan/simhachalam-temple-vipdarshan/': '/temples/simhachalam-temple',
+            '/darshan/mahakaleshwar-vipdarshan/': '/temples/mahakaleshwar-temple',
+            '/darshan/kedarnath-dham-vipdarshan/': '/temples/kedarnath-temple',
+            '/darshan/jagannath-temple-vipdarshan/': '/temples/jagannath-temple',
+            '/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan/': '/temples/vontimitta-kodandarama-swamy-temple',
+            '/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan/': '/temples/siddhivinayak-temple',
+            '/darshan/yaganti-uma-maheswara-temple-vipdarshan/': '/temples/yaganti-uma-maheswara-temple'
         };
 
         if (darshanMappings[normPath]) {
@@ -70,11 +70,11 @@ const SEO = ({
 
         // Live Darshan -> Temple Mappings
         const liveMappings: Record<string, string> = {
-            '/live-darshan/somnath-temple/': '/temples/somnath-temple/',
-            '/live-darshan/kedarnath-temple/': '/temples/kedarnath-temple/',
-            '/live-darshan/tirupati-balaji/': '/temples/tirupati-balaji-temple/',
-            '/live-darshan/ram-mandir/': '/temples/ram-mandir/',
-            '/live-darshan/mahakaleshwar/': '/temples/mahakaleshwar-temple/'
+            '/live-darshan/somnath-temple/': '/temples/somnath-temple',
+            '/live-darshan/kedarnath-temple/': '/temples/kedarnath-temple',
+            '/live-darshan/tirupati-balaji/': '/temples/tirupati-balaji-temple',
+            '/live-darshan/ram-mandir/': '/temples/ram-mandir',
+            '/live-darshan/mahakaleshwar/': '/temples/mahakaleshwar-temple'
         };
 
         if (liveMappings[normPath]) {
@@ -83,8 +83,15 @@ const SEO = ({
 
         // 4. Default Clean URL Rule
         let cleanPath = path;
-        if (!cleanPath.endsWith('/')) {
-            cleanPath += '/';
+        
+        if (cleanPath.startsWith('/temples')) {
+            if (cleanPath.endsWith('/')) {
+                cleanPath = cleanPath.slice(0, -1);
+            }
+        } else {
+            if (!cleanPath.endsWith('/')) {
+                cleanPath += '/';
+            }
         }
 
         return `https://namandarshan.com${cleanPath}`;
