@@ -231,7 +231,7 @@ const PrasadamDetails = () => {
                                 <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
                                     <h2 className="font-display text-2xl font-bold text-stone-900 mb-6 flex items-center gap-3">
                                         <ShoppingBag className="w-6 h-6 text-orange-600" />
-                                        What's Inside {prasadam.templeName} Prasadam Package?
+                                        What's Inside {prasadam.title} Package?
                                     </h2>
                                     <div className="space-y-6">
                                         {prasadam.inclusions.map((inc: any, idx: number) => (
@@ -260,7 +260,7 @@ const PrasadamDetails = () => {
                                 <div className="bg-orange-50/50 rounded-xl p-8 border-l-4 border-orange-500 shadow-sm">
                                     <h2 className="font-display text-xl font-bold text-orange-700 mb-6 flex items-center gap-3 uppercase tracking-wide">
                                         <span className="text-2xl">🕉️</span>
-                                        Significance of {prasadam.templeName}
+                                        Significance of {prasadam.title}
                                     </h2>
                                     <div className="space-y-4">
                                         {prasadam.significance.map((sig: any, idx: number) => (
@@ -279,7 +279,7 @@ const PrasadamDetails = () => {
                         <div className="lg:sticky lg:top-32 h-fit">
                             <div className="bg-white rounded-3xl shadow-xl border border-stone-100 overflow-hidden">
                                 <div className="bg-orange-50 p-6 border-b border-orange-100">
-                                    <h2 className="font-display text-2xl font-bold text-stone-900 mb-1">Order {prasadam.templeName} Online 🛍️</h2>
+                                    <h2 className="font-display text-2xl font-bold text-stone-900 mb-1">Order {prasadam.title} Online 🛍️</h2>
                                     <p className="text-stone-600">Get divine blessings delivered home.</p>
                                 </div>
 
@@ -425,7 +425,7 @@ const PrasadamDetails = () => {
                 {/* Frequently Asked Questions */}
                 {prasadam.faqs && (
                     <div className="container mx-auto px-4 max-w-3xl mt-24">
-                        <h2 className="font-display text-3xl font-bold text-stone-900 mb-8 text-center">Common Questions About {prasadam.templeName}</h2>
+                        <h2 className="font-display text-3xl font-bold text-stone-900 mb-8 text-center">Common Questions About {prasadam.title}</h2>
                         <Accordion type="single" collapsible className="w-full">
                             {prasadam.faqs.map((faq, idx) => (
                                 <AccordionItem key={idx} value={`item-${idx}`} className="border-b border-stone-200">
