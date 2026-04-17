@@ -16,55 +16,78 @@ export default function ScrollToTop() {
 
     useEffect(() => {
         let active = true;
-        scrollLock.current = true; // Lock saving during navigation restoration
+        scrollLock.current = true;
+
+        const cleanupRestoration = () => {
+            if (active) {
+                document.documentElement.style.scrollBehavior = '';
+                scrollLock.current = false;
+            }
+        };
 
         if (navigationType === "POP") {
             const savedPosition = sessionStorage.getItem(scrollKey);
             if (savedPosition) {
                 const targetY = parseInt(savedPosition, 10);
                 let attempts = 0;
-                const maxAttempts = 50; // Try for up to 5 seconds
+                const maxAttempts = 30; // 3 seconds total
 
-                const tryScroll = () => {
+                // Temporarily disable smooth scroll for instant restoration
+                document.documentElement.style.scrollBehavior = 'auto';
+
+                const restoreScroll = () => {
                     if (!active) return;
 
-                    const scrollHeight = document.documentElement.scrollHeight;
+                    const currentHeight = document.documentElement.scrollHeight;
                     const viewportHeight = window.innerHeight;
 
-                    if (scrollHeight >= targetY + viewportHeight || attempts >= maxAttempts) {
+                    // Only restore if the page has loaded enough content to reach the target
+                    if (currentHeight >= targetY + viewportHeight || attempts >= maxAttempts) {
                         window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
-                        // Unlock slightly after successful restoration to prevent bounce
-                        setTimeout(() => { if (active) scrollLock.current = false; }, 100);
+                        
+                        // Give a tiny bit of time for layout to settle before unlocking
+                        setTimeout(cleanupRestoration, 150);
                     } else {
                         attempts++;
-                        setTimeout(tryScroll, 100);
+                        setTimeout(restoreScroll, 100);
                     }
                 };
 
-                tryScroll();
+                restoreScroll();
             } else {
-                scrollLock.current = false;
+                cleanupRestoration();
             }
         } else {
-            // Standard new navigation (PUSH/REPLACE)
+            // Standard forward navigation
+            document.documentElement.style.scrollBehavior = 'auto';
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            // Unlock slightly after instant scroll
-            setTimeout(() => { if (active) scrollLock.current = false; }, 100);
+            setTimeout(cleanupRestoration, 100);
         }
 
-        return () => { active = false; };
+        return () => {
+            active = false;
+            document.documentElement.style.scrollBehavior = '';
+        };
     }, [pathname, search, hash, navigationType, scrollKey]);
 
     useEffect(() => {
+        let timeoutId: number;
+
         const handleScroll = () => {
-            // ONLY save if we are not actively in a routing/restoration phase
+            // ONLY save if we are not in a restoration phase
             if (!scrollLock.current) {
-                sessionStorage.setItem(scrollKey, window.scrollY.toString());
+                window.clearTimeout(timeoutId);
+                timeoutId = window.setTimeout(() => {
+                    sessionStorage.setItem(scrollKey, window.scrollY.toString());
+                }, 150) as unknown as number;
             }
         };
 
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            window.clearTimeout(timeoutId);
+        };
     }, [scrollKey]);
 
     return null;
