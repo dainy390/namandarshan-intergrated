@@ -264,7 +264,6 @@ const PrasadamDetails = () => {
             "padmavathi": "Laddu",
             "bhairava": "Laddu",
             "tirumala": "Tirupati Laddu",
-            "ram janmabhoomi": "Besan Ladoo",
             "suchindram": "Panchamrit",
             "meenakshi": "Laddu",
             "rameshwaram": "Panchamrit",

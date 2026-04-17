@@ -103,7 +103,6 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
             "padmavathi": "Laddu",
             "bhairava": "Laddu",
             "tirumala": "Tirupati Laddu",
-            "ram janmabhoomi": "Besan Ladoo",
             "suchindram": "Panchamrit",
             "meenakshi": "Laddu",
             "rameshwaram": "Panchamrit",
