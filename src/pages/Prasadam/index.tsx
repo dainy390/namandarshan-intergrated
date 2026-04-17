@@ -9,26 +9,36 @@ import FilterBar from "@/components/common/FilterBar";
 
 const Prasadam = () => {
     const [prasadams, setPrasadams] = useState([]);
+    const [temples, setTemples] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedState, setSelectedState] = useState("all");
 
     useEffect(() => {
-        const fetchPrasadams = async () => {
+        const fetchData = async () => {
             try {
-                const response = await fetch(getApiUrl("/api/prasadams"));
-                if (response.ok) {
-                    const data = await response.json();
+                const [prasadamsRes, templesRes] = await Promise.all([
+                    fetch(getApiUrl("/api/prasadams")),
+                    fetch(getApiUrl("/api/temples"))
+                ]);
+
+                if (prasadamsRes.ok) {
+                    const data = await prasadamsRes.json();
                     setPrasadams(data);
                 }
+
+                if (templesRes.ok) {
+                    const tData = await templesRes.json();
+                    setTemples(tData);
+                }
             } catch (error) {
-                console.error("Failed to fetch prasadams:", error);
+                console.error("Failed to fetch data:", error);
             } finally {
                 setIsLoading(false);
             }
         };
 
-        fetchPrasadams();
+        fetchData();
     }, []);
 
     // Extract unique locations/states
@@ -81,7 +91,7 @@ const Prasadam = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredPrasadams.length > 0 ? (
                                 filteredPrasadams.map((item: any) => (
-                                    <PrasadamCard key={item.id} {...item} />
+                                    <PrasadamCard key={item.id || item._id} {...item} temples={temples} />
                                 ))
                             ) : (
                                 <div className="col-span-full text-center py-12 text-stone-500">

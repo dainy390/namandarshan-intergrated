@@ -49,7 +49,6 @@ const SEO = ({
         
         // Root Pages
         if (normPath === '/live-darshan/') return 'https://namandarshan.com/';
-        if (normPath === '/darshan/') return 'https://namandarshan.com/temples';
 
         // Darshan -> Temple Mappings
         const darshanMappings: Record<string, string> = {
@@ -84,12 +83,25 @@ const SEO = ({
         // 4. Default Clean URL Rule
         let cleanPath = path;
         
-        if (cleanPath.startsWith('/temples')) {
-            if (cleanPath.endsWith('/')) {
+        const noTrailingSlashPaths = [
+            '/temples',
+            '/darshan',
+            '/puja',
+            '/yatra-packages',
+            '/prasadam',
+            '/chadhava',
+            '/sanatan-wall',
+            '/astro'
+        ];
+
+        const shouldRemoveSlash = noTrailingSlashPaths.some(p => cleanPath.startsWith(p));
+
+        if (shouldRemoveSlash) {
+            if (cleanPath !== '/' && cleanPath.endsWith('/')) {
                 cleanPath = cleanPath.slice(0, -1);
             }
         } else {
-            if (!cleanPath.endsWith('/')) {
+            if (cleanPath !== '/' && !cleanPath.endsWith('/')) {
                 cleanPath += '/';
             }
         }

@@ -57,6 +57,7 @@ const PrasadamDetails = () => {
     useEffect(() => {
         const fetchPrasadam = async () => {
             if (!slug) return;
+
             try {
                 const response = await fetch(getApiUrl(`/api/prasadams/${slug}`));
                 if (response.ok) {
@@ -73,7 +74,7 @@ const PrasadamDetails = () => {
         };
 
         fetchPrasadam();
-    }, [slug]);
+    }, [slug, navigate]);
 
     // Fetch related prasadams for "Other Divine Offerings" section
     const [otherPrasadams, setOtherPrasadams] = useState([]);
@@ -168,6 +169,134 @@ const PrasadamDetails = () => {
         }
     };
 
+    const cleanTempleName = (name: string) => {
+        if (!name) return "";
+
+        // Comprehensive manual overrides from the provided spreadsheet
+        const overrides: Record<string, string> = {
+            "Shri Nathji": "Chhapan Bhog Shri Nathji",
+            "Divine Mahaprasadam": "Divine Mahaprasadam Shri Krishna",
+            "Ganga Maiya": "Ganga Maiya Haridwar",
+            "Jagannath Puri": "Jagannath Puri",
+            "Kashi Vishwanath": "Kashi Vishwanath",
+            "Iskcon Vrindavan": "Iskcon Vrindavan",
+            "Maa Kalka Ji": "Maa Kalka Ji",
+            "Mahakaleshwar": "Mahakaleshwar",
+            "Mata Jhandewali": "Mata Jhandewali",
+            "Mata Vaishno Devi": "Mata Vaishno Devi",
+            "Nageshwar": "Nageshwar Jyotirlinga",
+            "Prem Mandir": "Prem Mandir Vrindavan",
+            "Shri Krishna Janmabhoomi": "Shri Krishna Janmabhoomi",
+            "Brihadeeswarar": "Brihadeeswarar Temple",
+            "Brihadeswara": "Brihadeeswarar Temple",
+            "Ram Lalla": "Ram Lalla Ayodhya",
+            "Kanaji Laddu": "Kanaji Laddu Shaktipeeth",
+            "Golden Cave": "Golden Cave Temple",
+            "Sacred Laddu": "Sacred Laddu & Pedha",
+            "Somnath": "Somnath",
+            "Sri Podalamma": "Sri Podalamma Temple",
+            "Sri Padmavathi": "Tiruchanur Sri Padmavathi",
+            "Bhairava": "Swarna Akarshana Bhairava",
+            "Tirumala Tirupati": "Tirumala Tirupati Balaji",
+            "Neelkanth": "Shree Neelkanth Mahadev Temple",
+            "Dharmasthala": "Shri Kshetra Dharmasthala Manjunatha Swamy Temple",
+            "Ram Janmabhoomi": "Shri Ram Janmabhoomi",
+            "Suchindram": "Suchindram Temple",
+            "Meenakshi": "Meenakshi Temple",
+            "Rameshwaram": "Rameshwaram Temple",
+            "Kedarnath": "Kedarnath Temple",
+            "Badrinath": "Badrinath Temple",
+            "Srisailam": "Srisailam Temple",
+            "Kukke": "Kukke Subramanya",
+            "Mangalagiri": "Mangalagiri Lakshmi Narasimha",
+            "Shirdi": "Shirdi Sai Baba",
+            "Trimbakeshwar": "Trimbakeshwar",
+            "Yadadri": "Yadadri Lakshmi Narasimha",
+            "Malyadri": "Sri Malyadri Lakshmi Narasimha Swamy Temple",
+            "Ekambaranathar": "Arulmigu Ekambaranathar Temple",
+            "Tirupati Balaji": "Tirupati Balaji"
+        };
+
+        // Check if the current name matches an override keyword
+        for (const [key, value] of Object.entries(overrides)) {
+            if (name.includes(key)) return value;
+        }
+
+        // Default logic: Take everything before the first bracket and trim
+        let base = name.split("(")[0].trim();
+        return base.replace(/[.]$/, "");
+    };
+
+    const cleanPrasadamName = (name: string, templeName: string) => {
+        if (!name) return "";
+
+        // Combined key for precision (Temple + Raw Title)
+        const combinedKey = `${templeName}|${name}`.toLowerCase();
+
+        // Comprehensive manual overrides for Prasadam Names from spreadsheet
+        const mapping: Record<string, string> = {
+            "nathji": "Chhappan Bhog",
+            "divine mahaprasadam": "Mathura Peda",
+            "ganga maiya": "Mishri Prasad",
+            "jagannath": "Jagannath Khaja",
+            "kashi vishwanath": "Rabri Peda",
+            "vrindavan": "Makhan Mishri",
+            "kalka": "Boondi Ladoo",
+            "mahakaleshwar": "Dry Fruit Laddu",
+            "jhandewali": "Besan Ladoo",
+            "vaishno devi": "Mishri Prasad",
+            "nageshwar": "Churma Ladoo",
+            "krishna janmabhoomi": "Makhan Mishri",
+            "ram janmabhoomi": "Besan Ladoo",
+            "prem mandir": "Mathura Peda",
+            "brihadeeswarar": "Puliyodarai (Tamarind Rice)",
+            "brihadeswara": "Puliyodarai (Tamarind Rice)",
+            "ram lalla": "Besan Ladoo",
+            "kanaji": "Kanaji Laddu",
+            "golden cave": "Coconut Laddu",
+            "sacred laddu": "Temple Laddu",
+            "neelkanth": "Bhang Prasad",
+            "dharmasthala": "Anna Prasada (Free Meal / Bhojan)",
+            "ekambaranathar": "Puliyodarai (Tamarind Rice)",
+            "malyadri": "Sacred Laddu and Pulihora (Tamarind Rice)",
+            "somnath": "Magas Laddu",
+            "podalamma": "Pulihora",
+            "padmavathi": "Laddu",
+            "bhairava": "Laddu",
+            "tirumala": "Tirupati Laddu",
+            "ram janmabhoomi": "Besan Ladoo",
+            "suchindram": "Panchamrit",
+            "meenakshi": "Laddu",
+            "rameshwaram": "Panchamrit",
+            "kedarnath": "Dry Fruits Prasad",
+            "badrinath": "Mishri",
+            "srisailam": "Laddu",
+            "kukke": "Laddu",
+            "mangalagiri": "Panakam",
+            "shirdi": "Peda",
+            "trimbakeshwar": "Panchamrit",
+            "yadadri": "Laddu",
+            "tirupati balaji": "Tirupati Laddu"
+        };
+
+        // Check if temple name matches a key in the mapping
+        const templeKey = Object.keys(mapping).find(key => templeName.toLowerCase().includes(key));
+        if (templeKey) return mapping[templeKey];
+
+        // If it's a long sentence, extract the core subject after "is/are"
+        const sentenceSplitters = /\b(is|are)\s+(?:the|primarily\s+known\s+as|primarily\s+offered\s+as|typically\s+featuring|featuring|typically\s+offering)\s*(?:the)?\s*/i;
+        if (name.length > 45 && sentenceSplitters.test(name)) {
+            const parts = name.split(sentenceSplitters);
+            let clean = parts[parts.length - 1].trim();
+            clean = clean.split(/[.!(]/)[0].trim();
+            return clean;
+        }
+        return name.trim();
+    };
+
+    const displayTempleName = cleanTempleName(prasadam.templeName);
+    const displayPrasadamName = cleanPrasadamName(prasadam.title, prasadam.templeName);
+
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
@@ -216,8 +345,8 @@ const PrasadamDetails = () => {
                             {/* Description */}
                             <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
                                 <div>
-                                    <h1 className="font-display text-4xl font-bold text-stone-900 mb-2">
-                                        {prasadam.templeName} Prasadam Online &ndash; {prasadam.title}
+                                    <h1 className="font-display text-3xl md:text-4xl font-bold text-stone-900 mb-2">
+                                        {displayTempleName} Prasadam Online &ndash; {displayPrasadamName}
                                     </h1>
                                 </div>
                                 <p className="text-lg text-orange-600 font-medium mb-6">{prasadam.templeName}</p>

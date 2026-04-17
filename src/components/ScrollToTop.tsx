@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 
 export default function ScrollToTop() {
     const { pathname, search, hash } = useLocation();
     const navigationType = useNavigationType();
     const scrollKey = `scroll-pos-${pathname}${search}${hash}`;
+    const scrollLock = useRef<boolean>(true);
 
     // Set scroll restoration to manual to prevent browser interference
     useEffect(() => {
@@ -14,20 +15,26 @@ export default function ScrollToTop() {
     }, []);
 
     useEffect(() => {
+        let active = true;
+        scrollLock.current = true; // Lock saving during navigation restoration
+
         if (navigationType === "POP") {
             const savedPosition = sessionStorage.getItem(scrollKey);
             if (savedPosition) {
                 const targetY = parseInt(savedPosition, 10);
                 let attempts = 0;
-                const maxAttempts = 30; // Wait up to 3 seconds for content
+                const maxAttempts = 50; // Try for up to 5 seconds
 
                 const tryScroll = () => {
+                    if (!active) return;
+
                     const scrollHeight = document.documentElement.scrollHeight;
                     const viewportHeight = window.innerHeight;
 
-                    // If we can scroll to the target, or we've tried for long enough
                     if (scrollHeight >= targetY + viewportHeight || attempts >= maxAttempts) {
-                        window.scrollTo(0, targetY);
+                        window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+                        // Unlock slightly after successful restoration to prevent bounce
+                        setTimeout(() => { if (active) scrollLock.current = false; }, 100);
                     } else {
                         attempts++;
                         setTimeout(tryScroll, 100);
@@ -35,18 +42,25 @@ export default function ScrollToTop() {
                 };
 
                 tryScroll();
+            } else {
+                scrollLock.current = false;
             }
         } else {
             // Standard new navigation (PUSH/REPLACE)
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            // Unlock slightly after instant scroll
+            setTimeout(() => { if (active) scrollLock.current = false; }, 100);
         }
+
+        return () => { active = false; };
     }, [pathname, search, hash, navigationType, scrollKey]);
 
     useEffect(() => {
         const handleScroll = () => {
-            // Only save if we're not currently in a POP navigation restoral phase
-            // (Standard behavior: save the current scroll as we go)
-            sessionStorage.setItem(scrollKey, window.scrollY.toString());
+            // ONLY save if we are not actively in a routing/restoration phase
+            if (!scrollLock.current) {
+                sessionStorage.setItem(scrollKey, window.scrollY.toString());
+            }
         };
 
         window.addEventListener("scroll", handleScroll);

@@ -11,6 +11,7 @@ export interface PrasadamData {
     significance?: { item: string; description: string }[];
     faqs?: { question: string; answer: string }[];
     slug?: string;
+    templeSlug?: string;
     seoTitle?: string;
     seoDescription?: string;
     seoKeywords?: string[];
@@ -247,6 +248,233 @@ export const prasadams: PrasadamData[] = [
             { question: "Is the Khaja fresh?", answer: "Khaja is a dry sweet with a long shelf life. We ensure it is fresh when dispatched." },
             { question: "What is Nirmalya?", answer: "Nirmalya consists of dried flowers that were offered to Lord Jagannath. It acts as a powerful protective talisman." },
             { question: "How long does delivery to South India take?", answer: "Delivery typically takes 5-7 days across India." }
+        ]
+    },
+    {
+        id: "ganga-maiya-haridwar",
+        slug: "ganga-maiya-haridwar-mishri-prasad",
+        title: "Mishri Prasad",
+        templeName: "Ganga Maiya Haridwar",
+        location: "Haridwar, Uttarakhand",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
+        description: "Receive the sacred blessings of Ganga Maiya from the holy ghats of Haridwar. This mishri prasad is offered during the divine Ganga Aarti.",
+        inclusions: [
+            { item: "Sacred Mishri (Rock Sugar)" },
+            { item: "Holy Ganga Jal" },
+            { item: "Sacred Mauli (Thread)" },
+            { item: "Har Ki Pauri Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Deepak Sharma",
+                location: "Delhi",
+                comment: "The Mishri was very sweet and it felt like a true blessing from Haridwar. Jai Ganga Maiya!",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Mishri", description: "Represents the sweetness and purity of the Holy Ganges." }
+        ],
+        faqs: [
+            { question: "Where is this sourced from?", answer: "This is sourced directly from the Har Ki Pauri ghat in Haridwar." }
+        ]
+    },
+    {
+        id: "maa-kalka-ji",
+        slug: "maa-kalka-ji-boondi-ladoo-prasadam",
+        title: "Boondi Ladoo",
+        templeName: "Maa Kalka Ji",
+        location: "Delhi",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg",
+        description: "The traditional Boondi Ladoo offering from the ancient Kalka Ji Temple in Delhi. A symbol of strength and protection.",
+        inclusions: [
+            { item: "Fresh Boondi Ladoo (Pure Ghee)" },
+            { item: "Sacred Chunri" },
+            { item: "Maa Kalka Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Sunita Rani",
+                location: "Noida",
+                comment: "Fresh and delicious laddoos. Very happy to receive Maa's blessings at home.",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Boondi Ladoo", description: "A traditional favorite offering at Shakti Peeths, representing abundance." }
+        ],
+        faqs: [
+            { question: "Is the Ladoo fresh?", answer: "Yes, we ensure the laddoos are prepared fresh and packed securely for transit." }
+        ]
+    },
+    {
+        id: "shri-krishna-janmabhoomi",
+        slug: "shri-krishna-janmabhoomi-makhan-mishri-prasadam",
+        title: "Makhan Mishri",
+        templeName: "Shri Krishna Janmabhoomi",
+        location: "Mathura, Uttar Pradesh",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
+        description: "The divine Makhan Mishri (butter and sugar candy) offered to Lord Krishna at his birthplace according to tradition. A truly sweet blessing of love and devotion.",
+        inclusions: [
+            { item: "Fresh White Butter (Makhan)" },
+            { item: "Sacred Mishri" },
+            { item: "Lord Krishna Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Kartik Gupta",
+                location: "Vrindavan",
+                comment: "The Makhan Mishri was so pure and fresh. Felt just like the prasad from the temple. Jai Shri Krishna!",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Makhan Mishri", description: "The favorite childhood treat of Lord Krishna, representing the simple joy of devotion." }
+        ],
+        faqs: [
+            { question: "How long does it stay fresh?", answer: "We pack it in specialized temperature-controlled packaging to ensure it reaches you fresh within 3-5 days." }
+        ]
+    },
+    {
+        id: "brihadeeswarar-temple-thanjavur",
+        slug: "brihadeeswarar-temple-puliyodarai-prasadam",
+        title: "Puliyodarai (Tamarind Rice)",
+        templeName: "Brihadeeswarar Temple",
+        location: "Thanjavur, Tamil Nadu",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/tirumala_bzup4u.jpg",
+        description: "The legendary Puliyodarai (Tamarind Rice) offered at the Big Temple in Thanjavur. A spicy and savory blessing from an UNESCO World Heritage site.",
+        inclusions: [
+            { item: "Puliyodarai (Tamarind Rice)" },
+            { item: "Temple Sacred Ashes (Vibhuti)" },
+            { item: "Thanjavur Temple Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Ravi Chandran",
+                location: "Chennai",
+                comment: "The taste of the temple Puliyodarai is unmatched. Receiving it in Chennai felt like a trip to Thanjavur.",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Puliyodarai", description: "A traditional offering in Chola temples, symbolizing long life and health." }
+        ],
+        faqs: [
+            { question: "Is the rice fresh?", answer: "Yes, we use special vacuum sealing for food items to ensure they stay fresh during the 2-day transit." }
+        ]
+    },
+    {
+        id: "shree-neelkanth-mahadev-temple",
+        slug: "shree-neelkanth-mahadev-temple-bhang-prasad",
+        title: "Bhang Prasad",
+        templeName: "Shree Neelkanth Mahadev Temple",
+        location: "Rishikesh, Uttarakhand",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
+        description: "Special Bhang-infused Prasad offered to Lord Shiva at the Neelkanth Mahadev Temple, where he consumed the Halahala poison. A powerful symbol of Lord Shiva's sacrifice.",
+        inclusions: [
+            { item: "Bhang Prasad (Sacred Infusion)" },
+            { item: "Sacred Vibhuti" },
+            { item: "Rudraksha Bead" },
+            { item: "Temple Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Alok Sharma",
+                location: "Rishikesh",
+                comment: "Authentic prasad from the holy temple. Very grateful to receive this at home.",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Bhang Prasad", description: "Symbolizes the cooling of Lord Shiva after he consumed the poison to save the world." }
+        ],
+        faqs: [
+            { question: "Is this legal?", answer: "This is a religious temple offering (Prasad) prepared according to traditional customs." }
+        ]
+    },
+    {
+        id: "dharmasthala-manjunatha-swamy-temple",
+        slug: "dharmasthala-manjunatha-swamy-temple-anna-prasada",
+        title: "Anna Prasada (Free Meal / Bhojan)",
+        templeName: "Shri Kshetra Dharmasthala Manjunatha Swamy Temple",
+        location: "Dharmasthala, Karnataka",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/tirumala_bzup4u.jpg",
+        description: "The sacred Anna Prasada (Free Meal) from the dining halls of Dharmasthala, symbolic of the temple's four charities (Danas). This offering represents the divine grace of Lord Manjunatha.",
+        inclusions: [
+            { item: "Anna Prasada (Sacred Rice)" },
+            { item: "Sovereign Vibhuti" },
+            { item: "Temple Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Manjunath Hegde",
+                location: "Mangalore",
+                comment: "The most divine meal one can have. Blessed to receive Lord's grace at home.",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Anna Prasada", description: "Symbolizes 'Annadana', the highest form of charity in Indian tradition, ensuring no one goes hungry." }
+        ],
+        faqs: [
+            { question: "Is this the actual meal?", answer: "Due to perishable nature, we provide a symbolic portion of sacred rice and prasadam dry items that represent the Anna Prasada." }
+        ]
+    },
+    {
+        id: "arulmigu-ekambaranathar-temple-kanchipuram",
+        slug: "arulmigu-ekambaranathar-temple-puliyodarai-prasadam",
+        title: "Puliyodarai (Tamarind Rice)",
+        templeName: "Arulmigu Ekambaranathar Temple",
+        location: "Kanchipuram, Tamil Nadu",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/tirumala_bzup4u.jpg",
+        description: "The divine Puliyodarai (Tamarind Rice) offered at the ancient Ekambaranathar Temple, the Earth Element (Prithvi Lingam) of the Pancha Bhoota Sthalas.",
+        inclusions: [
+            { item: "Puliyodarai (Tamarind Rice)" },
+            { item: "Sacred Kumkum" },
+            { item: "Temple Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Senthil Kumar",
+                location: "Kanchipuram",
+                comment: "Authentic temple taste. The Puliyodarai is simply divine. Highly recommended.",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Puliyodarai", description: "Symbolizes the grounding of the soul, offered at the temple representing the Earth element." }
+        ],
+        faqs: [
+            { question: "Is it freshly prepared?", answer: "Yes, we procure it fresh from the temple's Madapalli (kitchen) and pack it for safe transit." }
+        ]
+    },
+    {
+        id: "sri-malyadri-lakshmi-narasimha-swamy-temple",
+        slug: "sri-malyadri-lakshmi-narasimha-swamy-temple-prasadam",
+        title: "Sacred Laddu and Pulihora (Tamarind Rice)",
+        templeName: "Sri Malyadri Lakshmi Narasimha Swamy Temple",
+        location: "Malyadri, Andhra Pradesh",
+        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/3.2_d7t8tf.jpg",
+        description: "Devotional offering of Sacred Laddu and Pulihora (Tamarind Rice) from the powerful Jwala Narasimha Kshetram in Malyadri.",
+        inclusions: [
+            { item: "Sacred Laddu" },
+            { item: "Pulihora (Tamarind Rice)" },
+            { item: "Sacred Vibhuti" },
+            { item: "Temple Photo Card" }
+        ],
+        reviews: [
+            {
+                name: "Rao Prasad",
+                location: "Ongole",
+                comment: "The Pulihora is legendary. Blessed to receive Lord's grace at home.",
+                rating: 5
+            }
+        ],
+        significance: [
+            { item: "Pulihora", description: "A tradition in Narasimha temples, symbolizing the balance of sour and spicy life experiences purified by grace." }
+        ],
+        faqs: [
+            { question: "How long does it stay fresh?", answer: "The Pulihora is specially packed to stay fresh for 48 hours. We recommend consuming it immediately upon arrival." }
         ]
     }
 ];

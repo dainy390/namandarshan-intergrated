@@ -1,7 +1,33 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 const MissionSection = () => {
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (videoRef.current) {
+                    if (entry.isIntersecting) {
+                        videoRef.current.play().catch((e) => console.log("Autoplay prevented:", e));
+                    } else {
+                        videoRef.current.pause();
+                    }
+                }
+            },
+            { threshold: 0.3 }
+        );
+
+        if (videoRef.current) {
+            observer.observe(videoRef.current);
+        }
+
+        return () => {
+            observer.disconnect();
+        };
+    }, []);
+
     return (
         <section className="py-16 md:py-24 bg-secondary/30">
             <div className="container mx-auto px-4">
@@ -16,8 +42,8 @@ const MissionSection = () => {
                     {/* Video Column */}
                     <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50">
                         <video
+                            ref={videoRef}
                             className="w-full h-full object-cover aspect-video"
-                            autoPlay
                             muted
                             loop
                             playsInline
