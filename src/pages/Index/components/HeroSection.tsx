@@ -38,21 +38,23 @@ const heroSlides: HeroSlide[] = [
   // New: Akshaya Tritiya Banner
   {
     image: "/assets/akshaya-tritiya-banner.jpg",
+    mobileImage: "/assets/akshaya-tritiya-mobile.png",
     tagline: "",
     heading: "",
     cta: "Book Special Puja",
     path: "/puja",
     hideOverlay: true,
-    style: { backgroundPosition: "center center" },
+    style: { objectPosition: "top" },
   },
   // New: International Temple Darshan Banner 
   {
     image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+    mobileImage: "/assets/international-temples-mobile.png",
     tagline: "",
     heading: "",
     cta: "Explore Temples",
     path: "/international-temples",
-    style: { backgroundPosition: "center 10%" },
+    style: { objectPosition: "center 10%" },
   },
   // New: Prasadam Banner
   {
