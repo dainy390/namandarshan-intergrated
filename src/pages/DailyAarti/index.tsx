@@ -6,7 +6,7 @@ import { ShareGuide } from "@/components/common/ShareGuide";
 
 const DailyAarti = () => {
     return (
-        <div className="min-h-screen flex flex-col pt-32 md:pt-48 bg-background">
+        <div className="min-h-screen flex flex-col pt-40 md:pt-48 bg-background">
             <SEO
                 title="Daily Live Aarti & Darshan"
                 description="Experience the divine with live daily aarti and spiritual ceremonies directly from the temple."

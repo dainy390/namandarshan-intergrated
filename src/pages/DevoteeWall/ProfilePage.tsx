@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { 
     Calendar, 
@@ -203,6 +204,10 @@ const ProfilePage: React.FC = () => {
     if (!isUserAuthenticated && !authLoading && !localStorage.getItem('userToken')) {
         return (
             <div className="min-h-screen bg-[#faf9f6] font-sans">
+                <SEO 
+                    title="User Profile | Naman Darshan"
+                    description="View your spiritual journey, shared stories, and devotee profile on Naman Darshan."
+                />
                 <Header />
                 <div className="flex flex-col items-center justify-center py-20 px-4">
                     <User className="w-16 h-16 text-gray-300 lg:w-24 lg:h-24 mb-6" />
@@ -221,6 +226,10 @@ const ProfilePage: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-[#faf9f6] font-sans">
+            <SEO 
+                title={`${user?.name || 'User'} Profile | Naman Darshan`}
+                description={`Spiritual profile and devotee wall of ${user?.name || 'a blessed devotee'} on Naman Darshan.`}
+            />
             <Header />
             
             <div className="pt-40 md:pt-56">

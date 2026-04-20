@@ -57,6 +57,7 @@ import KundaliChart from '@/components/kundali/KundaliChart';
 import PlanetaryTable from '@/components/kundali/PlanetaryTable';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import SEO from '@/components/SEO';
 import { getApiUrl } from '@/utils/api';
 
 // ─── Components ───
@@ -419,6 +420,11 @@ const KundaliReport = () => {
             )}
 
             <div className={`min-h-screen bg-background pb-24 relative ${isGeneratingEmailPDF ? 'opacity-0 pointer-events-none' : 'opacity-100 transition-opacity duration-1000'}`}>
+                <SEO 
+                    title={`Personalized Kundali Report for ${data.birthDetails.name} | Naman Darshan`}
+                    description={`Detailed Vedic Astrology Kundali report for ${data.birthDetails.name}. Insights into personality, career, health, and remedies based on planetary positions.`}
+                    keywords={["Vedic Kundali", "Astrology Report", "Birth Chart Analysis", "Naman Darshan"]}
+                />
                 {/* Main site Header */}
                 <Header />
 

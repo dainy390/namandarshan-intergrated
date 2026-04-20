@@ -1,10 +1,16 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SEO from "@/components/SEO";
 import { Mail, Phone } from "lucide-react";
 
 const PujaBooking = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
+            <SEO 
+                title="Book Your Puja | Naman Darshan"
+                description="Book your sacred puja with Naman Darshan. We facilitate seamless, prioritized spiritual ceremonies at major temples across India."
+                keywords={["Book Puja", "Online Puja Booking", "Vedic Rituals", "Temple Ceremony"]}
+            />
             <Header />
             <main className="flex-grow pt-32 pb-16">
                 <div className="container mx-auto px-4 text-center">

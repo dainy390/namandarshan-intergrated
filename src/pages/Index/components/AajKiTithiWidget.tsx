@@ -81,7 +81,7 @@ const AajKiTithiWidget = () => {
   const hasPanchangData = tithiName || nakshatraName || yogaName;
 
   return (
-    <div className="w-full mt-[104px] lg:mt-[200px] relative z-40 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 dark:from-orange-950/30 dark:via-amber-950/20 dark:to-orange-950/30 border-y border-orange-200/50 dark:border-orange-800/30">
+    <div className="w-full mt-[140px] lg:mt-[200px] relative z-40 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 dark:from-orange-950/30 dark:via-amber-950/20 dark:to-orange-950/30 border-y border-orange-200/50 dark:border-orange-800/30">
       <div className="container mx-auto px-4 py-3 md:py-2.5">
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
 

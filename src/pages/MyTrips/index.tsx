@@ -103,7 +103,7 @@ const MyTrips = () => {
         <div className="min-h-screen flex flex-col bg-slate-50">
             <SEO title="My Account" />
             <Header />
-            <main className="flex-grow pt-28 md:pt-48 container mx-auto px-4 pb-12">
+            <main className="flex-grow pt-40 md:pt-48 container mx-auto px-4 pb-12">
                 <div className="flex justify-between items-center mb-8">
                     <div>
                         <h1 className="text-3xl font-display font-bold text-primary">My Dashboard</h1>

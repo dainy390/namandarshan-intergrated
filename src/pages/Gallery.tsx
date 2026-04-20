@@ -22,7 +22,7 @@ const GALLERY_IMAGES = [
 const Gallery = () => {
     return (
         <Layout>
-            <SEO url="https://namandarshan.com/gallery/" />
+            <SEO />
             <Container className="py-12 md:py-20">
                 {/* Breadcrumbs and Share */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100 mb-12">

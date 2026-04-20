@@ -43,7 +43,7 @@ const LiveDarshanDetail = () => {
                 image={channel.customImage || `https://img.youtube.com/vi/${channel.videoUrl.split('/').pop()?.split('?')[0]}/hqdefault.jpg`}
             />
             <Header />
-            <main className="flex-grow pt-32 pb-16">
+            <main className="flex-grow pt-40 md:pt-48 pb-16">
                 {/* Breadcrumb and Share */}
                 <div className="container mx-auto px-4 mb-4">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">

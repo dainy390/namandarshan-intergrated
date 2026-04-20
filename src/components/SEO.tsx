@@ -80,36 +80,20 @@ const SEO = ({
             return `https://namandarshan.com${liveMappings[normPath]}`;
         }
 
-        // 4. Default Clean URL Rule
+        // 4. Default Clean URL Rule: Remove trailing slashes for all paths except root
         let cleanPath = path;
         
-        const noTrailingSlashPaths = [
-            '/temples',
-            '/darshan',
-            '/puja',
-            '/yatra-packages',
-            '/prasadam',
-            '/chadhava',
-            '/sanatan-wall',
-            '/astro'
-        ];
-
-        const shouldRemoveSlash = noTrailingSlashPaths.some(p => cleanPath.startsWith(p));
-
-        if (shouldRemoveSlash) {
-            if (cleanPath !== '/' && cleanPath.endsWith('/')) {
-                cleanPath = cleanPath.slice(0, -1);
-            }
-        } else {
-            if (cleanPath !== '/' && !cleanPath.endsWith('/')) {
-                cleanPath += '/';
-            }
+        if (cleanPath !== '/' && cleanPath.endsWith('/')) {
+            cleanPath = cleanPath.slice(0, -1);
         }
 
         return `https://namandarshan.com${cleanPath}`;
     };
 
-    const canonicalUrl = url || getCanonicalUrl();
+    let canonicalUrl = url || getCanonicalUrl();
+    if (canonicalUrl && canonicalUrl !== 'https://namandarshan.com/' && canonicalUrl.endsWith('/')) {
+        canonicalUrl = canonicalUrl.slice(0, -1);
+    }
 
     const renderStructuredData = (data: any) => {
         if (!data) return null;

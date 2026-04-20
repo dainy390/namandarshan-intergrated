@@ -7,7 +7,7 @@ import SEO from "@/components/SEO";
 const NewsEvents = () => {
     return (
         <Layout>
-            <SEO url="https://namandarshan.com/news-events/" />
+            <SEO />
             <Container className="py-12 md:py-20">
                 <div className="text-center mb-16">
                     <h1 className="font-handwriting text-5xl md:text-6xl font-normal text-orange-500 mb-4 animate-fade-in-up">

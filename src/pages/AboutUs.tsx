@@ -7,10 +7,16 @@ import templeBg from "@/assets/about/temple-bg.jpg";
 import missionIllustration from "@/assets/about/mission-illustration.png";
 import { Phone, Mail, Banknote } from "lucide-react";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import SEO from "@/components/SEO";
 
 const AboutUs = () => {
     return (
         <Layout>
+            <SEO 
+                title="About Us | Naman Darshan - Your Spiritual Journey Partner"
+                description="Learn about Naman Darshan, our mission to simplify spiritual journeys, and our commitment to providing seamless VIP temple darshan experiences across India."
+                keywords={["About Naman Darshan", "Temple Darshan Mission", "Spiritual Travel India", "Naman VIP Darshan Values"]}
+            />
             {/* Hero Section */}
             <div className="bg-stone-50 py-16 md:py-24 text-center">
                 <Container>

@@ -503,13 +503,13 @@ const HeroSection = () => {
                   <div className="rounded-lg md:rounded-xl bg-primary/10 flex items-center justify-center w-8 h-8 md:w-12 md:h-12 flex-shrink-0">
                     <stat.icon className="text-primary w-4 h-4 md:w-5 md:h-5" />
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-bold text-primary text-sm md:text-lg leading-tight truncate">
-                      <span className="notranslate">
-                        {count.toLocaleString("en-IN")}
-                      </span>
-                      {stat.suffix}
-                    </p>
+                    <div className="min-w-0">
+                      <p className="font-bold text-primary text-sm md:text-lg leading-tight truncate whitespace-nowrap">
+                        <span className="notranslate">
+                          {count.toLocaleString("en-IN")}
+                        </span>
+                        {stat.suffix}
+                      </p>
                     <p className="text-muted-foreground font-medium uppercase tracking-wide text-[9px] md:text-[11px] leading-tight truncate">
                       {stat.label}
                     </p>

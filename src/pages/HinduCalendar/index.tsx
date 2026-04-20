@@ -80,7 +80,7 @@ const HinduCalendar = () => {
       />
       <Header />
 
-      <main className="pt-28 md:pt-36 pb-16">
+      <main className="pt-40 md:pt-48 pb-16">
         {/* Page Hero - Renders immediately with local date */}
         <div className="text-center mb-8 md:mb-12 px-4">
           <div className="flex justify-center mb-4">

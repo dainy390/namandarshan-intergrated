@@ -5,7 +5,7 @@ const TermsConditions = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <Header />
-            <main className="flex-grow pt-32 lg:pt-60 pb-16">
+            <main className="flex-grow pt-40 lg:pt-60 pb-16">
                 <div className="container mx-auto px-4 max-w-4xl">
                     <div className="text-center mb-12">
                         <h1 className="font-display text-4xl font-bold text-primary mb-4">Terms & Conditions</h1>
