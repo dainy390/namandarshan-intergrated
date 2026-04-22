@@ -170,7 +170,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Salasar, Rajasthan",
         videoUrl: "https://www.youtube.com/embed/Fj7gVWKPQ0M",
         status: "Live Now",
-        customImage: "https://www.salasarhanumanji.com/images/salasar_dham_main.jpg",
+        customImage: "/assets/salasar-sarkar.jpg",
         description: "Salasar Hanuman Temple is a religious place for devotees of Hanuman. It is located in the town of Salasar, on National Highway 65 near Sujangarh in Churu district, Rajasthan, India.",
         witnessPoints: [
             "Hanuman Chalisa Path",
