@@ -320,8 +320,8 @@ const Referral = () => {
                                 </div>
                             </RevealOnScroll>
 
-                            <RevealOnScroll className="relative">
-                                <div className="aspect-square bg-gradient-to-br from-saffron/5 via-gold/10 to-saffron/5 rounded-[80px] overflow-hidden shadow-inner flex items-center justify-center p-16 border-2 border-white/50 backdrop-blur-sm">
+                            <RevealOnScroll className="relative order-first lg:order-last">
+                                <div className="aspect-square bg-gradient-to-br from-saffron/5 via-gold/10 to-saffron/5 rounded-[40px] md:rounded-[80px] overflow-hidden shadow-inner flex items-center justify-center p-8 md:p-16 border-2 border-white/50 backdrop-blur-sm">
                                     <div className="relative w-full h-full flex items-center justify-center">
                                         {/* Glowing Background */}
                                         <div className="absolute inset-0 bg-gradient-to-tr from-saffron/20 to-gold/20 animate-pulse blur-3xl"></div>
@@ -344,7 +344,7 @@ const Referral = () => {
 
                                         {/* Center Logo */}
                                         <div className="absolute inset-0 flex items-center justify-center">
-                                            <div className="w-48 h-48 bg-white rounded-full shadow-[0_0_100px_rgba(232,83,10,0.2)] flex items-center justify-center p-8 z-10 border-8 border-saffron/5 group overflow-hidden">
+                                            <div className="w-32 h-32 md:w-48 md:h-48 bg-white rounded-full shadow-[0_0_100px_rgba(232,83,10,0.2)] flex items-center justify-center p-6 md:p-8 z-10 border-8 border-saffron/5 group overflow-hidden">
                                                 <img src={namanLogo} alt="Logo" className="w-full h-auto animate-pulse drop-shadow-2xl" />
                                                 <div className="absolute inset-0 bg-gradient-to-tr from-saffron/10 to-transparent"></div>
                                             </div>
@@ -352,11 +352,11 @@ const Referral = () => {
                                     </div>
                                 </div>
                                 {/* Floating Stat card */}
-                                <div className="absolute -bottom-10 -left-10 bg-white p-8 rounded-[32px] shadow-2xl border-4 border-gold/20 max-w-[240px] animate-divine-bob group">
-                                    <p className="text-xs text-stone-400 font-black uppercase tracking-tighter mb-2">Helping Devotees</p>
-                                    <p className="text-5xl font-display font-black text-saffron mb-2 group-hover:scale-110 transition-transform duration-500">50,000+</p>
+                                <div className="absolute -bottom-16 -left-4 md:-bottom-20 md:-left-10 bg-white p-5 md:p-8 rounded-[24px] md:rounded-[32px] shadow-2xl border-4 border-gold/20 max-w-[180px] md:max-w-[240px] animate-divine-bob group">
+                                    <p className="text-[10px] md:text-xs text-stone-400 font-black uppercase tracking-tighter mb-2">Helping Devotees</p>
+                                    <p className="text-3xl md:text-5xl font-display font-black text-saffron mb-2 group-hover:scale-110 transition-transform duration-500">50,000+</p>
                                     <div className="h-1.5 w-12 bg-saffron rounded-full mb-3"></div>
-                                    <p className="text-xs text-stone-500 font-medium leading-relaxed">Smiles brought through divine experiences.</p>
+                                    <p className="text-[10px] md:text-xs text-stone-500 font-medium leading-relaxed">Smiles brought through divine experiences.</p>
                                 </div>
                             </RevealOnScroll>
                         </div>
@@ -566,17 +566,17 @@ const Referral = () => {
                                     <Button
                                         onClick={handleGenerateCode}
                                         disabled={isGenerating}
-                                        className="w-full h-20 bg-gradient-to-r from-saffron via-sacred-orange to-saffron bg-[length:200%_200%] animate-gradient-xy text-white text-2xl font-black rounded-3xl shadow-[0_20px_50px_rgba(232,83,10,0.25)] hover:shadow-[0_25px_60px_rgba(232,83,10,0.4)] transition-all transform hover:-translate-y-1 active:scale-95 disabled:opacity-70 group"
+                                        className="w-full h-auto py-5 md:h-20 bg-gradient-to-r from-saffron via-sacred-orange to-saffron bg-[length:200%_200%] animate-gradient-xy text-white text-lg md:text-2xl font-black rounded-3xl shadow-[0_20px_50px_rgba(232,83,10,0.25)] hover:shadow-[0_25px_60px_rgba(232,83,10,0.4)] transition-all transform hover:-translate-y-1 active:scale-95 disabled:opacity-70 group"
                                     >
                                         {isGenerating ? (
                                             <>
-                                                <Loader2 className="mr-3 h-8 w-8 animate-spin" />
-                                                GENERATING DIVINE CODE...
+                                                <Loader2 className="mr-3 h-6 w-6 md:h-8 md:w-8 animate-spin" />
+                                                GENERATING...
                                             </>
                                         ) : (
                                             <>
-                                                GENERATE MY REFERRAL CODE
-                                                <ArrowRight className="ml-3 w-8 h-8 group-hover:translate-x-2 transition-transform" />
+                                                GENERATE CODE
+                                                <ArrowRight className="ml-3 w-6 h-6 md:w-8 md:h-8 group-hover:translate-x-2 transition-transform" />
                                             </>
                                         )}
                                     </Button>
@@ -618,34 +618,33 @@ const Referral = () => {
                     <div className="container mx-auto px-4 relative">
                         <RevealOnScroll className="max-w-4xl mx-auto text-center">
                             <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-12">Invite the Dharma Parivar</h2>
-                            
-                            <div className="bg-white p-10 md:p-16 rounded-[60px] shadow-[0_35px_80px_rgba(0,0,0,0.06)] border border-stone-100 relative mb-16">
+                                                    <div className="bg-white p-6 md:p-16 rounded-[40px] md:rounded-[60px] shadow-[0_35px_80px_rgba(0,0,0,0.06)] border border-stone-100 relative mb-16">
                                 <div className="max-w-2xl mx-auto">
-                                    <div className="text-left p-8 md:p-10 rounded-[32px] bg-stone-50/50 border-2 border-dashed border-stone-200 mb-12 relative group hover:border-saffron transition-colors duration-500">
-                                        <Quote className="absolute top-4 left-4 w-10 h-10 text-stone-200" />
-                                        <p className="text-stone-700 italic text-xl md:text-2xl leading-relaxed font-medium">
+                                    <div className="text-left p-6 md:p-10 rounded-[24px] md:rounded-[32px] bg-stone-50/50 border-2 border-dashed border-stone-200 mb-12 relative group hover:border-saffron transition-colors duration-500">
+                                        <Quote className="absolute top-4 left-4 w-6 h-6 md:w-10 md:h-10 text-stone-200" />
+                                        <p className="text-stone-700 italic text-base md:text-2xl leading-relaxed font-medium break-words">
                                             {shareMessage}
                                         </p>
                                     </div>
                                     
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12">
                                         <Button
                                             onClick={copyToClipboard}
                                             variant="outline"
-                                            className="h-20 text-xl font-black rounded-2xl border-2 border-stone-200 hover:border-saffron hover:bg-saffron hover:text-white transition-all shadow-md flex items-center justify-center gap-4 group"
+                                            className="h-auto py-5 md:h-20 text-base md:text-xl font-black rounded-2xl border-2 border-stone-200 hover:border-saffron hover:bg-saffron hover:text-white transition-all shadow-md flex items-center justify-center gap-4 group"
                                         >
                                             {copied ? (
-                                                <span className="flex items-center gap-3"><Check className="w-8 h-8" /> COPIED!</span>
+                                                <span className="flex items-center gap-3"><Check className="w-6 h-6 md:w-8 md:h-8" /> COPIED!</span>
                                             ) : (
-                                                <span className="flex items-center gap-3"><Copy className="w-8 h-8 group-hover:scale-110 transition-transform" /> COPY MESSAGE</span>
+                                                <span className="flex items-center gap-3"><Copy className="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" /> COPY MESSAGE</span>
                                             )}
                                         </Button>
                                         <Button
                                             onClick={copyLinkOnly}
                                             variant="outline"
-                                            className="h-20 text-xl font-black rounded-2xl border-2 border-stone-200 hover:border-gold hover:bg-gold hover:text-white transition-all shadow-md flex items-center justify-center gap-4 group"
+                                            className="h-auto py-5 md:h-20 text-base md:text-xl font-black rounded-2xl border-2 border-stone-200 hover:border-gold hover:bg-gold hover:text-white transition-all shadow-md flex items-center justify-center gap-4 group"
                                         >
-                                            <ArrowRight className="w-8 h-8 group-hover:translate-x-2 transition-transform" /> COPY LINK ONLY
+                                            <ArrowRight className="w-6 h-6 md:w-8 md:h-8 group-hover:translate-x-2 transition-transform" /> COPY LINK
                                         </Button>
                                     </div>
 
