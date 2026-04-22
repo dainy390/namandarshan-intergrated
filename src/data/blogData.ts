@@ -12,6 +12,22 @@ export interface Blog {
 
 export const blogs: Blog[] = [
     {
+        title: "Buddha Purnima 2026: Date, Spiritual Meaning, Rituals & Powerful Observances",
+        excerpt: "Buddha Purnima is one of the most sacred festivals honoring the life and divine journey of Gautama Buddha. In 2026, devotees gather to reflect upon his timeless teachings of wisdom, compassion, and inner awakening.",
+        image: "/src/assets/blogs/buddha-purnima-main-new.jpg",
+        date: "22 April 2026",
+        link: "/blog/buddha-purnima-2026-guide",
+        readTime: "10 min read"
+    },
+    {
+        title: "Bankey Bihari Temple Darshan Update 2026: Supreme Court Panel Supports Reforms, Easier Access for Devotees",
+        excerpt: "In an important development for devotees planning Bankey Bihari temple darshan booking, a Supreme Court-appointed committee has supported a series of reforms aimed at improving crowd management, safety, and equal access.",
+        image: "/assets/WhatsApp Image 2026-04-21 at 10.33.42 AM.jpeg",
+        date: "21 April 2026",
+        link: "/blog/bankey-bihari-temple-darshan-update-2026-reforms",
+        readTime: "6 min read"
+    },
+    {
         title: "Shukra Gochar April 2026: Venus in Taurus Brings Wealth, Comfort & Lucky Breaks for 5 Zodiac Signs",
         excerpt: "On April 19, 2026, Venus (Shukra) shifts from Aries into Taurus—its own sign. In Vedic astrology, this is a powerful placement forming Malavya Yoga.",
         image: "/assets/shukra-gochar-april-2026.png",
