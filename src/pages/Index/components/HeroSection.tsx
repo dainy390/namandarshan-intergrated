@@ -35,17 +35,6 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
-  // New: Akshaya Tritiya Banner
-  {
-    image: "/assets/akshaya-tritiya-banner.jpg",
-    mobileImage: "/assets/akshaya-tritiya-mobile.png",
-    tagline: "",
-    heading: "",
-    cta: "Book Special Puja",
-    path: "/puja",
-    hideOverlay: true,
-    style: { objectPosition: "top" },
-  },
   // New: International Temple Darshan Banner 
   {
     image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
@@ -300,18 +289,18 @@ const HeroSection = () => {
   return (
     <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
-        {/* Preload first slide image (Akshaya Tritiya) */}
+        {/* Preload first slide image (International Temples) */}
         <link
           rel="preload"
           as="image"
-          href="/assets/akshaya-tritiya-banner.jpg"
+          href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
           fetchPriority="high"
         />
         {/* Preload second slide image to ensure smooth transition */}
         <link
           rel="preload"
           as="image"
-          href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
+          href="/assets/Home_page_banner/prasadam_banner_hq.webp"
         />
       </Helmet>
 
