@@ -190,6 +190,13 @@ const Header = () => {
                   >
                     Vedic Consultant
                   </Link>
+                  <Link
+                    to="/zodiac-signs"
+                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
+                    onClick={() => setIsAstroDropdownOpen(false)}
+                  >
+                    Zodiac Signs
+                  </Link>
                 </div>
               </div>
             </div>
@@ -325,6 +332,13 @@ const Header = () => {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Vedic Consultant
+                  </Link>
+                  <Link
+                    to="/zodiac-signs"
+                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Zodiac Signs
                   </Link>
                 </div>
               </div>

@@ -110,6 +110,8 @@ const BuddhaPurnima2026Blog = React.lazy(() => import('./pages/Blogs/BuddhaPurni
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const Consultation = React.lazy(() => import('./pages/Consultation/Consultation'));
 const HinduCalendar = React.lazy(() => import('./pages/HinduCalendar'));
+const ZodiacSigns = React.lazy(() => import('./pages/ZodiacSigns'));
+const ZodiacSignDetail = React.lazy(() => import('./pages/ZodiacSigns/ZodiacSignDetail'));
 
 const queryClient = new QueryClient();
 
@@ -237,6 +239,8 @@ const App = () => {
                         <Route path="/blog/shukra-gochar-april-2026-venus-in-taurus" element={<ShukraGocharApril2026Blog />} />
                         <Route path="/blog/bankey-bihari-temple-darshan-update-2026-reforms" element={<BankeyBihariDarshan2026Blog />} />
                         <Route path="/blog/buddha-purnima-2026-guide" element={<BuddhaPurnima2026Blog />} />
+                        <Route path="/zodiac-signs" element={<ZodiacSigns />} />
+                        <Route path="/zodiac-signs/:slug" element={<ZodiacSignDetail />} />
 
                         <Route path="/game" element={<Game />} />
                         <Route path="/mahashivratari" element={<Mahashivratri />} />

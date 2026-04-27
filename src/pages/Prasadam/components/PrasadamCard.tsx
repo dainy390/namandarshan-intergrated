@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin } from "lucide-react";
 import { PrasadamData } from "../data";
 import { useNavigate, Link } from "react-router-dom";
+import { generateSlug } from "@/utils/slugUtils";
 
 interface PrasadamCardProps extends PrasadamData {
     temples?: any[];
@@ -211,7 +212,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
                         {fullHeading}
                     </h3>
                     <Link
-                        to={`/temples/${getTempleSlug(templeName)}`}
+                        to={`/temples/${generateSlug(getTempleSlug(templeName), "temple")}`}
                         onClick={(e) => e.stopPropagation()}
                         className="text-sm font-medium text-orange-600 mb-3 hover:text-orange-800 hover:underline inline-block transition-colors"
                     >
@@ -224,7 +225,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
 
                 <div className="mt-auto pt-4">
                     <Button
-                        onClick={() => navigate(`/prasadam/${slug || id}`)}
+                        onClick={() => navigate(`/prasadam/${generateSlug(slug || title, "prasadam")}`)}
                         className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-6 rounded-full shadow-md hover:shadow-lg transition-all"
                     >
                         Order Prasadam

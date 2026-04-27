@@ -259,31 +259,50 @@ const Referral = () => {
                 <div className="relative overflow-hidden bg-gradient-to-br from-stone-50 via-orange-50/30 to-saffron-light/10 py-16 md:py-24">
                     <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 animate-pulse"></div>
                     <div className="absolute bottom-0 left-0 w-96 h-96 bg-gold/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 animate-pulse delay-1000"></div>
-                    <div className="container mx-auto px-4 relative z-10 text-center">
-                        <RevealOnScroll>
-                            <span className="inline-block px-4 py-2 rounded-full bg-orange-100 text-[#E8530A] font-bold text-xs uppercase tracking-widest mb-8 border border-orange-200">
-                                Becoming Part of a Divine Movement
-                            </span>
-                            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-primary mb-10 tracking-tight leading-none">
-                                Spread <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#E8530A] to-gold">Sanatan Dharma</span>
-                                <img src={namanLogo} alt="🕉️" className="h-16 md:h-24 inline-block ml-6 animate-divine-bob" />
-                            </h1>
-                            <p className="text-stone-700 text-lg md:text-2xl max-w-4xl mx-auto leading-relaxed mb-12 font-medium">
-                                Welcome to Naman Parivar. Our vision goes beyond just a platform; it is a spiritual movement. By the grace of the Almighty, we provide free Darshan to devotees, especially our respected elderly.
-                            </p>
-                            <div className="flex flex-wrap justify-center gap-6">
-                                <Button
-                                    size="lg"
-                                    className="bg-gradient-to-r from-[#FF7A45] to-[#FF9D6C] hover:scale-105 px-12 py-8 text-2xl h-auto rounded-[32px] shadow-[0_20px_50px_rgba(232,83,10,0.3)] transition-all duration-500 group font-bold border-none text-white relative overflow-hidden btn-glow"
-                                    onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                                >
-                                    <span className="relative z-10 flex items-center">
-                                        Invite & Share Dharma
-                                        <ArrowRight className="ml-3 w-8 h-8 transition-transform duration-300 group-hover:translate-x-3 stroke-[3]" />
-                                    </span>
-                                </Button>
-                            </div>
-                        </RevealOnScroll>
+                    
+                    <div className="container mx-auto px-4 relative z-10">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                            <RevealOnScroll className="text-center lg:text-left">
+                                <span className="inline-block px-4 py-2 rounded-full bg-orange-100 text-[#E8530A] font-bold text-xs uppercase tracking-widest mb-8 border border-orange-200">
+                                    Becoming Part of a Divine Movement
+                                </span>
+                                <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-primary mb-10 tracking-tight leading-none">
+                                    Spread <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#E8530A] to-gold">Sanatan Dharma</span>
+                                    <img src={namanLogo} alt="🕉️" className="h-16 md:h-24 inline-block ml-6 animate-divine-bob" />
+                                </h1>
+                                <p className="text-stone-700 text-lg md:text-2xl max-w-4xl mx-auto lg:mx-0 leading-relaxed mb-12 font-medium">
+                                    Welcome to Naman Parivar. Our vision goes beyond just a platform; it is a spiritual movement. By the grace of the Almighty, we provide free Darshan to devotees, especially our respected elderly.
+                                </p>
+                                <div className="flex flex-wrap justify-center lg:justify-start gap-6">
+                                    <Button
+                                        size="lg"
+                                        className="bg-gradient-to-r from-[#FF7A45] to-[#FF9D6C] hover:scale-105 px-12 py-8 text-2xl h-auto rounded-[32px] shadow-[0_20px_50px_rgba(232,83,10,0.3)] transition-all duration-500 group font-bold border-none text-white relative overflow-hidden btn-glow"
+                                        onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth' })}
+                                    >
+                                        <span className="relative z-10 flex items-center">
+                                            Invite & Share Dharma
+                                            <ArrowRight className="ml-3 w-8 h-8 transition-transform duration-300 group-hover:translate-x-3 stroke-[3]" />
+                                        </span>
+                                    </Button>
+                                </div>
+                            </RevealOnScroll>
+
+                            <RevealOnScroll className="relative hidden lg:block">
+                                <div className="relative z-10 rounded-[60px] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.2)] border-8 border-white/50 group">
+                                    <img 
+                                        src="/assets/referral/family_puja.png" 
+                                        alt="Devoted Indian Family" 
+                                        className="w-full h-auto transform transition-transform duration-1000 group-hover:scale-110"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-12">
+                                        <p className="text-white text-2xl font-serif italic">"Devotion shared is devotion multiplied."</p>
+                                    </div>
+                                </div>
+                                {/* Floating elements */}
+                                <div className="absolute -top-10 -right-10 w-40 h-40 bg-saffron/20 rounded-full blur-3xl animate-pulse"></div>
+                                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-gold/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+                            </RevealOnScroll>
+                        </div>
                     </div>
                 </div>
 
@@ -321,38 +340,26 @@ const Referral = () => {
                             </RevealOnScroll>
 
                             <RevealOnScroll className="relative order-first lg:order-last">
-                                <div className="aspect-square bg-gradient-to-br from-saffron/5 via-gold/10 to-saffron/5 rounded-[40px] md:rounded-[80px] overflow-hidden shadow-inner flex items-center justify-center p-8 md:p-16 border-2 border-white/50 backdrop-blur-sm">
-                                    <div className="relative w-full h-full flex items-center justify-center">
-                                        {/* Glowing Background */}
-                                        <div className="absolute inset-0 bg-gradient-to-tr from-saffron/20 to-gold/20 animate-pulse blur-3xl"></div>
-
-                                        {/* Icons Circle */}
-                                        <div className="w-full h-full border-4 border-dashed border-saffron/20 rounded-full animate-spin-slow flex items-center justify-center">
-                                            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white rounded-2xl shadow-2xl flex items-center justify-center text-saffron border-2 border-saffron/10">
-                                                <Heart className="w-8 h-8 fill-saffron/10" />
-                                            </div>
-                                            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-16 h-16 bg-white rounded-2xl shadow-2xl flex items-center justify-center text-saffron border-2 border-saffron/10">
-                                                <ShieldCheck className="w-8 h-8" />
-                                            </div>
-                                            <div className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white rounded-2xl shadow-2xl flex items-center justify-center text-saffron border-2 border-saffron/10">
-                                                <Clock className="w-8 h-8" />
-                                            </div>
-                                            <div className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white rounded-2xl shadow-2xl flex items-center justify-center text-saffron border-2 border-saffron/10">
-                                                <MapPin className="w-8 h-8" />
-                                            </div>
+                                <div className="aspect-square bg-gradient-to-br from-saffron/5 via-gold/10 to-saffron/5 rounded-[40px] md:rounded-[80px] overflow-hidden shadow-inner flex items-center justify-center p-4 border-2 border-white/50 backdrop-blur-sm relative">
+                                    <div className="relative w-full h-full rounded-[30px] md:rounded-[70px] overflow-hidden group">
+                                        <img 
+                                            src="/assets/referral/elderly_couple.png" 
+                                            alt="Elderly Support" 
+                                            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-saffron-dark/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+                                            <p className="font-bold text-2xl mb-2">Elderly First Policy</p>
+                                            <p className="text-sm text-stone-200">Bringing the joy of sacred sites to those who paved the way for us.</p>
                                         </div>
-
-                                        {/* Center Logo */}
-                                        <div className="absolute inset-0 flex items-center justify-center">
-                                            <div className="w-32 h-32 md:w-48 md:h-48 bg-white rounded-full shadow-[0_0_100px_rgba(232,83,10,0.2)] flex items-center justify-center p-6 md:p-8 z-10 border-8 border-saffron/5 group overflow-hidden">
-                                                <img src={namanLogo} alt="Logo" className="w-full h-auto animate-pulse drop-shadow-2xl" />
-                                                <div className="absolute inset-0 bg-gradient-to-tr from-saffron/10 to-transparent"></div>
-                                            </div>
-                                        </div>
+                                    </div>
+                                    
+                                    {/* Floating icons circle overlay */}
+                                    <div className="absolute inset-0 pointer-events-none">
+                                        <div className="w-full h-full border-4 border-dashed border-white/30 rounded-full animate-spin-slow opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                                     </div>
                                 </div>
                                 {/* Floating Stat card */}
-                                <div className="absolute -bottom-16 -left-4 md:-bottom-20 md:-left-10 bg-white p-5 md:p-8 rounded-[24px] md:rounded-[32px] shadow-2xl border-4 border-gold/20 max-w-[180px] md:max-w-[240px] animate-divine-bob group">
+                                <div className="absolute -bottom-16 -left-4 md:-bottom-20 md:-left-10 bg-white p-5 md:p-8 rounded-[24px] md:rounded-[32px] shadow-2xl border-4 border-gold/20 max-w-[180px] md:max-w-[240px] animate-divine-bob group z-20">
                                     <p className="text-[10px] md:text-xs text-stone-400 font-black uppercase tracking-tighter mb-2">Helping Devotees</p>
                                     <p className="text-3xl md:text-5xl font-display font-black text-saffron mb-2 group-hover:scale-110 transition-transform duration-500">50,000+</p>
                                     <div className="h-1.5 w-12 bg-saffron rounded-full mb-3"></div>
@@ -409,8 +416,10 @@ const Referral = () => {
 
                 {/* Mission Quote Section (New) */}
                 <div className="py-32 bg-gradient-to-br from-primary via-saffron-dark to-orange-950 text-white relative overflow-hidden">
-                    <div className="absolute inset-0 opacity-[0.07] pointer-events-none" style={{ backgroundImage: 'url("/pattern.svg")' }}></div>
-                    <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 opacity-20 pointer-events-none">
+                        <img src="/assets/referral/young_devotee.png" alt="Devotion" className="w-full h-full object-cover mix-blend-overlay" />
+                    </div>
+                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/80 via-saffron-dark/80 to-orange-950/80"></div>
                     <div className="container mx-auto px-4 relative z-10 text-center">
                         <RevealOnScroll className="max-w-5xl mx-auto">
                             <Quote className="w-24 h-24 text-gold/30 mx-auto mb-10 animate-pulse" />
@@ -467,17 +476,27 @@ const Referral = () => {
                                 <p className="text-stone-500 text-lg max-w-2xl mx-auto">Every successful referral brings both material benefits and spiritual merit to your life.</p>
                             </RevealOnScroll>
                             <div className="flex flex-wrap justify-center gap-10 max-w-6xl mx-auto">
-                                {rewards.map((reward, idx) => (
-                                    <RevealOnScroll key={idx} className="flex-1 min-w-[320px] max-w-[450px] bg-white p-12 rounded-[48px] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border-2 border-stone-100 hover:border-saffron hover:shadow-2xl hover:shadow-saffron/15 hover:-translate-y-4 transition-all duration-700 transform-gpu text-center group relative overflow-hidden">
-                                        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-saffron via-gold to-saffron opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                                        <div className="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-orange-50 to-orange-100 flex items-center justify-center mb-10 text-saffron group-hover:bg-saffron group-hover:text-white group-hover:rotate-[360deg] transition-all duration-1000 shadow-inner">
-                                            <reward.icon className="w-12 h-12" />
-                                        </div>
-                                        <h3 className="text-3xl font-bold text-primary mb-5 font-display group-hover:text-saffron-dark transition-colors">{reward.title}</h3>
-                                        <p className="text-stone-600 leading-relaxed text-lg mb-8">{reward.desc}</p>
+                                <RevealOnScroll className="flex-1 min-w-[320px] max-w-[450px] bg-white p-6 rounded-[48px] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border-2 border-stone-100 hover:border-saffron hover:shadow-2xl hover:shadow-saffron/15 hover:-translate-y-4 transition-all duration-700 transform-gpu group relative overflow-hidden">
+                                    <div className="aspect-video rounded-[32px] overflow-hidden mb-8">
+                                        <img src="/assets/referral/prasadam_joy.png" alt="Sacred Prasadam" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                    </div>
+                                    <div className="px-6 pb-6 text-center">
+                                        <h3 className="text-3xl font-bold text-primary mb-4 font-display group-hover:text-saffron-dark transition-colors">Prasadam Seva</h3>
+                                        <p className="text-stone-600 leading-relaxed text-lg mb-6">Opt to receive sacred Prasadam from a temple of your choice as a divine blessing for your referral.</p>
                                         <div className="w-16 h-1 bg-saffron/20 mx-auto group-hover:w-32 group-hover:bg-saffron transition-all duration-700"></div>
-                                    </RevealOnScroll>
-                                ))}
+                                    </div>
+                                </RevealOnScroll>
+                                
+                                <RevealOnScroll className="flex-1 min-w-[320px] max-w-[450px] bg-white p-6 rounded-[48px] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border-2 border-stone-100 hover:border-saffron hover:shadow-2xl hover:shadow-saffron/15 hover:-translate-y-4 transition-all duration-700 transform-gpu group relative overflow-hidden">
+                                    <div className="aspect-video rounded-[32px] overflow-hidden mb-8">
+                                        <img src="/assets/referral/chadhava_seva.png" alt="Chadhava Seva" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                    </div>
+                                    <div className="px-6 pb-6 text-center">
+                                        <h3 className="text-3xl font-bold text-primary mb-4 font-display group-hover:text-saffron-dark transition-colors">Chadhava Seva</h3>
+                                        <p className="text-stone-600 leading-relaxed text-lg mb-6">Perform a Chadhava Seva in your name at a major temple, earning spiritual merit and blessings.</p>
+                                        <div className="w-16 h-1 bg-saffron/20 mx-auto group-hover:w-32 group-hover:bg-saffron transition-all duration-700"></div>
+                                    </div>
+                                </RevealOnScroll>
                             </div>
                         </div>
                     </div>
@@ -492,7 +511,7 @@ const Referral = () => {
                         </RevealOnScroll>
                         <div className="max-w-5xl mx-auto relative">
                             {/* Connector Line */}
-                            <div className="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-saffron/20 to-transparent -translate-y-1/2"></div>
+                            <div className="hidden lg:block absolute top-10 left-[16%] right-[16%] h-1 bg-gradient-to-r from-saffron/5 via-saffron/20 to-saffron/5 -translate-y-1/2"></div>
                             
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                                 {[
@@ -506,7 +525,7 @@ const Referral = () => {
                                                 {item.step}
                                                 <div className="absolute inset-0 rounded-full bg-saffron animate-ping opacity-20"></div>
                                             </div>
-                                            <h4 className="font-bold text-2xl text-primary mb-4 group-hover:text-saffron transition-colors">{item.title}</h4>
+                                            <h4 className="font-bold text-2xl text-saffron mb-4 group-hover:text-primary transition-colors">{item.title}</h4>
                                             <p className="text-stone-500 text-base leading-relaxed">{item.desc}</p>
                                         </div>
                                     </RevealOnScroll>
@@ -517,7 +536,7 @@ const Referral = () => {
                 </div>
 
                 {/* Referral Details Section (New) */}
-                <div className="py-24 bg-gradient-to-b from-stone-50 to-white relative overflow-hidden">
+                <div className="py-24 bg-gradient-to-b from-stone-50 to-white relative overflow-hidden" ref={formRef}>
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[500px] bg-saffron/5 rounded-full blur-[120px] pointer-events-none"></div>
                     <div className="container mx-auto px-4 relative">
                         <div className="max-w-4xl mx-auto">
