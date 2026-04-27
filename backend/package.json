@@ -1,6 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
+
   "description": "Temple Whisperer Backend",
   "main": "server/index.js",
   "scripts": {
@@ -23,7 +24,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^7.6.3",
     "node-cron": "^3.0.3",
-    "nodemailer": "^6.9.7",
+    "nodemailer": "^8.0.4",
     "socket.io": "^4.7.2"
   },
   "devDependencies": {

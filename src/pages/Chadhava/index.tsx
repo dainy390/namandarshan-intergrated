@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { getApiUrl } from "@/utils/api";
 import FilterBar from "@/components/common/FilterBar";
+import { generateSlug } from "@/utils/slugUtils";
 
 const Chadhava = () => {
     const navigate = useNavigate();
@@ -60,6 +61,7 @@ const Chadhava = () => {
 
     const handleBook = (offering: Offering) => {
         navigate(`/chadhava/${offering.slug || offering.id}`);
+        navigate(`/chadhava/${generateSlug(offering.slug || offering.name, "chadhava")}`);
     };
 
     const handleSubmit = (e: React.FormEvent) => {

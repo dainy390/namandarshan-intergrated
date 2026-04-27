@@ -16,6 +16,7 @@ export const blogs: Blog[] = [
         title: "Buddha Purnima 2026: Date, Spiritual Meaning, Rituals & Powerful Observances",
         excerpt: "Buddha Purnima is one of the most sacred festivals honoring the life and divine journey of Gautama Buddha. In 2026, devotees gather to reflect upon his timeless teachings of wisdom, compassion, and inner awakening.",
         image: buddhaMainImage,
+        image: "/src/assets/blogs/buddha-purnima-main-new.jpg",
         date: "22 April 2026",
         link: "/blog/buddha-purnima-2026-guide",
         readTime: "10 min read"

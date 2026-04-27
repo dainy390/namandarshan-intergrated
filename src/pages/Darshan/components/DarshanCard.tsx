@@ -77,6 +77,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                     {/* Action */}
                     <div className="space-y-3">
                         <Link to={`/darshan/${slug || generateSlug(name, "darshan")}`} className="block">
+                        <Link to={`/darshan/${generateSlug(slug || name, "darshan")}`} className="block">
                             <Button className="w-full bg-orange-600 hover:bg-orange-700 font-bold" size="lg">
                                 View Details
                             </Button>

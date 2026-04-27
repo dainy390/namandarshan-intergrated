@@ -67,6 +67,7 @@ const MissionSection = () => {
                             >
                                 <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white gap-2 text-lg px-8 rounded-full btn-glow">
                                     {/* Join Naman Parivar */} Spread Sanatan Dharma
+                                    Join Naman Parivar
                                     <ArrowRight className="w-5 h-5" />
                                 </Button>
                             </a>

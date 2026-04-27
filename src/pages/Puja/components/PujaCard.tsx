@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Flame } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { generateSlug } from "@/utils/slugUtils";
 
 interface PujaCardProps {
     id: string;
@@ -39,6 +40,7 @@ const PujaCard = ({ id, slug, title, image, description, imageFit = "cover" }: P
                 {/* Action */}
                 <Button
                     onClick={() => navigate(`/puja/${slug}`)}
+                    onClick={() => navigate(`/puja/${generateSlug(slug || title, "puja")}`)}
                     className="w-full bg-orange-600 hover:bg-orange-700 text-white shadow-md font-semibold text-lg py-6"
                 >
                     View Details

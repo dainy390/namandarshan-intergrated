@@ -72,6 +72,7 @@ const Header = () => {
                 className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
               >
                 {/* Join Naman Parivaar */} Spread Sanatan Dharma
+                Join Naman Parivaar
               </a>
 
               {isLoading ? (
@@ -170,12 +171,14 @@ const Header = () => {
               >
                 <div className="bg-white rounded-xl shadow-xl border border-border py-2 px-1">
                   {/* <Link
+                  <Link
                     to="/astro-naman?service=kundli"
                     className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
                     onClick={() => setIsAstroDropdownOpen(false)}
                   >
                     Kundli
                   </Link> */}
+                  </Link>
                   <Link
                     to="/ai-kundli"
                     className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
@@ -189,6 +192,13 @@ const Header = () => {
                     onClick={() => setIsAstroDropdownOpen(false)}
                   >
                     Vedic Consultant
+                  </Link>
+                  <Link
+                    to="/zodiac-signs"
+                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
+                    onClick={() => setIsAstroDropdownOpen(false)}
+                  >
+                    Zodiac Signs
                   </Link>
                 </div>
               </div>
@@ -306,12 +316,14 @@ const Header = () => {
                 </Link>
                 <div className="pl-8 flex flex-col gap-1">
                   {/* <Link
+                  <Link
                     to="/astro-naman?service=kundli"
                     className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Kundli
                   </Link> */}
+                  </Link>
                   <Link
                     to="/ai-kundli"
                     className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
@@ -325,6 +337,13 @@ const Header = () => {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Vedic Consultant
+                  </Link>
+                  <Link
+                    to="/zodiac-signs"
+                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Zodiac Signs
                   </Link>
                 </div>
               </div>
