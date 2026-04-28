@@ -173,6 +173,7 @@ const DarshanBookingPage = () => {
                 onClose={handleClose}
                 type="darshan"
                 serviceName={temple ? temple.name : ""}
+                serviceId={slug}
             />
 
             {/* Bhimashankar Special Notice Popup */}

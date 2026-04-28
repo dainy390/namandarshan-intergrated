@@ -123,21 +123,25 @@ const PrasadamDetails = () => {
         setIsLoading(true);
 
         const orderData = {
-            prasadamId: prasadam.id,
-            prasadamTitle: prasadam.title,
-            quantity,
+            type: "prasadam",
+            serviceId: slug,
+            serviceName: prasadam.title,
             userDetails: {
                 name: formData.name,
                 mobile: formData.mobile,
                 email: formData.email,
                 whatsapp: formData.whatsapp,
                 address: formData.address
+            },
+            bookingDetails: {
+                prasadamId: prasadam.id,
+                quantity: quantity,
             }
         };
 
         try {
             console.log("Submitting Order Data:", orderData);
-            const res = await fetch(getApiUrl("/api/orders"), {
+            const res = await fetch(getApiUrl("/api/bookings"), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(orderData)

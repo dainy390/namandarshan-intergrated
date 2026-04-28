@@ -48,6 +48,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                 onClose={handleClose}
                 type="darshan"
                 serviceName={name}
+                serviceId={uniqueId}
             />
             <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full group">
                 {/* Image */}

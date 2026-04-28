@@ -12,7 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import heroImage from "@/assets/hero-aarti.jpg";
 import { useGoogleLogin } from "@react-oauth/google";
 import FacebookLogin from '@greatsumini/react-facebook-login';
-import AppleLogin from 'react-apple-login';
+// import AppleLogin from 'react-apple-login';
 import { AtSign, Smartphone, Github, Mail } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { toast } from "sonner";
@@ -46,7 +46,7 @@ const Login = () => {
         } else if (from !== "/") {
             navigate(from);
         } else {
-            navigate("/");
+            navigate("/my-trips");
         }
     };
 
@@ -130,6 +130,7 @@ const Login = () => {
         }
     };
 
+    /*
     const handleAppleLoginSuccess = async (response: any) => {
         try {
             // Apple response contains user object on first login only
@@ -141,6 +142,7 @@ const Login = () => {
             toast.error("Failed to process Apple Login");
         }
     };
+    */
 
     // Render forms based on state
     if (isForgotPassword) {
@@ -292,7 +294,7 @@ const Login = () => {
                                         </div>
                                     </div>
 
-                                    <div className="grid grid-cols-3 gap-3 mt-4">
+                                    <div className="grid grid-cols-2 gap-3 mt-4">
                                         <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
                                             <svg className="w-5 h-5" viewBox="0 0 24 24">
                                                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -302,9 +304,14 @@ const Login = () => {
                                             </svg>
                                         </Button>
                                         <FacebookLogin
-                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || "dummy_id"}
+                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
                                             onProfileSuccess={handleFacebookLoginSuccess}
-                                            onFail={(error) => console.log('FB Login Failed:', error)}
+                                            onFail={(error) => {
+                                                console.log('FB Login Failed:', error);
+                                                if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
+                                                    toast.error("Facebook App ID not configured. Please check .env file.");
+                                                }
+                                            }}
                                             render={({ onClick }) => (
                                                 <Button variant="outline" type="button" className="w-full" onClick={onClick}>
                                                     <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
@@ -313,18 +320,26 @@ const Login = () => {
                                                 </Button>
                                             )}
                                         />
+                                        {/* 
                                         <AppleLogin
-                                            clientId={import.meta.env.VITE_APPLE_CLIENT_ID || "dummy_id"}
+                                            clientId={import.meta.env.VITE_APPLE_CLIENT_ID || ""}
                                             redirectURI={import.meta.env.VITE_APPLE_REDIRECT_URI || window.location.origin}
                                             callback={handleAppleLoginSuccess}
                                             render={(props) => (
-                                                <Button variant="outline" type="button" className="w-full" onClick={props.onClick}>
+                                                <Button variant="outline" type="button" className="w-full" onClick={() => {
+                                                    if (!import.meta.env.VITE_APPLE_CLIENT_ID) {
+                                                        toast.error("Apple Client ID not configured. Please check .env file.");
+                                                        return;
+                                                    }
+                                                    props.onClick();
+                                                }}>
                                                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                                                         <path d="M17.05 20.28c-.98.95-2.05 1.8-3.08 1.8-1.09 0-1.44-.65-2.67-.65-1.25 0-1.64.65-2.67.65-1.01 0-2.12-.89-3.11-1.89C3.47 18.17 1.9 14.16 2.95 11.23c.53-1.46 1.87-2.4 3.31-2.42 1.04-.02 2.02.69 2.67.69.64 0 1.84-.85 3.1-.73 1.33.05 2.54.54 3.42 1.41-2.06 1.22-1.74 3.84.27 4.98-.44 1.13-.98 2.21-1.67 3.12zM15.13 5.3c-.56.68-1.39 1.13-2.26 1.08-.1-1.02.37-2.01.95-2.68.56-.67 1.45-1.12 2.28-1.1.1 1.04-.39 2.01-.97 2.7z" />
                                                     </svg>
                                                 </Button>
                                             )}
                                         />
+                                        */}
                                     </div>
                                 </div>
                             </TabsContent>
@@ -381,7 +396,7 @@ const Login = () => {
                                         </div>
                                     </div>
 
-                                    <div className="grid grid-cols-3 gap-3 mt-4">
+                                    <div className="grid grid-cols-2 gap-3 mt-4">
                                         <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
                                             <svg className="w-5 h-5" viewBox="0 0 24 24">
                                                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -391,9 +406,14 @@ const Login = () => {
                                             </svg>
                                         </Button>
                                         <FacebookLogin
-                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || "dummy_id"}
+                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
                                             onProfileSuccess={handleFacebookLoginSuccess}
-                                            onFail={(error) => console.log('FB Login Failed:', error)}
+                                            onFail={(error) => {
+                                                console.log('FB Login Failed:', error);
+                                                if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
+                                                    toast.error("Facebook App ID not configured. Please check .env file.");
+                                                }
+                                            }}
                                             render={({ onClick }) => (
                                                 <Button variant="outline" type="button" className="w-full" onClick={onClick}>
                                                     <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
@@ -402,18 +422,26 @@ const Login = () => {
                                                 </Button>
                                             )}
                                         />
+                                        {/* 
                                         <AppleLogin
-                                            clientId={import.meta.env.VITE_APPLE_CLIENT_ID || "dummy_id"}
+                                            clientId={import.meta.env.VITE_APPLE_CLIENT_ID || ""}
                                             redirectURI={import.meta.env.VITE_APPLE_REDIRECT_URI || window.location.origin}
                                             callback={handleAppleLoginSuccess}
                                             render={(props) => (
-                                                <Button variant="outline" type="button" className="w-full" onClick={props.onClick}>
+                                                <Button variant="outline" type="button" className="w-full" onClick={() => {
+                                                    if (!import.meta.env.VITE_APPLE_CLIENT_ID) {
+                                                        toast.error("Apple Client ID not configured. Please check .env file.");
+                                                        return;
+                                                    }
+                                                    props.onClick();
+                                                }}>
                                                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                                                         <path d="M17.05 20.28c-.98.95-2.05 1.8-3.08 1.8-1.09 0-1.44-.65-2.67-.65-1.25 0-1.64.65-2.67.65-1.01 0-2.12-.89-3.11-1.89C3.47 18.17 1.9 14.16 2.95 11.23c.53-1.46 1.87-2.4 3.31-2.42 1.04-.02 2.02.69 2.67.69.64 0 1.84-.85 3.1-.73 1.33.05 2.54.54 3.42 1.41-2.06 1.22-1.74 3.84.27 4.98-.44 1.13-.98 2.21-1.67 3.12zM15.13 5.3c-.56.68-1.39 1.13-2.26 1.08-.1-1.02.37-2.01.95-2.68.56-.67 1.45-1.12 2.28-1.1.1 1.04-.39 2.01-.97 2.7z" />
                                                     </svg>
                                                 </Button>
                                             )}
                                         />
+                                        */}
                                     </div>
                                 </div>
                             </TabsContent>

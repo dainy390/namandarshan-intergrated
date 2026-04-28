@@ -55,7 +55,7 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
 
         const bookingData = {
             type: "chadhava",
-            serviceId: selectedOffering?.id,
+            serviceId: selectedOffering?.slug || selectedOffering?.id,
             serviceName: selectedOffering?.name,
             userDetails: {
                 name: formData.name,
@@ -103,102 +103,109 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[400px] p-0 overflow-hidden bg-white gap-0 border-none shadow-2xl rounded-2xl [&>button]:hidden flex flex-col">
+            <DialogContent className="sm:max-w-[450px] p-0 overflow-hidden bg-white border-none shadow-2xl sm:rounded-3xl [&>button]:hidden flex flex-col max-h-[95vh]">
                 {/* Custom Header */}
-                <div className="bg-orange-500 p-3 text-center relative flex-shrink-0">
-                    <DialogTitle className="text-white text-lg font-bold flex items-center justify-center gap-2">
-                        Book Seva <span className="text-lg">🙏</span>
+                <div className="bg-[#B45309] p-6 text-center relative flex-shrink-0">
+                    <DialogTitle className="text-white text-2xl font-display font-bold flex items-center justify-center gap-2">
+                        Book Seva <span className="text-2xl">🙏</span>
                     </DialogTitle>
-                    <p className="text-orange-50 text-[10px] mt-0.5">Sankalp will be taken in your name.</p>
-                    <DialogClose className="absolute right-3 top-3 text-white/80 hover:text-white transition-colors">
-                        <X className="w-4 h-4" />
+                    <DialogDescription className="text-orange-50 font-medium mt-1">Sankalp will be taken in your name.</DialogDescription>
+                    <DialogClose className="absolute right-4 top-4 text-white/80 hover:text-white transition-colors">
+                        <X className="w-6 h-6" />
                         <span className="sr-only">Close</span>
                     </DialogClose>
                 </div>
 
-                <div className="p-4 space-y-3">
+                <div className="p-8 space-y-6">
                     {/* Seva Display */}
-                    <div className="bg-orange-50 border border-dashed border-orange-300 rounded-lg p-2 text-center">
-                        <p className="text-gray-700 font-medium text-xs">
-                            <span className="font-bold text-gray-900">Seva:</span> {selectedOffering?.name}
+                    <div className="bg-orange-50 border border-dashed border-orange-300 rounded-2xl p-4 text-center">
+                        <p className="text-orange-900 font-bold text-base">
+                            Selected Seva: {selectedOffering?.name}
                         </p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-3">
-                        <div className="space-y-1">
-                            <Label htmlFor="name" className="text-gray-700 font-bold text-[10px] uppercase tracking-wide">Yajman Name (Devotee Name)*</Label>
-                            <Input
-                                id="name"
-                                required
-                                value={formData.name}
-                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                placeholder="Full Name / पूरा नाम *"
-                                className="h-8 text-xs border-gray-300 focus:ring-orange-500 focus:border-orange-500 rounded-md"
-                            />
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                        <div className="space-y-4">
+                            <div className="space-y-1.5">
+                                <Label htmlFor="name" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Yajman Name (Devotee Name)*</Label>
+                                <Input
+                                    id="name"
+                                    required
+                                    value={formData.name}
+                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                    placeholder="Full Name / पूरा नाम"
+                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="whatsapp" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">WhatsApp Number*</Label>
+                                <Input
+                                    id="whatsapp"
+                                    required
+                                    type="tel"
+                                    value={formData.whatsapp}
+                                    onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                                    placeholder="91XXXXXXXXXX"
+                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="email" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Email Address*</Label>
+                                <Input
+                                    id="email"
+                                    required
+                                    type="email"
+                                    value={formData.email}
+                                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                    placeholder="your@email.com"
+                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="gotra" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Gotra (Optional)</Label>
+                                <Input
+                                    id="gotra"
+                                    value={formData.gotra}
+                                    onChange={(e) => setFormData({ ...formData, gotra: e.target.value })}
+                                    placeholder="Gotra / गोत्र (If known)"
+                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="message" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Special Prayer / Message</Label>
+                                <Textarea
+                                    id="message"
+                                    value={formData.message}
+                                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                    placeholder="Any specific wish or family names..."
+                                    className="min-h-[80px] text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30 resize-none py-3"
+                                />
+                            </div>
                         </div>
 
-                        <div className="space-y-1">
-                            <Label htmlFor="whatsapp" className="text-gray-700 font-bold text-[10px] uppercase tracking-wide">WhatsApp Number*</Label>
-                            <Input
-                                id="whatsapp"
-                                required
-                                type="tel"
-                                value={formData.whatsapp}
-                                onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                                placeholder="WhatsApp Number / व्हाट्सएप नंबर *"
-                                className="h-8 text-xs border-gray-300 focus:ring-orange-500 focus:border-orange-500 rounded-md"
-                            />
-                        </div>
-
-                        <div className="space-y-1">
-                            <Label htmlFor="email" className="text-gray-700 font-bold text-[10px] uppercase tracking-wide">Email Address*</Label>
-                            <Input
-                                id="email"
-                                required
-                                type="email"
-                                value={formData.email}
-                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                placeholder="Email Address / ईमेल *"
-                                className="h-8 text-xs border-gray-300 focus:ring-orange-500 focus:border-orange-500 rounded-md"
-                            />
-                        </div>
-
-                        <div className="space-y-1">
-                            <Label htmlFor="gotra" className="text-gray-700 font-bold text-[10px] uppercase tracking-wide">Gotra (Optional)</Label>
-                            <Input
-                                id="gotra"
-                                value={formData.gotra}
-                                onChange={(e) => setFormData({ ...formData, gotra: e.target.value })}
-                                placeholder="Gotra / गोत्र (If known)"
-                                className="h-8 text-xs border-gray-300 focus:ring-orange-500 focus:border-orange-500 rounded-md"
-                            />
-                        </div>
-
-                        <div className="space-y-1">
-                            <Label htmlFor="message" className="text-gray-700 font-bold text-[10px] uppercase tracking-wide">Special Prayer / Message</Label>
-                            <Textarea
-                                id="message"
-                                value={formData.message}
-                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                placeholder="Any specific wish or family names..."
-                                className="min-h-[40px] text-xs border-gray-300 focus:ring-orange-500 focus:border-orange-500 rounded-md resize-none py-1.5"
-                            />
-                        </div>
-
-                        <div className="pt-1">
+                        <div className="pt-2">
                             <Button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full bg-[#FF7F50] hover:bg-[#ff6b3d] text-white font-bold h-9 text-sm rounded-full shadow-md transform active:scale-95 transition-all"
+                                className="w-full bg-[#B45309] hover:bg-[#92400e] text-white font-bold h-14 text-lg rounded-2xl shadow-xl shadow-orange-100 transform active:scale-95 transition-all hover:scale-[1.02]"
                             >
-                                {isLoading ? "CONFIRMING..." : "CONFIRM BOOKING"}
+                                {isLoading ? (
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                        Confirming Seva...
+                                    </div>
+                                ) : "CONFIRM SEVA BOOKING"}
                             </Button>
                         </div>
                     </form>
 
-                    <div className="flex items-center justify-center gap-1.5 text-gray-400 pb-0">
-                        <Lock className="w-2.5 h-2.5" />
-                        <span className="text-[10px]">Your information is kept sacred.</span>
+                    <div className="flex items-center justify-center gap-1.5 text-stone-400">
+                        <Lock className="w-4 h-4" />
+                        <span className="text-xs font-medium">Your information is kept sacred.</span>
                     </div>
                 </div>
             </DialogContent>

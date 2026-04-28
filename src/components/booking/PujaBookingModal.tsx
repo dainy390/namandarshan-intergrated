@@ -18,9 +18,10 @@ interface PujaBookingModalProps {
     mode: "online" | "offline";
     bookingType?: "Individual" | "Family";
     pujaTitle?: string;
+    serviceId?: string;
 }
 
-const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", pujaTitle }: PujaBookingModalProps) => {
+const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", pujaTitle, serviceId }: PujaBookingModalProps) => {
     const { user } = useAuth();
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false);
@@ -76,6 +77,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
 
         const bookingData = {
             type: "puja",
+            serviceId,
             serviceName: pujaTitle || "Puja Booking",
             userDetails: {
                 name: formData.name,
@@ -127,115 +129,127 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[600px] bg-white text-stone-900 border-none shadow-xl px-6 py-6 sm:rounded-3xl">
+            <DialogContent className="sm:max-w-[600px] bg-white text-stone-900 border-none shadow-xl p-0 sm:rounded-3xl max-h-[95vh] flex flex-col overflow-hidden">
                 <button
                     onClick={onClose}
-                    className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-stone-100 data-[state=open]:text-stone-500"
+                    className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-stone-100 data-[state=open]:text-stone-500 z-50"
                 >
                     <span className="sr-only">Close</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x h-4 w-4"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
                 </button>
-                <DialogHeader className="mb-4">
+                <DialogHeader className="mb-0 p-6 pb-2 flex-shrink-0">
                     <DialogTitle className="font-display text-2xl md:text-3xl font-bold text-center text-[#991b1b]">
                         Book {bookingType} Puja Request
                     </DialogTitle>
                 </DialogHeader>
 
-                <form onSubmit={handleSubmit} className="space-y-4 pt-0">
+                <form onSubmit={handleSubmit} className="p-6 pt-2 space-y-6 overflow-y-auto flex-grow custom-scrollbar">
+                    <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {/* Full Name */}
+                            <div className="space-y-1.5">
+                                <Label htmlFor="name" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">Full Name * / पूरा नाम</Label>
+                                <Input
+                                    id="name"
+                                    required
+                                    value={formData.name}
+                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                    className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {/* Full Name */}
-                        <div className="space-y-1.5">
-                            <Label htmlFor="name" className="text-stone-600 font-bold uppercase text-[10px] tracking-wider">Full Name *</Label>
-                            <Input
-                                id="name"
-                                required
-                                value={formData.name}
-                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="h-10 border-stone-200 focus:ring-orange-500 rounded-xl bg-gray-50/50"
-                            />
+                            {/* Email */}
+                            <div className="space-y-1.5">
+                                <Label htmlFor="email" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">Email Address * / ईमेल</Label>
+                                <Input
+                                    id="email"
+                                    type="email"
+                                    required
+                                    value={formData.email}
+                                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                    className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
                         </div>
 
-                        {/* Email */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {/* WhatsApp Number */}
+                            <div className="space-y-1.5">
+                                <Label htmlFor="mobile" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">WhatsApp Number * / व्हाट्सएप नंबर</Label>
+                                <Input
+                                    id="mobile"
+                                    type="tel"
+                                    required
+                                    placeholder="91XXXXXXXXXX"
+                                    value={formData.mobile}
+                                    onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                                    className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
+
+                            {/* Preferred Date */}
+                            <div className="space-y-1.5">
+                                <Label htmlFor="date" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">Preferred Date * / तिथि चुनें</Label>
+                                <Input
+                                    id="date"
+                                    type="date"
+                                    required
+                                    value={formData.date}
+                                    onPointerDown={(e) => e.stopPropagation()}
+                                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                                    className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {/* No. of Persons */}
+                            <div className="space-y-1.5">
+                                <Label htmlFor="persons" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">No. of Persons</Label>
+                                <Input
+                                    id="persons"
+                                    type="number"
+                                    min="1"
+                                    value={formData.persons}
+                                    onChange={(e) => setFormData({ ...formData, persons: parseInt(e.target.value) })}
+                                    className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
+                                />
+                            </div>
+
+                            {/* Mode (Readonly for info) */}
+                            <div className="space-y-1.5 md:col-span-2">
+                                <Label className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">Puja Mode & Type</Label>
+                                <div className="h-12 flex items-center px-4 bg-orange-100/50 border border-orange-200 rounded-xl text-orange-900 font-semibold text-sm">
+                                    {mode.toUpperCase()} MODE • {bookingType.toUpperCase()}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Gotra / Specific Prayer Purpose */}
                         <div className="space-y-1.5">
-                            <Label htmlFor="email" className="text-stone-600 font-bold uppercase text-[10px] tracking-wider">Email Address *</Label>
-                            <Input
-                                id="email"
-                                type="email"
-                                required
-                                value={formData.email}
-                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                className="h-10 border-stone-200 focus:ring-orange-500 rounded-xl bg-gray-50/50"
+                            <Label htmlFor="purpose" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">Gotra / Specific Prayer Purpose / विशेष अनुरोध</Label>
+                            <textarea
+                                id="purpose"
+                                className="flex min-h-[100px] w-full rounded-xl border border-orange-200 bg-orange-50/30 px-3 py-2 text-sm ring-offset-white placeholder:text-stone-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-none"
+                                placeholder="Mention Gotra, Sankalp or any special wish..."
+                                value={formData.message}
+                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                             />
                         </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {/* WhatsApp Number */}
-                        <div className="space-y-1.5">
-                            <Label htmlFor="mobile" className="text-stone-600 font-bold uppercase text-[10px] tracking-wider">WhatsApp Number *</Label>
-                            <Input
-                                id="mobile"
-                                type="tel"
-                                required
-                                value={formData.mobile}
-                                onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                                className="h-10 border-stone-200 focus:ring-orange-500 rounded-xl bg-gray-50/50"
-                            />
-                        </div>
-
-                        {/* Preferred Date */}
-                        <div className="space-y-1.5">
-                            <Label htmlFor="date" className="text-stone-600 font-bold uppercase text-[10px] tracking-wider">Preferred Date *</Label>
-                            <Input
-                                id="date"
-                                type="date"
-                                required
-                                value={formData.date}
-                                onPointerDown={(e) => e.stopPropagation()}
-                                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                                className="h-10 border-stone-200 focus:ring-orange-500 rounded-xl bg-gray-50/50 text-stone-500"
-                            />
-                        </div>
-                    </div>
-
-                    {/* No. of Persons */}
-                    <div className="space-y-1.5">
-                        <Label htmlFor="persons" className="text-stone-600 font-bold uppercase text-[10px] tracking-wider">No. of Persons</Label>
-                        <Input
-                            id="persons"
-                            type="number"
-                            min="1"
-                            value={formData.persons}
-                            onChange={(e) => setFormData({ ...formData, persons: parseInt(e.target.value) })}
-                            className="h-10 border-stone-200 focus:ring-orange-500 rounded-xl bg-gray-50/50"
-                        />
-                    </div>
-
-                    {/* Gotra / Specific Prayer Purpose */}
-                    <div className="space-y-1.5">
-                        <Label htmlFor="purpose" className="text-stone-600 font-bold uppercase text-[10px] tracking-wider">Gotra / Specific Prayer Purpose</Label>
-                        <textarea
-                            id="purpose"
-                            className="flex min-h-[80px] w-full rounded-xl border border-stone-200 bg-gray-50/50 px-3 py-2 text-sm ring-offset-white placeholder:text-stone-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            placeholder="Mention Gotra or special wish..."
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        />
                     </div>
 
                     <Button
                         type="submit"
-                        className="w-full bg-gradient-to-r from-orange-600 to-red-700 hover:from-orange-700 hover:to-red-800 text-white font-bold py-6 text-lg rounded-full shadow-lg shadow-orange-200 mt-2"
+                        className="w-full bg-gradient-to-r from-[#991b1b] to-red-700 hover:from-red-800 hover:to-red-900 text-white font-bold py-7 text-xl rounded-2xl shadow-xl shadow-red-100 mt-2 transition-all hover:scale-[1.01] active:scale-[0.99]"
                         disabled={isLoading}
                     >
                         {isLoading ? (
-                            <>
-                                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Processing...
-                            </>
+                            <div className="flex items-center gap-2">
+                                <Loader2 className="h-6 w-6 animate-spin" />
+                                Processing Request...
+                            </div>
                         ) : (
-                            "Submit Puja Request"
+                            "Confirm Puja Booking Request"
                         )}
                     </Button>
                 </form>

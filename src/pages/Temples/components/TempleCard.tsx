@@ -51,6 +51,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
                 onClose={handleClose}
                 type="temple"
                 serviceName={temple.name}
+                serviceId={slug}
             />
             <div className="group bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full">
                 {/* Image Container */}
