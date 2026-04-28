@@ -34,7 +34,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
         email: "",
         date: "",
         request: "",
-        termsAccepted: false
+        termsAccepted: true
     });
 
 
@@ -47,8 +47,6 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
 
     useEffect(() => {
         if (isOpen) {
-            setHasReadTC(false);
-            setHasReadPrivacy(false);
             setFormData(prev => ({
                 ...prev,
                 name: user?.name || "",
@@ -66,8 +64,8 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
     }, [isOpen, user, initialRequest]);
 
     const [legalDialog, setLegalDialog] = useState<"tc" | "privacy" | null>(null);
-    const [hasReadTC, setHasReadTC] = useState(false);
-    const [hasReadPrivacy, setHasReadPrivacy] = useState(false);
+    const [hasReadTC, setHasReadTC] = useState(true);
+    const [hasReadPrivacy, setHasReadPrivacy] = useState(true);
 
     useEffect(() => {
         if (legalDialog === "tc") setHasReadTC(true);
@@ -115,7 +113,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                     state: { whatsappLink, returnUrl: window.location.pathname },
                     replace: true
                 });
-                setFormData({ name: "", whatsapp: "", email: "", date: "", request: "", termsAccepted: false });
+                setFormData({ name: "", whatsapp: "", email: "", date: "", request: "", termsAccepted: true });
 
             } else {
                 toast.error("Failed to submit booking.", { description: "Please try again." });
@@ -248,20 +246,13 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                                     </Label>
                                 </div>
 
-                                {(!hasReadTC || !hasReadPrivacy) && (
-                                    <div className="bg-orange-50 border border-orange-100 rounded-lg p-3 flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-orange-600 shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-                                        <p className="text-[11px] text-orange-800 font-semibold leading-tight">
-                                            Please click on the orange links above to read both documents first.
-                                        </p>
-                                    </div>
-                                )}
+
                             </div>
 
                             <Button
                                 type="submit"
-                                disabled={isLoading || !formData.termsAccepted || !hasReadTC || !hasReadPrivacy}
-                                className={`w-full font-bold text-lg h-14 rounded-2xl transition-all duration-300 shadow-lg ${(!formData.termsAccepted || !hasReadTC || !hasReadPrivacy)
+                                disabled={isLoading || !formData.termsAccepted}
+                                className={`w-full font-bold text-lg h-14 rounded-2xl transition-all duration-300 shadow-lg ${(!formData.termsAccepted)
                                     ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                                     : "bg-[#B45309] hover:bg-[#92400e] text-white hover:scale-[1.02] active:scale-[0.98]"
                                     }`}
@@ -272,9 +263,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                                         Submitting...
                                     </div>
                                 ) : (
-                                    (!hasReadTC || !hasReadPrivacy)
-                                        ? "Review Documents to Proceed"
-                                        : "Confirm Booking / बुकिंग की पुष्टि"
+                                    "Confirm Booking / बुकिंग की पुष्टि"
                                 )}
                             </Button>
                         </form>
