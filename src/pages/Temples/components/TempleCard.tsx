@@ -22,7 +22,6 @@ const TempleCard = ({ temple }: TempleCardProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const slug = temple.slug || generateSlug(temple.name, "temple");
-    const slug = generateSlug(temple.slug || temple.name, "temple");
     const isInternational = temple.seoKeywords?.toLowerCase().includes("international");
     const linkPath = isInternational ? `/international-temples/${slug}` : `/temples/${slug}`;
 

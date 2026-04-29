@@ -120,16 +120,16 @@ const connectDB = async () => {
         if (process.env.WHATSAPP_MONGODB_URI) {
             console.log('Attempting WhatsApp MongoDB connection...');
             whatsappDb = mongoose.createConnection(process.env.WHATSAPP_MONGODB_URI);
-            
+
             whatsappDb.on('connected', () => {
                 console.log('✓ WhatsApp MongoDB Connected Successfully');
                 // Initialize WhatsApp models on this connection
                 const WhatsAppLeadSchema = require('../api/models/WhatsAppLead');
                 const ChatHistorySchema = require('../api/models/ChatHistory');
-                
+
                 WhatsAppLead = whatsappDb.model('WhatsAppLead', WhatsAppLeadSchema, 'lead_from_whatsapp');
                 ChatHistory = whatsappDb.model('ChatHistory', ChatHistorySchema, 'chat_history');
-                
+
                 app.set("WhatsAppLead", WhatsAppLead);
                 app.set("ChatHistory", ChatHistory);
             });
@@ -191,7 +191,7 @@ const initializeRoutes = () => {
     });
     app.use('/api/crm/whatsapp', require('../api/routes/whatsapp-crm'));
     app.use('/api/crm/email', require('../api/routes/blastmail'));
-    
+
     // Health Check Endpoint
     app.get('/api/health', (req, res) => {
         res.json({
@@ -353,7 +353,7 @@ if (require.main === module) {
         try {
             await connectDB();
             initializeRoutes();
-            
+
             // Start Newsletter Cron
             const { startNewsletterCron } = require('../scripts/newsletterCron');
             startNewsletterCron();

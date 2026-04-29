@@ -6,8 +6,7 @@ import namanLogo from "@/assets/naman.webp";
 import { useAuth } from "@/context/AuthContext";
 
 import TopBar from "./TopBar";
-import GlobalSearch from "@/components/common/GlobalSearch";
-
+import GlobalSearch from "@/components/common/GlobalSearch";  
 const Header = () => {
   const { isUserAuthenticated, isLoading, logoutUser, user } = useAuth();
   const location = useLocation();
@@ -65,15 +64,12 @@ const Header = () => {
 
             {/* Auth Links */}
             <div className="hidden md:flex items-center gap-2">
-              <a
-                href="https://chat.whatsapp.com/D0jvm94aVqU9rnj0EgVSVI"
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/referral"
                 className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
               >
                 {/* Join Naman Parivaar */} Spread Sanatan Dharma
-                Join Naman Parivaar
-              </a>
+              </Link>
 
               {isLoading ? (
                 // Subtle placeholder while auth is loading
@@ -171,14 +167,12 @@ const Header = () => {
               >
                 <div className="bg-white rounded-xl shadow-xl border border-border py-2 px-1">
                   {/* <Link
-                  <Link
                     to="/astro-naman?service=kundli"
                     className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
                     onClick={() => setIsAstroDropdownOpen(false)}
                   >
                     Kundli
                   </Link> */}
-                  </Link>
                   <Link
                     to="/ai-kundli"
                     className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
@@ -316,14 +310,12 @@ const Header = () => {
                 </Link>
                 <div className="pl-8 flex flex-col gap-1">
                   {/* <Link
-                  <Link
                     to="/astro-naman?service=kundli"
                     className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Kundli
                   </Link> */}
-                  </Link>
                   <Link
                     to="/ai-kundli"
                     className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
