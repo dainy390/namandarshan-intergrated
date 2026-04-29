@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Heart, MessageCircle, Share2, Music, Volume2, VolumeX, Play, Loader2, Edit3, X } from "lucide-react";
+import { Heart, MessageCircle, Share2, Music, Volume2, VolumeX, Play, Loader2, Edit3, X, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getApiUrl } from "@/utils/api";
 import CommentSection from "./CommentSection";
@@ -23,27 +23,36 @@ interface ShortVideoProps {
     onEnded: () => void;
     currentUserId?: string | null;
     onEdit?: (short: any) => void;
+    onDelete?: (id: string) => void;
     isEditing?: boolean;
     onInteraction?: () => void;
+    isMuted?: boolean;
+    onToggleMute?: () => void;
 }
 
-const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, onEdit, isEditing, onInteraction }) => {
+const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, onEdit, onDelete, isEditing, onInteraction, isMuted = true, onToggleMute }) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
-    const [isMuted, setIsMuted] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [showComments, setShowComments] = useState(false);
-    
+
     // Internal state for reactive updates
     const [likes, setLikes] = useState(short.likes || 0);
     const [isLiked, setIsLiked] = useState(false);
     const [localComments, setLocalComments] = useState(short.comments || []);
     const [isLoading, setIsLoading] = useState(true);
 
+    // Sync muted state directly to video element due to React quirks
+    useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.muted = isMuted;
+        }
+    }, [isMuted]);
+
     const isOwner = currentUserId && (short.userId === currentUserId);
 
-    const resolvedVideoUrl = short.videoUrl?.startsWith('http') 
-        ? short.videoUrl 
+    const resolvedVideoUrl = short.videoUrl?.startsWith('http')
+        ? short.videoUrl
         : (short.videoUrl ? getApiUrl(short.videoUrl) : "");
 
     useEffect(() => {
@@ -61,11 +70,9 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
         const callback = (entries: IntersectionObserverEntry[]) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    videoRef.current?.play().catch(() => {});
-                    setIsPlaying(true);
+                    videoRef.current?.play().catch(() => { setIsPlaying(false); });
                 } else {
                     videoRef.current?.pause();
-                    setIsPlaying(false);
                 }
             });
         };
@@ -86,7 +93,7 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
         e.stopPropagation();
         onInteraction?.();
         const action = isLiked ? 'unlike' : 'like';
-        
+
         // Optimistic UI
         setIsLiked(!isLiked);
         setLikes(prev => isLiked ? prev - 1 : prev + 1);
@@ -97,7 +104,7 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ action })
             });
-            
+
             if (!response.ok) {
                 // Revert
                 setIsLiked(isLiked);
@@ -159,20 +166,22 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
                 className={`w-full h-full object-contain cursor-pointer transition-opacity duration-700 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
                 onClick={togglePlay}
                 onWaiting={() => setIsLoading(true)}
-                onPlaying={() => setIsLoading(false)}
+                onPlaying={() => { setIsLoading(false); setIsPlaying(true); }}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
                 onLoadedData={() => setIsLoading(false)}
                 onCanPlay={() => setIsLoading(false)}
                 onLoadedMetadata={() => setIsLoading(false)}
                 onError={() => setIsLoading(false)}
             />
-            
+
             {isLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-zinc-900/40 backdrop-blur-sm">
                     <div className="w-12 h-12 border-4 border-sacred-orange border-t-transparent rounded-full animate-spin" />
                     <span className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em] animate-pulse">Divine Content Loading...</span>
                 </div>
             )}
-            
+
             {!isPlaying && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
@@ -186,97 +195,102 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
             {/* Right Action Sidebar */}
             {!isEditing && (
                 <div className="absolute right-4 bottom-24 flex flex-col gap-6 items-center z-20 pointer-events-auto">
-                {isOwner && (
+                    {isOwner && (
+                        <>
+                        <div className="flex flex-col items-center gap-1">
+                            <Button
+                                size="icon"
+                                variant="ghost"
+                                className="h-14 w-14 rounded-full bg-sacred-orange/20 backdrop-blur-xl border-2 border-sacred-orange/30 text-sacred-orange hover:bg-sacred-orange/40"
+                                onClick={(e) => { e.stopPropagation(); onEdit?.(short); }}
+                            >
+                                <Edit3 className="w-8 h-8" />
+                            </Button>
+                            <span className="text-sacred-orange text-[11px] font-black uppercase tracking-tighter shadow-sm">Edit</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Button 
+                                size="icon" 
+                                variant="ghost" 
+                                className="h-14 w-14 rounded-full bg-red-500/20 backdrop-blur-xl border-2 border-red-500/30 text-red-500 hover:bg-red-500/40"
+                                onClick={(e) => { e.stopPropagation(); onDelete?.(short._id || short.id || ""); }}
+                            >
+                                <Trash2 className="w-8 h-8" />
+                            </Button>
+                            <span className="text-red-500 text-[11px] font-black uppercase tracking-tighter shadow-sm">Delete</span>
+                        </div>
+                        </>
+                    )}
+
                     <div className="flex flex-col items-center gap-1">
-                        <Button 
-                            size="icon" 
-                            variant="ghost" 
-                            className="h-14 w-14 rounded-full bg-sacred-orange/20 backdrop-blur-xl border-2 border-sacred-orange/30 text-sacred-orange hover:bg-sacred-orange/40"
-                            onClick={(e) => { e.stopPropagation(); onEdit?.(short); }}
+                        <Button
+                            size="icon"
+                            variant="ghost"
+                            className={`h-14 w-14 rounded-full bg-black/30 backdrop-blur-xl border-2 border-white/10 hover:bg-white/20 ${isLiked ? 'text-red-500 border-red-500/50' : 'text-white'}`}
+                            onClick={handleLike}
                         >
-                            <Edit3 className="w-8 h-8" />
+                            <Heart className={`w-8 h-8 ${isLiked ? 'fill-current' : ''}`} />
                         </Button>
-                        <span className="text-sacred-orange text-[11px] font-black uppercase tracking-tighter shadow-sm">Edit</span>
+                        <span className="text-white text-[13px] font-black shadow-sm">{likes}</span>
                     </div>
-                )}
 
-                <div className="flex flex-col items-center gap-1">
-                    <Button 
-                        size="icon" 
-                        variant="ghost" 
-                        className={`h-14 w-14 rounded-full bg-black/30 backdrop-blur-xl border-2 border-white/10 hover:bg-white/20 ${isLiked ? 'text-red-500 border-red-500/50' : 'text-white'}`}
-                        onClick={handleLike}
-                    >
-                        <Heart className={`w-8 h-8 ${isLiked ? 'fill-current' : ''}`} />
-                    </Button>
-                    <span className="text-white text-[13px] font-black shadow-sm">{likes}</span>
-                </div>
+                    <div className="flex flex-col items-center gap-1">
+                        <Button
+                            size="icon"
+                            variant="ghost"
+                            className={`h-14 w-14 rounded-full bg-black/30 backdrop-blur-xl border-2 border-white/10 hover:bg-white/20 ${showComments ? 'text-sacred-orange border-sacred-orange/50' : 'text-white'}`}
+                            onClick={(e) => { e.stopPropagation(); setShowComments(!showComments); onInteraction?.(); }}
+                        >
+                            <MessageCircle className="w-8 h-8" />
+                        </Button>
+                        <span className="text-white text-[13px] font-black shadow-sm">{localComments.length}</span>
+                    </div>
 
-                <div className="flex flex-col items-center gap-1">
-                    <Button 
-                        size="icon" 
-                        variant="ghost" 
-                        className={`h-14 w-14 rounded-full bg-black/30 backdrop-blur-xl border-2 border-white/10 hover:bg-white/20 ${showComments ? 'text-sacred-orange border-sacred-orange/50' : 'text-white'}`}
-                        onClick={(e) => { e.stopPropagation(); setShowComments(!showComments); onInteraction?.(); }}
-                    >
-                        <MessageCircle className="w-8 h-8" />
-                    </Button>
-                    <span className="text-white text-[13px] font-black shadow-sm">{localComments.length}</span>
-                </div>
+                    <div className="flex flex-col items-center gap-1">
+                        <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-14 w-14 rounded-full bg-black/30 backdrop-blur-xl border-2 border-white/10 text-white hover:bg-white/20"
+                            onClick={handleShare}
+                        >
+                            <Share2 className="w-8 h-8" />
+                        </Button>
+                        <span className="text-white text-[11px] font-black uppercase tracking-tighter">Share</span>
+                    </div>
 
-                <div className="flex flex-col items-center gap-1">
-                    <Button 
-                        size="icon" 
-                        variant="ghost" 
-                        className="h-14 w-14 rounded-full bg-black/30 backdrop-blur-xl border-2 border-white/10 text-white hover:bg-white/20"
-                        onClick={handleShare}
-                    >
-                        <Share2 className="w-8 h-8" />
-                    </Button>
-                    <span className="text-white text-[11px] font-black uppercase tracking-tighter">Share</span>
-                </div>
-
-                <Button 
-                    size="icon" 
-                    variant="ghost" 
-                    className="h-10 w-10 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white"
-                    onClick={(e) => { e.stopPropagation(); setIsMuted(!isMuted); }}
-                >
-                    {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-                </Button>
                 </div>
             )}
 
             {/* Bottom Info Section */}
             {!isEditing && (
                 <div className="absolute bottom-0 left-0 right-0 p-8 z-20 pointer-events-none">
-                <div className="flex items-center gap-4 mb-4 pointer-events-auto">
-                    <div className="w-12 h-12 rounded-full bg-sacred-orange border-2 border-white flex items-center justify-center text-white font-black text-xl">
-                        {(short.userName || "ॐ").charAt(0)}
+                    <div className="flex items-center gap-4 mb-4 pointer-events-auto">
+                        <div className="w-12 h-12 rounded-full bg-sacred-orange border-2 border-white flex items-center justify-center text-white font-black text-xl">
+                            {(short.userName || "ॐ").charAt(0)}
+                        </div>
+                        <span className="text-white font-black text-xl drop-shadow-lg">{short.userName || "Sacred Devotee"}</span>
                     </div>
-                    <span className="text-white font-black text-xl drop-shadow-lg">{short.userName || "Sacred Devotee"}</span>
-                </div>
-                <p 
-                    className="text-white/90 text-base font-medium mb-4 line-clamp-2 max-w-[85%] pointer-events-auto cursor-pointer hover:text-white transition-colors"
-                    onClick={(e) => { e.stopPropagation(); setShowComments(true); }}
-                >
-                    {short.description}
-                </p>
+                    <p
+                        className="text-white/90 text-base font-medium mb-4 line-clamp-2 max-w-[85%] pointer-events-auto cursor-pointer hover:text-white transition-colors"
+                        onClick={(e) => { e.stopPropagation(); setShowComments(true); }}
+                    >
+                        {short.description}
+                    </p>
                 </div>
             )}
 
             {/* Comments Overlay */}
             {showComments && (
-                <div 
+                <div
                     className="absolute inset-0 z-[40] bg-black/60 backdrop-blur-md animate-in slide-in-from-bottom duration-300 pointer-events-auto"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className="absolute inset-x-0 bottom-0 h-[75%] bg-white rounded-t-[40px] p-6 shadow-2xl flex flex-col">
                         <div className="flex items-center justify-between mb-6">
                             <h3 className="text-xl font-black text-gray-900 tracking-tight">Divine Comments</h3>
-                            <Button 
-                                variant="ghost" 
-                                size="icon" 
+                            <Button
+                                variant="ghost"
+                                size="icon"
                                 className="rounded-full hover:bg-orange-50 text-gray-400 h-10 w-10"
                                 onClick={() => setShowComments(false)}
                             >
@@ -284,7 +298,7 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
                             </Button>
                         </div>
                         <div className="flex-1 overflow-y-auto hide-scrollbar">
-                            <CommentSection 
+                            <CommentSection
                                 postId={short._id || short.id || ""}
                                 postOwnerId={short.userId}
                                 currentUserId={currentUserId}
@@ -306,13 +320,15 @@ interface ShortsViewerProps {
     onClose?: () => void;
     currentUserId?: string | null;
     onEdit?: (short: any) => void;
+    onDelete?: (id: string) => void;
     isEditing?: boolean;
 }
 
-const ShortsViewer: React.FC<ShortsViewerProps> = ({ shorts = [], initialIndex = 0, onClose, currentUserId, onEdit, isEditing }) => {
+const ShortsViewer: React.FC<ShortsViewerProps> = ({ shorts = [], initialIndex = 0, onClose, currentUserId, onEdit, onDelete, isEditing }) => {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const [isReady, setIsReady] = useState(false);
     const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
+    const [globalIsMuted, setGlobalIsMuted] = useState(false); // Play with sound by default inside viewer
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -329,7 +345,7 @@ const ShortsViewer: React.FC<ShortsViewerProps> = ({ shorts = [], initialIndex =
     const handleVideoEnded = (index: number) => {
         if (!isAutoScrollPaused && scrollContainerRef.current && index < shorts.length - 1) {
             const container = scrollContainerRef.current;
-            container.scrollBy({ top: container.clientHeight, behavior: 'smooth' });
+            container.scrollTo({ top: (index + 1) * container.clientHeight, behavior: 'smooth' });
         }
     };
 
@@ -339,10 +355,10 @@ const ShortsViewer: React.FC<ShortsViewerProps> = ({ shorts = [], initialIndex =
         <div className={`fixed inset-0 ${isEditing ? 'z-[40]' : 'z-[60]'} flex items-center justify-center bg-black/95 backdrop-blur-2xl animate-in fade-in duration-300 ${isEditing ? 'pointer-events-none' : ''}`}>
             {/* Close Button */}
             {!isEditing && (
-                <Button 
+                <Button
                     onClick={(e) => { e.stopPropagation(); onClose?.(); }}
-                    variant="ghost" 
-                    size="icon" 
+                    variant="ghost"
+                    size="icon"
                     className="absolute top-6 right-6 z-[70] text-white hover:bg-white/20 rounded-full h-12 w-12 bg-black/20 backdrop-blur-sm"
                 >
                     <X className="w-8 h-8" />
@@ -350,24 +366,27 @@ const ShortsViewer: React.FC<ShortsViewerProps> = ({ shorts = [], initialIndex =
             )}
 
             <div className="relative w-full max-w-[450px] h-[95vh] lg:h-[90vh] bg-black lg:rounded-[40px] overflow-hidden border-x lg:border-[4px] border-white/10 shadow-2xl">
-                <div 
+                <div
                     ref={scrollContainerRef}
                     className="w-full h-full overflow-y-scroll snap-y snap-mandatory hide-scrollbar"
                     style={{ visibility: isReady ? 'visible' : 'hidden' }}
                 >
                     {shorts.map((short, index) => (
-                        <ShortVideo 
-                            key={short._id || short.id || index} 
-                            short={short} 
+                        <ShortVideo
+                            key={short._id || short.id || index}
+                            short={short}
                             onEnded={() => handleVideoEnded(index)}
                             currentUserId={currentUserId}
                             onEdit={onEdit}
+                            onDelete={onDelete}
                             isEditing={isEditing}
                             onInteraction={() => setIsAutoScrollPaused(true)}
+                            isMuted={globalIsMuted}
+                            onToggleMute={() => setGlobalIsMuted(!globalIsMuted)}
                         />
                     ))}
                 </div>
-                
+
                 {!isReady && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black">
                         <Loader2 className="w-10 h-10 text-sacred-orange animate-spin" />

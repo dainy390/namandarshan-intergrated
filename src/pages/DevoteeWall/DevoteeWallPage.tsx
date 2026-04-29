@@ -502,15 +502,15 @@ const DevoteeWallPage: React.FC = () => {
                                     <div className="flex flex-col gap-1">
                                         <div className="relative w-full md:w-64 group">
                                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-sacred-orange transition-colors" />
-                                            <Input 
-                                                type="text" 
+                                            <Input
+                                                type="text"
                                                 placeholder="Search sacred stories..."
                                                 value={searchQuery}
                                                 onChange={(e) => setSearchQuery(e.target.value)}
                                                 className="pl-11 h-12 rounded-2xl border-orange-100 bg-white/50 focus:bg-white focus:ring-4 focus:ring-sacred-orange/10 transition-all font-medium"
                                             />
                                             {searchQuery && (
-                                                <button 
+                                                <button
                                                     onClick={() => setSearchQuery("")}
                                                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-100 text-gray-400"
                                                 >
@@ -558,7 +558,7 @@ const DevoteeWallPage: React.FC = () => {
                                     posts
                                         .filter(post => {
                                             const query = searchQuery.toLowerCase().trim();
-                                            const matchesSearch = !query || 
+                                            const matchesSearch = !query ||
                                                 (post.description?.toLowerCase().includes(query)) ||
                                                 (post.comment?.toLowerCase().includes(query)) ||
                                                 (post.userName?.toLowerCase().includes(query)) ||
@@ -577,30 +577,49 @@ const DevoteeWallPage: React.FC = () => {
                                             const isShort = post.videoUrl || post.mediaType === 'video';
                                             if (isShort && (activeTab === "all" || activeTab === "shorts")) {
                                                 return (
-                                                    <ShortCard
-                                                        key={post.id}
-                                                        post={post}
-                                                        variant={activeTab === 'shorts' ? 'grid' : 'wide'}
-                                                        onDelete={(id) => setPostToDelete(id)}
-                                                        onEdit={handleEditStart}
-                                                        onLike={() => handleLike(post.id)}
-                                                        onCommentToggle={() => toggleComments(post.id)}
-                                                        isCommentsExpanded={expandedComments.has(post.id)}
-                                                        onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
-                                                        onCommentDeleted={(commentId) => {
-                                                            setPosts(prev => prev.map(p => {
-                                                                if (p.id !== post.id) return p;
-                                                                return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
-                                                            }));
-                                                        }}
-                                                        onShare={() => handleShare(post)}
-                                                        onPopOut={() => {
-                                                            const videoPosts = posts.filter(p => p.videoUrl || p.mediaType === 'video');
-                                                            const index = videoPosts.findIndex(p => p.id === post.id);
-                                                            setActivePopOutIndex(index >= 0 ? index : 0);
-                                                        }}
-                                                        currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
-                                                    />
+                                                    <div key={post.id} className="space-y-4">
+                                                        <ShortCard
+                                                            post={post}
+                                                            variant={activeTab === 'shorts' ? 'grid' : 'wide'}
+                                                            onDelete={(id) => setPostToDelete(id)}
+                                                            onEdit={handleEditStart}
+                                                            onLike={() => handleLike(post.id)}
+                                                            onCommentToggle={() => toggleComments(post.id)}
+                                                            isCommentsExpanded={expandedComments.has(post.id)}
+                                                            onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                            onCommentDeleted={(commentId) => {
+                                                                setPosts(prev => prev.map(p => {
+                                                                    if (p.id !== post.id) return p;
+                                                                    return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
+                                                                }));
+                                                            }}
+                                                            onShare={() => handleShare(post)}
+                                                            onPopOut={() => {
+                                                                const videoPosts = posts.filter(p => p.videoUrl || p.mediaType === 'video');
+                                                                const index = videoPosts.findIndex(p => p.id === post.id);
+                                                                setActivePopOutIndex(index >= 0 ? index : 0);
+                                                            }}
+                                                            currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
+                                                            isBackgroundPaused={activePopOutIndex !== null}
+                                                        />
+                                                        {expandedComments.has(post.id) && activeTab !== 'shorts' && (
+                                                            <div className="bg-white rounded-[32px] p-6 shadow-sm border border-orange-50 mt-[-20px] pt-10">
+                                                                <CommentSection
+                                                                    postId={post.id}
+                                                                    postOwnerId={post.userId}
+                                                                    currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
+                                                                    initialComments={Array.isArray(post.comments) ? post.comments : []}
+                                                                    onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                                    onCommentDeleted={(commentId) => {
+                                                                        setPosts(prev => prev.map(p => {
+                                                                            if (p.id !== post.id) return p;
+                                                                            return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
+                                                                        }));
+                                                                    }}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </div>
                                                 );
                                             }
                                             return (
@@ -775,7 +794,7 @@ const DevoteeWallPage: React.FC = () => {
             <Footer />
 
             <AlertDialog open={!!postToDelete} onOpenChange={() => setPostToDelete(null)}>
-                <AlertDialogContent className="rounded-[32px] border-none shadow-2xl p-8 max-w-md">
+                <AlertDialogContent className="rounded-[32px] border-none shadow-2xl p-8 max-w-md z-[100]">
                     <AlertDialogHeader>
                         <AlertDialogTitle className="text-2xl font-black text-gray-900 tracking-tight mb-2">
                             Delete Spiritual Story?
@@ -824,6 +843,7 @@ const DevoteeWallPage: React.FC = () => {
                     onClose={() => setActivePopOutIndex(null)}
                     currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
                     onEdit={handleEditStart}
+                    onDelete={(id) => setPostToDelete(id)}
                     isEditing={!!postToEdit}
                 />
             )}

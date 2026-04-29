@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, Heart, MessageCircle, Share2, MapPin, Loader2, Volume2, VolumeX } from 'lucide-react';
+import { Play, Heart, MessageCircle, Share2, MapPin, Loader2, Volume2, VolumeX, MoreHorizontal, Edit3, Trash2 } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { getApiUrl } from '@/utils/api';
 
@@ -18,6 +20,7 @@ interface ShortCardProps {
     onToggleMute?: (muted: boolean) => void;
     isMuted?: boolean;
     variant?: 'grid' | 'wide';
+    isBackgroundPaused?: boolean;
 }
 
 const ShortCard: React.FC<ShortCardProps> = ({ 
@@ -25,8 +28,12 @@ const ShortCard: React.FC<ShortCardProps> = ({
     onPopOut, 
     onLike, 
     onCommentToggle,
+    onEdit,
+    onDelete,
     onShare,
-    variant = 'grid' 
+    currentUserId,
+    variant = 'grid',
+    isBackgroundPaused = false
 }) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -39,6 +46,13 @@ const ShortCard: React.FC<ShortCardProps> = ({
     const resolvedVideoUrl = post.videoUrl?.startsWith('http')
         ? post.videoUrl
         : (post.videoUrl ? getApiUrl(post.videoUrl) : "");
+
+    // Sync muted state directly to video element due to React quirks
+    useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.muted = isMuted;
+        }
+    }, [isMuted]);
 
     // Intersection Observer for Smart Autoplay
     useEffect(() => {
@@ -56,7 +70,7 @@ const ShortCard: React.FC<ShortCardProps> = ({
         const callback = (entries: IntersectionObserverEntry[]) => {
             entries.forEach((entry) => {
                 if (videoRef.current) {
-                    if (entry.isIntersecting) {
+                    if (entry.isIntersecting && !isBackgroundPaused) {
                         videoRef.current.play().catch(() => {
                             // Autoplay might be blocked by browser
                             setIsPlaying(false);
@@ -75,7 +89,7 @@ const ShortCard: React.FC<ShortCardProps> = ({
         return () => {
             if (videoRef.current) observer.unobserve(videoRef.current);
         };
-    }, [resolvedVideoUrl]);
+    }, [resolvedVideoUrl, isBackgroundPaused]);
 
     const handleInteraction = (e: React.MouseEvent | React.TouchEvent) => {
         e.stopPropagation();
@@ -161,17 +175,45 @@ const ShortCard: React.FC<ShortCardProps> = ({
                 {/* Content Section */}
                 <div className="flex-1 p-8 flex flex-col justify-between bg-white">
                     <div>
-                        <div className="flex items-center gap-4 mb-6">
-                            <div className="w-12 h-12 rounded-2xl bg-sacred-orange/10 flex items-center justify-center text-sacred-orange font-bold text-xl border border-sacred-orange/20 shadow-sm">
-                                {post.userName?.charAt(0) || "ॐ"}
-                            </div>
-                            <div>
-                                <h3 className="font-black text-gray-900 tracking-tight">{post.userName}</h3>
-                                <div className="flex items-center text-[11px] text-gray-400 font-bold uppercase tracking-wider gap-1">
-                                    <MapPin className="w-3 h-3 text-sacred-orange" />
-                                    {post.location || "Sacred Space"}
+                        <div className="flex items-center justify-between mb-6">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 rounded-2xl bg-sacred-orange/10 flex items-center justify-center text-sacred-orange font-bold text-xl border border-sacred-orange/20 shadow-sm">
+                                    {post.userName?.charAt(0) || "ॐ"}
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-gray-900 tracking-tight">{post.userName}</h3>
+                                    <div className="flex items-center text-[11px] text-gray-400 font-bold uppercase tracking-wider gap-1">
+                                        <MapPin className="w-3 h-3 text-sacred-orange" />
+                                        {post.location || "Sacred Space"}
+                                    </div>
                                 </div>
                             </div>
+
+                            {(currentUserId === post.userId) && (
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button variant="ghost" size="icon" className="text-gray-400 rounded-full hover:bg-orange-50 outline-none">
+                                            <MoreHorizontal className="w-5 h-5" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end" className="w-48 p-2 rounded-2xl border-orange-50 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+                                        <DropdownMenuItem
+                                            onClick={() => onEdit?.(post)}
+                                            className="flex items-center gap-2 p-3 text-sm font-bold text-gray-700 hover:text-sacred-orange rounded-xl focus:bg-orange-50 cursor-pointer"
+                                        >
+                                            <Edit3 className="w-4 h-4" />
+                                            Edit Reflection
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem
+                                            onClick={() => onDelete?.(post.id || post._id)}
+                                            className="flex items-center gap-2 p-3 text-sm font-bold text-red-500 hover:text-red-600 rounded-xl focus:bg-red-50 cursor-pointer"
+                                        >
+                                            <Trash2 className="w-4 h-4" />
+                                            Delete Forever
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            )}
                         </div>
                         <p className="text-gray-600 leading-relaxed text-sm line-clamp-4 font-medium italic">
                             "{post.description || post.comment}"
