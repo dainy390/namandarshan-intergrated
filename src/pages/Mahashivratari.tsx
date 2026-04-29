@@ -562,6 +562,7 @@ const Mahashivratri = () => {
         title="Mahashivratri Special Darshan"
         type="darshan"
         serviceName="Mahashivratri Priority Darshan"
+        serviceId="mahashivratari"
       />
 
       <Footer />

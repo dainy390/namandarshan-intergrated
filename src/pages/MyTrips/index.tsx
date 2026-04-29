@@ -103,7 +103,7 @@ const MyTrips = () => {
         <div className="min-h-screen flex flex-col bg-slate-50">
             <SEO title="My Account" />
             <Header />
-            <main className="flex-grow pt-40 md:pt-48 container mx-auto px-4 pb-12">
+            <main className="flex-grow pt-52 md:pt-60 container mx-auto px-4 pb-12">
                 <div className="flex justify-between items-center mb-8">
                     <div>
                         <h1 className="text-3xl font-display font-bold text-primary">My Dashboard</h1>
@@ -250,10 +250,26 @@ const MyTrips = () => {
                                                 )}
                                             </div>
                                         </div>
-                                        <div className="flex items-center self-start md:self-auto">
+                                        <div className="flex flex-col md:flex-row items-center gap-3 self-start md:self-auto">
                                             <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusDetails.style}`}>
                                                 {statusDetails.label}
                                             </span>
+                                            {booking.serviceId && (
+                                                <Button
+                                                    variant="outline"
+                                                    size="sm"
+                                                    className="text-xs h-8 font-bold border-primary text-primary hover:bg-primary hover:text-white transition-all rounded-full"
+                                                    onClick={() => {
+                                                        const type = booking.type?.toLowerCase();
+                                                        const path = (type === 'yatra' || type === 'package') 
+                                                            ? `/${booking.serviceId}` 
+                                                            : `/${type}/${booking.serviceId}`;
+                                                        navigate(path);
+                                                    }}
+                                                >
+                                                    View Service
+                                                </Button>
+                                            )}
                                         </div>
                                     </div>
                                 );

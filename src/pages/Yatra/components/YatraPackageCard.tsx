@@ -43,6 +43,7 @@ const YatraPackageCard = ({ title, image, duration, location, description, slug 
                 onClose={handleClose}
                 type="yatra"
                 serviceName={title}
+                serviceId={uniqueId.startsWith('/') ? uniqueId.substring(1) : uniqueId}
             />
             {/* Naman Darshan Style Card */}
             <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full group">

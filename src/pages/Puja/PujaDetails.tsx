@@ -334,6 +334,7 @@ const PujaDetails = () => {
                 mode={bookingMode}
                 bookingType={bookingType}
                 pujaTitle={puja.title}
+                serviceId={slug}
             />
             <Footer />
         </div>
