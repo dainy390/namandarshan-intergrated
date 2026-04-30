@@ -116,7 +116,7 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
                     </DialogClose>
                 </div>
 
-                <div className="p-8 space-y-6">
+                <div className="p-8 space-y-6 overflow-y-auto custom-scrollbar">
                     {/* Seva Display */}
                     <div className="bg-orange-50 border border-dashed border-orange-300 rounded-2xl p-4 text-center">
                         <p className="text-orange-900 font-bold text-base">
