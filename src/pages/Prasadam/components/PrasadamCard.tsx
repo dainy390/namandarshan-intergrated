@@ -225,7 +225,10 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
 
                 <div className="mt-auto pt-4">
                     <Button
-                        onClick={() => navigate(`/prasadam/${generateSlug(slug || title, "prasadam")}`)}
+                        onClick={() => {
+                            const urlSlug = slug ? slug : generateSlug(title, "prasadam");
+                            navigate(`/prasadam/${urlSlug}`);
+                        }}
                         className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-6 rounded-full shadow-md hover:shadow-lg transition-all"
                     >
                         Order Prasadam

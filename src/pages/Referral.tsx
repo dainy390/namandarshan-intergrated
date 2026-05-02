@@ -13,6 +13,7 @@ import { getApiUrl } from "@/utils/api";
 import { Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import namanLogo from "@/assets/naman.webp";
+import DevotionSlider from "@/components/referral/DevotionSlider";
 
 const Referral = () => {
 
@@ -307,6 +308,7 @@ const Referral = () => {
                 </div>
 
 
+                <DevotionSlider />
                 {/* Advantage Section (New) */}
                 <div className="py-24 bg-gradient-to-br from-orange-50 via-white to-gold/10 relative">
                     <div className="absolute inset-0 opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'url("/pattern.svg")' }}></div>

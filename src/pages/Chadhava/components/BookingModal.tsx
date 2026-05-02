@@ -118,28 +118,28 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
 
                 <div className="p-8 space-y-6">
                     {/* Seva Display */}
-                    <div className="bg-orange-50 border border-dashed border-orange-300 rounded-2xl p-4 text-center">
-                        <p className="text-orange-900 font-bold text-base">
+                    <div className="bg-[#FFF8F1] border border-dashed border-[#FDBA74] rounded-2xl p-4 text-center mx-1">
+                        <p className="text-[#9A3412] font-bold text-lg">
                             Selected Seva: {selectedOffering?.name}
                         </p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                        <div className="space-y-4">
-                            <div className="space-y-1.5">
-                                <Label htmlFor="name" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Yajman Name (Devotee Name)*</Label>
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        <div className="space-y-4 px-1">
+                            <div className="space-y-2">
+                                <Label htmlFor="name" className="text-[#9A3412] font-extrabold text-[12px] uppercase tracking-wide">Yajman Name (Devotee Name)*</Label>
                                 <Input
                                     id="name"
                                     required
                                     value={formData.name}
                                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                     placeholder="Full Name / पूरा नाम"
-                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                    className="h-12 text-base border-[#FED7AA] focus:ring-[#FB923C] focus:border-[#FB923C] rounded-xl bg-white placeholder:text-gray-400 font-medium"
                                 />
                             </div>
 
-                            <div className="space-y-1.5">
-                                <Label htmlFor="whatsapp" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">WhatsApp Number*</Label>
+                            <div className="space-y-2">
+                                <Label htmlFor="whatsapp" className="text-[#9A3412] font-extrabold text-[12px] uppercase tracking-wide">WhatsApp Number*</Label>
                                 <Input
                                     id="whatsapp"
                                     required
@@ -147,12 +147,12 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
                                     value={formData.whatsapp}
                                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                                     placeholder="91XXXXXXXXXX"
-                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                    className="h-12 text-base border-[#FED7AA] focus:ring-[#FB923C] focus:border-[#FB923C] rounded-xl bg-white placeholder:text-gray-400 font-medium"
                                 />
                             </div>
 
-                            <div className="space-y-1.5">
-                                <Label htmlFor="email" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Email Address*</Label>
+                            <div className="space-y-2">
+                                <Label htmlFor="email" className="text-[#9A3412] font-extrabold text-[12px] uppercase tracking-wide">Email Address*</Label>
                                 <Input
                                     id="email"
                                     required
@@ -160,29 +160,29 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                     placeholder="your@email.com"
-                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                    className="h-12 text-base border-[#FED7AA] focus:ring-[#FB923C] focus:border-[#FB923C] rounded-xl bg-white placeholder:text-gray-400 font-medium"
                                 />
                             </div>
 
-                            <div className="space-y-1.5">
-                                <Label htmlFor="gotra" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Gotra (Optional)</Label>
+                            <div className="space-y-2">
+                                <Label htmlFor="gotra" className="text-[#9A3412] font-extrabold text-[12px] uppercase tracking-wide">Gotra (Optional)</Label>
                                 <Input
                                     id="gotra"
                                     value={formData.gotra}
                                     onChange={(e) => setFormData({ ...formData, gotra: e.target.value })}
                                     placeholder="Gotra / गोत्र (If known)"
-                                    className="h-12 text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30"
+                                    className="h-12 text-base border-[#FED7AA] focus:ring-[#FB923C] focus:border-[#FB923C] rounded-xl bg-white placeholder:text-gray-400 font-medium"
                                 />
                             </div>
 
-                            <div className="space-y-1.5">
-                                <Label htmlFor="message" className="text-orange-800 font-bold text-[11px] uppercase tracking-wider ml-1">Special Prayer / Message</Label>
+                            <div className="space-y-2">
+                                <Label htmlFor="message" className="text-[#9A3412] font-extrabold text-[12px] uppercase tracking-wide">Special Prayer / Message</Label>
                                 <Textarea
                                     id="message"
                                     value={formData.message}
                                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                     placeholder="Any specific wish or family names..."
-                                    className="min-h-[80px] text-base border-orange-200 focus:ring-orange-500 focus:border-orange-500 rounded-xl bg-orange-50/30 resize-none py-3"
+                                    className="min-h-[80px] text-base border-[#FED7AA] focus:ring-[#FB923C] focus:border-[#FB923C] rounded-xl bg-white resize-none py-3 placeholder:text-gray-400 font-medium"
                                 />
                             </div>
                         </div>

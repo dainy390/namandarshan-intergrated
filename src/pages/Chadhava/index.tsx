@@ -60,7 +60,8 @@ const Chadhava = () => {
     });
 
     const handleBook = (offering: Offering) => {
-        navigate(`/chadhava/${generateSlug(offering.slug || offering.name, "chadhava")}`);
+        const urlSlug = offering.slug ? offering.slug : generateSlug(offering.name, "chadhava");
+        navigate(`/chadhava/${urlSlug}`);
     };
 
     const handleSubmit = (e: React.FormEvent) => {

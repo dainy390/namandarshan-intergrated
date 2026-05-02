@@ -149,7 +149,7 @@ const ChadhavaDetails = () => {
                         {/* Seva Inclusions */}
                         {offering.features && (
                             <div className="space-y-4">
-                                <h3 className="font-display text-xl font-bold text-gray-900">Seva Inclusions</h3>
+                                <h2 className="font-display text-xl font-bold text-gray-900">What This Seva Includes</h2>
                                 <div className="border border-dashed border-gray-300 rounded-xl p-6">
                                     <div className="space-y-4">
                                         {offering.features.map((feature, idx) => (
@@ -183,9 +183,9 @@ const ChadhavaDetails = () => {
                             <div className="bg-[#FFF5F1] border-l-4 border-[#EA580C] rounded-r-xl p-6 mt-8">
                                 <div className="flex items-center gap-2 mb-4">
                                     <span className="text-[#EA580C] font-bold text-2xl">ॐ</span>
-                                    <h3 className="font-display text-lg font-bold text-[#9A3412] uppercase tracking-wide">
-                                        POWER OF {offering.name.split(' ')[0].toUpperCase()}
-                                    </h3>
+                                    <h2 className="font-display text-xl font-bold text-[#9A3412]">
+                                        Spiritual Significance of {offering.name}
+                                    </h2>
                                 </div>
                                 <div className="space-y-4">
                                     {offering.significance.map((item, idx) => (
@@ -222,31 +222,6 @@ const ChadhavaDetails = () => {
                 {/* Description & Significance (Full Width Below) */}
 
 
-                {/* Other Offerings / Related */}
-                <div className="mt-24 pt-16 border-t border-gray-100">
-                    <h2 className="font-display text-3xl font-bold text-center text-gray-900 mb-12">Other Sacred Offerings</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {allOfferings
-                            .filter(o => o.id !== offering.id)
-                            .map(item => (
-                                <div
-                                    key={item.id}
-                                    className="group cursor-pointer"
-                                    onClick={() => navigate(`/chadhava/${item.id}`)}
-                                >
-                                    <div className="overflow-hidden rounded-xl mb-4 aspect-video">
-                                        <img
-                                            src={item.image}
-                                            alt={item.name}
-                                            className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
-                                        />
-                                    </div>
-                                    <h3 className="font-bold text-xl text-gray-900 group-hover:text-orange-600 transition-colors">{item.name}</h3>
-                                    <span className="text-sm font-bold text-orange-500 mt-1 inline-block">{item.tag}</span>
-                                </div>
-                            ))}
-                    </div>
-                </div>
 
                 {/* Devotee Experiences */}
                 {offering.reviews && offering.reviews.length > 0 && (
@@ -275,7 +250,7 @@ const ChadhavaDetails = () => {
                 {/* Frequently Asked Questions */}
                 {offering.faqs && offering.faqs.length > 0 && (
                     <div className="mt-24 pt-16 border-t border-gray-100 max-w-3xl mx-auto">
-                        <h2 className="font-display text-3xl font-bold text-center text-gray-900 mb-12">Frequently Asked Questions</h2>
+                        <h2 className="font-display text-3xl font-bold text-center text-gray-900 mb-12">Common Questions About {offering.name}</h2>
                         <Accordion type="single" collapsible className="w-full">
                             {offering.faqs.map((faq, idx) => (
                                 <AccordionItem key={idx} value={`item-${idx}`}>
@@ -290,6 +265,35 @@ const ChadhavaDetails = () => {
                         </Accordion>
                     </div>
                 )}
+
+                {/* Other Offerings / Related */}
+                <div className="mt-24 pt-16 border-t border-gray-100">
+                    <h2 className="font-display text-3xl font-bold text-center text-gray-900 mb-12">Other Sacred Offerings</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {allOfferings
+                            .filter(o => o.id !== offering.id)
+                            .map(item => (
+                                <div
+                                    key={item.id}
+                                    className="group cursor-pointer"
+                                    onClick={() => {
+                                        const urlSlug = item.slug ? item.slug : item.id;
+                                        navigate(`/chadhava/${urlSlug}`);
+                                    }}
+                                >
+                                    <div className="overflow-hidden rounded-xl mb-4 aspect-video">
+                                        <img
+                                            src={item.image}
+                                            alt={item.name}
+                                            className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
+                                        />
+                                    </div>
+                                    <h3 className="font-bold text-xl text-gray-900 group-hover:text-orange-600 transition-colors">{item.name}</h3>
+                                    <span className="text-sm font-bold text-orange-500 mt-1 inline-block">{item.tag}</span>
+                                </div>
+                            ))}
+                    </div>
+                </div>
 
             </div>
 

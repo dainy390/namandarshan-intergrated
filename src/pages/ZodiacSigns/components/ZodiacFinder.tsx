@@ -87,40 +87,40 @@ const ZodiacFinder = () => {
                             </motion.div>
                         </div>
 
-                        <p className="text-xl md:text-2xl text-stone-400 max-w-2xl mx-auto font-light leading-relaxed">
+                        <p className="text-lg md:text-2xl text-stone-400 max-w-2xl mx-auto font-light leading-relaxed">
                             Discover your celestial identity. Enter your birth date and let the stars reveal your <span className="text-white font-medium italic underline decoration-orange-500/50 underline-offset-8">true personality</span>.
                         </p>
                     </motion.div>
 
                     <div className="flex flex-col md:flex-row gap-6 items-center justify-center bg-white/[0.03] p-6 md:p-8 rounded-[3rem] border border-white/10 backdrop-blur-2xl shadow-2xl">
-                        <div className="flex flex-1 gap-6 w-full">
+                        <div className="flex flex-col sm:flex-row flex-1 gap-4 md:gap-6 w-full">
                             <div className="flex-1 relative group">
                                 <div className="absolute inset-0 bg-orange-400/5 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <select 
                                     value={month}
                                     onChange={(e) => setMonth(e.target.value)}
-                                    className="w-full bg-white/[0.07] border border-white/10 rounded-[1.5rem] px-8 py-5 text-xl font-black focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all appearance-none cursor-pointer group-hover:bg-white/[0.12] text-white relative z-10"
+                                    className="w-full bg-white/[0.07] border border-white/10 rounded-[1.5rem] px-6 md:px-8 py-4 md:py-5 text-lg md:text-xl font-black focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all appearance-none cursor-pointer group-hover:bg-white/[0.12] text-white relative z-10"
                                 >
                                     <option value="" className="bg-[#1a0506]">Select Month</option>
                                     {months.map((m, idx) => (
                                         <option key={m} value={idx + 1} className="bg-[#1a0506]">{m}</option>
                                     ))}
                                 </select>
-                                <Calendar className="absolute right-6 top-1/2 -translate-y-1/2 w-6 h-6 text-white/30 pointer-events-none group-hover:text-orange-400 transition-colors" />
+                                <Calendar className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 w-5 h-5 md:w-6 md:h-6 text-white/30 pointer-events-none group-hover:text-orange-400 transition-colors" />
                             </div>
                             <div className="flex-1 relative group">
                                 <div className="absolute inset-0 bg-orange-400/5 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <select 
                                     value={day}
                                     onChange={(e) => setDay(e.target.value)}
-                                    className="w-full bg-white/[0.07] border border-white/10 rounded-[1.5rem] px-8 py-5 text-xl font-black focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all appearance-none cursor-pointer group-hover:bg-white/[0.12] text-white relative z-10"
+                                    className="w-full bg-white/[0.07] border border-white/10 rounded-[1.5rem] px-6 md:px-8 py-4 md:py-5 text-lg md:text-xl font-black focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all appearance-none cursor-pointer group-hover:bg-white/[0.12] text-white relative z-10"
                                 >
                                     <option value="" className="bg-[#1a0506]">Day</option>
                                     {days.map(d => (
                                         <option key={d} value={d} className="bg-[#1a0506]">{d}</option>
                                     ))}
                                 </select>
-                                <ChevronRight className="absolute right-6 top-1/2 -translate-y-1/2 w-6 h-6 text-white/30 rotate-90 pointer-events-none group-hover:text-orange-400 transition-colors" />
+                                <ChevronRight className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 w-5 h-5 md:w-6 md:h-6 text-white/30 rotate-90 pointer-events-none group-hover:text-orange-400 transition-colors" />
                             </div>
                         </div>
                         <motion.button 
@@ -128,10 +128,10 @@ const ZodiacFinder = () => {
                             whileTap={{ scale: 0.98 }}
                             onClick={findSign}
                             disabled={!day || !month}
-                            className="w-full md:w-auto px-16 py-5 bg-gradient-to-r from-orange-400 via-[#ce2127] to-[#8b161a] hover:shadow-[0_20px_40px_-10px_rgba(206,33,39,0.5)] text-white rounded-[1.5rem] font-black text-xl shadow-2xl transition-all disabled:opacity-30 disabled:hover:scale-100 flex items-center justify-center gap-4 group relative overflow-hidden"
+                            className="w-full md:w-auto px-8 md:px-16 py-4 md:py-5 bg-gradient-to-r from-orange-400 via-[#ce2127] to-[#8b161a] hover:shadow-[0_20px_40px_-10px_rgba(206,33,39,0.5)] text-white rounded-[1.5rem] font-black text-lg md:text-xl shadow-2xl transition-all disabled:opacity-30 disabled:hover:scale-100 flex items-center justify-center gap-3 md:gap-4 group relative overflow-hidden"
                         >
                             <span className="relative z-10">Reveal My Rashi</span>
-                            <Search className="w-6 h-6 relative z-10 group-hover:rotate-12 transition-transform" />
+                            <Search className="w-5 h-5 md:w-6 md:h-6 relative z-10 group-hover:rotate-12 transition-transform" />
                             <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:animate-shimmer" />
                         </motion.button>
                     </div>

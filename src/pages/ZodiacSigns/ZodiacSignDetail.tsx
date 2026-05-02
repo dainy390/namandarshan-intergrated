@@ -1241,7 +1241,7 @@ const ZodiacSignDetail = () => {
                                         Get your personalized Vedic horoscope with detailed planetary positions and life predictions.
                                     </p>
                                     <Link 
-                                        to="/astro-naman"
+                                        to="/ai-kundli"
                                         className="inline-block bg-white text-[#ce2127] px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl hover:scale-105 transition-all"
                                     >
                                         Get Kundli Now

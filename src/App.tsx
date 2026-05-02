@@ -197,7 +197,7 @@ const App = () => {
                         <Route path="/my-trips" element={<MyTrips />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/reset-password/:token" element={<ResetPassword />} />
-                        
+
                         {/* Blog Routes */}
                         <Route path="/blogs" element={<Blogs />} />
                         <Route path="/blog" element={<Blogs />} />
