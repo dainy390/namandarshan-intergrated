@@ -7,6 +7,7 @@ import SEO from "@/components/SEO";
 import { getApiUrl, getApiBaseUrl } from "@/utils/api";
 import PostCreationBox from "./components/PostCreationBox";
 import RealDevoteeSidebar from "./components/RealDevoteeSidebar";
+import PollWidget from "./components/PollWidget";
 import {
     devoteeContributions as initialMockPosts,
     devoteeJourneys,
@@ -480,9 +481,13 @@ const DevoteeWallPage: React.FC = () => {
                         {/* Left Feed Section (col-span-8) */}
                         <div className="lg:col-span-8 space-y-8 order-2">
 
-                            <div className={`transition-all duration-500 ease-in-out ${isUserAuthenticated ? 'min-h-[160px] opacity-100 mb-8' : 'min-h-0 h-0 opacity-0 mb-0 overflow-hidden'}`}>
-                                {isUserAuthenticated && (
+                            <div className={`transition-all duration-500 ease-in-out mb-8`}>
+                                {isUserAuthenticated ? (
                                     <PostCreationBox onUploadShortClick={() => setIsShortModalOpen(true)} />
+                                ) : (
+                                    <div className="animate-in fade-in slide-in-from-top-4 duration-700">
+                                        <PollWidget userId={null} />
+                                    </div>
                                 )}
                             </div>
 

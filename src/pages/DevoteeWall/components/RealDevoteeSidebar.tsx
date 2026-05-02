@@ -423,7 +423,14 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                 </div>
             )}
 
-            {/* 2. My Photos Section (Visible on Desktop OR when showProfileOnly is true) */}
+            {/* 2. Community Poll (Visible to all, High Visibility) */}
+            {(!showProfileOnly) && (
+                <div className="pt-2">
+                    <PollWidget userId={user?._id || localStorage.getItem('temp_user_id')} />
+                </div>
+            )}
+
+            {/* 3. My Photos Section (Visible on Desktop OR when showProfileOnly is true) */}
             {(!showCommunityOnly) && (
                 <div className={`space-y-4 transition-all duration-500 ${!isUserAuthenticated ? 'opacity-30 pointer-events-none grayscale' : ''}`}>
                     <div className="flex items-center justify-between px-2">
@@ -454,11 +461,9 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
                 </div>
             )}
 
-            {/* 3. Community & Top Devotees (Visible on Desktop OR when showCommunityOnly is true) */}
+            {/* 4. Community & Top Devotees (Visible on Desktop OR when showCommunityOnly is true) */}
             {(!showProfileOnly) && (
                 <div className="space-y-6 pt-2">
-                    <PollWidget userId={user?._id || localStorage.getItem('temp_user_id')} />
-                    
                     <Card className="card-light-sacred p-8 border-none bg-white space-y-6">
                         <div className="flex items-center gap-2"><Trophy className="w-5 h-5 text-sacred-orange" /><h3 className="font-black text-gray-900 tracking-tighter uppercase text-lg">Top Devotees</h3></div>
                         <div className="space-y-6">
