@@ -1,11 +1,15 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Camera, Send, X } from "lucide-react";
+import { Camera, Send, X, Film } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { getApiUrl } from "@/utils/api";
 
-const PostCreationBox: React.FC = () => {
+interface PostCreationBoxProps {
+    onUploadShortClick?: () => void;
+}
+
+const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick }) => {
     const [inputText, setInputText] = useState("");
     const [selectedImage, setSelectedImage] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -228,6 +232,15 @@ const PostCreationBox: React.FC = () => {
                             title="Add Photos"
                         >
                             <Camera className="w-6 h-6" />
+                        </button>
+
+                        {/* Shorts Upload Trigger */}
+                        <button 
+                            onClick={onUploadShortClick}
+                            className="p-2.5 text-blue-400/50 hover:text-blue-500 hover:bg-blue-50 rounded-xl transition-all"
+                            title="Upload Short"
+                        >
+                            <Film className="w-6 h-6" />
                         </button>
                         
                         {/* Send Button */}

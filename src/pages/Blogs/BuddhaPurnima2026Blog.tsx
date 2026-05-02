@@ -6,7 +6,7 @@ import { ChevronRight, Calendar, Clock, BookOpen, HelpCircle, Sun, Info, Flower2
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 
 // Image Imports
-import buddhaMainImg from "@/assets/blogs/buddha-purnima-main-new.jpg";
+import buddhaMainImg from "@/assets/blogs/buddha-purnima-front-new.jpg";
 import buddhaJourneyImg from "@/assets/blogs/buddha-journey-new.jpg";
 import buddhaRitualsImg from "@/assets/blogs/buddha-rituals-new.jpg";
 import buddhaBodhgayaImg from "@/assets/blogs/buddha-bodhgaya.jpg";
