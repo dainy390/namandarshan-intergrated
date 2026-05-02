@@ -30,6 +30,7 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
+import PollWidget from "./PollWidget";
 
 interface RealDevoteeSidebarProps {
     journeys: DevoteeJourney[];
@@ -456,6 +457,8 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({ journeys, posts
             {/* 3. Community & Top Devotees (Visible on Desktop OR when showCommunityOnly is true) */}
             {(!showProfileOnly) && (
                 <div className="space-y-6 pt-2">
+                    <PollWidget userId={user?._id || localStorage.getItem('temp_user_id')} />
+                    
                     <Card className="card-light-sacred p-8 border-none bg-white space-y-6">
                         <div className="flex items-center gap-2"><Trophy className="w-5 h-5 text-sacred-orange" /><h3 className="font-black text-gray-900 tracking-tighter uppercase text-lg">Top Devotees</h3></div>
                         <div className="space-y-6">
