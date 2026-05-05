@@ -187,139 +187,143 @@ const Login = () => {
             </div>
             <Header />
 
-            <main className="flex-grow container mx-auto px-4 flex items-start justify-center relative z-10 pt-32 pb-8 md:pt-40 md:pb-12">
-                <Card className="w-full max-w-md bg-white/95 backdrop-blur-md shadow-2xl border-white/20 mt-8 md:mt-12">
-                    <CardHeader className="space-y-1 text-center pb-2">
-                        <CardTitle className="text-3xl font-display font-bold text-primary">Namandarshan</CardTitle>
-                        <CardDescription className="text-sm">
-                            Your gateway to divine journeys
-                        </CardDescription>
-                        {isFromGame && (
-                            <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800 text-center font-medium animate-pulse">
-                                🎁 Login to get 10% discount on your next booking!
-                            </div>
-                        )}
-                    </CardHeader>
-                    <CardContent>
-                        <Tabs defaultValue={mode} className="w-full">
-                            <TabsList className="grid w-full grid-cols-2 mb-6">
-                                <TabsTrigger value="login">Login</TabsTrigger>
-                                <TabsTrigger value="signup">Sign Up</TabsTrigger>
-                            </TabsList>
-
-                            <TabsContent value="login">
-                                <form onSubmit={handleLogin} className="space-y-4">
-                                    <div className="flex justify-between mb-2">
-                                        <Button
-                                            type="button"
-                                            variant={loginMethod === 'password' ? 'default' : 'outline'}
-                                            className="w-[48%]"
-                                            onClick={() => setLoginMethod('password')}
-                                        >
-                                            <AtSign className="w-4 h-4 mr-2" /> Password
-                                        </Button>
-                                        <Button
-                                            type="button"
-                                            variant={loginMethod === 'otp' ? 'default' : 'outline'}
-                                            className="w-[48%]"
-                                            onClick={() => setLoginMethod('otp')}
-                                        >
-                                            <Mail className="w-4 h-4 mr-2" /> Email OTP
-                                        </Button>
+            <main className="flex-grow container mx-auto px-4 flex items-start justify-center relative z-10 pt-48 pb-8 md:pt-64 md:pb-12">
+                <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-16 w-full max-w-7xl justify-center">
+                    
+                    {/* Center Column: Login Card */}
+                    <div className="w-full max-w-md order-1 lg:order-2">
+                        <Card className="w-full bg-white/95 backdrop-blur-md shadow-2xl border-white/20">
+                            <CardHeader className="space-y-1 text-center pb-2">
+                                <CardTitle className="text-3xl font-display font-bold text-primary">Namandarshan</CardTitle>
+                                <CardDescription className="text-sm">
+                                    Your gateway to divine journeys
+                                </CardDescription>
+                                {isFromGame && (
+                                    <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800 text-center font-medium animate-pulse">
+                                        🎁 Login to get 10% discount on your next booking!
                                     </div>
+                                )}
+                            </CardHeader>
+                            <CardContent>
+                                <Tabs defaultValue={mode} className="w-full">
+                                    <TabsList className="grid w-full grid-cols-2 mb-6">
+                                        <TabsTrigger value="login">Login</TabsTrigger>
+                                        <TabsTrigger value="signup">Sign Up</TabsTrigger>
+                                    </TabsList>
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="email">Email</Label>
-                                        <Input
-                                            id="email"
-                                            type="email"
-                                            required
-                                            placeholder="devotee@example.com"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                            className="bg-white"
-                                        />
-                                    </div>
-
-                                    {loginMethod === 'password' && (
-                                        <div className="space-y-2 relative">
-                                            <div className="flex justify-between">
-                                                <Label htmlFor="password">Password</Label>
-                                                <button
+                                    <TabsContent value="login">
+                                        <form onSubmit={handleLogin} className="space-y-4">
+                                            <div className="flex justify-between mb-2">
+                                                <Button
                                                     type="button"
-                                                    onClick={() => setIsForgotPassword(true)}
-                                                    className="text-xs text-primary hover:underline"
+                                                    variant={loginMethod === 'password' ? 'default' : 'outline'}
+                                                    className="w-[48%]"
+                                                    onClick={() => setLoginMethod('password')}
                                                 >
-                                                    Forgot Password?
-                                                </button>
+                                                    <AtSign className="w-4 h-4 mr-2" /> Password
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    variant={loginMethod === 'otp' ? 'default' : 'outline'}
+                                                    className="w-[48%]"
+                                                    onClick={() => setLoginMethod('otp')}
+                                                >
+                                                    <Mail className="w-4 h-4 mr-2" /> Email OTP
+                                                </Button>
                                             </div>
-                                            <Input
-                                                id="password"
-                                                type="password"
-                                                required
-                                                className="bg-white"
-                                                value={password}
-                                                onChange={(e) => setPassword(e.target.value)}
-                                            />
-                                        </div>
-                                    )}
 
-                                    {loginMethod === 'otp' && otpSent && (
-                                        <div className="space-y-2">
-                                            <Label htmlFor="otp">Enter 4-digit OTP</Label>
-                                            <Input
-                                                id="otp"
-                                                type="text"
-                                                maxLength={4}
-                                                required
-                                                className="bg-white text-center tracking-widest text-lg"
-                                                value={otp}
-                                                onChange={(e) => setOtp(e.target.value)}
-                                            />
-                                        </div>
-                                    )}
+                                            <div className="space-y-2">
+                                                <Label htmlFor="email">Email</Label>
+                                                <Input
+                                                    id="email"
+                                                    type="email"
+                                                    required
+                                                    placeholder="devotee@example.com"
+                                                    value={email}
+                                                    onChange={(e) => setEmail(e.target.value)}
+                                                    className="bg-white"
+                                                />
+                                            </div>
 
-                                    <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-lg py-6 mt-4">
-                                        {loginMethod === 'otp' && !otpSent ? 'Send OTP' : 'Sign In'}
-                                    </Button>
-                                </form>
+                                            {loginMethod === 'password' && (
+                                                <div className="space-y-2 relative">
+                                                    <div className="flex justify-between">
+                                                        <Label htmlFor="password">Password</Label>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setIsForgotPassword(true)}
+                                                            className="text-xs text-primary hover:underline"
+                                                        >
+                                                            Forgot Password?
+                                                        </button>
+                                                    </div>
+                                                    <Input
+                                                        id="password"
+                                                        type="password"
+                                                        required
+                                                        className="bg-white"
+                                                        value={password}
+                                                        onChange={(e) => setPassword(e.target.value)}
+                                                    />
+                                                </div>
+                                            )}
 
-                                <div className="mt-6">
-                                    <div className="relative">
-                                        <div className="absolute inset-0 flex items-center">
-                                            <div className="w-full border-t border-gray-300"></div>
-                                        </div>
-                                        <div className="relative flex justify-center text-sm">
-                                            <span className="bg-white/95 px-2 text-muted-foreground">Or continue with</span>
-                                        </div>
-                                    </div>
+                                            {loginMethod === 'otp' && otpSent && (
+                                                <div className="space-y-2">
+                                                    <Label htmlFor="otp">Enter 4-digit OTP</Label>
+                                                    <Input
+                                                        id="otp"
+                                                        type="text"
+                                                        maxLength={4}
+                                                        required
+                                                        className="bg-white text-center tracking-widest text-lg"
+                                                        value={otp}
+                                                        onChange={(e) => setOtp(e.target.value)}
+                                                    />
+                                                </div>
+                                            )}
 
-                                    <div className="grid grid-cols-2 gap-3 mt-4">
-                                        <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
-                                            <svg className="w-5 h-5" viewBox="0 0 24 24">
-                                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-                                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-                                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-                                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-                                            </svg>
-                                        </Button>
-                                        <FacebookLogin
-                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
-                                            onProfileSuccess={handleFacebookLoginSuccess}
-                                            onFail={(error) => {
-                                                console.log('FB Login Failed:', error);
-                                                if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
-                                                    toast.error("Facebook App ID not configured. Please check .env file.");
-                                                }
-                                            }}
-                                            render={({ onClick }) => (
-                                                <Button variant="outline" type="button" className="w-full" onClick={onClick}>
-                                                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-lg py-6 mt-4">
+                                                {loginMethod === 'otp' && !otpSent ? 'Send OTP' : 'Sign In'}
+                                            </Button>
+                                        </form>
+
+                                        <div className="mt-6">
+                                            <div className="relative">
+                                                <div className="absolute inset-0 flex items-center">
+                                                    <div className="w-full border-t border-gray-300"></div>
+                                                </div>
+                                                <div className="relative flex justify-center text-sm">
+                                                    <span className="bg-white/95 px-2 text-muted-foreground">Or continue with</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-3 mt-4">
+                                                <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
+                                                    <svg className="w-5 h-5" viewBox="0 0 24 24">
+                                                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                                                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                                                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+                                                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                                                     </svg>
                                                 </Button>
-                                            )}
-                                        />
+                                                <FacebookLogin
+                                                    appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
+                                                    onProfileSuccess={handleFacebookLoginSuccess}
+                                                    onFail={(error) => {
+                                                        console.log('FB Login Failed:', error);
+                                                        if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
+                                                            toast.error("Facebook App ID not configured. Please check .env file.");
+                                                        }
+                                                    }}
+                                                    render={({ onClick }) => (
+                                                        <Button variant="outline" type="button" className="w-full" onClick={onClick}>
+                                                            <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                                            </svg>
+                                                        </Button>
+                                                    )}
+                                                />
                                         {/* 
                                         <AppleLogin
                                             clientId={import.meta.env.VITE_APPLE_CLIENT_ID || ""}
@@ -340,118 +344,101 @@ const Login = () => {
                                             )}
                                         />
                                         */}
-                                    </div>
-                                </div>
-                            </TabsContent>
-
-                            <TabsContent value="signup">
-                                <form onSubmit={handleSignup} className="space-y-4">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="name">Full Name</Label>
-                                        <Input
-                                            id="name"
-                                            type="text"
-                                            required
-                                            placeholder="Your Name"
-                                            value={name}
-                                            onChange={(e) => setName(e.target.value)}
-                                            className="bg-white"
-                                        />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="signup-email">Email</Label>
-                                        <Input
-                                            id="signup-email"
-                                            type="email"
-                                            required
-                                            placeholder="devotee@example.com"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                            className="bg-white"
-                                        />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="signup-password">Password</Label>
-                                        <Input
-                                            id="signup-password"
-                                            type="password"
-                                            required
-                                            className="bg-white"
-                                            value={password}
-                                            onChange={(e) => setPassword(e.target.value)}
-                                        />
-                                    </div>
-                                    <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-lg py-6 mt-4">
-                                        Create Account
-                                    </Button>
-                                </form>
-
-                                <div className="mt-6">
-                                    <div className="relative">
-                                        <div className="absolute inset-0 flex items-center">
-                                            <div className="w-full border-t border-gray-300"></div>
+                                            </div>
                                         </div>
-                                        <div className="relative flex justify-center text-sm">
-                                            <span className="bg-white/95 px-2 text-muted-foreground">Or sign up with</span>
-                                        </div>
-                                    </div>
+                                    </TabsContent>
 
-                                    <div className="grid grid-cols-2 gap-3 mt-4">
-                                        <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
-                                            <svg className="w-5 h-5" viewBox="0 0 24 24">
-                                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-                                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-                                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-                                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-                                            </svg>
-                                        </Button>
-                                        <FacebookLogin
-                                            appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
-                                            onProfileSuccess={handleFacebookLoginSuccess}
-                                            onFail={(error) => {
-                                                console.log('FB Login Failed:', error);
-                                                if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
-                                                    toast.error("Facebook App ID not configured. Please check .env file.");
-                                                }
-                                            }}
-                                            render={({ onClick }) => (
-                                                <Button variant="outline" type="button" className="w-full" onClick={onClick}>
-                                                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                    <TabsContent value="signup">
+                                        <form onSubmit={handleSignup} className="space-y-4">
+                                            <div className="space-y-2">
+                                                <Label htmlFor="name">Full Name</Label>
+                                                <Input
+                                                    id="name"
+                                                    type="text"
+                                                    required
+                                                    placeholder="Your Name"
+                                                    value={name}
+                                                    onChange={(e) => setName(e.target.value)}
+                                                    className="bg-white"
+                                                />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label htmlFor="signup-email">Email</Label>
+                                                <Input
+                                                    id="signup-email"
+                                                    type="email"
+                                                    required
+                                                    placeholder="devotee@example.com"
+                                                    value={email}
+                                                    onChange={(e) => setEmail(e.target.value)}
+                                                    className="bg-white"
+                                                />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label htmlFor="signup-password">Password</Label>
+                                                <Input
+                                                    id="signup-password"
+                                                    type="password"
+                                                    required
+                                                    className="bg-white"
+                                                    value={password}
+                                                    onChange={(e) => setPassword(e.target.value)}
+                                                />
+                                            </div>
+                                            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-lg py-6 mt-4">
+                                                Create Account
+                                            </Button>
+                                        </form>
+
+                                        <div className="mt-6">
+                                            <div className="relative">
+                                                <div className="absolute inset-0 flex items-center">
+                                                    <div className="w-full border-t border-gray-300"></div>
+                                                </div>
+                                                <div className="relative flex justify-center text-sm">
+                                                    <span className="bg-white/95 px-2 text-muted-foreground">Or sign up with</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-3 mt-4">
+                                                <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
+                                                    <svg className="w-5 h-5" viewBox="0 0 24 24">
+                                                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                                                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                                                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+                                                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                                                     </svg>
                                                 </Button>
-                                            )}
-                                        />
-                                        {/* 
-                                        <AppleLogin
-                                            clientId={import.meta.env.VITE_APPLE_CLIENT_ID || ""}
-                                            redirectURI={import.meta.env.VITE_APPLE_REDIRECT_URI || window.location.origin}
-                                            callback={handleAppleLoginSuccess}
-                                            render={(props) => (
-                                                <Button variant="outline" type="button" className="w-full" onClick={() => {
-                                                    if (!import.meta.env.VITE_APPLE_CLIENT_ID) {
-                                                        toast.error("Apple Client ID not configured. Please check .env file.");
-                                                        return;
-                                                    }
-                                                    props.onClick();
-                                                }}>
-                                                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                                        <path d="M17.05 20.28c-.98.95-2.05 1.8-3.08 1.8-1.09 0-1.44-.65-2.67-.65-1.25 0-1.64.65-2.67.65-1.01 0-2.12-.89-3.11-1.89C3.47 18.17 1.9 14.16 2.95 11.23c.53-1.46 1.87-2.4 3.31-2.42 1.04-.02 2.02.69 2.67.69.64 0 1.84-.85 3.1-.73 1.33.05 2.54.54 3.42 1.41-2.06 1.22-1.74 3.84.27 4.98-.44 1.13-.98 2.21-1.67 3.12zM15.13 5.3c-.56.68-1.39 1.13-2.26 1.08-.1-1.02.37-2.01.95-2.68.56-.67 1.45-1.12 2.28-1.1.1 1.04-.39 2.01-.97 2.7z" />
-                                                    </svg>
-                                                </Button>
-                                            )}
-                                        />
-                                        */}
-                                    </div>
-                                </div>
-                            </TabsContent>
-                        </Tabs>
-                    </CardContent>
-                    <CardFooter className="flex justify-center text-sm text-muted-foreground pb-6">
-                        By continuing, you agree to our Terms of Service
-                    </CardFooter>
-                </Card>
+                                                <FacebookLogin
+                                                    appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
+                                                    onProfileSuccess={handleFacebookLoginSuccess}
+                                                    onFail={(error) => {
+                                                        console.log('FB Login Failed:', error);
+                                                        if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
+                                                            toast.error("Facebook App ID not configured. Please check .env file.");
+                                                        }
+                                                    }}
+                                                    render={({ onClick }) => (
+                                                        <Button variant="outline" type="button" className="w-full" onClick={onClick}>
+                                                            <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                                            </svg>
+                                                        </Button>
+                                                    )}
+                                                />
+                                            </div>
+                                        </div>
+                                    </TabsContent>
+                                </Tabs>
+                            </CardContent>
+                            <CardFooter className="flex justify-center text-sm text-muted-foreground pb-6">
+                                By continuing, you agree to our Terms of Service
+                            </CardFooter>
+                        </Card>
+                    </div>
+                </div>
             </main>
+
             <Footer />
         </div>
     );

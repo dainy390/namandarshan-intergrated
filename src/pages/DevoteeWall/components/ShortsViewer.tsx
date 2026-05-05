@@ -197,28 +197,28 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
                 <div className="absolute right-4 bottom-24 flex flex-col gap-6 items-center z-20 pointer-events-auto">
                     {isOwner && (
                         <>
-                        <div className="flex flex-col items-center gap-1">
-                            <Button
-                                size="icon"
-                                variant="ghost"
-                                className="h-14 w-14 rounded-full bg-sacred-orange/20 backdrop-blur-xl border-2 border-sacred-orange/30 text-sacred-orange hover:bg-sacred-orange/40"
-                                onClick={(e) => { e.stopPropagation(); onEdit?.(short); }}
-                            >
-                                <Edit3 className="w-8 h-8" />
-                            </Button>
-                            <span className="text-sacred-orange text-[11px] font-black uppercase tracking-tighter shadow-sm">Edit</span>
-                        </div>
-                        <div className="flex flex-col items-center gap-1">
-                            <Button 
-                                size="icon" 
-                                variant="ghost" 
-                                className="h-14 w-14 rounded-full bg-red-500/20 backdrop-blur-xl border-2 border-red-500/30 text-red-500 hover:bg-red-500/40"
-                                onClick={(e) => { e.stopPropagation(); onDelete?.(short._id || short.id || ""); }}
-                            >
-                                <Trash2 className="w-8 h-8" />
-                            </Button>
-                            <span className="text-red-500 text-[11px] font-black uppercase tracking-tighter shadow-sm">Delete</span>
-                        </div>
+                            <div className="flex flex-col items-center gap-1">
+                                <Button
+                                    size="icon"
+                                    variant="ghost"
+                                    className="h-14 w-14 rounded-full bg-sacred-orange/20 backdrop-blur-xl border-2 border-sacred-orange/30 text-sacred-orange hover:bg-sacred-orange/40"
+                                    onClick={(e) => { e.stopPropagation(); onEdit?.(short); }}
+                                >
+                                    <Edit3 className="w-8 h-8" />
+                                </Button>
+                                <span className="text-sacred-orange text-[11px] font-black uppercase tracking-tighter shadow-sm">Edit</span>
+                            </div>
+                            <div className="flex flex-col items-center gap-1">
+                                <Button
+                                    size="icon"
+                                    variant="ghost"
+                                    className="h-14 w-14 rounded-full bg-red-500/20 backdrop-blur-xl border-2 border-red-500/30 text-red-500 hover:bg-red-500/40"
+                                    onClick={(e) => { e.stopPropagation(); onDelete?.(short._id || short.id || ""); }}
+                                >
+                                    <Trash2 className="w-8 h-8" />
+                                </Button>
+                                <span className="text-red-500 text-[11px] font-black uppercase tracking-tighter shadow-sm">Delete</span>
+                            </div>
                         </>
                     )}
 
@@ -342,10 +342,13 @@ const ShortsViewer: React.FC<ShortsViewerProps> = ({ shorts = [], initialIndex =
         return () => clearTimeout(timer);
     }, [initialIndex, shorts.length]);
 
+    const displayShorts = shorts.length === 1 ? [shorts[0], shorts[0]] : shorts;
+
     const handleVideoEnded = (index: number) => {
-        if (!isAutoScrollPaused && scrollContainerRef.current && index < shorts.length - 1) {
+        if (!isAutoScrollPaused && scrollContainerRef.current) {
             const container = scrollContainerRef.current;
-            container.scrollTo({ top: (index + 1) * container.clientHeight, behavior: 'smooth' });
+            const nextIndex = (index + 1) % displayShorts.length;
+            container.scrollTo({ top: nextIndex * container.clientHeight, behavior: 'smooth' });
         }
     };
 
@@ -371,9 +374,9 @@ const ShortsViewer: React.FC<ShortsViewerProps> = ({ shorts = [], initialIndex =
                     className="w-full h-full overflow-y-scroll snap-y snap-mandatory hide-scrollbar"
                     style={{ visibility: isReady ? 'visible' : 'hidden' }}
                 >
-                    {shorts.map((short, index) => (
+                    {displayShorts.map((short, index) => (
                         <ShortVideo
-                            key={short._id || short.id || index}
+                            key={`${short._id || short.id || index}-${index}`}
                             short={short}
                             onEnded={() => handleVideoEnded(index)}
                             currentUserId={currentUserId}
