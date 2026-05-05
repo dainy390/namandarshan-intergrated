@@ -63,6 +63,10 @@
 Options +FollowSymLinks
 RewriteEngine On
 
+# Global: Remove trailing slash from URLs (SEO)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ https://namandarshan.com/$1 [L,R=301]
+
 # Sitemap Redirects
 Redirect 301 /sitemap_index.xml https://namandarshan.com/sitemap.xml
 
@@ -81,16 +85,16 @@ Redirect 404 /elementskit_template-sitemap.xml
 Redirect 404 /product-sitemap.xml
 
 Redirect 301 /yatra-specials https://namandarshan.com/yatra
-Redirect 301 /vip-darshan-package/ https://namandarshan.com/exclusive-temple-darshan-packeges
-Redirect 301 /darshan-booking/ https://namandarshan.com/darshan
-Redirect 301 /panditji/ https://namandarshan.com/puja
+Redirect 301 /vip-darshan-package https://namandarshan.com/exclusive-temple-darshan-packeges
+Redirect 301 /darshan-booking https://namandarshan.com/darshan
+Redirect 301 /panditji https://namandarshan.com/puja
 # Blogs
 Redirect 301 /2024/02/14/golden-temple-yatra https://namandarshan.com/blog/golden-temple-yatra
 Redirect 301 /2024/02/14/padmanabhaswamy-temple-yatra https://namandarshan.com/blog/padmanabhaswamy-temple-yatra
 Redirect 301 /chardham_blog https://namandarshan.com/blog/chardham-yatra-medical-tips-packing-guide
 
 # Temples
-Redirect 301 /adiyogi-shiva-temple/ https://namandarshan.com/temples/adiyogi-shiva-temple
+Redirect 301 /adiyogi-shiva-temple https://namandarshan.com/temples/adiyogi-shiva-temple
 Redirect 301 /airavatesvara-temple https://namandarshan.com/temples/airavatesvara-temple
 Redirect 301 /badrinath-temple https://namandarshan.com/temples/badrinath-temple
 Redirect 301 /baidyanath-temple https://namandarshan.com/temples/baidyanath-temple
@@ -165,97 +169,97 @@ Redirect 301 /travel-category/mahakaleshwar-jyotirlinga https://namandarshan.com
 Redirect 301 /travel-category/trimbakeshwar-jyotirlinga https://namandarshan.com/temples/trimbakeshwar-jyotirlinga
 Redirect 301 /travel/kashi-vishwanath-temple https://namandarshan.com/temples/kashi-vishwanath-temple
 Redirect 301 /travel/gangotri-temple https://namandarshan.com/temples/gangotri-temple
-Redirect 301 /travel/iskcon-mayapur/ https://namandarshan.com/temples/iskcon-temple
+Redirect 301 /travel/iskcon-mayapur https://namandarshan.com/temples/iskcon-temple
 Redirect 301 /shirdi-yatra-package https://namandarshan.com/temples/sai-baba-mandir-temple
 Redirect 301 /travel-category/kashi-vishwanath-temple https://namandarshan.com/temples/kashi-vishwanath-temple
-Redirect 301 /bhimashankar-jyotirlinga/ https://namandarshan.com/temples/bhimashankar-jyotirlinga
+Redirect 301 /bhimashankar-jyotirlinga https://namandarshan.com/temples/bhimashankar-jyotirlinga
 Redirect 301 /darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan https://namandarshan.com/temple/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan
 Redirect 301 /containers https://namandarshan.com/
-Redirect 301 /temples/siddhivinayak-temple-temple/ https://namandarshan.com/temples/siddhivinayak-temple/
-Redirect 301 /darshan/trimbakeshwar-temple-vipdarshan/ https://namandarshan.com/temples/trimbakeshwar-jyotirlinga-temple 
-Redirect 301 /darshan/salasar-dham-temple-vipdarshan/  https://namandarshan.com/temples/salasar-dham-temple/ 
-Redirect 301 /darshan/vaishnodevi-temple-vipdarshan/   https://namandarshan.com/temples/vaishno-devi-temple/
-Redirect 301 /travel/varadharaja-perumal/  https://namandarshan.com/temples/varadharaja-perumal-temple/
-Redirect 301 /darshan/venkateswara-swamy-temple-vipdarshan/  https://namandarshan.com/temples/sri-venkateswara-swami-temple/
-Redirect 301 /bhimashankar-rudrabhishek-puja/ https://namandarshan.com/puja/shiv-rudrabhishek/
+Redirect 301 /temples/siddhivinayak-temple-temple https://namandarshan.com/temples/siddhivinayak-temple
+Redirect 301 /darshan/trimbakeshwar-temple-vipdarshan https://namandarshan.com/temples/trimbakeshwar-jyotirlinga-temple
+Redirect 301 /darshan/salasar-dham-temple-vipdarshan https://namandarshan.com/temples/salasar-dham-temple
+Redirect 301 /darshan/vaishnodevi-temple-vipdarshan https://namandarshan.com/temples/vaishno-devi-temple
+Redirect 301 /travel/varadharaja-perumal https://namandarshan.com/temples/varadharaja-perumal-temple
+Redirect 301 /darshan/venkateswara-swamy-temple-vipdarshan https://namandarshan.com/temples/sri-venkateswara-swami-temple
+Redirect 301 /bhimashankar-rudrabhishek-puja https://namandarshan.com/puja/shiv-rudrabhishek
 
-Redirect 301 /vindhyachal-temple-mirzapur/ https://namandarshan.com/temples/vindhyachal-temple/
-Redirect 301 /guruvayur-temple/ https://namandarshan.com/temples/guruvayur-temple/
-Redirect 301 /neelkanth-mahadev-temple/ https://namandarshan.com/temples/neelkanth-mahadev-temple/
-Redirect 301 /sri-venkateswara-swami-temple-tirumala/ https://namandarshan.com/temples/sri-venkateswara-swami-temple/
-Redirect 301 /mehandipur-balaji-temple/ https://namandarshan.com/temples/mehandipur-balaji-temple/
-Redirect 301 /virupaksha-temple/ https://namandarshan.com/temples/virupaksha-temple/
-Redirect 301 /varadharaja-perumal-temple/ https://namandarshan.com/temples/varadharaja-perumal-temple/
+Redirect 301 /vindhyachal-temple-mirzapur https://namandarshan.com/temples/vindhyachal-temple
+Redirect 301 /guruvayur-temple https://namandarshan.com/temples/guruvayur-temple
+Redirect 301 /neelkanth-mahadev-temple https://namandarshan.com/temples/neelkanth-mahadev-temple
+Redirect 301 /sri-venkateswara-swami-temple-tirumala https://namandarshan.com/temples/sri-venkateswara-swami-temple
+Redirect 301 /mehandipur-balaji-temple https://namandarshan.com/temples/mehandipur-balaji-temple
+Redirect 301 /virupaksha-temple https://namandarshan.com/temples/virupaksha-temple
+Redirect 301 /varadharaja-perumal-temple https://namandarshan.com/temples/varadharaja-perumal-temple
 
 Redirect 301 /temple/chilkur-balaji-temple-visa-balaji-telangana https://namandarshan.com/temples/chilkur-balaji-temple-visa-balaji-temple
 
-Redirect 301 /yamunotri-temple/ https://namandarshan.com/temples/yamunotri-temple
+Redirect 301 /yamunotri-temple https://namandarshan.com/temples/yamunotri-temple
 
-Redirect 301 /dakshineswar-kali-temple/?book=open https://namandarshan.com/temples/dakshineswar-kali-temple/
-Redirect 301 /virupaksha-temple/?book=open https://namandarshan.com/temples/virupaksha-temple/
-Redirect 301 /laxminarayan-temple/?book=open https://namandarshan.com/temples/laxminarayan-temple-birla-mandir-temple/
-Redirect 301 /udupi-sri-krishna-matha/?book=open https://namandarshan.com/temples/udupi-sri-krishna-matha-temple/?book=open
-Redirect 301 /shree-shantadurga-temple-yatra-goa/?book=open https://namandarshan.com/temples/shree-shantadurga-temple-yatra-temple/
-Redirect 301 /dwarkadhish-temple/?book=open https://namandarshan.com/temples/dwarkadhish-temple/
-Redirect 301 /kedarnath-temple/?book=open https://namandarshan.com/temples/kedarnath-temple/
-Redirect 301 /thillai-nataraja-temple/?book=open https://namandarshan.com/temples/thillai-nataraja-temple/
-Redirect 301 /siddhivinayak-temple-mumbai/?book=open https://namandarshan.com/temples/siddhivinayak-temple--temple/
-Redirect 301 /parasnath-digambar-jain-temple/?book=open https://namandarshan.com/temples/parasnath-digambar-jain-temple/
-Redirect 301 /sai-baba-mandir/?book=open https://namandarshan.com/temples/sai-baba-mandir-temple/
-Redirect 301 /badrinath-temple/?book=open https://namandarshan.com/temples/badrinath-temple
-Redirect 301 /airavatesvara-temple/?book=open https://namandarshan.com/temples/airavatesvara-temple/
-Redirect 301 /ramanathaswamy-temple/?book=open https://namandarshan.com/temples/ramanathaswamy-temple/
+Redirect 301 /dakshineswar-kali-temple?book=open https://namandarshan.com/temples/dakshineswar-kali-temple
+Redirect 301 /virupaksha-temple?book=open https://namandarshan.com/temples/virupaksha-temple
+Redirect 301 /laxminarayan-temple?book=open https://namandarshan.com/temples/laxminarayan-temple-birla-mandir-temple
+Redirect 301 /udupi-sri-krishna-matha?book=open https://namandarshan.com/temples/udupi-sri-krishna-matha-temple?book=open
+Redirect 301 /shree-shantadurga-temple-yatra-goa?book=open https://namandarshan.com/temples/shree-shantadurga-temple-yatra-temple
+Redirect 301 /dwarkadhish-temple?book=open https://namandarshan.com/temples/dwarkadhish-temple
+Redirect 301 /kedarnath-temple?book=open https://namandarshan.com/temples/kedarnath-temple
+Redirect 301 /thillai-nataraja-temple?book=open https://namandarshan.com/temples/thillai-nataraja-temple
+Redirect 301 /siddhivinayak-temple-mumbai?book=open https://namandarshan.com/temples/siddhivinayak-temple--temple
+Redirect 301 /parasnath-digambar-jain-temple?book=open https://namandarshan.com/temples/parasnath-digambar-jain-temple
+Redirect 301 /sai-baba-mandir?book=open https://namandarshan.com/temples/sai-baba-mandir-temple
+Redirect 301 /badrinath-temple?book=open https://namandarshan.com/temples/badrinath-temple
+Redirect 301 /airavatesvara-temple?book=open https://namandarshan.com/temples/airavatesvara-temple
+Redirect 301 /ramanathaswamy-temple?book=open https://namandarshan.com/temples/ramanathaswamy-temple
 
-Redirect 301 /puja-rituals/Puja https://namandarshan.com/puja/
+Redirect 301 /puja-rituals/Puja https://namandarshan.com/puja
 Redirect 301 /puja-rituals https://namandarshan.com/puja
 
-Redirect 301 /packages/ https://namandarshan.com/exclusive-temple-darshan-packeges/
+Redirect 301 /packages https://namandarshan.com/exclusive-temple-darshan-packeges
 
-Redirect 301 /vrindavan-yatra-package/ https://namandarshan.com/vrindavan-yatra/
-Redirect 301 /live-darshan-kedarnath/ https://namandarshan.com/live-darshan/kedarnath-temple/
+Redirect 301 /vrindavan-yatra-package https://namandarshan.com/vrindavan-yatra
+Redirect 301 /live-darshan-kedarnath https://namandarshan.com/live-darshan/kedarnath-temple
 
-Redirect 301 /pitra-dosh-nivaran-puja-in-haridwar/ https://namandarshan.com/puja/
+Redirect 301 /pitra-dosh-nivaran-puja-in-haridwar https://namandarshan.com/puja
 Redirect 301 /astro https://namandarshan.com/astro-naman
 
-Redirect 301 /live-darshan-golden-temple/ https://namandarshan.com/live-darshan/golden-temple/
+Redirect 301 /live-darshan-golden-temple https://namandarshan.com/live-darshan/golden-temple
 
-Redirect 301 /padmanabhaswamy-temple-thiruvananthapuram/ https://namandarshan.com/temples/padmanabhaswamy-temple/
+Redirect 301 /padmanabhaswamy-temple-thiruvananthapuram https://namandarshan.com/temples/padmanabhaswamy-temple
 
-Redirect 301 /the-kamakhya-temple-3/ https://namandarshan.com/temples/the-kamakhya-temple/
+Redirect 301 /the-kamakhya-temple-3 https://namandarshan.com/temples/the-kamakhya-temple
 
-Redirect 301 /bhimashankar-laghu-rudrabhishek/ https://namandarshan.com/puja/shiv-rudrabhishek/
+Redirect 301 /bhimashankar-laghu-rudrabhishek https://namandarshan.com/puja/shiv-rudrabhishek
 
-Redirect 301 /naina-devi-temple/ https://namandarshan.com/temples/-naina-devi-temple
-Redirect 301 /gangotri-temple/ https://namandarshan.com/temples/gangotri-temple/
+Redirect 301 /naina-devi-temple https://namandarshan.com/temples/-naina-devi-temple
+Redirect 301 /gangotri-temple https://namandarshan.com/temples/gangotri-temple
 
-Redirect 301 /darshan-booking/ https://namandarshan.com/darshan
-Redirect 301 /pandit-in-dwarka/ https://namandarshan.com/puja
+Redirect 301 /darshan-booking https://namandarshan.com/darshan
+Redirect 301 /pandit-in-dwarka https://namandarshan.com/puja
 
-Redirect 301 /trimbakeshwar-jyotirlinga-nashik-maharashtra-2/ https://namandarshan.com/temples/trimbakeshwar-jyotirlinga-temple/
+Redirect 301 /trimbakeshwar-jyotirlinga-nashik-maharashtra-2 https://namandarshan.com/temples/trimbakeshwar-jyotirlinga-temple
 
-Redirect 301 /meenakshi-temple/ https://namandarshan.com/temples/meenakshi-temple/
+Redirect 301 /meenakshi-temple https://namandarshan.com/temples/meenakshi-temple
 
-Redirect 301 /live-darshan-ram-mandir/ https://namandarshan.com/live-darshan/ram-mandir/
-Redirect 301 /chamundeshwari-temple/ https://namandarshan.com/temples/chamundeshwari-temple/
+Redirect 301 /live-darshan-ram-mandir https://namandarshan.com/live-darshan/ram-mandir
+Redirect 301 /chamundeshwari-temple https://namandarshan.com/temples/chamundeshwari-temple
 
-Redirect 301 /live-darshan-mahakaleshwar/ https://namandarshan.com/live-darshan/mahakaleshwar/
+Redirect 301 /live-darshan-mahakaleshwar https://namandarshan.com/live-darshan/mahakaleshwar
 
-Redirect 301 /kanyakumari-bhagavathy-amman-temple/ https://namandarshan.com/temples/kanyakumari-bhagavathy-amman-temple/
+Redirect 301 /kanyakumari-bhagavathy-amman-temple https://namandarshan.com/temples/kanyakumari-bhagavathy-amman-temple/
 
-Redirect 301 /panchamrut-abhishek-at-bhimashankar-temple/ https://namandarshan.com/puja/panchamrut-abhishek-puja/
+Redirect 301 /panchamrut-abhishek-at-bhimashankar-temple https://namandarshan.com/puja/panchamrut-abhishek-puja
 
-Redirect 301 /ram-mandir-darshan/ https://namandarshan.com/darshan/ram-mandir-vipdarshan/
+Redirect 301 /ram-mandir-darshan https://namandarshan.com/darshan/ram-mandir-vipdarshan
 
-Redirect 301 /vip-darshan-package/ https://namandarshan.com/darshan
+Redirect 301 /vip-darshan-package https://namandarshan.com/darshan
 
-Redirect 301 /pujas_/shri-shiv-rudrabhishek-puja/ https://namandarshan.com/puja/shiv-rudrabhishek-puja/
+Redirect 301 /pujas_/shri-shiv-rudrabhishek-puja https://namandarshan.com/puja/shiv-rudrabhishek-puja
 
-Redirect 301 /travel/udupi-sri-krishna/ https://namandarshan.com/temples/udupi-sri-krishna-matha-temple
+Redirect 301 /travel/udupi-sri-krishna https://namandarshan.com/temples/udupi-sri-krishna-matha-temple
 
-Redirect 301 /pujas_//maha-shakti-tridevi-puja/ https://namandarshan.com/puja/maha-shakti-tridevi-puja/
+Redirect 301 /pujas_//maha-shakti-tridevi-puja https://namandarshan.com/puja/maha-shakti-tridevi-puja
 
-Redirect 301 /travel/yamunotri-temple/ https://namandarshan.com/temples/yamunotri-temple/
-Redirect 301 /tour/yamunotri-temple/ https://namandarshan.com/temples/yamunotri-temple/
+Redirect 301 /travel/yamunotri-temple https://namandarshan.com/temples/yamunotri-temple
+Redirect 301 /tour/yamunotri-temple https://namandarshan.com/temples/yamunotri-temple
 
 Redirect 301 /tour/the-golden-temple/ https://namandarshan.com/temples/the-golden-temple
 
@@ -286,19 +290,19 @@ Redirect 301 /tour/shirdi-yatra-packages/ https://namandarshan.com/shirdi-yatra
 
 Redirect 301 /tour/virupaksha-temple-hampi-karnataka/ https://namandarshan.com/temples/virupaksha-temple
 Redirect 301 /tour/yamunotri-temple https://namandarshan.com/temples/yamunotri-temple
-Redirect 301 /parasnath-digambar-jain-temple/?book=open https://namandarshan.com/temples/parasnath-digambar-jain-temple/
+Redirect 301 /parasnath-digambar-jain-temple?book=open https://namandarshan.com/temples/parasnath-digambar-jain-temple
 
 Redirect 301 /sai-baba-mandir/ https://namandarshan.com/temples/sai-baba-mandir-temple/
 
 Redirect 301 /haridwar-navgrah-dosh-nivaran-puja/ https://namandarshan.com/puja/
 
 Redirect 301 /baidyanath-temple/?book=open https://namandarshan.com/temples/baidyanath-temple/
-Redirect 301 /badrinath-temple/ https://namandarshan.com/temples/badrinath-temple/
-Redirect 301 /puja-rituals/ https://namandarshan.com/puja/
+Redirect 301 /badrinath-temple https://namandarshan.com/temples/badrinath-temple
+Redirect 301 /puja-rituals https://namandarshan.com/puja
 Redirect 301 /pitra-dosh-nivaran-puja-in-haridwar https://namandarshan.com/puja
-Redirect 301 /thillai-nataraja-temple/ https://namandarshan.com/temples/thillai-nataraja-temple/
-Redirect 301 /airavatesvara-temple/ https://namandarshan.com/temples/airavatesvara-temple/
-Redirect 301 /live-darshan-tirupati-balaji/ https://namandarshan.com/live-darshan/tirupati-balaji/
+Redirect 301 /thillai-nataraja-temple https://namandarshan.com/temples/thillai-nataraja-temple
+Redirect 301 /airavatesvara-temple https://namandarshan.com/temples/airavatesvara-temple
+Redirect 301 /live-darshan-tirupati-balaji https://namandarshan.com/live-darshan/tirupati-balaji
 Redirect 301 /temples/10 https://namandarshan.com/temples/banke-bihari-temple
 Redirect 301 /temples/12 https://namandarshan.com/temples/sri-venkateswara-swami-temple
 Redirect 301 /temples/22 https://namandarshan.com/temples/siddhivinayak-temple
@@ -332,7 +336,7 @@ Redirect 301 /packages https://namandarshan.com/exclusive-temple-darshan-packege
 Redirect 301 /yatra_specials https://namandarshan.com/yatra
 
 # Darshan / VIP Services
-Redirect 301 /baidyanath-dham-temple-darshan/ https://namandarshan.com/darshan/baidyanath-dham-temple-darshan
+Redirect 301 /baidyanath-dham-temple-darshan https://namandarshan.com/darshan/baidyanath-dham-temple-darshan
 Redirect 301 /bhimashankar-jyotirlinga https://namandarshan.com/darshan/bhimashankar-temple
 Redirect 301 /dwarkadhish-darshan https://namandarshan.com/darshan/dwarkadhish-darshan
 Redirect 301 /jagannath-temple https://namandarshan.com/darshan/jagannath-temple-darshan
@@ -344,7 +348,7 @@ Redirect 301 /tirupati-balaji-darshan https://namandarshan.com/darshan/tirupati-
  
 
 # Prasadams
-Redirect 301 /buy-jagannath-puri-mahaprasad-online/ https://namandarshan.com/prasadam/jagannath-puri-khaja
+Redirect 301 /buy-jagannath-puri-mahaprasad-online https://namandarshan.com/prasadam/jagannath-puri-khaja
 Redirect 301 /buy-kashi-vishwanath-prasadam-online https://namandarshan.com/prasadam/kashi-vishwanath
 Redirect 301 /buy-mahakaleshwar-ujjain-prasadam-online https://namandarshan.com/prasadam/mahakaleshwar-ujjain
 Redirect 301 /buy-mata-vaishno-devi-prasadam-online https://namandarshan.com/prasadam/mata-vaishno-devi
@@ -374,7 +378,7 @@ Redirect 301 /shodashopachar-puja-kedarnath https://namandarshan.com/puja/shodas
 Redirect 301 /brahmin-panda-seva https://namandarshan.com/chadhava/brahmin-panda-seva-chadhava
 Redirect 301 /jyotirlinga-chadhava https://namandarshan.com/chadhava/jyotirlinga-chadhava
 Redirect 301 /khatu-shyam-aaradhana https://namandarshan.com/chadhava/khatu-shyam-aaradhana-chadhava
-Redirect 301 /kundali-grah-shanti/ https://namandarshan.com/chadhava/kundali-grah-shanti-chadhava
+Redirect 301 /kundali-grah-shanti https://namandarshan.com/chadhava/kundali-grah-shanti-chadhava
 Redirect 301 /maghi-purnima-snan https://namandarshan.com/chadhava/maghi-purnima-snan-chadhava
 Redirect 301 /maha-shivratri-seva https://namandarshan.com/chadhava/maha-shivratri-seva-chadhava
 Redirect 301 /mangalnath-mahadev https://namandarshan.com/chadhava/mangalnath-mahadev-chadhava
