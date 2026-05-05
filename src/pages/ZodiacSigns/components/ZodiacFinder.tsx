@@ -18,7 +18,7 @@ const ZodiacFinder = () => {
 
     const findSign = () => {
         if (!day || !month) return;
-        
+
         const d = parseInt(day);
         const m = parseInt(month);
 
@@ -48,10 +48,10 @@ const ZodiacFinder = () => {
                 {/* Decorative background elements */}
                 <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#ce2127]/20 rounded-full blur-[120px] -mr-64 -mt-64 animate-pulse" />
                 <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-orange-500/10 rounded-full blur-[100px] -ml-48 -mb-48" />
-                
+
                 {/* Subtle Star Pattern */}
-                <div className="absolute inset-0 opacity-10 pointer-events-none" 
-                     style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+                <div className="absolute inset-0 opacity-10 pointer-events-none"
+                    style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
                 <div className="relative z-10 max-w-4xl mx-auto text-center space-y-12">
                     <motion.div
@@ -66,19 +66,19 @@ const ZodiacFinder = () => {
                             Rashi Calculator
                             <Sparkles className="w-4 h-4 animate-spin-slow" />
                         </div>
-                        
+
                         <div className="relative inline-block">
-                            <h2 className="text-5xl md:text-8xl font-black leading-none tracking-tighter">
+                            <h2 className="text-5xl md:text-8xl font-black leading-none tracking-tighter text-white">
                                 Find Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-300 via-orange-500 to-[#ce2127]">Zodiac Sign</span>
                             </h2>
-                            <motion.div 
+                            <motion.div
                                 animate={{ rotate: 360 }}
                                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                                 className="absolute -top-12 -right-12 text-orange-400/20"
                             >
                                 <SunIcon className="w-24 h-24" />
                             </motion.div>
-                            <motion.div 
+                            <motion.div
                                 animate={{ y: [0, -10, 0] }}
                                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                                 className="absolute -bottom-10 -left-10 text-white/10"
@@ -96,7 +96,7 @@ const ZodiacFinder = () => {
                         <div className="flex flex-col sm:flex-row flex-1 gap-4 md:gap-6 w-full">
                             <div className="flex-1 relative group">
                                 <div className="absolute inset-0 bg-orange-400/5 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <select 
+                                <select
                                     value={month}
                                     onChange={(e) => setMonth(e.target.value)}
                                     className="w-full bg-white/[0.07] border border-white/10 rounded-[1.5rem] px-6 md:px-8 py-4 md:py-5 text-lg md:text-xl font-black focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all appearance-none cursor-pointer group-hover:bg-white/[0.12] text-white relative z-10"
@@ -110,7 +110,7 @@ const ZodiacFinder = () => {
                             </div>
                             <div className="flex-1 relative group">
                                 <div className="absolute inset-0 bg-orange-400/5 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <select 
+                                <select
                                     value={day}
                                     onChange={(e) => setDay(e.target.value)}
                                     className="w-full bg-white/[0.07] border border-white/10 rounded-[1.5rem] px-6 md:px-8 py-4 md:py-5 text-lg md:text-xl font-black focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all appearance-none cursor-pointer group-hover:bg-white/[0.12] text-white relative z-10"
@@ -123,7 +123,7 @@ const ZodiacFinder = () => {
                                 <ChevronRight className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 w-5 h-5 md:w-6 md:h-6 text-white/30 rotate-90 pointer-events-none group-hover:text-orange-400 transition-colors" />
                             </div>
                         </div>
-                        <motion.button 
+                        <motion.button
                             whileHover={{ scale: 1.02, y: -2 }}
                             whileTap={{ scale: 0.98 }}
                             onClick={findSign}
@@ -147,24 +147,24 @@ const ZodiacFinder = () => {
                             >
                                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-orange-500/5" />
                                 <div className="absolute -top-24 -right-24 w-64 h-64 bg-orange-400/20 rounded-full blur-[80px]" />
-                                
+
                                 <div className="relative z-10 flex flex-col md:flex-row items-center gap-12 text-left">
                                     <div className="relative shrink-0">
-                                        <motion.div 
+                                        <motion.div
                                             animate={{ rotate: 360 }}
                                             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                                            className="absolute inset-0 border-2 border-dashed border-orange-400/30 rounded-full scale-125" 
+                                            className="absolute inset-0 border-2 border-dashed border-orange-400/30 rounded-full scale-125"
                                         />
                                         <div className="w-48 h-48 md:w-64 md:h-64 rounded-[3.5rem] overflow-hidden border-4 border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)] relative z-10 group">
-                                            <img 
-                                                src={foundSign.image} 
-                                                alt={foundSign.name} 
+                                            <img
+                                                src={foundSign.image}
+                                                alt={foundSign.name}
                                                 className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000"
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-[#1a0506]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                                         </div>
                                     </div>
-                                    
+
                                     <div className="flex-grow space-y-8 text-center md:text-left">
                                         <div className="space-y-3">
                                             <div className="flex items-center justify-center md:justify-start gap-3">
@@ -173,17 +173,17 @@ const ZodiacFinder = () => {
                                                 <div className="h-[1px] w-8 bg-orange-400/50 md:hidden" />
                                             </div>
                                             <h3 className="text-5xl md:text-8xl font-black tracking-tighter text-white flex flex-wrap items-baseline justify-center md:justify-start gap-4">
-                                                {foundSign.name} 
+                                                {foundSign.name}
                                                 <span className="text-2xl md:text-4xl font-light text-stone-400 italic">({foundSign.sanskritName})</span>
                                             </h3>
                                         </div>
-                                        
+
                                         <p className="text-xl md:text-2xl text-stone-300 leading-relaxed italic max-w-2xl font-light">
                                             "{foundSign.traits}"
                                         </p>
-                                        
+
                                         <div className="flex flex-col sm:flex-row items-center gap-6 pt-4">
-                                            <Link 
+                                            <Link
                                                 to={`/zodiac-signs/${foundSign.id}`}
                                                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-12 py-5 bg-white text-[#4a1c1d] rounded-[1.5rem] font-black text-lg hover:bg-orange-400 hover:text-white transition-all shadow-[0_20px_40px_-10px_rgba(255,255,255,0.2)] group"
                                             >
