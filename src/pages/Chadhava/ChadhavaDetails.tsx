@@ -142,7 +142,7 @@ const ChadhavaDetails = () => {
                     <div className="space-y-8 animate-slide-up">
                         <div>
                             <h1 className="font-display text-4xl md:text-5xl font-bold text-[#1a365d] leading-tight mb-6">
-                                {offering.name}
+                                Book {offering.name} at {offering.templeName}
                             </h1>
                         </div>
 

@@ -90,14 +90,9 @@ const Chadhava = () => {
 
                     {/* Left Content */}
                     <div className="flex-1 text-left space-y-6">
-                        <h1 className="font-display text-5xl md:text-6xl text-orange-500 font-normal" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
-                            Vedic Chadhava Offerings
+                        <h1 className="font-display text-4xl md:text-5xl text-orange-500 font-normal leading-tight" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
+                            Offer Chadhava as per Vedic rituals at sacred Hindu Pilgrimages and Temples in India through Namandarshan from anywhere in the world!
                         </h1>
-                        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
-                            Experience divine blessings from India's most sacred temples.
-                            Perform rituals and offer Chadhava from the comfort of your home
-                            with complete Vedic authenticity.
-                        </p>
                         <Button
                             size="lg"
                             className="bg-[#FF7F50] hover:bg-[#FF6347] text-white rounded-full px-8 py-6 text-sm font-bold tracking-wide uppercase shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1"
