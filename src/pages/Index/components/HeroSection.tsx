@@ -35,7 +35,16 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
-
+  // New: International Temple Darshan Banner 
+  // {
+  //   image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
+  //   mobileImage: "/assets/international-temples-mobile.png",
+  //   tagline: "",
+  //   heading: "",
+  //   cta: "Explore Temples",
+  //   path: "/international-temples",
+  //   style: { objectPosition: "center 10%" },
+  // },
   // New: Prasadam Banner
   {
     image: "/assets/Home_page_banner/prasadam_banner_hq.webp",
@@ -483,13 +492,13 @@ const HeroSection = () => {
                   <div className="rounded-lg md:rounded-xl bg-primary/10 flex items-center justify-center w-8 h-8 md:w-12 md:h-12 flex-shrink-0">
                     <stat.icon className="text-primary w-4 h-4 md:w-5 md:h-5" />
                   </div>
-                    <div className="min-w-0">
-                      <p className="font-bold text-primary text-sm md:text-lg leading-tight truncate whitespace-nowrap">
-                        <span className="notranslate">
-                          {count.toLocaleString("en-IN")}
-                        </span>
-                        {stat.suffix}
-                      </p>
+                  <div className="min-w-0">
+                    <p className="font-bold text-primary text-sm md:text-lg leading-tight truncate whitespace-nowrap">
+                      <span className="notranslate">
+                        {count.toLocaleString("en-IN")}
+                      </span>
+                      {stat.suffix}
+                    </p>
                     <p className="text-muted-foreground font-medium uppercase tracking-wide text-[9px] md:text-[11px] leading-tight truncate">
                       {stat.label}
                     </p>
