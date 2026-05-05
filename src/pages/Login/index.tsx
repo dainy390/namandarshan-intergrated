@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import heroImage from "@/assets/hero-aarti.jpg";
 import { useGoogleLogin } from "@react-oauth/google";
-import FacebookLogin from '@greatsumini/react-facebook-login';
+
 // import AppleLogin from 'react-apple-login';
 import { AtSign, Smartphone, Github, Mail } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
@@ -118,17 +118,7 @@ const Login = () => {
         onError: () => toast.error("Google Login Failed"),
     });
 
-    const handleFacebookLoginSuccess = async (response: any) => {
-        try {
-            // response usually contains accessToken and profile if onProfileSuccess is used
-            // But with socialLogin generic endpoint, we just need email, name, socialId
-            const socialRes = await socialLogin('facebook', response.email || '', response.name || '', response.id);
-            if (socialRes.success) handleSuccessfulAuth();
-            else toast.error(socialRes.message || "Facebook Login failed on server.");
-        } catch (error) {
-            toast.error("Failed to process Facebook Login");
-        }
-    };
+
 
     /*
     const handleAppleLoginSuccess = async (response: any) => {
@@ -298,7 +288,7 @@ const Login = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="grid grid-cols-2 gap-3 mt-4">
+                                            <div className="mt-4">
                                                 <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
                                                     <svg className="w-5 h-5" viewBox="0 0 24 24">
                                                         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -307,23 +297,7 @@ const Login = () => {
                                                         <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                                                     </svg>
                                                 </Button>
-                                                <FacebookLogin
-                                                    appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
-                                                    onProfileSuccess={handleFacebookLoginSuccess}
-                                                    onFail={(error) => {
-                                                        console.log('FB Login Failed:', error);
-                                                        if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
-                                                            toast.error("Facebook App ID not configured. Please check .env file.");
-                                                        }
-                                                    }}
-                                                    render={({ onClick }) => (
-                                                        <Button variant="outline" type="button" className="w-full" onClick={onClick}>
-                                                            <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                                                            </svg>
-                                                        </Button>
-                                                    )}
-                                                />
+
                                         {/* 
                                         <AppleLogin
                                             clientId={import.meta.env.VITE_APPLE_CLIENT_ID || ""}
@@ -400,7 +374,7 @@ const Login = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="grid grid-cols-2 gap-3 mt-4">
+                                            <div className="mt-4">
                                                 <Button variant="outline" className="w-full" onClick={() => googleLogin()}>
                                                     <svg className="w-5 h-5" viewBox="0 0 24 24">
                                                         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -409,23 +383,6 @@ const Login = () => {
                                                         <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                                                     </svg>
                                                 </Button>
-                                                <FacebookLogin
-                                                    appId={import.meta.env.VITE_FACEBOOK_APP_ID || ""}
-                                                    onProfileSuccess={handleFacebookLoginSuccess}
-                                                    onFail={(error) => {
-                                                        console.log('FB Login Failed:', error);
-                                                        if (!import.meta.env.VITE_FACEBOOK_APP_ID) {
-                                                            toast.error("Facebook App ID not configured. Please check .env file.");
-                                                        }
-                                                    }}
-                                                    render={({ onClick }) => (
-                                                        <Button variant="outline" type="button" className="w-full" onClick={onClick}>
-                                                            <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                                                            </svg>
-                                                        </Button>
-                                                    )}
-                                                />
                                             </div>
                                         </div>
                                     </TabsContent>
