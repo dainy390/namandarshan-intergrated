@@ -198,8 +198,11 @@ const DevoteeWallPage: React.FC = () => {
                 return true;
             });
 
-            setPosts(finalPosts);
-            localStorage.setItem('naman_wall_cache', JSON.stringify(finalPosts.slice(0, 50)));
+            // Randomize the posts so Shorts and regular Posts are mixed
+            const shuffledPosts = finalPosts.sort(() => Math.random() - 0.5);
+
+            setPosts(shuffledPosts);
+            localStorage.setItem('naman_wall_cache', JSON.stringify(shuffledPosts.slice(0, 50)));
         } catch (err) {
             console.error("Failed to load spiritual wall:", err);
             if (posts.length === 0) setPosts(initialMockPosts);

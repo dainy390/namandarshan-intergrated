@@ -85,14 +85,6 @@ export const blogs: Blog[] = [
         readTime: "8 min read"
     },
     {
-        title: "Krishna Janmashtami 2026 – Date, Puja Vidhi, Significance, Rituals",
-        excerpt: "Celebrate Krishna Janmashtami 2026 with our complete guide. Find dates, auspicious midnight puja timings, fasting rules, Dahi Handi rituals, and Krishna's birth story.",
-        image: "/assets/KrishnaJanmashtami2026.png",
-        date: "04 September 2026",
-        link: "/blog/krishna-janmashtami-2026-date-puja-rituals",
-        readTime: "20 min read"
-    },
-    {
         title: "Chaitra Navratri 2026: Dates, Muhurat Timings & Fasting Rituals",
         excerpt: "Celebrate Chaitra Navratri 2026 with our complete guide. Find dates, auspicious muhurat timings, daily goddess rituals, fasting rules, and Shakti temple darshan guides.",
         image: "/assets/ChaitraNavratri2026.png",

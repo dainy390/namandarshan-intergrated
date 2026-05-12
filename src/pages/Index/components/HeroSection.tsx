@@ -53,6 +53,13 @@ const heroSlides: HeroSlide[] = [
     cta: "Order Now",
     path: "/prasadam",
   },
+  {
+    image: "/assets/Home_page_banner/SpreadSanatan.png",
+    tagline: "Share the gift of divine experiences with your family and friends.",
+    heading: "Spread the Light of Dharma",
+    cta: "Spread Sanatan",
+    path: "/referral",
+  },
   // New: Yatra Packages Banner
   {
     image: "/assets/Home_page_banner/yatra_banner_hq.webp",

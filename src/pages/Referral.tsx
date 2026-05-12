@@ -525,7 +525,7 @@ const Referral = () => {
                 </div>
 
                 {/* Referral Details Section (New) */}
-                <div className="py-24 bg-gradient-to-b from-stone-50 to-white relative overflow-hidden">
+                <div ref={formRef} className="py-24 bg-gradient-to-b from-stone-50 to-white relative overflow-hidden">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[500px] bg-saffron/5 rounded-full blur-[120px] pointer-events-none"></div>
                     <div className="container mx-auto px-4 relative">
                         <div className="max-w-4xl mx-auto">

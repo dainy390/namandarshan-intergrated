@@ -17,7 +17,7 @@ const STATIC_PAGES: SearchResult[] = [
     { title: "Referral Program", url: "/referral", category: "Page" },
     { title: "AI Yatra Planner", url: "/ai-yatra-planner", category: "Tool" },
     { title: "Exclusive Packages", url: "/exclusive-temple-darshan-packeges", category: "Service" },
-
+    // { title: "Volunteer Program", url: "/volunteer", category: "Page" }, 
     // Yatras
     { title: "Yatra Packages", url: "/yatra", category: "Service" },
     { title: "Shirdi Yatra", url: "/shirdi-yatra", category: "Yatra" },

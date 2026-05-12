@@ -93,7 +93,7 @@ const MathuraJanmabhoomiBlog = React.lazy(() => import('@/pages/Blogs/MathuraJan
 const GokulChhadimarHoliBlog = React.lazy(() => import('@/pages/Blogs/GokulChhadimarHoliBlog'));
 const PhalenGaonHoliBlog = React.lazy(() => import('@/pages/Blogs/PhalenGaonHoliBlog'));
 const DaujiHurangaBlog = React.lazy(() => import('@/pages/Blogs/DaujiHurangaBlog'));
-const SunMoonSignBlog = React.lazy(() => import('@/pages/Blogs/SunMoonSignBlog'));
+const SunMoonSignBlog = React.lazy(() => import('./pages/Blogs/SunMoonSignBlog'));
 const AstrologyComparisonBlog = React.lazy(() => import('./pages/Blogs/AstrologyComparisonBlog'));
 const GlobalTensions2026Blog = React.lazy(() => import('./pages/Blogs/GlobalTensions2026Blog'));
 const ShukraGocharApril2026Blog = React.lazy(() => import('./pages/Blogs/ShukraGocharApril2026Blog'));
@@ -107,6 +107,8 @@ const GrahaShantiPujaBlog = React.lazy(() => import('./pages/Blogs/GrahaShantiPu
 const SabarimalaCaseBlog = React.lazy(() => import('./pages/Blogs/SabarimalaCaseBlog'));
 const BankeyBihariDarshan2026Blog = React.lazy(() => import('./pages/Blogs/BankeyBihariDarshan2026Blog'));
 const BuddhaPurnima2026Blog = React.lazy(() => import('./pages/Blogs/BuddhaPurnima2026Blog'));
+const MahakaleshwarJyotirlinga = React.lazy(() => import('./pages/Blogs/TwelveJyotirlingas/MahakaleshwarJyotirlinga'));
+const SomnathJyotrilinga = React.lazy(() => import('./pages/Blogs/TwelveJyotirlingas/SomnathJyotrilinga'));
 const Blogs = React.lazy(() => import('./pages/Blogs'));
 const Consultation = React.lazy(() => import('./pages/Consultation/Consultation'));
 const HinduCalendar = React.lazy(() => import('./pages/HinduCalendar'));
@@ -171,6 +173,7 @@ const App = () => {
                         <Route path="/temples/new" element={<NewTemplesPage />} />
                         <Route path="/devotee-wall" element={<DevoteeWallPage />} />
                         <Route path="/profile" element={<ProfilePage />} />
+                        {/* <Route path="/volunteer" element={<VolunteerPage />} /> */}
                         <Route path="/darshan" element={<Darshan />} />
                         <Route path="/darshan/:slug" element={<DarshanBookingPage />} />
                         <Route path="/nested" element={<DarshanNestedLayout />}>
@@ -197,6 +200,7 @@ const App = () => {
                         <Route path="/my-trips" element={<MyTrips />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/reset-password/:token" element={<ResetPassword />} />
+                        <Route path="/volunteer" element={<VolunteerPage />} />
 
                         {/* Blog Routes */}
                         <Route path="/blogs" element={<Blogs />} />
@@ -239,6 +243,8 @@ const App = () => {
                         <Route path="/blog/shukra-gochar-april-2026-venus-in-taurus" element={<ShukraGocharApril2026Blog />} />
                         <Route path="/blog/bankey-bihari-temple-darshan-update-2026-reforms" element={<BankeyBihariDarshan2026Blog />} />
                         <Route path="/blog/buddha-purnima-2026-guide" element={<BuddhaPurnima2026Blog />} />
+                        <Route path="/blog/mahakaleshwar-jyotirlinga-ujjain-guide" element={<MahakaleshwarJyotirlinga />} />
+                        <Route path="/blog/somnath-jyotirlinga-gujarat-guide" element={<SomnathJyotrilinga />} />
                         <Route path="/zodiac-signs" element={<ZodiacSigns />} />
                         <Route path="/zodiac-signs/:slug" element={<ZodiacSignDetail />} />
 

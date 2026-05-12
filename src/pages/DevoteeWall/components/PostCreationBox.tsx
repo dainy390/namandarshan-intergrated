@@ -26,7 +26,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
         const updateAvatar = () => {
             const avatar = user?.avatar;
             const local = localStorage.getItem("user.profileImage");
-            
+
             // Strictly check for empty strings or 'DELETED' sentinel
             if (avatar === "" || local === "" || local === "DELETED") {
                 setUserProfileImage("");
@@ -39,7 +39,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
 
         window.addEventListener("avatar_changed", updateAvatar);
         window.addEventListener("profile_update", updateAvatar);
-        
+
         return () => {
             window.removeEventListener("avatar_changed", updateAvatar);
             window.removeEventListener("profile_update", updateAvatar);
@@ -49,7 +49,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
-            
+
             // Limit to 2MB
             if (file.size > 2 * 1024 * 1024) {
                 toast.error("Images must be smaller than 2MB 🙏");
@@ -57,19 +57,19 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
             }
 
             setSelectedImage(file);
-            
+
             const reader = new FileReader();
             reader.onloadend = () => {
                 const result = reader.result as string;
                 setImagePreview(result); // Set preview immediately for reliability
-                
+
                 const img = new Image();
                 img.onload = () => {
                     // Create a canvas for compression
                     const canvas = document.createElement('canvas');
                     let width = img.width;
                     let height = img.height;
-                    
+
                     // Max dimensions
                     const MAX_SIZE = 1200;
                     if (width > height) {
@@ -83,12 +83,12 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
                             height = MAX_SIZE;
                         }
                     }
-                    
+
                     canvas.width = width;
                     canvas.height = height;
                     const ctx = canvas.getContext('2d');
                     ctx?.drawImage(img, 0, 0, width, height);
-                    
+
                     // Convert to compressed Blob for submission only
                     canvas.toBlob((blob) => {
                         if (blob) {
@@ -116,11 +116,11 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
         if (!inputText.trim() && !selectedImage) return;
 
         setIsSubmitting(true);
-        
+
         try {
             const data = new FormData();
             data.append("description", inputText);
-            
+
             if (compressedFile) {
                 // Sacred Compression: Convert the compressed file for upload
                 data.append("image", compressedFile);
@@ -128,17 +128,17 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
                 // Fallback for non-compressed images
                 data.append("image", selectedImage);
             }
-            
+
             data.append("postType", "devotee_story");
-            
+
             // Add user identity
             const userName = user?.name || localStorage.getItem("devotee_name") || "Blessed Devotee";
-            
+
             // Prioritize the real profile image from user context or localStorage
             const userAvatar = user?.avatar || localStorage.getItem("user.profileImage") || "";
 
             // Avoid sending huge base64 strings in the metadata if they exceed 2MB
-            const optimizedAvatar = (userAvatar?.startsWith('data:') && userAvatar.length > 2000000) 
+            const optimizedAvatar = (userAvatar?.startsWith('data:') && userAvatar.length > 2000000)
                 ? ""
                 : userAvatar;
 
@@ -147,7 +147,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
               - Avatar Size: ${(optimizedAvatar?.length || 0) / 1024} KB
               - Total Body Length: ~${(JSON.stringify({ description: inputText, userId: user?._id, userName, userAvatar: optimizedAvatar }).length / 1024).toFixed(2)} KB
             `);
-                
+
             data.append("userId", user?._id || "");
             data.append("userName", userName);
             data.append("userAvatar", optimizedAvatar);
@@ -161,7 +161,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
 
             if (response.ok) {
                 const savedPost = await response.json();
-                
+
                 // Notify other components (Feed)
                 window.dispatchEvent(new CustomEvent("naman_post_created", { detail: savedPost }));
 
@@ -176,7 +176,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
         } catch (err) {
             const currentApi = getApiUrl("/api/posts");
             console.error(`[Network Error] Failed to reach ${currentApi}:`, err);
-            
+
             if (window.location.protocol === "https:" && currentApi.startsWith("http://")) {
                 toast.error("Blocked: Mixed Content. Your production site is HTTPS but your API is HTTP. Please contact support.");
             } else if (err instanceof TypeError && err.message.includes('Content Security Policy')) {
@@ -205,7 +205,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
 
                 {/* Input Bar */}
                 <div className="flex-grow relative flex flex-col justify-center">
-                    <textarea 
+                    <textarea
                         value={inputText}
                         onChange={(e) => {
                             setInputText(e.target.value);
@@ -213,7 +213,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
                             e.target.style.height = 'auto';
                             e.target.style.height = e.target.scrollHeight + 'px';
                         }}
-                        placeholder="Share your darshan experience..." 
+                        placeholder={window.innerWidth < 768 ? "Post Here" : "Share your darshan experience..."}
                         className="w-full min-h-[56px] max-h-[200px] bg-gray-50/50 border-none rounded-2xl pl-6 pr-24 py-4 text-gray-700 font-medium placeholder:text-gray-400 focus:ring-1 focus:ring-sacred-orange outline-none resize-none overflow-y-auto transition-all"
                         onKeyDown={(e) => {
                             if (e.key === 'Enter' && !e.shiftKey) {
@@ -223,10 +223,10 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
                         }}
                         rows={1}
                     />
-                    
+
                     <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                         {/* Image Upload Trigger */}
-                        <button 
+                        <button
                             onClick={() => fileInputRef.current?.click()}
                             className="p-2.5 text-sacred-orange/40 hover:text-sacred-orange hover:bg-orange-50 rounded-xl transition-all"
                             title="Add Photos"
@@ -235,23 +235,22 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
                         </button>
 
                         {/* Shorts Upload Trigger */}
-                        <button 
+                        <button
                             onClick={onUploadShortClick}
                             className="p-2.5 text-blue-400/50 hover:text-blue-500 hover:bg-blue-50 rounded-xl transition-all"
                             title="Upload Short"
                         >
                             <Film className="w-6 h-6" />
                         </button>
-                        
+
                         {/* Send Button */}
-                        <button 
+                        <button
                             onClick={handlePost}
                             disabled={isSubmitting || (!inputText.trim() && !imagePreview)}
-                            className={`p-2.5 rounded-xl transition-all ${
-                                (inputText.trim() || imagePreview) && !isSubmitting
-                                ? "text-sacred-orange hover:bg-orange-50" 
-                                : "text-gray-300 cursor-not-allowed"
-                            }`}
+                            className={`p-2.5 rounded-xl transition-all ${(inputText.trim() || imagePreview) && !isSubmitting
+                                    ? "text-sacred-orange hover:bg-orange-50"
+                                    : "text-gray-300 cursor-not-allowed"
+                                }`}
                         >
                             {isSubmitting ? (
                                 <div className="w-5 h-5 border-2 border-sacred-orange border-t-transparent rounded-full animate-spin" />
@@ -262,8 +261,8 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
                     </div>
 
                     {/* Hidden File Input */}
-                    <input 
-                        type="file" 
+                    <input
+                        type="file"
                         ref={fileInputRef}
                         onChange={handleImageChange}
                         className="hidden"
@@ -276,12 +275,12 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
             {imagePreview && (
                 <div className="relative mt-2 ml-1 animate-in fade-in zoom-in duration-300 lg:ml-[72px]">
                     <div className="relative rounded-[24px] overflow-hidden border-2 border-orange-100 shadow-xl group/preview max-w-full lg:max-w-[500px] bg-gray-50/50">
-                        <img 
-                            src={imagePreview} 
-                            alt="Selected preview" 
+                        <img
+                            src={imagePreview}
+                            alt="Selected preview"
                             className="w-full h-auto max-h-[450px] object-contain block" // Changed to object-contain for full image
                         />
-                        <button 
+                        <button
                             onClick={removeImage}
                             className="absolute top-4 right-4 w-10 h-10 bg-black/40 backdrop-blur-md text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-all shadow-2xl scale-90 hover:scale-100"
                         >
