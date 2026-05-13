@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, ArrowBigRight } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import malikaArjunImg from "@/assets/blogs/Mallikarjuna_Jyotirlinga.jpeg";
+import malikaArjunImg from "@/assets/blogs/twelveJyotirling/Mallikarjuna_Jyotirlinga.jpeg";
 import CommentSection from "@/components/common/CommentSection";
 import {
   Accordion,

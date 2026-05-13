@@ -6,10 +6,10 @@ import { ChevronRight, Flame, Clock, MapPin, Calendar, Info, HelpCircle, BookOpe
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
 import LeadForm from "@/components/common/LeadForm";
-import mahakalImage from "@/assets/MahakaleshwarJyotirlinga.png";
+import mahakalImage from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.png";
 import LordShivavsDushan from "@/assets/LordShivavsDushan.jpg"
 import Mahakaleshwar_TempleUjjain from "@/assets/Mahakaleshwar_TempleUjjain.jpg"
-import mahakalArchitectureImage from "@/assets/MahakaleshwarJyotirlinga.png"
+import mahakalArchitectureImage from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.png"
 
 const MahakaleshwarJyotirlinga = () => {
     const tableOfContents = [

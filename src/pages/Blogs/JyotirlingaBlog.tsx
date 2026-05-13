@@ -918,7 +918,7 @@ const JyotirlingaBlog = () => {
                       {/* Image Space */}
                       <div className="w-full h-[260px] md:h-[420px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 mb-12">
                         <img
-                          src="./ass"
+                          src={somnathJyotirlingImg}
                           alt="Somnath Jyotirlinga Temple"
                           className="w-full h-full object-cover"
                         />
@@ -1057,7 +1057,7 @@ const JyotirlingaBlog = () => {
                       {/* Image Space */}
                       <div className="w-full h-[260px] md:h-[420px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 mb-12">
                         <img
-                          src="/images/mallikarjuna-jyotirlinga.jpg"
+                          src={malikaArjunJyotirlingImg}
                           alt="Mallikarjuna Jyotirlinga Temple"
                           className="w-full h-full object-cover"
                         />
@@ -1197,7 +1197,7 @@ const JyotirlingaBlog = () => {
                       {/* Image Space */}
                       <div className="w-full h-[260px] md:h-[420px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 mb-12">
                         <img
-                          src="/images/mahakaleshwar-jyotirlinga.jpg"
+                          src={mahakaleshwarJyotirlingImg}
                           alt="Mahakaleshwar Jyotirlinga Temple"
                           className="w-full h-full object-cover"
                         />
@@ -1467,7 +1467,7 @@ const JyotirlingaBlog = () => {
                       {/* Image Space */}
                       <div className="w-full h-[260px] md:h-[420px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 mb-12">
                         <img
-                          src="/images/omkareshwar-jyotirlinga.jpg"
+                          src={omkareshwarJyotirlingImg}
                           alt="Omkareshwar Jyotirlinga Temple"
                           className="w-full h-full object-cover"
                         />

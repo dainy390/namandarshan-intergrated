@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Waves, Clock, MapPin, Calendar, Info, HelpCircle, BookOpen, CheckCircle2, Star } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
-import SomnathJyotirlinga from '@/assets/SomnathJyotirlinga.png';
+import SomnathJyotirlinga from '@/assets/blogs/twelveJyotirling/SomnathJyotirlinga.png';
 import ChandraDev from '@/assets/ChandraDev.jpg';
 import BaanStambh from '@/assets/BaanStambh.jpg';
 const SomnathJyotrilinga = () => {
