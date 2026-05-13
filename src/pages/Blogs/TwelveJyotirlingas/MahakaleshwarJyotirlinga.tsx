@@ -10,6 +10,7 @@ import mahakalImage from "@/assets/MahakaleshwarJyotirlinga.png";
 import LordShivavsDushan from "@/assets/LordShivavsDushan.jpg"
 import Mahakaleshwar_TempleUjjain from "@/assets/Mahakaleshwar_TempleUjjain.jpg"
 import mahakalArchitectureImage from "@/assets/MahakaleshwarJyotirlinga.png"
+
 const MahakaleshwarJyotirlinga = () => {
     const tableOfContents = [
         { id: "intro", title: "Introduction" },

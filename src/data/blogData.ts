@@ -291,5 +291,13 @@ export const blogs: Blog[] = [
         date: "03 March 2026",
         link: "/blog/holi-2026-history-significance-rituals",
         readTime: "5 min read"
+    },
+    {
+        title:"TEST",
+        excerpt:"TESTETSTETSTE",
+        image:"",
+        date:"12 May 2026",
+        link:"/blog/test",
+        readTime:"5 min"
     }
 ];
