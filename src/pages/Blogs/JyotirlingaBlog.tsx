@@ -1804,7 +1804,7 @@ const JyotirlingaBlog = () => {
                         {/* Read More */}
                         <div className="pt-4">
                           <Link
-                            to="/blog/bhimashankar-jyotirlinga"
+                            to="/blog/bhimashankar-jyotirlinga-guide"
                             className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-semibold text-lg transition-colors"
                           >
                             Read More About Bhimashankar Jyotirlinga
@@ -2007,7 +2007,7 @@ const JyotirlingaBlog = () => {
                         {/* Read More */}
                         <div className="pt-4">
                           <Link
-                            to="/blog/kedarnath-jyotirlinga"
+                            to="/blog/kedarnath-jyotirlinga-guide"
                             className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-semibold text-lg transition-colors"
                           >
                             Read More About Kedarnath Jyotirlinga
@@ -2564,7 +2564,7 @@ const JyotirlingaBlog = () => {
                         {/* Read More */}
                         <div className="pt-4">
                           <Link
-                            to="/blog/trimbakeshwar-jyotirlinga"
+                            to="/blog/trimbakeshwar-jyotirlinga-nashik-guide"
                             className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-semibold text-lg transition-colors"
                           >
                             Read More About Trimbakeshwar Jyotirlinga
@@ -2786,7 +2786,7 @@ const JyotirlingaBlog = () => {
                         {/* Read More */}
                         <div className="pt-4">
                           <Link
-                            to="/blog/vaidyanath-jyotirlinga"
+                            to="/blog/vaidyanath-jyotirlinga-guide"
                             className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-semibold text-lg transition-colors"
                           >
                             Read More About Vaidyanath Jyotirlinga
@@ -3007,7 +3007,7 @@ const JyotirlingaBlog = () => {
                         {/* Read More */}
                         <div className="pt-4">
                           <Link
-                            to="/blog/nageshwar-jyotirlinga"
+                            to="/blog/nageshwar-jyotirlinga-guide"
                             className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-semibold text-lg transition-colors"
                           >
                             Read More About Nageshwar Jyotirlinga

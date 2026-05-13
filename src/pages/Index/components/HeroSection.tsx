@@ -14,6 +14,7 @@ import kedarnathImage from "@/assets/kedarnath.jpg";
 import puja from "@/assets/puja image.jpg";
 import chadhava from "@/assets/chadhava image.jpg";
 import astrology from "@/assets/astrology.avif";
+import DharamSath from "@/assets/DharamSath.png";
 import { openWhatsApp } from "@/services/native";
 import { Helmet } from "react-helmet-async";
 
@@ -54,7 +55,7 @@ const heroSlides: HeroSlide[] = [
     path: "/prasadam",
   },
   {
-    image: "/assets/Home_page_banner/SpreadSanatan.png",
+    image: DharamSath,
     tagline: "Share the gift of divine experiences with your family and friends.",
     heading: "Spread the Light of Dharma",
     cta: "Spread Sanatan",

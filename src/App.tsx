@@ -13,6 +13,8 @@ import ProtectedRoute from "./components/common/ProtectedRoute";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ThemeProvider } from "./components/theme-provider";
 import BackButtonListener from "./components/BackButtonListener";
+import UserActivityTracker from "./components/common/UserActivityTracker";
+import ReferralTracker from "./components/common/ReferralTracker";
 
 // Lazy Pages
 const Index = React.lazy(() => import("./pages/Index"));
@@ -67,6 +69,9 @@ const DevoteeWallPage = React.lazy(
   () => import("./pages/DevoteeWall/DevoteeWallPage"),
 );
 const ProfilePage = React.lazy(() => import("./pages/DevoteeWall/ProfilePage"));
+// const VolunteerPage = React.lazy(
+//   () => import("./pages/Volunteers/VoluenteerPage"),
+// );
 
 const DarshanBookingPage = React.lazy(
   () => import("./pages/Darshan/DarshanBookingPage"),
@@ -216,10 +221,23 @@ const JyotirLing = React.lazy(() => import("./pages/Blogs/JyotirlingaBlog"));
 const MallikarjunaJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/MallikarjunaJyotirlinga"),
 );
-const queryClient = new QueryClient();
+const TrimbakeshwarJyotirlinga = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/TrimbakeshwarJyotirlinga"),
+);
+const BhimashankarJyotirlinga = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/BhimashankarJyotirlinga"),
+);
+const KedarnathJyotirlinga = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/KedarnathJyotirlinga"),
+);
+const NageshwarJyotirlinga = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/NageshwarJyotirlinga"),
+);
+const VaidyanathJyotirlinga = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"),
+);
 
-import UserActivityTracker from "./components/common/UserActivityTracker";
-import ReferralTracker from "./components/common/ReferralTracker";
+const queryClient = new QueryClient();
 
 const ExternalRedirect = ({ url }: { url: string }) => {
   React.useEffect(() => {
@@ -385,7 +403,6 @@ const App = () => {
                           path="/reset-password/:token"
                           element={<ResetPassword />}
                         />
-                        {/* <Route path="/volunteer" element={<VolunteerPage />} /> */}
 
                         {/* Blog Routes */}
                         <Route path="/blogs" element={<Blogs />} />
@@ -554,6 +571,27 @@ const App = () => {
                           path="/blog/somnath-jyotirlinga-gujarat-guide"
                           element={<SomnathJyotrilinga />}
                         />
+                        <Route
+                          path="/blog/trimbakeshwar-jyotirlinga-nashik-guide"
+                          element={<TrimbakeshwarJyotirlinga />}
+                        />
+                        <Route
+                          path="/blog/bhimashankar-jyotirlinga-guide"
+                          element={<BhimashankarJyotirlinga />}
+                        />
+                        <Route
+                          path="/blog/kedarnath-jyotirlinga-guide"
+                          element={<KedarnathJyotirlinga />}
+                        />
+                        <Route
+                          path="/blog/nageshwar-jyotirlinga-guide"
+                          element={<NageshwarJyotirlinga />}
+                        />
+                        <Route
+                          path="/blog/vaidyanath-jyotirlinga-guide"
+                          element={<VaidyanathJyotirlinga />}
+                        />
+                
                         <Route path="/zodiac-signs" element={<ZodiacSigns />} />
                         <Route
                           path="/zodiac-signs/:slug"
