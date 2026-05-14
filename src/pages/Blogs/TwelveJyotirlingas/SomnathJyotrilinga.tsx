@@ -421,54 +421,21 @@ const SomnathJyotrilinga = () => {
                                         </Accordion>
                                     </section>
 
-                                    <section className="bg-gradient-to-br from-orange-600 to-red-700 rounded-2xl p-8 text-white shadow-lg">
-                                        <div className="bg-orange-50 border-l-4 border-orange-500 p-6 md:p-8 rounded-r-2xl shadow-sm">
-                                            <h2 className="text-3xl md:text-4xl font-bold text-stone-900 font-display mb-5 leading-tight">
-                                                Plan Your Somnath Jyotirlinga Yatra with Naman Darshan
-                                            </h2>
-
-                                            <p className="text-lg leading-8 text-stone-700 mb-6">
-                                                Experience a peaceful and spiritually enriching pilgrimage to Somnath Jyotirlinga with complete travel assistance.
-                                            </p>
-
-                                            <div className="mb-8">
-                                                <p className="font-semibold text-stone-900 mb-4 text-lg">
-                                                    Our services include:
-                                                </p>
-
-                                                <ul className="space-y-3">
-                                                    {[
-                                                        "VIP Darshan Assistance",
-                                                        "Jyotirlinga Tour Packages",
-                                                        "Hotel Booking",
-                                                        "Temple Pooja Assistance",
-                                                        "Family Pilgrimage Tours",
-                                                        "Customized Spiritual Packages",
-                                                    ].map((item) => (
-                                                        <li key={item} className="flex items-start gap-3 text-stone-700 text-lg">
-                                                            <span className="mt-2 w-2 h-2 rounded-full bg-orange-500 shrink-0" />
-                                                            {item}
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-
-                                            <p className="text-lg leading-8 text-stone-700 mb-6">
-                                                Naman Darshan helps devotees experience a smooth and memorable spiritual journey to Gujarat.
-                                            </p>
-
-                                            <div className="flex flex-col sm:flex-row gap-4">
-                                                <Link to="/darshan/somnath-temple-vipdarshan">
-                                                    <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
-                                                        Book VIP Darshan Online
-                                                    </button>
-                                                </Link>
-                                                <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">
-                                                    <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base flex items-center gap-2">
-                                                        WhatsApp Support
-                                                    </button>
-                                                </a>
-                                            </div>
+                                    <section className="bg-gradient-to-br from-amber-600 to-orange-700 rounded-3xl p-8 text-white shadow-xl text-center">
+                                        <h3 className="text-3xl font-bold mb-4 font-display">Plan Your Somnath Yatra</h3>
+                                        <p className="text-lg mb-8 opacity-90 max-w-xl mx-auto italic">
+                                            "Experience the divine energy of the First Jyotirlinga with complete pilgrimage support from Naman Darshan."
+                                        </p>
+                                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                            <Link
+                                                to="/darshan/somnath-jyotirlinga-vipdarshan"
+                                                className="inline-block bg-white text-amber-600 font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-slate-100 transition-all transform hover:-translate-y-1"
+                                            >
+                                                Plan Your Pilgrimage
+                                            </Link>
+                                            <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:-translate-y-1">
+                                                WhatsApp Support
+                                            </a>
                                         </div>
                                     </section>
 

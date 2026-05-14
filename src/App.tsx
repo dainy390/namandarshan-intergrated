@@ -208,6 +208,16 @@ const MahakaleshwarJyotirlinga = React.lazy(
 const SomnathJyotrilinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/SomnathJyotrilinga"),
 );
+
+const GrishneshwarJyotirling = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/GrishneshwarJyotirlinga"),
+);
+
+const RameshwaramJyotirlinga = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/RameshwaramJyotirlinga"),
+);
+
+const KashiVishwanathJyotirlinga = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/KashiVishwanathJyotirlinga"))
 const Blogs = React.lazy(() => import("./pages/Blogs"));
 const Consultation = React.lazy(
   () => import("./pages/Consultation/Consultation"),
@@ -236,8 +246,10 @@ const NageshwarJyotirlinga = React.lazy(
 const VaidyanathJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"),
 );
-
+const OmkareshwarJyotirling = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"))
 const queryClient = new QueryClient();
+
+
 
 const ExternalRedirect = ({ url }: { url: string }) => {
   React.useEffect(() => {
@@ -503,6 +515,23 @@ const App = () => {
                           path="/blog/mallikarjuna-jyotirlinga"
                           element={<MallikarjunaJyotirlinga />}
                         ></Route>
+
+                        <Route
+                          path="/blog/omkareshwar-jyotirlinga"
+                          element={<OmkareshwarJyotirling />}
+                        ></Route>
+                        <Route
+                          path="/blog/grishneshwar-jyotirlinga"
+                          element={<GrishneshwarJyotirling />}
+                        ></Route>
+                        <Route
+                          path="/blog/rameshwaram-jyotirlinga"
+                          element={<RameshwaramJyotirlinga />}
+                        ></Route>
+                        <Route path="/blog/kashiVishwanath-jyotirlinga" element={<KashiVishwanathJyotirlinga/>}>
+
+                        </Route>
+
                         <Route
                           path="/blog/phag-nimantran-barsana-holi-guide"
                           element={<PhagNimantranBlog />}
