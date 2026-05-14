@@ -56,12 +56,6 @@ const OmkareshwarJyotirlinga = () => {
       id: "architecture",
       title: "Temple Architecture",
     },
-
-    {
-      id: "ellora-connection",
-      title: "Connection with Ellora Caves",
-    },
-
     {
       id: "rituals",
       title: "Important Rituals & Pujas",

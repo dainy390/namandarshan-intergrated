@@ -58,11 +58,6 @@ const KashiVishwanathJyotirlinga = () => {
     },
 
     {
-      id: "ellora-connection",
-      title: "Connection with Ellora Caves",
-    },
-
-    {
       id: "rituals",
       title: "Important Rituals & Pujas",
     },
