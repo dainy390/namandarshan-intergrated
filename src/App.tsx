@@ -204,6 +204,7 @@ const SomnathJyotrilinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/SomnathJyotrilinga"),
 );
 const Blogs = React.lazy(() => import("./pages/Blogs"));
+const BlogTemplate = React.lazy(() => import("./pages/Blogs/BlogTemplate"));
 const Consultation = React.lazy(
   () => import("./pages/Consultation/Consultation"),
 );
@@ -554,6 +555,7 @@ const App = () => {
                           path="/blog/somnath-jyotirlinga-gujarat-guide"
                           element={<SomnathJyotrilinga />}
                         />
+                        <Route path="/blog/:slug" element={<BlogTemplate />} />
                         <Route path="/zodiac-signs" element={<ZodiacSigns />} />
                         <Route
                           path="/zodiac-signs/:slug"

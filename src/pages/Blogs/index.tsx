@@ -1,12 +1,13 @@
 import Layout from "@/components/layout/Layout";
 import { Container } from "@/components/ui/container";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
 import SEO from "@/components/SEO";
 import { blogs } from "@/data/blogData";
+import { getApiUrl } from "@/utils/api";
 
 const sidebarLinks = [
     {
@@ -48,9 +49,31 @@ const sidebarLinks = [
 
 const Blogs = () => {
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+    const [dynamicBlogs, setDynamicBlogs] = useState<any[]>([]);
+
+    useEffect(() => {
+        fetch(getApiUrl('/api/blogs'))
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const mapped = data.data.map((b: any) => ({
+                        title: b.title,
+                        excerpt: b.excerpt,
+                        image: b.featuredImage,
+                        date: new Date(b.publishDate || b.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+                        link: `/blog/${b.slug}`,
+                        readTime: b.readTime
+                    }));
+                    setDynamicBlogs(mapped);
+                }
+            })
+            .catch(err => console.error("Failed to fetch dynamic blogs:", err));
+    }, []);
+
+    const allBlogs = [...dynamicBlogs, ...blogs];
 
     // Sort blogs by date (latest first)
-    const sortedBlogs = [...blogs].sort((a, b) => {
+    const sortedBlogs = [...allBlogs].sort((a, b) => {
         return new Date(b.date).getTime() - new Date(a.date).getTime();
     });
 
