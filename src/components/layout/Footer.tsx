@@ -35,6 +35,7 @@ const Footer = () => {
     { name: "News & Events", href: "/news-events" },
     { name: "Blogs", href: "/blogs" },
     { name: "Gallery", href: "/gallery" },
+    // { name: "Volunteer", href: "/volunteer" },
     { name: "Privacy Policy", href: "/privacy-policy" },
     { name: "Terms & Conditions", href: "/terms-conditions" },
   ];
@@ -46,8 +47,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="space-y-6">
-            <Link to="/" className="flex items-center gap-2">
-              <img src={namanLogo} alt="Naman" className="h-16 w-auto object-contain" />
+            <Link to="/" className="flex flex-col items-start leading-none">
+              <img src={namanLogo} alt="Naman" className="h-20 w-auto object-contain" />
+              <span className="text-[7px] font-bold text-primary uppercase tracking-[0.05em] mt-1 whitespace-nowrap opacity-80">
+                Seva • Suvidha • Samarpan
+              </span>
             </Link>
             <p className="text-white/70 leading-relaxed">
               Experience divine ease with Naman VIP Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.

@@ -219,15 +219,7 @@ export const blogs: Blog[] = [
     link: "/blog/phag-nimantran-barsana-holi-guide",
     readTime: "12 min read",
   },
-  {
-    title: "Kedarnath Temple: The Eternal Abode of Lord Shiva",
-    excerpt:
-      "Standing tall amidst the majestic Garhwal Himalayas, Kedarnath is more than just a temple—it is a testament to faith, resilience, and the eternal power of Lord Shiva.",
-    image: kedarnathImage,
-    date: "22 January 2026",
-    link: "/blog/kedarnath-temple-yatra-history-legend",
-    readTime: "15 min read",
-  },
+
   {
     title: "Ram Mandir Ayodhya: The 500-Year Wait Ends",
     excerpt:
@@ -257,16 +249,7 @@ export const blogs: Blog[] = [
     link: "/blogs/mysteries-of-jagannath-puri",
     readTime: "12 min read",
   },
-  {
-    title:
-      "The Legend of Kedarnath: The Divine Hump & the Pandavas' Redemption",
-    excerpt:
-      "Explore the ancient legend of how the Pandavas sought redemption from Lord Shiva, leading to the creation of the Panch Kedar and the divine hump at Kedarnath.",
-    image: kedarnathImage,
-    date: "20 January 2026",
-    link: "/blogs/legend-of-kedarnath",
-    readTime: "10 min read",
-  },
+
   {
     title: "Golden Temple Yatra: The Shining Jewel of Amritsar",
     excerpt:
@@ -296,15 +279,7 @@ export const blogs: Blog[] = [
     link: "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
     readTime: "7 min read",
   },
-  {
-    title: "Mahakaleshwar Ujjain: The Lord of Time",
-    excerpt:
-      "Jai Mahakal! Explore the city of Ujjain, the unique South-facing Jyotirlinga, the mesmerizing Bhasma Aarti, and the grand Mahakal Lok Corridor.",
-    image: "https://trainyatra.com/assets/images/bus-yatra/mahakaleshwar.jpg",
-    date: "31 January 2026",
-    link: "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti",
-    readTime: "9 min read",
-  },
+
   {
     title: "Shirdi Sai Baba’s 11 Promises (11 Vachan)",
     excerpt:
@@ -345,7 +320,7 @@ export const blogs: Blog[] = [
     readTime: "5 min read",
   },
   {
-    title:"Everything You Should Know About the 12 Jyotirlingas of Lord Shiva and Their Spiritual Significance",
+    title: "Everything You Should Know About the 12 Jyotirlingas of Lord Shiva and Their Spiritual Significance",
     excerpt: "The Complete Spiritual Guide to the 12 Jyotirlingas",
     image: twelwJyotirlingImg,
     date: "12 May 2026",
