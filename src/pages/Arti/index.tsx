@@ -195,7 +195,7 @@ const AartiPage = () => {
                 {/* Content */}
                 <div className="p-7">
                   <Link
-                    to={`/aarti/${aarti.slug}`}
+                    to={`/media/aarti/${aarti.slug}`}
                     className="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors"
                   >
                     Read Full Aarti

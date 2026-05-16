@@ -385,8 +385,8 @@ const App = () => {
                           />
                         </Route>
 
-                        <Route path="/aarti" element={<Arti/>}></Route>
-                        <Route path="/aarti/:slug" element = {<AartiDetails/>}></Route>
+                        <Route path="/media/aarti" element={<Arti/>}></Route>
+                        <Route path="/media/aarti/:slug" element = {<AartiDetails/>}></Route>
                         <Route path="/puja" element={<Puja />} />
                         <Route path="/puja/:slug" element={<PujaDetails />} />
                         <Route path="/puja/booking" element={<PujaBooking />} />

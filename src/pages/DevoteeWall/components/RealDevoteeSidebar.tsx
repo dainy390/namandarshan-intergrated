@@ -740,7 +740,7 @@ const RealDevoteeSidebar: React.FC<RealDevoteeSidebarProps> = ({
                 </p>
               </div>
               <Link
-                to="/aarti"
+                to="/media/aarti"
                 className="inline-block mt-4 bg-sacred-orange hover:bg-orange-500 transition-all duration-300 text-white text-xs font-bold px-5 py-3 rounded-full"
               >
                 Explore Aarti
