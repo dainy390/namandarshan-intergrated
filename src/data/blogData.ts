@@ -3,6 +3,7 @@ import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import buddhaMainImage from "@/assets/blogs/buddha-purnima-front-new.jpg";
 import twelwJyotirlingImg from "@/assets/blogs/The12Jyotirling.png"
 import vastuGuideImg from "@/assets/VS1.png";
+import vastuFrontImg from "@/assets/VS8.webp";
 
 export interface Blog {
   title: string;
@@ -17,7 +18,7 @@ export const blogs: Blog[] = [
   {
     title: "Vastu Shastra: Complete Guide to Balance, Energy & Prosperity",
     excerpt: "Explore Vastu Shastra for home with directions, tips, colours & remedies. Improve energy, prosperity, and harmony with simple Vastu principles.",
-    image: vastuGuideImg,
+    image: vastuFrontImg,
     date: "16 May 2026",
     link: "/blog/vastu-shastra-guide-home",
     readTime: "10 min read",
