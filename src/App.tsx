@@ -95,6 +95,8 @@ const PrasadamSection = React.lazy(
   () => import("./pages/Darshan/NestedDarshan/sections/PrasadamSection"),
 );
 
+const Arti = React.lazy(()=> import("./pages/Arti"))
+const AartiDetails = React.lazy(()=>import("./pages/Arti/ArtiDetails"))
 const AboutUs = React.lazy(() => import("./pages/AboutUs"));
 const NewsEvents = React.lazy(() => import("./pages/NewsEvents"));
 const NewsDetail = React.lazy(() => import("./pages/NewsEvents/NewsDetail"));
@@ -382,6 +384,9 @@ const App = () => {
                             element={<PrasadamSection />}
                           />
                         </Route>
+
+                        <Route path="/aarti" element={<Arti/>}></Route>
+                        <Route path="/aarti/:slug" element = {<AartiDetails/>}></Route>
                         <Route path="/puja" element={<Puja />} />
                         <Route path="/puja/:slug" element={<PujaDetails />} />
                         <Route path="/puja/booking" element={<PujaBooking />} />
