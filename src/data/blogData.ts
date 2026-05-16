@@ -2,6 +2,7 @@ import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
 import jagannathImage from "@/assets/blogs/jagannath.jpg";
 import buddhaMainImage from "@/assets/blogs/buddha-purnima-front-new.jpg";
 import twelwJyotirlingImg from "@/assets/blogs/The12Jyotirling.png"
+import vastuGuideImg from "@/assets/VS1.png";
 
 export interface Blog {
   title: string;
@@ -13,6 +14,14 @@ export interface Blog {
 }
 
 export const blogs: Blog[] = [
+  {
+    title: "Vastu Shastra: Complete Guide to Balance, Energy & Prosperity",
+    excerpt: "Explore Vastu Shastra for home with directions, tips, colours & remedies. Improve energy, prosperity, and harmony with simple Vastu principles.",
+    image: vastuGuideImg,
+    date: "16 May 2026",
+    link: "/blog/vastu-shastra-guide-home",
+    readTime: "10 min read",
+  },
   {
     title:
       "Buddha Purnima 2026: Date, Spiritual Meaning, Rituals & Powerful Observances",

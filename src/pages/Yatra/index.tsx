@@ -32,6 +32,14 @@ const yatraPackages = [
         slug: "/char-dham-yatra"
     },
     {
+        title: "Char Dham Yatra (Helicopter Dehradun)",
+        image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2070&auto=format&fit=crop",
+        duration: "6 Days / 5 Nights",
+        location: "Dehradun",
+        description: "Luxury VIP spiritual journey with helicopter transfers and VIP darshan.",
+        slug: "/char-dham-yatra-helicopter-dehradun"
+    },
+    {
         title: "Ayodhya Yatra",
         image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/ram-murti_hlfmqw.jpg",
         duration: "3 Days / 2 Nights",

@@ -114,6 +114,8 @@ const KedarnathYatra = React.lazy(() => import("./pages/Yatra/KedarnathYatra"));
 const AyodhyaYatra = React.lazy(() => import("./pages/Yatra/AyodhyaYatra"));
 const VrindavanYatra = React.lazy(() => import("./pages/Yatra/VrindavanYatra"));
 const JagannathYatra = React.lazy(() => import("./pages/Yatra/JagannathYatra"));
+const HelicopterCharDham = React.lazy(() => import("./pages/Yatra/HelicopterCharDham"));
+
 const KedarnathLegend = React.lazy(
   () => import("./pages/Blogs/KedarnathLegend"),
 );
@@ -191,6 +193,9 @@ const SatyanarayanPoojaBlog = React.lazy(
 );
 const VastuShantiPujaBlog = React.lazy(
   () => import("./pages/Blogs/VastuShantiPujaBlog"),
+);
+const VastuShastraBlog = React.lazy(
+  () => import("./pages/Blogs/VastuShastra"),
 );
 const GrahaShantiPujaBlog = React.lazy(
   () => import("./pages/Blogs/GrahaShantiPujaBlog"),
@@ -346,6 +351,11 @@ const App = () => {
                           path="/jagannath-yatra"
                           element={<JagannathYatra />}
                         />
+                        <Route
+                          path="/char-dham-yatra-helicopter-dehradun"
+                          element={<HelicopterCharDham />}
+                        />
+
                         <Route path="/temples" element={<Temples />} />
                         <Route
                           path="/temples/:slug"
@@ -504,6 +514,10 @@ const App = () => {
                         <Route
                           path="/blog/vastu-shanti-puja-new-home-guide"
                           element={<VastuShantiPujaBlog />}
+                        />
+                        <Route
+                          path="/blog/vastu-shastra-guide-home"
+                          element={<VastuShastraBlog />}
                         />
                         <Route
                           path="/blog/graha-shanti-puja-planetary-balance-guide"
