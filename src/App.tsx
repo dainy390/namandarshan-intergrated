@@ -95,8 +95,10 @@ const PrasadamSection = React.lazy(
   () => import("./pages/Darshan/NestedDarshan/sections/PrasadamSection"),
 );
 
-const Arti = React.lazy(()=> import("./pages/Arti"))
-const AartiDetails = React.lazy(()=>import("./pages/Arti/ArtiDetails"))
+const BookNowPage = React.lazy(() => import("./pages/BookNow"));
+
+const Arti = React.lazy(() => import("./pages/Arti"));
+const AartiDetails = React.lazy(() => import("./pages/Arti/ArtiDetails"));
 const AboutUs = React.lazy(() => import("./pages/AboutUs"));
 const NewsEvents = React.lazy(() => import("./pages/NewsEvents"));
 const NewsDetail = React.lazy(() => import("./pages/NewsEvents/NewsDetail"));
@@ -114,7 +116,9 @@ const KedarnathYatra = React.lazy(() => import("./pages/Yatra/KedarnathYatra"));
 const AyodhyaYatra = React.lazy(() => import("./pages/Yatra/AyodhyaYatra"));
 const VrindavanYatra = React.lazy(() => import("./pages/Yatra/VrindavanYatra"));
 const JagannathYatra = React.lazy(() => import("./pages/Yatra/JagannathYatra"));
-const HelicopterCharDham = React.lazy(() => import("./pages/Yatra/HelicopterCharDham"));
+const HelicopterCharDham = React.lazy(
+  () => import("./pages/Yatra/HelicopterCharDham"),
+);
 
 const KedarnathLegend = React.lazy(
   () => import("./pages/Blogs/KedarnathLegend"),
@@ -194,9 +198,7 @@ const SatyanarayanPoojaBlog = React.lazy(
 const VastuShantiPujaBlog = React.lazy(
   () => import("./pages/Blogs/VastuShantiPujaBlog"),
 );
-const VastuShastraBlog = React.lazy(
-  () => import("./pages/Blogs/VastuShastra"),
-);
+const VastuShastraBlog = React.lazy(() => import("./pages/Blogs/VastuShastra"));
 const GrahaShantiPujaBlog = React.lazy(
   () => import("./pages/Blogs/GrahaShantiPujaBlog"),
 );
@@ -224,7 +226,9 @@ const RameshwaramJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/RameshwaramJyotirlinga"),
 );
 
-const KashiVishwanathJyotirlinga = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/KashiVishwanathJyotirlinga"))
+const KashiVishwanathJyotirlinga = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/KashiVishwanathJyotirlinga"),
+);
 const Blogs = React.lazy(() => import("./pages/Blogs"));
 const BlogTemplate = React.lazy(() => import("./pages/Blogs/BlogTemplate"));
 const Consultation = React.lazy(
@@ -254,10 +258,10 @@ const NageshwarJyotirlinga = React.lazy(
 const VaidyanathJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"),
 );
-const OmkareshwarJyotirling = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"))
+const OmkareshwarJyotirling = React.lazy(
+  () => import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"),
+);
 const queryClient = new QueryClient();
-
-
 
 const ExternalRedirect = ({ url }: { url: string }) => {
   React.useEffect(() => {
@@ -277,7 +281,10 @@ const App = () => {
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
         <GoogleOAuthProvider
-          clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || ""}
+          clientId={
+            import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+            "dummy_client_id_please_configure"
+          }
         >
           <AuthProvider>
             <SocketProvider>
@@ -355,6 +362,12 @@ const App = () => {
                           path="/char-dham-yatra-helicopter-dehradun"
                           element={<HelicopterCharDham />}
                         />
+                        <Route element={<ProtectedRoute authType="user" />}>
+                          <Route
+                            path="/booking/:id"
+                            element={<BookNowPage />}
+                          />
+                        </Route>
 
                         <Route path="/temples" element={<Temples />} />
                         <Route
@@ -395,8 +408,11 @@ const App = () => {
                           />
                         </Route>
 
-                        <Route path="/media/aarti" element={<Arti/>}></Route>
-                        <Route path="/media/aarti/:slug" element = {<AartiDetails/>}></Route>
+                        <Route path="/media/aarti" element={<Arti />}></Route>
+                        <Route
+                          path="/media/aarti/:slug"
+                          element={<AartiDetails />}
+                        ></Route>
                         <Route path="/puja" element={<Puja />} />
                         <Route path="/puja/:slug" element={<PujaDetails />} />
                         <Route path="/puja/booking" element={<PujaBooking />} />
@@ -548,9 +564,10 @@ const App = () => {
                           path="/blog/rameshwaram-jyotirlinga"
                           element={<RameshwaramJyotirlinga />}
                         ></Route>
-                        <Route path="/blog/kashiVishwanath-jyotirlinga" element={<KashiVishwanathJyotirlinga/>}>
-
-                        </Route>
+                        <Route
+                          path="/blog/kashiVishwanath-jyotirlinga"
+                          element={<KashiVishwanathJyotirlinga />}
+                        ></Route>
 
                         <Route
                           path="/blog/phag-nimantran-barsana-holi-guide"
