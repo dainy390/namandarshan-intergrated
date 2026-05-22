@@ -76,19 +76,44 @@ const BookingModal = ({ isOpen, onClose, selectedOffering }: BookingModalProps) 
             });
 
             if (res.ok) {
-                toast({
-                    title: "Offering Confirmed! 🙏",
-                    description: `Your chadhava request for ${selectedOffering?.name} has been received.`,
-                });
-                const message = `Namaste 🙏\n\nI want to offer Chadhava.\n\n*Name:* ${formData.name}\n*Seva:* ${selectedOffering?.name}\n*Gotra:* ${formData.gotra}\n*Message:* ${formData.message}\n\nPlease confirm.`;
-                const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
-                markConverted();
-                onClose();
-                navigate("/thank-you", {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
-                    replace: true
-                });
+                const chadhavaDetails = await res.json();
+                const packageData = {
+                    userId: user._id,
+                    item: {
+                        serviceType: "chadhava",
+                        type: "booking",
+                        serviceId: chadhavaDetails._id,
+                        serviceName: chadhavaDetails.serviceName,
+                        templeName: chadhavaDetails.templeName,
+                        price: chadhavaDetails.price,
+                    },
+                }
+
+                const packageRes = await fetch(getApiUrl("/api/package"), {
+                    method : "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-user-id": user._id,
+                    },
+                    body: JSON.stringify(packageData),
+                })
+
+                if(packageRes.ok){
+                    const order = await packageRes.json();
+
+                    toast({
+                        title: "Offering Confirmed! 🙏",
+                        description: `Your chadhava request for ${selectedOffering?.name} has been received.`,
+                    });
+                    markConverted();
+                    onClose();
+                    navigate(`/booking/${order.package._id}`)
+                }
+
+                // const message = `Namaste 🙏\n\nI want to offer Chadhava.\n\n*Name:* ${formData.name}\n*Seva:* ${selectedOffering?.name}\n*Gotra:* ${formData.gotra}\n*Message:* ${formData.message}\n\nPlease confirm.`;
+                // const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+
                 setFormData({ name: "", whatsapp: "", email: "", gotra: "", message: "" });
             } else {
                 toast({ title: "Booking Failed", description: "Please try again.", variant: "destructive" });

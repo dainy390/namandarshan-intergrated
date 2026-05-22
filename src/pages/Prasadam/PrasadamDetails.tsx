@@ -25,8 +25,6 @@ import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
-
-
 declare global {
   interface Window {
     Razorpay: any;
@@ -173,7 +171,7 @@ const PrasadamDetails = () => {
             type: "order",
             serviceId: prasadamRes._id,
             serviceType: "prasadam",
-            quantity:prasadamRes.userDetails.quantity,
+            quantity: prasadamRes.userDetails.quantity,
             pricing: prasadamRes.pricing,
             serviceName: prasadamRes.prasadamTitle,
           },
@@ -187,30 +185,31 @@ const PrasadamDetails = () => {
           },
           body: JSON.stringify(packageData),
         });
+        if (packageRes.ok) {
+          const packageResult = await packageRes.json();
 
-        const packageResult = await packageRes.json();
+          toast.success(
+            `Order for ${quantity} packs of ${prasadam.title} placed successfully!`,
+          );
+          markConverted();
+          navigate(`/booking/${packageResult.package._id}`);
+          setFormData({
+            name: "",
+            mobile: "",
+            email: "",
+            whatsapp: "",
+            address: "",
+          });
+          setQuantity(1);
+        }
 
-        toast.success(
-          `Order for ${quantity} packs of ${prasadam.title} placed successfully!`,
-        );
         // const message = `Namaste 🙏\n\nI want to order Prasadam.\n\n*Name:* ${formData.name}\n*Prasadam:* ${prasadam.title}\n*Quantity:* ${quantity}\n*Address:* ${formData.address}\n\nPlease process my order.`;
         // const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
-        markConverted();
         // navigate("/thank-you", {
         //     state: { whatsappLink, returnUrl: window.location.pathname },
         //     replace: true
         // });
-
-        navigate(`/booking/${packageResult.package._id}`)
-        setFormData({
-          name: "",
-          mobile: "",
-          email: "",
-          whatsapp: "",
-          address: "",
-        });
-        setQuantity(1);
       } else {
         const errorData = await res.json();
         console.error("Order failed:", errorData);
