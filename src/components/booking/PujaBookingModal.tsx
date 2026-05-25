@@ -139,7 +139,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                 </button>
                 <DialogHeader className="mb-0 p-6 pb-2 flex-shrink-0">
                     <DialogTitle className="font-display text-2xl md:text-3xl font-bold text-center text-[#991b1b]">
-                        Book {bookingType} Puja Request
+                        Book {bookingType} Puja
                     </DialogTitle>
                 </DialogHeader>
 
@@ -249,7 +249,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                                 Processing Request...
                             </div>
                         ) : (
-                            "Confirm Puja Booking Request"
+                            "Confirm Puja Booking"
                         )}
                     </Button>
                 </form>

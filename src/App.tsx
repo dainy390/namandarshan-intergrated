@@ -255,6 +255,7 @@ const VaidyanathJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"),
 );
 const OmkareshwarJyotirling = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"))
+const Accommodation = React.lazy(() => import("./pages/Accommodation"));
 const queryClient = new QueryClient();
 
 
@@ -409,6 +410,10 @@ const App = () => {
                         <Route
                           path="/chadhava/:slug"
                           element={<ChadhavaDetails />}
+                        />
+                        <Route
+                          path="/accommodation/:slug"
+                          element={<Accommodation />}
                         />
                         <Route path="/astro-naman" element={<Astro />} />
                         <Route

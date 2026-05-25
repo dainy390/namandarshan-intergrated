@@ -30,6 +30,7 @@ const Header = () => {
     { name: "Darshan", href: "/darshan" },
     { name: "Puja", href: "/puja" },
     { name: "Yatra Packages", href: "/yatra" },
+    { name: "Accommodation", href: "/accommodation/kashi-vishwanath" },
     { name: "Prasadam", href: "/prasadam" },
     { name: "Chadhava", href: "/chadhava" },
     // { name: "Volunteer", href: "/volunteer" },

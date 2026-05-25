@@ -177,8 +177,8 @@ const DarshanNestedLayout = () => {
                                 to={tab.path}
                                 className={({ isActive }) =>
                                     `text-sm md:text-base font-bold whitespace-nowrap pb-1 border-b-2 transition-all ${isActive
-                                        ? "text-orange-500 border-orange-500"
-                                        : "text-gray-600 border-transparent hover:text-orange-500"
+                                        ? "text-saffron border-saffron"
+                                        : "text-gray-600 border-transparent hover:text-saffron"
                                     }`
                                 }
                             >
