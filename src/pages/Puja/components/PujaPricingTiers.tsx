@@ -32,7 +32,7 @@ export default function PujaPricingTiers({ onBook }: { onBook: (mode: "online" |
                         <li className="flex gap-2 items-start"><CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5"/> All benefits of Individual</li>
                         <li className="flex gap-2 items-start"><CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5"/> Complete Family Protection</li>
                     </ul>
-                    <Button onClick={() => onBook('online', 'Family')} variant="outline" className="w-full border-2 border-stone-900 text-stone-900 hover:bg-stone-50 font-bold py-6 text-lg rounded-xl transition-transform hover:-translate-y-1">
+                    <Button onClick={() => onBook('online', 'Family')} className="w-full bg-[#D77E1E] hover:bg-orange-600 text-white font-bold py-6 text-lg rounded-xl shadow-md transition-transform hover:-translate-y-1">
                         Book Family Puja
                     </Button>
                 </div>

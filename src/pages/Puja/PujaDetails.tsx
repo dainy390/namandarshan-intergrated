@@ -144,7 +144,6 @@ const PujaDetails = () => {
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
         e.preventDefault();
         setActiveSection(id);
-        window.history.pushState(null, "", `#${id}`);
         
         const el = document.getElementById(id);
         if (el) {
@@ -298,9 +297,8 @@ const PujaDetails = () => {
                                     <a
                                         key={item.id}
                                         id={`tab-link-${item.id}`}
-                                        href={`#${item.id}`}
                                         onClick={(e) => handleNavClick(e, item.id)}
-                                        className={`transition-all duration-200 flex-shrink-0 pb-3 border-b-2 ${
+                                        className={`transition-all duration-200 flex-shrink-0 pb-3 border-b-2 cursor-pointer ${
                                             isActive
                                                 ? "text-saffron border-saffron font-extrabold"
                                                 : "text-stone-500 border-transparent hover:text-saffron"
