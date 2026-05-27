@@ -15,7 +15,7 @@ export const testimonials = [
         avatar: "RS",
         image: man1,
         rating: 5,
-        text: "Amazing experience! The VIP darshan at Ram Mandir was seamless. No waiting in queues, and the prasad was delivered right to my home. Highly recommended!",
+        text: "Amazing experience! The Sugam darshan at Ram Mandir was seamless. No waiting in queues, and the prasad was delivered right to my home. Highly recommended!",
         temple: "Ram Mandir Darshan",
     },
     {

@@ -54,7 +54,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-white/70 leading-relaxed">
-              Experience divine ease with Naman VIP Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+              Experience divine ease with Naman Sugam Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
             </p>
             <div className="flex gap-4">
               <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
@@ -154,7 +154,7 @@ const Footer = () => {
               Copyright 2026 by NAMANDARSHAN (Namandarshan is an alliance of Traininglobe Consultancy Private Limited)
             </p>
             <p className="text-white/50 text-xs text-center max-w-xl">
-              VIP Darshan is only used as a colloquial term for Special Priority Darshan.
+              Sugam Darshan is only used as a colloquial term for Special Priority Darshan.
             </p>
           </div>
         </div>

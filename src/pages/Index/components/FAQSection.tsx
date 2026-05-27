@@ -8,8 +8,8 @@ import {
 const FAQSection = () => {
     const faqs = [
         {
-            question: "What is Naman VIP Darshan?",
-            answer: "Naman VIP Darshan is our exclusive service designed to redefine your temple visits. We transform chaotic trips into seamless, privileged spiritual journeys by managing all the logistics, so you can step into the world of divine ease."
+            question: "What is Naman Sugam Darshan?",
+            answer: "Naman Sugam Darshan is our exclusive service designed to redefine your temple visits. We transform chaotic trips into seamless, privileged spiritual journeys by managing all the logistics, so you can step into the world of divine ease."
         },
         {
             question: "Why should I choose Namandarshan for my temple visit?",
@@ -20,19 +20,19 @@ const FAQSection = () => {
             answer: "No, we are more than that. We act as your \"Reliable Friend\" and trusted partner throughout your pilgrimage. From planning to darshan, we are committed to ensuring your visit is memorable, comfortable, and deeply spiritual."
         },
         {
-            question: "Is the VIP Darshan service suitable for senior citizens?",
+            question: "Is the Sugam Darshan service suitable for senior citizens?",
             answer: "Absolutely. Our \"Easy Temple Visits\" philosophy is perfect for the elderly. We ensure special care and shorter wait times so that age or health never becomes a barrier to receiving blessings."
         },
         {
-            question: "How do I book a VIP Darshan slot?",
-            answer: "Booking is simple. Just select your desired temple on our homepage, choose your preferred date, and select the \"VIP Darshan\" option. We handle the rest and send you a confirmed schedule."
+            question: "How do I book a Sugam Darshan slot?",
+            answer: "Booking is simple. Just select your desired temple on our homepage, choose your preferred date, and select the \"Sugam Darshan\" option. We handle the rest and send you a confirmed schedule."
         },
         {
             question: "Can I get Prasadam if I am unable to visit the temple personally?",
             answer: "Yes! Through our \"Prasadam at Doorstep\" service, we deliver authentic, sanctified offerings from India’s most revered temples directly to your home, keeping you connected to the divine from anywhere."
         },
         {
-            question: "Which temples are covered under Naman VIP Darshan?",
+            question: "Which temples are covered under Naman Sugam Darshan?",
             answer: "We cover major temples across India. Please check our \"Temple Trails\" section for the most up-to-date list of shrines where our VIP services are available."
         }
     ];

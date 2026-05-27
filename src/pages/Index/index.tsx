@@ -57,7 +57,7 @@ const schemas = [
           "name": "Naman Darshan",
           "url": "https://namandarshan.com/"
         },
-        "description": "Book VIP darshan at India's most sacred temples including Kashi Vishwanath, Ram Mandir Ayodhya, Tirupati Balaji, Somnath and Mahakaleshwar with priority entry services.",
+        "description": "Book Sugam darshan at India's most sacred temples including Kashi Vishwanath, Ram Mandir Ayodhya, Tirupati Balaji, Somnath and Mahakaleshwar with priority entry services.",
         "areaServed": {
           "@type": "Country",
           "name": "India"
@@ -86,10 +86,10 @@ const schemas = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is Naman VIP Darshan?",
+        "name": "What is Naman Sugam Darshan?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Naman VIP Darshan allows devotees to skip long queues and experience priority entry at major temples across India with a seamless and guided spiritual experience."
+          "text": "Naman Sugam Darshan allows devotees to skip long queues and experience priority entry at major temples across India with a seamless and guided spiritual experience."
         }
       },
       {
@@ -102,18 +102,18 @@ const schemas = [
       },
       {
         "@type": "Question",
-        "name": "Is the VIP Darshan service suitable for senior citizens?",
+        "name": "Is the Sugam Darshan service suitable for senior citizens?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, VIP Darshan services are especially helpful for senior citizens as they reduce waiting time and provide comfortable access to temple darshan."
+          "text": "Yes, Sugam Darshan services are especially helpful for senior citizens as they reduce waiting time and provide comfortable access to temple darshan."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I book a VIP Darshan slot?",
+        "name": "How do I book a Sugam Darshan slot?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can easily book a VIP Darshan slot through the Namandarshan website by selecting the temple, choosing a suitable date, and completing the online booking process."
+          "text": "You can easily book a Sugam Darshan slot through the Namandarshan website by selecting the temple, choosing a suitable date, and completing the online booking process."
         }
       },
       {
@@ -153,9 +153,9 @@ const schemas = [
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "Ram Mandir VIP Darshan Booking",
+    "name": "Ram Mandir Sugam Darshan Booking",
     "image": "https://namandarshan.com/images/ram-mandir-darshan.jpg",
-    "description": "Book VIP Darshan at Ayodhya Ram Mandir with priority entry and guided temple assistance through Naman Darshan.",
+    "description": "Book Sugam Darshan at Ayodhya Ram Mandir with priority entry and guided temple assistance through Naman Darshan.",
     "brand": {
       "@type": "Brand",
       "name": "Naman Darshan"

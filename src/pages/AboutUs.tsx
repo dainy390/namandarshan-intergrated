@@ -15,7 +15,7 @@ const AboutUs = () => {
             <SEO 
                 title="About Us | Naman Darshan - Your Spiritual Journey Partner"
                 description="Learn about Naman Darshan, our mission to simplify spiritual journeys, and our commitment to providing seamless VIP temple darshan experiences across India."
-                keywords={["About Naman Darshan", "Temple Darshan Mission", "Spiritual Travel India", "Naman VIP Darshan Values"]}
+                keywords={["About Naman Darshan", "Temple Darshan Mission", "Spiritual Travel India", "Naman Sugam Darshan Values"]}
             />
             {/* Hero Section */}
             <div className="bg-stone-50 py-16 md:py-24 text-center">
@@ -65,7 +65,7 @@ const AboutUs = () => {
                     <h2 className="text-4xl font-display font-bold text-white text-center mb-16 animate-fade-in-up">WHY Naman</h2>
                     <div className="grid md:grid-cols-2 gap-8">
                         {[
-                            { title: "Easy Temple Visits", desc: "With Naman VIP Darshan, temples become easier to visit. No more struggles, just a smooth and peaceful journey." },
+                            { title: "Easy Temple Visits", desc: "With Naman Sugam Darshan, temples become easier to visit. No more struggles, just a smooth and peaceful journey." },
                             { title: "Focus on Your Journey", desc: "Naman lets you focus on what truly matters your spiritual journey. We handle the details, so you can fully enjoy the experience." },
                             { title: "No More Hassles", desc: "Forget about long lines and worry about where to stay. Naman takes away the stress, making your journey simple." },
                             { title: "Your Reliable Friend", desc: "Think of Naman as a friend on your spiritual journey More than a service, we’re here to make every moment peaceful and full of respect." }
@@ -131,7 +131,7 @@ const AboutUs = () => {
                         <div className="pt-8 border-t border-orange-200 animate-fade-in-up text-left md:text-center">
                             <h2 className="text-3xl font-display font-bold text-stone-900 mb-6">OUR PROMISE</h2>
                             <p className="text-lg text-stone-700 leading-relaxed italic">
-                                "Experience divine ease with Naman VIP Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity."
+                                "Experience divine ease with Naman Sugam Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity."
                             </p>
                         </div>
                     </div>

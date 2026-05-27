@@ -122,8 +122,8 @@ const Darshan = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="VIP Darshan Booking"
-                keywords={["VIP Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
+                title="Sugam Darshan Booking"
+                keywords={["Sugam Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
                 description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
@@ -156,7 +156,7 @@ const Darshan = () => {
                         Skip the Queue
                     </span>
                     <h1 className="font-display text-4xl md:text-6xl font-bold text-primary mb-4 drop-shadow-sm">
-                        VIP Darshan Booking
+                        Sugam Darshan Booking
                     </h1>
                     <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
                         Experience the divine presence without the hassle of long queues.
@@ -201,7 +201,7 @@ const Darshan = () => {
                         onInternationalChange={handleInternationalChange}
                         states={states}
                         internationalLocations={internationalLocations}
-                        placeholder="Search VIP Darshans..."
+                        placeholder="Search Sugam Darshans..."
                         className="mb-10"
                     />
 

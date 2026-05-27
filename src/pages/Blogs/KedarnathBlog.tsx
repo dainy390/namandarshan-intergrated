@@ -196,7 +196,7 @@ const KedarnathBlog = () => {
                                             <span>🕉️</span> Plan Your Divine Yatra
                                         </h3>
                                         <p className="text-lg mb-6 opacity-90">
-                                            Don't let logistics hinder your devotion. At Naman Darshan, we ensure your journey to the abode of Shiva is comfortable and memorable. From Helicopter tickets to VIP Darshan assistance, we handle it all.
+                                            Don't let logistics hinder your devotion. At Naman Darshan, we ensure your journey to the abode of Shiva is comfortable and memorable. From Helicopter tickets to Sugam Darshan assistance, we handle it all.
                                         </p>
                                         <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
                                             <Link to="/kedarnath-yatra" className="flex-1">

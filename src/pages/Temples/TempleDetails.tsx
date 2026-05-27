@@ -196,7 +196,7 @@ const TempleDetails = () => {
                   className="flex flex-col items-center gap-6 mt-8 animate-fade-up"
                   style={{ animationDelay: "0.1s" }}
                 >
-                  {/* Primary CTA - VIP Darshan */}
+                  {/* Primary CTA - Sugam Darshan */}
                   <Button
                     onClick={handleOpen}
                     className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white font-extrabold px-12 py-8 text-xl rounded-full shadow-[0_0_40px_-5px_var(--tw-shadow-color)] shadow-orange-500/50 transition-all hover:scale-105 flex items-center gap-3 border-2 border-white/30 animate-pulse-slow w-full md:w-auto min-w-[300px] justify-center"
@@ -581,7 +581,7 @@ const TempleDetails = () => {
                       className="w-full text-lg font-bold shadow-lg hover:shadow-xl transition-all"
                       onClick={handleOpen}
                     >
-                      Book VIP Darshan
+                      Book Sugam Darshan
                     </Button>
                     <p className="text-xs text-center text-muted-foreground mt-4">
                       100% Secure Booking • Instant Confirmation
