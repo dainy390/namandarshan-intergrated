@@ -1,4 +1,9 @@
 import { useState, useEffect } from "react";
+
+// ── Global booking kill-switch ──────────────────────────────────────────────
+// Set to false to re-enable booking forms across all temple pages.
+const BOOKING_GLOBALLY_DISABLED = true;
+// ────────────────────────────────────────────────────────────────────────────
 import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
@@ -153,7 +158,7 @@ const TempleDetails = () => {
           structuredData={temple.structuredData}
         />
         <Header />
-        {temple.bookingEnabled !== false && (
+        {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (
           <>
             <BookingModal
               isOpen={isBookingOpen}
@@ -191,7 +196,7 @@ const TempleDetails = () => {
               </p>
 
               {/* Booking CTAs — only shown when bookingEnabled */}
-              {temple.bookingEnabled !== false && (
+              {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (
                 <div
                   className="flex flex-col items-center gap-6 mt-8 animate-fade-up"
                   style={{ animationDelay: "0.1s" }}
@@ -574,7 +579,7 @@ const TempleDetails = () => {
                   )}
                 </div>
 
-                {temple.bookingEnabled !== false && (
+                {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (
                   <>
                     <Button
                       size="lg"
