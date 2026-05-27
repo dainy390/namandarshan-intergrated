@@ -76,7 +76,7 @@ const ShirdiYatra = () => {
                 serviceName={selectedPackage}
             />
             <SEO
-                title="Shirdi Yatra Packages - Sai Baba Sugam Darshan & Shani Shingnapur"
+                title="Shirdi Yatra Packages - Sai Baba VIP Darshan & Shani Shingnapur"
                 description="Book your Shirdi Sai Baba pilgrimage with Naman Darshan. Our packages include VIP Darshan passes, accommodation near the temple, and a side trip to Shani Shingnapur. Experience peace and blessings at the Samadhi Mandir, Dwarkamai, and Gurusthan."
                 keywords={[
                     "Shirdi tour package from Mumbai by car",
