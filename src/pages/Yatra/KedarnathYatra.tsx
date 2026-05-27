@@ -79,7 +79,7 @@ const KedarnathYatra = () => {
             />
             <SEO
                 title="Kedarnath Yatra Packages - Helicopter Booking & Trekking Tour"
-                description="Plan your Kedarnath Yatra with our specialized tour packages. Options available for helicopter booking from Phata/Guptkashi or guided trekking participation. Includes accommodation near the temple, Sugam Darshan assistance of the Jyotirlinga, and meals. Experience the divine aura of Lord Shiva in the Himalayas."
+                description="Plan your Kedarnath Yatra with our specialized tour packages. Options available for helicopter booking from Phata/Guptkashi or guided trekking participation. Includes accommodation near the temple, VIP Darshan assistance of the Jyotirlinga, and meals. Experience the divine aura of Lord Shiva in the Himalayas."
                 keywords={[
                     "Kedarnath Yatra package by helicopter",
                     "Kedarnath tour package from Haridwar",
@@ -212,7 +212,7 @@ const KedarnathYatra = () => {
                     </div>
 
                     <div className="mt-12 text-center">
-                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman Sugam Darshan</h3>
+                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman VIP Darshan</h3>
                         <p className="text-gray-600 max-w-2xl mx-auto mb-8">
                             Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
                         </p>

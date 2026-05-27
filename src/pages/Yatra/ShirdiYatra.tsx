@@ -76,11 +76,11 @@ const ShirdiYatra = () => {
                 serviceName={selectedPackage}
             />
             <SEO
-                title="Shirdi Yatra Packages - Sai Baba Sugam Darshan & Shani Shingnapur"
-                description="Book your Shirdi Sai Baba pilgrimage with Naman Darshan. Our packages include Sugam Darshan passes, accommodation near the temple, and a side trip to Shani Shingnapur. Experience peace and blessings at the Samadhi Mandir, Dwarkamai, and Gurusthan."
+                title="Shirdi Yatra Packages - Sai Baba VIP Darshan & Shani Shingnapur"
+                description="Book your Shirdi Sai Baba pilgrimage with Naman Darshan. Our packages include VIP Darshan passes, accommodation near the temple, and a side trip to Shani Shingnapur. Experience peace and blessings at the Samadhi Mandir, Dwarkamai, and Gurusthan."
                 keywords={[
                     "Shirdi tour package from Mumbai by car",
-                    "Shirdi Sai Baba Sugam Darshan booking",
+                    "Shirdi Sai Baba VIP Darshan booking",
                     "Shirdi Shani Shingnapur tour package",
                     "Nasik Shirdi tour package",
                     "Shirdi flight package",
@@ -145,7 +145,7 @@ const ShirdiYatra = () => {
                             <div className="bg-orange-50 p-6 rounded-xl">
                                 <h3 className="font-bold text-xl text-orange-800 mb-3">Why Choose Naman?</h3>
                                 <p className="text-gray-700 mb-4">
-                                    Experience divine ease with Naman Sugam Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey.
+                                    Experience divine ease with Naman VIP Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey.
                                 </p>
                                 <Button onClick={() => handleBooking("Shirdi General")} className="bg-orange-600 hover:bg-orange-700 text-white w-full">
                                     Inquire Now
@@ -229,7 +229,7 @@ const ShirdiYatra = () => {
                         </div>
 
                         <div className="mt-12 text-center">
-                            <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman Sugam Darshan</h3>
+                            <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman VIP Darshan</h3>
                             <p className="text-gray-600 max-w-2xl mx-auto mb-8">
                                 Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
                             </p>

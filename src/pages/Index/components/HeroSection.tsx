@@ -189,7 +189,7 @@ const bookingNotifications = [
   },
   {
     name: "Sneha",
-    service: "Sugam Darshan",
+    service: "VIP Darshan",
     temple: "Badrinath",
   },
   {

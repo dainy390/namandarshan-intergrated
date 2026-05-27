@@ -140,7 +140,7 @@ const ChardhamBlog = () => {
                                     <section className="bg-gradient-to-br from-indigo-700 to-purple-800 rounded-2xl p-8 text-white shadow-lg text-center transform hover:scale-[1.01] transition-transform">
                                         <h3 className="text-3xl font-bold mb-4">Plan a Safe Chardham Yatra</h3>
                                         <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-                                            We provide Medical Support, Oxygen Cylinders, Comfortable Hotels, and Sugam Darshan assistance.
+                                            We provide Medical Support, Oxygen Cylinders, Comfortable Hotels, and VIP Darshan assistance.
                                         </p>
                                         <Link to="/char-dham-yatra">
                                             <Button size="lg" className="w-full sm:w-auto bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-lg h-12 shadow-md">

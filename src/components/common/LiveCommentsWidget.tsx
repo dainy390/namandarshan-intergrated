@@ -22,7 +22,7 @@ const MOCK_COMMENTS: Omit<Comment, "id" | "time">[] = [
   { name: "Priya", text: "Just visited Tirupati temple!", avatar: avatar2 },
   { name: "Rahul", text: "Feeling blessed today 🙏", avatar: avatar1 },
   { name: "Sneha", text: "The morning aarti was divine ✨", avatar: avatar5 },
-  { name: "Vikram", text: "Efficient Sugam darshan booking. Highly recommended!", avatar: avatar4 },
+  { name: "Vikram", text: "Efficient VIP darshan booking. Highly recommended!", avatar: avatar4 },
   { name: "Anjali", text: "Peaceful atmosphere and great management.", avatar: avatar6 },
 ];
 

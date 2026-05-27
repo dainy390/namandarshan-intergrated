@@ -36,7 +36,7 @@ const yatraPackages = [
         image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2070&auto=format&fit=crop",
         duration: "6 Days / 5 Nights",
         location: "Dehradun",
-        description: "Luxury VIP spiritual journey with helicopter transfers and Sugam darshan.",
+        description: "Luxury VIP spiritual journey with helicopter transfers and VIP darshan.",
         slug: "/char-dham-yatra-helicopter-dehradun"
     },
     {
@@ -84,7 +84,7 @@ const yatraPackages = [
 const features = [
     {
         icon: <ShieldCheck className="w-8 h-8 text-orange-600" />,
-        title: "Sugam Darshan",
+        title: "VIP Darshan",
         description: "Skip the long queues with our exclusive priority passes."
     },
     {
@@ -160,7 +160,7 @@ const Yatra = () => {
                     "Jagannath Puri Rath Yatra package",
                     "Vrindavan Mathura tour package 3 days"
                 ]}
-                description="Book comprehensive Hindu pilgrimage Yatra packages for Char Dham, Ayodhya Ram Mandir, Shirdi Sai Baba, Jagannath Puri, and Vrindavan. Our all-inclusive spiritual tours include Sugam Darshan, comfortable accommodation, luxury transport, and guided assistance. Whether you are looking for a Kedarnath helicopter booking or a senior-citizen-friendly tour, Naman Darshan ensures a seamless and divine journey. Explore our verified packages and start your spiritual odyssey today."
+                description="Book comprehensive Hindu pilgrimage Yatra packages for Char Dham, Ayodhya Ram Mandir, Shirdi Sai Baba, Jagannath Puri, and Vrindavan. Our all-inclusive spiritual tours include VIP Darshan, comfortable accommodation, luxury transport, and guided assistance. Whether you are looking for a Kedarnath helicopter booking or a senior-citizen-friendly tour, Naman Darshan ensures a seamless and divine journey. Explore our verified packages and start your spiritual odyssey today."
             />
             <Header />
             <AstroBookingModal

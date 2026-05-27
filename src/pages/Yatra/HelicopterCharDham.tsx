@@ -63,8 +63,8 @@ const HelicopterCharDham = () => {
         {
             day: "Day 4",
             title: "Kedarnath Dham – The Spiritual Peak",
-            description: "Fly to Sersi and take a shuttle to Kedarnath Temple, one of the 12 Jyotirlingas of Lord Shiva. Enjoy Sugam darshan for an uninterrupted spiritual experience surrounded by dramatic Himalayan peaks.",
-            highlights: ["Sugam darshan for uninterrupted experience", "One of the 12 Jyotirlingas of Lord Shiva", "Surrounded by dramatic Himalayan peaks"],
+            description: "Fly to Sersi and take a shuttle to Kedarnath Temple, one of the 12 Jyotirlingas of Lord Shiva. Enjoy VIP darshan for an uninterrupted spiritual experience surrounded by dramatic Himalayan peaks.",
+            highlights: ["VIP darshan for uninterrupted experience", "One of the 12 Jyotirlingas of Lord Shiva", "Surrounded by dramatic Himalayan peaks"],
             icon: <Wind className="w-6 h-6" />,
             link: "/temples/kedarnath-temple"
         },
@@ -97,7 +97,7 @@ const HelicopterCharDham = () => {
             />
             <SEO
                 title="Char Dham Yatra by Helicopter from Dehradun | VIP Tour 2026"
-                description="Book Char Dham Yatra by Helicopter from Dehradun. Sugam darshan, luxury stays & seamless travel to Yamunotri, Gangotri, Kedarnath & Badrinath with Naman Darshan."
+                description="Book Char Dham Yatra by Helicopter from Dehradun. VIP darshan, luxury stays & seamless travel to Yamunotri, Gangotri, Kedarnath & Badrinath with Naman Darshan."
                 keywords={[
                     "Char Dham Yatra by Helicopter",
                     "Kedarnath Helicopter Booking",
@@ -105,7 +105,7 @@ const HelicopterCharDham = () => {
                     "Char Dham Luxury Tour",
                     "Badrinath Helicopter Package",
                     "Uttarakhand Char Dham Yatra",
-                    "Sugam Darshan Char Dham"
+                    "VIP Darshan Char Dham"
                 ]}
             />
             <Header />
@@ -176,7 +176,7 @@ const HelicopterCharDham = () => {
                                 </li>
                                 <li className="flex gap-2">
                                     <div className="w-2 h-2 mt-2 rounded-full bg-orange-500 flex-shrink-0" />
-                                    <span><strong>Sugam Darshan:</strong> Experience Sugam darshan without long queues.</span>
+                                    <span><strong>VIP Darshan:</strong> Experience VIP darshan without long queues.</span>
                                 </li>
                                 <li className="flex gap-2">
                                     <div className="w-2 h-2 mt-2 rounded-full bg-orange-500 flex-shrink-0" />
@@ -234,7 +234,7 @@ const HelicopterCharDham = () => {
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {[
                             { title: "Helicopter transfers", desc: "Covering all four dhams from Dehradun", icon: <Plane className="w-6 h-6 text-orange-600" /> },
-                            { title: "Sugam darshan", desc: "Priority access at all temples", icon: <Star className="w-6 h-6 text-orange-600" /> },
+                            { title: "VIP darshan", desc: "Priority access at all temples", icon: <Star className="w-6 h-6 text-orange-600" /> },
                             { title: "Luxury hotel stay", desc: "Premium accommodations", icon: <Hotel className="w-6 h-6 text-orange-600" /> },
                             { title: "Vegetarian meals", desc: "Breakfast, lunch, and dinner included", icon: <Coffee className="w-6 h-6 text-orange-600" /> },
                             { title: "Ground support", desc: "Dedicated staff assistance", icon: <Users className="w-6 h-6 text-orange-600" /> },
@@ -340,7 +340,7 @@ const HelicopterCharDham = () => {
                     <div className="space-y-4">
                         {[
                             { q: "What is the duration of Char Dham Yatra by Helicopter?", a: "The Char Dham Helicopter Tour usually takes 5–6 days starting from Dehradun." },
-                            { q: "Is Sugam darshan included in the helicopter package?", a: "Yes, Sugam darshan is included at all four dhams as part of our premium spiritual package." },
+                            { q: "Is VIP darshan included in the helicopter package?", a: "Yes, VIP darshan is included at all four dhams as part of our premium spiritual package." },
                             { q: "What is the baggage limit for helicopter यात्रा?", a: "Each passenger is allowed up to 5 kg of luggage in the provided duffel bags." },
                             { q: "Is this yatra suitable for senior citizens?", a: "Yes, it is ideal for senior citizens as it avoids long road journeys and steep, physically demanding treks." },
                             { q: "What is the best time for Char Dham Yatra?", a: "May–June and September–October are the best months for pleasant weather and Himalayan clarity." }
