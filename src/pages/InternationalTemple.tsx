@@ -1,4 +1,9 @@
 import React, { useState, useEffect } from "react";
+
+// ── Global booking kill-switch ──────────────────────────────────────────────
+// Set to false to re-enable booking forms across all temple pages.
+const BOOKING_GLOBALLY_DISABLED = true;
+// ────────────────────────────────────────────────────────────────────────────
 import { useParams, useNavigate } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -260,12 +265,14 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                             <p className="text-lg md:text-2xl text-stone-200 font-light max-w-3xl mx-auto mb-6 md:mb-8 px-4">
                                 {fixCase(content.hero.subtitle)}
                             </p>
-                            <Button
-                                onClick={() => setIsBookingModalOpen(true)}
-                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 rounded-full shadow-lg transition-all hover:scale-105"
-                            >
-                                Plan Your Visit
-                            </Button>
+                            {!BOOKING_GLOBALLY_DISABLED && (
+                                <Button
+                                    onClick={() => setIsBookingModalOpen(true)}
+                                    className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 rounded-full shadow-lg transition-all hover:scale-105"
+                                >
+                                    Plan Your Visit
+                                </Button>
+                            )}
                         </RevealOnScroll>
                     </div>
                 </section>
@@ -289,14 +296,16 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                                 ))}
                             </div>
 
-                            <div className="mt-12 text-center">
-                                <Button
-                                    onClick={() => setIsBookingModalOpen(true)}
-                                    className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 h-auto whitespace-normal break-words max-w-full rounded-full shadow-lg transition-all hover:-translate-y-1"
-                                >
-                                    Plan Your Visit to {temple.name}
-                                </Button>
-                            </div>
+                            {!BOOKING_GLOBALLY_DISABLED && (
+                                <div className="mt-12 text-center">
+                                    <Button
+                                        onClick={() => setIsBookingModalOpen(true)}
+                                        className="bg-[#d68c45] hover:bg-[#b56b2a] text-white text-base md:text-lg px-6 py-4 md:px-8 md:py-6 h-auto whitespace-normal break-words max-w-full rounded-full shadow-lg transition-all hover:-translate-y-1"
+                                    >
+                                        Plan Your Visit to {temple.name}
+                                    </Button>
+                                </div>
+                            )}
                         </RevealOnScroll>
                     </div>
                 </section>
@@ -521,7 +530,8 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                     </div>
                 </section>
 
-                {/* Final CTA */}
+                {/* Final CTA — hidden while BOOKING_GLOBALLY_DISABLED */}
+                {!BOOKING_GLOBALLY_DISABLED && (
                 <section className="py-16 md:py-24 bg-amber-50 border-t border-amber-100 text-center">
                     <div className="container mx-auto px-4 relative z-10">
                         <RevealOnScroll>
@@ -541,17 +551,20 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                         </RevealOnScroll>
                     </div>
                 </section>
+                )}
 
 
             </main>
 
-            <BookingModal
-                isOpen={isBookingModalOpen}
-                onClose={() => setIsBookingModalOpen(false)}
-                title="International Temple Enquiry"
-                type="international_inquiry"
-                serviceName={temple.name}
-            />
+            {!BOOKING_GLOBALLY_DISABLED && (
+                <BookingModal
+                    isOpen={isBookingModalOpen}
+                    onClose={() => setIsBookingModalOpen(false)}
+                    title="International Temple Enquiry"
+                    type="international_inquiry"
+                    serviceName={temple.name}
+                />
+            )}
 
             <Footer />
         </div >
