@@ -26,7 +26,7 @@ const AboutUs = () => {
                                 {
                                     icon: CheckCircle2,
                                     title: "Easy Temple Visits",
-                                    desc: "With Naman VIP Darshan, temples become easier to visit. No more struggles, just a smooth and peaceful journey."
+                                    desc: "With Naman Get Assisted Darshan, temples become easier to visit. No more struggles, just a smooth and peaceful journey."
                                 },
                                 {
                                     icon: Heart, // Focus
@@ -85,7 +85,7 @@ const AboutUs = () => {
                 {/* Final CTA */}
                 <div className="container mx-auto px-4 text-center">
                     <p className="text-lg text-stone-500 max-w-2xl mx-auto italic">
-                        "Experience divine ease with Naman VIP Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey."
+                        "Experience divine ease with Naman Get Assisted Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey."
                     </p>
                 </div>
 

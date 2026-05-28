@@ -255,7 +255,8 @@ const VaidyanathJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"),
 );
 const OmkareshwarJyotirling = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"))
-const Accommodation = React.lazy(() => import("./pages/Accommodation"));
+// const Accommodation = React.lazy(() => import("./pages/Accommodation"));
+// const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/AccommodationLanding"));
 const queryClient = new QueryClient();
 
 
@@ -411,10 +412,18 @@ const App = () => {
                           path="/chadhava/:slug"
                           element={<ChadhavaDetails />}
                         />
-                        <Route
+                        {/* <Route
                           path="/accommodation/:slug"
                           element={<Accommodation />}
                         />
+                        <Route
+                          path="/accommodation"
+                          element={<AccommodationLanding />}
+                        />
+                        <Route
+                          path="/dharamshala"
+                          element={<AccommodationLanding />}
+                        /> */}
                         <Route path="/astro-naman" element={<Astro />} />
                         <Route
                           path="/astro/:tab?"

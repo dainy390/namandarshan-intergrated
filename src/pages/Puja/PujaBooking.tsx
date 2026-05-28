@@ -20,7 +20,7 @@ const PujaBooking = () => {
 
                     <div className="max-w-3xl mx-auto space-y-8 bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-orange-100">
                         <p className="text-lg md:text-xl text-stone-600 leading-relaxed">
-                            Experience divine ease with Naman VIP Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+                            Experience divine ease with Naman Get Assisted Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
                         </p>
 
                         <div className="h-px bg-orange-100 w-full" />

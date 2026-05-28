@@ -3,19 +3,99 @@ import { useParams, Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { ChevronRight, Check } from "lucide-react";
-
-// Mock Data (In the future, this can be fetched from API based on slug)
-type FeatureStatus = "yes" | "no" | "dash";
+import { ChevronRight, Phone, ArrowRight, CheckCircle2, Footprints, MapPin, Utensils, Snowflake, Users, Accessibility } from "lucide-react";
 
 const accommodationData = [
-  { id: 1, name: "Shri Kashi Vishwanath Dharamshala", distance: 200, distanceStr: "200 m", price: 350, ac: "yes" as FeatureStatus, food: "yes" as FeatureStatus, community: "dash" as FeatureStatus },
-  { id: 2, name: "Annapurna Bhawan", distance: 350, distanceStr: "350 m", price: 250, ac: "no" as FeatureStatus, food: "yes" as FeatureStatus, community: "yes" as FeatureStatus },
-  { id: 3, name: "Birla Dharamshala", distance: 450, distanceStr: "450 m", price: 500, ac: "yes" as FeatureStatus, food: "dash" as FeatureStatus, community: "dash" as FeatureStatus },
-  { id: 4, name: "Gujarati Samaj Bhawan", distance: 600, distanceStr: "600 m", price: 300, ac: "yes" as FeatureStatus, food: "yes" as FeatureStatus, community: "yes" as FeatureStatus },
-  { id: 5, name: "Marwari Sewa Sadan", distance: 700, distanceStr: "700 m", price: 400, ac: "yes" as FeatureStatus, food: "yes" as FeatureStatus, community: "yes" as FeatureStatus },
-  { id: 6, name: "Jain Dharamshala Godowlia", distance: 800, distanceStr: "800 m", price: 350, ac: "no" as FeatureStatus, food: "yes" as FeatureStatus, community: "yes" as FeatureStatus },
-  { id: 7, name: "South Indian Yatri Niwas", distance: 900, distanceStr: "900 m", price: 450, ac: "yes" as FeatureStatus, food: "yes" as FeatureStatus, community: "yes" as FeatureStatus },
+  {
+    id: 1,
+    name: "Mahakaleshwar Bhakt Niwas",
+    price: 1250,
+    verified: true,
+    walkingTime: "3 min",
+    distance: "200 m",
+    subtitle: "Safest 3 AM walk",
+    food: "Prasadam",
+    ac: "AC",
+    occupancy: "Open",
+    accessibility: "Lift + wheelchair",
+    phoneNumber: "+91 92532 81189",
+    slug: "mahakaleshwar"
+  },
+  {
+    id: 2,
+    name: "Yadav Dharamshala",
+    price: 900,
+    verified: true,
+    walkingTime: "2 min",
+    distance: "200 m",
+    subtitle: "Closest to gate",
+    food: "None",
+    ac: "No AC",
+    occupancy: "Families",
+    accessibility: "Stairs only",
+    phoneNumber: null,
+    slug: "mahakaleshwar"
+  },
+  {
+    id: 3,
+    name: "Balmukund Aashram",
+    price: 800,
+    verified: true,
+    walkingTime: "5 min",
+    distance: "400 m",
+    subtitle: "Top solo pick",
+    food: "None",
+    ac: "AC",
+    occupancy: "Open",
+    accessibility: "Ground floor rooms",
+    phoneNumber: "+91 734 255 0563",
+    slug: "mahakaleshwar"
+  },
+  {
+    id: 4,
+    name: "Shree Hatkeshwar Dham",
+    price: 1000,
+    verified: true,
+    walkingTime: "8 min",
+    distance: "550 m",
+    subtitle: "Lift available",
+    food: "None",
+    ac: "AC",
+    occupancy: "Open",
+    accessibility: "Lift + lockers",
+    phoneNumber: "+91 734 255 9277",
+    slug: "mahakaleshwar"
+  },
+  {
+    id: 5,
+    name: "Ramanuj Kot",
+    price: 500,
+    verified: true,
+    walkingTime: "10 min",
+    distance: "700 m",
+    subtitle: "Best for elders",
+    food: "Veg meals",
+    ac: "AC",
+    occupancy: "Open",
+    accessibility: "Ramps + ground",
+    phoneNumber: "+91 734 258 4402",
+    slug: "mahakaleshwar"
+  },
+  {
+    id: 6,
+    name: "Agarwal Bhawan",
+    price: 800,
+    verified: true,
+    walkingTime: "12 min",
+    distance: "850 m",
+    subtitle: "Group dorm",
+    food: "Veg meals",
+    ac: "AC",
+    occupancy: "Open",
+    accessibility: "No lift, 16-bed",
+    phoneNumber: null,
+    slug: "mahakaleshwar"
+  }
 ];
 
 const FilterPill = ({ active, label, onClick }: { active: boolean, label: string, onClick: () => void }) => (
@@ -31,10 +111,82 @@ const FilterPill = ({ active, label, onClick }: { active: boolean, label: string
   </button>
 );
 
-const FeatureCell = ({ status }: { status: FeatureStatus }) => {
-  if (status === "dash") return <div className="text-center text-stone-400 font-bold">—</div>;
-  if (status === "yes") return <div className="w-6 h-6 mx-auto rounded flex items-center justify-center bg-[#D77E1E]"><Check className="w-4 h-4 text-white" strokeWidth={3} /></div>;
-  return <div className="w-6 h-6 mx-auto rounded flex items-center justify-center border-2 border-stone-300 bg-white"></div>;
+const DharamshalaCard = ({ data }: { data: any }) => {
+  return (
+    <div className="bg-[#FAF8F5] border-2 border-stone-800 p-4 rounded-xl flex flex-col gap-4 shadow-[4px_4px_0px_0px_rgba(28,25,23,1)]">
+      {/* Image Placeholder */}
+      <div className="w-full h-40 border-2 border-stone-800 bg-[#EFECE6] flex items-center justify-center relative overflow-hidden">
+        {/* Simple SVG temple line art */}
+        <svg viewBox="0 0 100 50" className="w-full h-full opacity-40 px-4" preserveAspectRatio="none">
+          <path d="M10 50 L10 30 L30 10 L50 30 L50 50 Z" stroke="currentColor" fill="none" strokeWidth="2" />
+          <path d="M50 50 L50 35 L65 20 L80 35 L80 50 Z" stroke="currentColor" fill="none" strokeWidth="2" />
+          <path d="M80 50 L80 40 L90 30 L100 40 L100 50 Z" stroke="currentColor" fill="none" strokeWidth="2" />
+        </svg>
+      </div>
+
+      {/* Header */}
+      <div className="flex justify-between items-start mt-1">
+        <h3 className="font-bold text-stone-900 text-lg leading-tight w-[60%] font-display">
+          {data.name}
+        </h3>
+        <div className="font-bold text-stone-800 text-sm text-right">
+          ₹{data.price}<span className="font-medium text-stone-500">/n</span>
+        </div>
+      </div>
+
+      {/* Badges */}
+      <div className="flex flex-wrap gap-2 text-[11px] font-bold tracking-wide">
+        {data.verified && (
+          <div className="flex items-center gap-1 border border-red-400 text-red-600 px-2 py-1 rounded-full bg-white shadow-sm">
+            <CheckCircle2 className="w-3 h-3" /> Naman verified
+          </div>
+        )}
+        <div className="flex items-center gap-1 border border-green-400 text-green-700 px-2 py-1 rounded-full bg-green-50 shadow-sm">
+          <Footprints className="w-3 h-3" /> {data.walkingTime}
+        </div>
+        <div className="flex items-center gap-1 border border-stone-400 text-stone-700 px-2 py-1 rounded-full bg-white shadow-sm">
+          {data.distance}
+        </div>
+      </div>
+
+      {/* Subtitle */}
+      <div className="italic text-stone-600 text-sm font-medium mt-1">
+        {data.subtitle}
+      </div>
+
+      {/* Amenities Grid */}
+      <div className="grid grid-cols-2 gap-y-3 gap-x-2 text-[13px] text-stone-800 font-bold mt-2 mb-2">
+        <div className="flex items-center gap-2">
+          <Utensils className="w-4 h-4 text-stone-400" /> {data.food}
+        </div>
+        <div className="flex items-center gap-2">
+          <Snowflake className="w-4 h-4 text-stone-400" /> {data.ac}
+        </div>
+        <div className="flex items-center gap-2">
+          <Users className="w-4 h-4 text-[#2E86C1]" /> {data.occupancy}
+        </div>
+        <div className="flex items-center gap-2">
+          <Accessibility className="w-4 h-4 text-[#2E86C1]" /> {data.accessibility}
+        </div>
+      </div>
+
+      {/* Buttons */}
+      <div className="flex gap-2 mt-auto pt-2">
+        {data.phoneNumber ? (
+          <button className="flex-grow bg-[#D77E1E] text-white font-bold py-2.5 px-3 border-2 border-stone-800 shadow-[2px_2px_0px_0px_rgba(28,25,23,1)] hover:bg-[#b86a16] transition-colors flex items-center justify-center gap-2 text-sm rounded-none">
+            <Phone className="w-4 h-4" /> {data.phoneNumber}
+          </button>
+        ) : (
+          <button className="flex-grow bg-white text-stone-800 font-bold py-2.5 px-3 border-2 border-stone-800 shadow-[2px_2px_0px_0px_rgba(28,25,23,1)] text-sm rounded-none" disabled>
+            Number unverified
+          </button>
+        )}
+        <button className="bg-white text-stone-800 font-bold py-2.5 px-4 border-2 border-stone-800 shadow-[2px_2px_0px_0px_rgba(28,25,23,1)] hover:bg-stone-50 transition-colors flex items-center justify-center gap-1 text-sm whitespace-nowrap rounded-none">
+          Details <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
 };
 
 const Accommodation = () => {
@@ -43,10 +195,9 @@ const Accommodation = () => {
 
   const filteredData = accommodationData.filter((item) => {
     if (activeFilter === "All") return true;
-    if (activeFilter === "Budget") return item.price <= 350;
-    if (activeFilter === "Community") return item.community === "yes";
-    if (activeFilter === "AC Rooms") return item.ac === "yes";
-    if (activeFilter === "With Food") return item.food === "yes";
+    if (activeFilter === "Budget") return item.price <= 800;
+    if (activeFilter === "AC Rooms") return item.ac === "AC";
+    if (activeFilter === "With Food") return item.food !== "None";
     return true;
   });
 
@@ -60,25 +211,25 @@ const Accommodation = () => {
         <div className="flex items-center text-sm text-stone-500 mb-8 font-medium">
           <Link to="/" className="hover:text-[#D77E1E] transition-colors">Home</Link>
           <ChevronRight className="w-4 h-4 mx-2" />
-          <span className="hover:text-[#D77E1E] transition-colors cursor-pointer">Accommodation</span>
+          <Link to="/accommodation" className="hover:text-[#D77E1E] transition-colors">Accommodation</Link>
           <ChevronRight className="w-4 h-4 mx-2" />
-          <span className="text-stone-800 font-bold">Dharamshala near Kashi Vishwanath Temple</span>
+          <span className="text-stone-800 font-bold capitalize">Dharamshala near {slug?.replace(/-/g, ' ')}</span>
         </div>
 
         {/* Header Section */}
         <div className="mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold font-display text-stone-900 mb-4 tracking-tight">
-            Dharamshala Near Kashi Vishwanath Temple, Varanasi
+          <h1 className="text-4xl md:text-5xl font-bold font-display text-stone-900 mb-4 tracking-tight capitalize">
+            Dharamshalas Near {slug?.replace(/-/g, ' ')}
           </h1>
           <p className="text-stone-600 text-lg max-w-3xl leading-relaxed italic">
-            Find verified, budget-friendly dharamshalas within walking distance of Kashi Vishwanath.<br/>
+            Find verified, budget-friendly dharamshalas within walking distance.<br/>
             Compare price, distance, AC and food options — call directly to book your stay.
           </p>
         </div>
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-3 mb-12">
-          {["All", "Budget", "Community", "AC Rooms", "With Food"].map((filter) => (
+          {["All", "Budget", "AC Rooms", "With Food"].map((filter) => (
             <FilterPill
               key={filter}
               label={filter}
@@ -88,61 +239,18 @@ const Accommodation = () => {
           ))}
         </div>
 
-        {/* Comparison Table Section */}
-        <div className="bg-white rounded-3xl shadow-sm border border-stone-200 overflow-hidden">
-          <div className="px-6 py-5 border-b border-stone-200 bg-stone-50">
-            <h2 className="text-xs uppercase tracking-widest font-bold text-stone-500">
-              QUICK COMPARE · {filteredData.length} DHARAMSHALAS
-            </h2>
-          </div>
-          
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[800px]">
-              <thead>
-                <tr className="border-b border-stone-200 bg-white">
-                  <th className="py-5 px-6 font-bold text-sm text-stone-800 uppercase tracking-wider w-[35%]">Dharamshala Name</th>
-                  <th className="py-5 px-6 font-bold text-sm text-stone-800 uppercase tracking-wider">Distance from Temple</th>
-                  <th className="py-5 px-6 font-bold text-sm text-stone-800 uppercase tracking-wider">Price From</th>
-                  <th className="py-5 px-6 font-bold text-sm text-stone-800 uppercase tracking-wider text-center">AC</th>
-                  <th className="py-5 px-6 font-bold text-sm text-stone-800 uppercase tracking-wider text-center">Food</th>
-                  <th className="py-5 px-6 font-bold text-sm text-stone-800 uppercase tracking-wider text-center">Community</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-200/60">
-                {filteredData.map((item, idx) => (
-                  <tr key={item.id} className={`hover:bg-stone-50 transition-colors ${idx % 2 === 0 ? 'bg-white' : 'bg-stone-50/30'}`}>
-                    <td className="py-5 px-6 font-semibold text-stone-900 text-[15px] italic">
-                      {item.name}
-                    </td>
-                    <td className="py-5 px-6 font-medium text-stone-600">
-                      {item.distanceStr}
-                    </td>
-                    <td className="py-5 px-6 font-bold text-stone-800">
-                      ₹ {item.price}
-                    </td>
-                    <td className="py-5 px-6">
-                      <FeatureCell status={item.ac} />
-                    </td>
-                    <td className="py-5 px-6">
-                      <FeatureCell status={item.food} />
-                    </td>
-                    <td className="py-5 px-6">
-                      <FeatureCell status={item.community} />
-                    </td>
-                  </tr>
-                ))}
-                
-                {filteredData.length === 0 && (
-                  <tr>
-                    <td colSpan={6} className="py-12 text-center text-stone-500">
-                      No Dharamshalas found matching this filter.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+        {/* Cards Grid Section */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredData.map((item) => (
+            <DharamshalaCard key={item.id} data={item} />
+          ))}
         </div>
+        
+        {filteredData.length === 0 && (
+          <div className="py-12 text-center text-stone-500 font-medium">
+            No Dharamshalas found matching this filter.
+          </div>
+        )}
       </main>
 
       <Footer />

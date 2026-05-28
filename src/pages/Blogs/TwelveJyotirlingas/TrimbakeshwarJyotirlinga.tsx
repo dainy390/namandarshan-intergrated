@@ -461,7 +461,7 @@ const TrimbakeshwarJyotirlinga = () => {
 
                                                 <ul className="space-y-3">
                                                     {[
-                                                        "VIP Darshan Assistance",
+                                                        "Get Assisted Darshan Assistance",
                                                         "Kaal Sarp Dosha Puja Arrangements",
                                                         "Narayan Nagbali Puja Assistance",
                                                         "Hotel Booking near Temple",
@@ -488,7 +488,7 @@ const TrimbakeshwarJyotirlinga = () => {
                                             <div className="flex flex-col sm:flex-row gap-4">
                                                 <Link to="/darshan/trimbakeshwar-jyotirlinga-vipdarshan">
                                                     <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
-                                                        Book VIP Darshan Online
+                                                        Book Get Assisted Darshan Online
                                                     </button>
                                                 </Link>
                                                 <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">
@@ -532,7 +532,7 @@ const TrimbakeshwarJyotirlinga = () => {
                                 <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
                                     <h3 className="font-bold text-lg mb-4 text-slate-800 border-b pb-2">Our Services</h3>
                                     <ul className="space-y-2 text-xs font-medium text-slate-600">
-                                        <li className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-amber-500" /> VIP Darshan Assistance</li>
+                                        <li className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-amber-500" /> Get Assisted Darshan Assistance</li>
                                         <li className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-amber-500" /> Temple Pooja Booking</li>
                                         <li className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-amber-500" /> Dosha Puja Arrangements</li>
                                         <li className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-amber-500" /> Hotel Booking</li>

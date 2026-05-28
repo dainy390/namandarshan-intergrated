@@ -11,7 +11,7 @@ const BankeyBihariDarshan2026Blog = () => {
     const tableOfContents = [
         { id: "intro", title: "Important Development" },
         { id: "reforms", title: "Crowd Management & Safety Reforms" },
-        { id: "vip-darshan", title: "Removal of VIP Darshan" },
+        { id: "vip-darshan", title: "Removal of Get Assisted Darshan" },
         { id: "timings", title: "Revised Darshan Timings" },
         { id: "safety", title: "Safety & Entry/Exit Routes" },
         { id: "tradition", title: "Tradition & Management Balance" },
@@ -56,9 +56,9 @@ const BankeyBihariDarshan2026Blog = () => {
                     "Supreme Court Bankey Bihari temple committee",
                     "Vrindavan temple crowd management",
                     "Bankey Bihari temple timings 2026",
-                    "No VIP darshan Bankey Bihari temple"
+                    "No Get Assisted Darshan Bankey Bihari temple"
                 ]}
-                description="Stay updated with Bankey Bihari Temple darshan booking 2026. Learn about Supreme Court-backed reforms, removal of VIP darshan, revised timings, and safety measures."
+                description="Stay updated with Bankey Bihari Temple darshan booking 2026. Learn about Supreme Court-backed reforms, removal of Get Assisted Darshan, revised timings, and safety measures."
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
@@ -127,9 +127,9 @@ const BankeyBihariDarshan2026Blog = () => {
                                     </section>
 
                                     <section id="vip-darshan" className="bg-slate-50 p-6 rounded-xl border border-slate-100">
-                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">Removal of VIP Darshan</h2>
+                                        <h2 className="text-3xl font-bold text-slate-900 mb-4 font-display">Removal of Get Assisted Darshan</h2>
                                         <p className="mb-4">
-                                            The removal of VIP darshan was a key step toward ensuring that every devotee gets a fair opportunity to seek blessings without preferential treatment. Earlier, VIP access allowed a limited group to bypass queues, often leading to congestion and dissatisfaction among general visitors.
+                                            The removal of Get Assisted Darshan was a key step toward ensuring that every devotee gets a fair opportunity to seek blessings without preferential treatment. Earlier, VIP access allowed a limited group to bypass queues, often leading to congestion and dissatisfaction among general visitors.
                                         </p>
                                         <p>
                                             With this system now discontinued, the darshan process is expected to become more balanced and orderly, ensuring that faith and devotion are the only criteria for entry.

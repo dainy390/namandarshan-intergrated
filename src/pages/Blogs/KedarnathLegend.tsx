@@ -20,7 +20,7 @@ const KedarnathLegend = () => {
     const recentPosts = [
         { title: "Mysteries of Jagannath Puri: Science or Miracle?", link: "/blogs/mysteries-of-jagannath-puri" },
         { title: "Char Dham Yatra: Complete Guide", link: "/char-dham-yatra" },
-        { title: "VIP Darshan Services Explained", link: "/darshan" }
+        { title: "Get Assisted Darshan Services Explained", link: "/darshan" }
     ];
 
     const scrollToSection = (id: string) => {
@@ -121,11 +121,11 @@ const KedarnathLegend = () => {
 
                                     <section id="plan-yatra" className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white">
                                         <h3 className="text-3xl font-bold mb-4">🙏 Plan Your Kedarnath Yatra</h3>
-                                        <p className="text-lg mb-6 opacity-90">Skip the queues. We handle VIP Darshan, Helicopter bookings, and Premium stays.</p>
+                                        <p className="text-lg mb-6 opacity-90">Skip the queues. We handle Get Assisted Darshan, Helicopter bookings, and Premium stays.</p>
                                         <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
                                             <Link to="/darshan/kedarnath-dham-vipdarshan" className="flex-1">
                                                 <Button size="lg" className="w-full bg-white text-orange-700 hover:bg-orange-50 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
-                                                    Book VIP Darshan
+                                                    Book Get Assisted Darshan
                                                 </Button>
                                             </Link>
                                             <Link to="/kedarnath-yatra" className="flex-1">

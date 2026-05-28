@@ -782,7 +782,7 @@ const KedarnathJyotirlinga = () => {
                         <ul className="space-y-3">
                           {[
                             "Kedarnath Helicopter Booking",
-                            "VIP Darshan Assistance",
+                            "Get Assisted Darshan Assistance",
                             "Char Dham Yatra Packages",
                             "Hotel Booking",
                             "Transportation Services",
@@ -799,7 +799,7 @@ const KedarnathJyotirlinga = () => {
                       <div className="flex flex-col sm:flex-row gap-4">
                         <Link to="/darshan/kedarnath-dham-vipdarshan">
                           <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
-                            Book VIP Darshan Online
+                            Book Get Assisted Darshan Online
                           </button>
                         </Link>
                         <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">
