@@ -88,7 +88,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
                             className="flex-1 font-medium"
                             onClick={handleOpen}
                         >
-                            Book Darshan
+                            Request Darshan Assistasnce
                         </Button>
                     </div>
                 </div>

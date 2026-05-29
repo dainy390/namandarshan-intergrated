@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, Menu, X, User, CreditCard, LogOut, ChevronDown } from "lucide-react";
@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import TopBar from "./TopBar";
 import GlobalSearch from "@/components/common/GlobalSearch";
+
 const Header = () => {
   const { isUserAuthenticated, isLoading, logoutUser, user } = useAuth();
   const location = useLocation();
@@ -14,6 +15,8 @@ const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isAstroDropdownOpen, setIsAstroDropdownOpen] = useState(false);
+  const [isAccommodationDropdownOpen, setIsAccommodationDropdownOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,6 +27,45 @@ const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const updateHeaderHeight = () => {
+      if (headerRef.current) {
+        const height = headerRef.current.offsetHeight;
+        document.documentElement.style.setProperty("--header-height", `${height}px`);
+      }
+    };
+
+    updateHeaderHeight();
+
+    // Create a ResizeObserver to observe changes in header size dynamically
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined" && headerRef.current) {
+      resizeObserver = new ResizeObserver(() => {
+        updateHeaderHeight();
+      });
+      resizeObserver.observe(headerRef.current);
+    } else {
+      window.addEventListener("resize", updateHeaderHeight);
+    }
+
+    // Schedule updates to cover safe area, font, or image rendering delays
+    const timers = [
+      setTimeout(updateHeaderHeight, 50),
+      setTimeout(updateHeaderHeight, 150),
+      setTimeout(updateHeaderHeight, 300),
+      setTimeout(updateHeaderHeight, 600)
+    ];
+
+    return () => {
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      } else {
+        window.removeEventListener("resize", updateHeaderHeight);
+      }
+      timers.forEach(clearTimeout);
+    };
+  }, [isSearchOpen, isMenuOpen]);
 
   const navLinks = [
     { name: "Temples", href: "/temples" },
@@ -36,7 +78,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+    <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm safe-area-top">
       <TopBar />
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
@@ -145,6 +187,8 @@ const Header = () => {
                 </Link>
               );
             })}
+
+
             {/* Astro Dropdown */}
             <div
               className="relative group"
@@ -302,6 +346,8 @@ const Header = () => {
                   </Link>
                 );
               })}
+
+
 
               {/* Mobile Astro Links */}
               <div className="flex flex-col gap-1 border-t border-b border-border py-2 my-1">

@@ -66,12 +66,12 @@ const AyodhyaYatra = () => {
             />
             <SEO
                 title="Ayodhya Yatra Packages - Ram Janmabhoomi Darshan & Tour"
-                description="Embark on a divine journey to Ayodhya, the birthplace of Lord Ram. Our Ayodhya Yatra packages include Get Assisted Darshan at Shri Ram Janmabhoomi Mandir, visits to Hanuman Garhi, Kanak Bhawan, and the magical Saryu Aarti. Book your spiritual tour with comfortable stay and guided sightseeing."
+                description="Embark on a divine journey to Ayodhya, the birthplace of Lord Ram. Our Ayodhya Yatra packages include Guided Darshan Assistance at Shri Ram Janmabhoomi Mandir, visits to Hanuman Garhi, Kanak Bhawan, and the magical Saryu Aarti. Request your spiritual tour with comfortable stay and guided sightseeing."
                 keywords={[
                     "Ayodhya Yatra package from Delhi",
                     "Ram Mandir Darshan booking",
                     "Ayodhya tour package 2 days",
-                    "Ram Janmabhoomi Get Assisted Darshan",
+                    "Ram Janmabhoomi Guided Darshan Assistance",
                     "Hanuman Garhi Ayodhya visit",
                     "Saryu River Aarti time",
                     "Best hotels in Ayodhya near Ram Mandir",
@@ -204,9 +204,9 @@ const AyodhyaYatra = () => {
                     </div>
 
                     <div className="mt-12 text-center">
-                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman Get Assisted Darshan</h3>
+                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Guided Darshan Assistance</h3>
                         <p className="text-gray-600 max-w-2xl mx-auto mb-8">
-                            Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+                            A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
                         </p>
                         <Button onClick={() => handleBooking("Ayodhya General")} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
                             Start Your Yatra

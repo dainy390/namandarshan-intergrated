@@ -31,12 +31,12 @@ const Referral = () => {
     const flagChar = String.fromCharCode(0xD83D, 0xDEA9);
 
     // For Clipboard (needs real characters)
-    const clipboardMessage = `Namaste! ${namasteChar} I am sharing a divine opportunity with you. Join Namandarshan to experience seamless Get Assisted Darshan and Puja services. Let's spread the light of Sanatan Dharma together. ${flagChar} Join here: ${referralLink}`;
+    const clipboardMessage = `Namaste! ${namasteChar} I am sharing a divine opportunity with you. Join Namandarshan to experience Guided Darshan Assistance and Puja services. Let's spread the light of Sanatan Dharma together. ${flagChar} Join here: ${referralLink}`;
     const shareMessage = clipboardMessage; // Alias for UI display
 
     // For WhatsApp/Facebook (percent-encoded bytes for maximum safety)
     const getSafeEncodedMessage = () => {
-        const base = `Namaste! [[NAMASTE]] I am sharing a divine opportunity with you. Join Namandarshan to experience seamless Get Assisted Darshan and Puja services. Let's spread the light of Sanatan Dharma together. [[FLAG]] Join here: ${referralLink}`;
+        const base = `Namaste! [[NAMASTE]] I am sharing a divine opportunity with you. Join Namandarshan to experience Guided Darshan Assistance and Puja services. Let's spread the light of Sanatan Dharma together. [[FLAG]] Join here: ${referralLink}`;
         let encoded = encodeURIComponent(base);
         // Manually inject the UTF-8 percent-encoded bytes for the emojis
         encoded = encoded.replace("%5B%5BNAMASTE%5D%5D", "%F0%9F%99%8F");
@@ -57,7 +57,7 @@ const Referral = () => {
     );
 
     const shareOnWhatsApp = () => {
-        const base = `Namaste! [[NAMASTE]] I am sharing a divine opportunity with you. Join Namandarshan to experience seamless Get Assisted Darshan and Puja services. Let's spread the light of Sanatan Dharma together. [[FLAG]] Join here: ${referralLink}`;
+        const base = `Namaste! [[NAMASTE]] I am sharing a divine opportunity with you. Join Namandarshan to experience Guided Darshan Assistance and Puja services. Let's spread the light of Sanatan Dharma together. [[FLAG]] Join here: ${referralLink}`;
         let encoded = encodeURIComponent(base);
         encoded = encoded.replace("%5B%5BNAMASTE%5D%5D", "%F0%9F%99%8F");
         encoded = encoded.replace("%5B%5BFLAG%5D%5D", "%F0%9F%9A%A9");
@@ -129,7 +129,7 @@ const Referral = () => {
             formRef.current?.scrollIntoView({ behavior: 'smooth' });
             return;
         }
-        const currentClipboardMessage = `Namaste! ${namasteChar} I am sharing a divine opportunity with you. Join Namandarshan to experience seamless Get Assisted Darshan and Puja services. Let's spread the light of Sanatan Dharma together. ${flagChar} Join here: ${referralLink}`;
+        const currentClipboardMessage = `Namaste! ${namasteChar} I am sharing a divine opportunity with you. Join Namandarshan to experience Guided Darshan Assistance and Puja services. Let's spread the light of Sanatan Dharma together. ${flagChar} Join here: ${referralLink}`;
         navigator.clipboard.writeText(currentClipboardMessage);
         setCopied(true);
         toast.success("Full message copied to clipboard!");
@@ -191,8 +191,8 @@ const Referral = () => {
     const advantagePoints = [
         {
             icon: Clock,
-            title: "Get Assisted Darshan",
-            desc: "Skip the long queues and waiting times. We ensure a seamless, privileged entry for a peaceful prayer experience."
+            title: "Guided Darshan Assistance",
+            desc: "A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance."
         },
         {
             icon: ShieldCheck,
@@ -665,7 +665,7 @@ const Referral = () => {
                                         </Button>
                                         <Button variant="outline" size="icon" className="w-16 h-16 rounded-2xl border-primary/10 hover:border-black hover:bg-black group transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" onClick={() => {
                                             const referralLinkWithCode = `${referralLink}`;
-                                            const base = `Namaste! [[NAMASTE]] I am sharing a divine opportunity with you. Join Namandarshan to experience seamless Get Assisted Darshan and Puja services. Let's spread the light of Sanatan Dharma together. [[FLAG]] Join here: ${referralLinkWithCode}`;
+                                            const base = `Namaste! [[NAMASTE]] I am sharing a divine opportunity with you. Join Namandarshan to experience Guided Darshan Assistance and Puja services. Let's spread the light of Sanatan Dharma together. [[FLAG]] Join here: ${referralLinkWithCode}`;
                                             let encoded = encodeURIComponent(base);
                                             encoded = encoded.replace("%5B%5BNAMASTE%5D%5D", "%F0%9F%99%8F");
                                             encoded = encoded.replace("%5B%5BFLAG%5D%5D", "%F0%9F%9A%A9");

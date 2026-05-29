@@ -36,7 +36,7 @@ const yatraPackages = [
         image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2070&auto=format&fit=crop",
         duration: "6 Days / 5 Nights",
         location: "Dehradun",
-        description: "Luxury VIP spiritual journey with helicopter transfers and Get Assisted Darshan.",
+        description: "Premium spiritual journey with helicopter transfers and Guided Darshan Assistance.",
         slug: "/char-dham-yatra-helicopter-dehradun"
     },
     {
@@ -84,8 +84,8 @@ const yatraPackages = [
 const features = [
     {
         icon: <ShieldCheck className="w-8 h-8 text-orange-600" />,
-        title: "Get Assisted Darshan",
-        description: "Skip the long queues with our exclusive priority passes."
+        title: "Guided Darshan Assistance",
+        description: "Experience divine harmony with Guided Darshan Assistance from a local Pandit Ji."
     },
     {
         icon: <Star className="w-8 h-8 text-orange-600" />,
@@ -160,7 +160,7 @@ const Yatra = () => {
                     "Jagannath Puri Rath Yatra package",
                     "Vrindavan Mathura tour package 3 days"
                 ]}
-                description="Book comprehensive Hindu pilgrimage Yatra packages for Char Dham, Ayodhya Ram Mandir, Shirdi Sai Baba, Jagannath Puri, and Vrindavan. Our all-inclusive spiritual tours include Get Assisted Darshan, comfortable accommodation, luxury transport, and guided assistance. Whether you are looking for a Kedarnath helicopter booking or a senior-citizen-friendly tour, Naman Darshan ensures a seamless and divine journey. Explore our verified packages and start your spiritual odyssey today."
+                description="Request comprehensive Hindu pilgrimage Yatra packages for Char Dham, Ayodhya Ram Mandir, Shirdi Sai Baba, Jagannath Puri, and Vrindavan. Our all-inclusive spiritual tours include Guided Darshan Assistance, comfortable accommodation, luxury transport, and guided assistance. Whether you are looking for a Kedarnath helicopter coordination or a senior-citizen-friendly tour, Naman Darshan ensures a seamless and divine journey. Explore our verified packages and start your spiritual odyssey today."
             />
             <Header />
             <AstroBookingModal
@@ -186,7 +186,7 @@ const Yatra = () => {
                             <span className="font-medium tracking-wide uppercase text-sm md:text-base">Spiritual Journeys Await</span>
                         </div>
                         <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-wide drop-shadow-lg leading-tight">
-                            Simplify Your <br /> <span className="text-orange-400">Darshan Booking</span> With Naman
+                            Simplify Your <br /> <span className="text-orange-400">Guided Darshan</span> With Naman
                         </h1>
                         <p className="text-base md:text-lg text-white/90 mb-8 max-w-xl mx-auto font-light leading-relaxed">
                             Personalized tours, comfortable transportation, and sacred rituals tailored for your peace of mind.
@@ -202,6 +202,100 @@ const Yatra = () => {
 
                 {/* Search Section */}
                 <TempleSearch temples={temples} />
+
+                {/* Accommodation Banners Section */}
+                <div className="container mx-auto px-4 mt-16 mb-8 text-left">
+                    <div className="text-center mb-10">
+                        <span className="bg-[#D77E1E]/10 text-[#D77E1E] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Sacred Accommodation
+                        </span>
+                        <h2 className="text-3xl md:text-4xl font-bold font-display text-stone-900 mt-2 tracking-tight">
+                            Complete Your Spiritual Journey
+                        </h2>
+                        <p className="text-stone-500 text-sm md:text-base max-w-xl mx-auto mt-2 font-medium">
+                            Choose and compare verified stays located directly adjacent to temple holy steps.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        {/* Banner 1: Hotels */}
+                        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-white p-8 flex flex-col justify-between min-h-[280px] shadow-md border border-slate-800 group hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
+                            <div className="z-10">
+                                <span className="bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">
+                                    Premium & Comfort
+                                </span>
+                                <h3 className="text-2xl font-black font-display mt-4 mb-2 tracking-tight">
+                                    Divine Hotels
+                                </h3>
+                                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-medium">
+                                    Enjoy handpicked premium hotels near major holy shrines with AC, free Wi-Fi, and top-tier family facilities.
+                                </p>
+                            </div>
+                            <div className="z-10 mt-6 flex justify-between items-center">
+                                <Link
+                                    to="/accommodation/hotel"
+                                    className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold rounded-xl transition-all shadow-sm flex items-center gap-1.5 hover:scale-[1.02] cursor-pointer"
+                                >
+                                    Explore Hotels <ArrowRight className="w-3.5 h-3.5" />
+                                </Link>
+                                <span className="text-4xl opacity-20">🏨</span>
+                            </div>
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full translate-x-12 -translate-y-12 pointer-events-none group-hover:scale-110 transition-transform" />
+                        </div>
+
+                        {/* Banner 2: Dharamshalas */}
+                        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7C2D12] to-[#451A03] text-white p-8 flex flex-col justify-between min-h-[280px] shadow-md border border-orange-950 group hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
+                            <div className="z-10">
+                                <span className="bg-[#D77E1E]/20 border border-[#D77E1E]/30 text-orange-300 text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">
+                                    Traditional & Close
+                                </span>
+                                <h3 className="text-2xl font-black font-display mt-4 mb-2 tracking-tight">
+                                    Holy Dharamshalas
+                                </h3>
+                                <p className="text-orange-100/80 text-xs sm:text-sm leading-relaxed font-medium">
+                                    Stay close to the divine steps. Verified family-friendly rooms, group halls, and clean facilities starting at just ₹300.
+                                </p>
+                            </div>
+                            <div className="z-10 mt-6 flex justify-between items-center">
+                                <Link
+                                    to="/accommodation/dharamshala"
+                                    className="px-5 py-2.5 bg-[#D77E1E] hover:bg-[#b86a16] text-white text-xs font-extrabold rounded-xl transition-all shadow-sm flex items-center gap-1.5 hover:scale-[1.02] cursor-pointer"
+                                >
+                                    Explore Dharamshalas <ArrowRight className="w-3.5 h-3.5" />
+                                </Link>
+                                <span className="text-4xl opacity-20">🛕</span>
+                            </div>
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-[#D77E1E]/15 rounded-full translate-x-12 -translate-y-12 pointer-events-none group-hover:scale-110 transition-transform" />
+                        </div>
+
+                        {/* Banner 3: Ashrams */}
+                        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#115E59] to-[#042F2E] text-white p-8 flex flex-col justify-between min-h-[280px] shadow-md border border-teal-900 group hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
+                            <div className="z-10">
+                                <span className="bg-teal-400/10 border border-teal-400/20 text-teal-300 text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">
+                                    Peace & Prasadam
+                                </span>
+                                <h3 className="text-2xl font-black font-display mt-4 mb-2 tracking-tight">
+                                    Spiritual Ashrams
+                                </h3>
+                                <p className="text-teal-100/85 text-xs sm:text-sm leading-relaxed font-medium">
+                                    Experience peace, simple pure vegetarian meals (Prasadam), and daily spiritual discourses near holy temples.
+                                </p>
+                            </div>
+                            <div className="z-10 mt-6 flex justify-between items-center">
+                                <Link
+                                    to="/accommodation/ashram"
+                                    className="px-5 py-2.5 bg-teal-500 hover:bg-teal-600 text-slate-950 text-xs font-extrabold rounded-xl transition-all shadow-sm flex items-center gap-1.5 hover:scale-[1.02] cursor-pointer"
+                                >
+                                    Explore Ashrams <ArrowRight className="w-3.5 h-3.5" />
+                                </Link>
+                                <span className="text-4xl opacity-20">🧘</span>
+                            </div>
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 rounded-full translate-x-12 -translate-y-12 pointer-events-none group-hover:scale-110 transition-transform" />
+                        </div>
+
+                    </div>
+                </div>
 
                 {/* AI Planner CTA */}
                 <div className="container mx-auto px-4 mt-12 mb-12">

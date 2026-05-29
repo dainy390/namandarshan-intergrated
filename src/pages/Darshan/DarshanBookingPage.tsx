@@ -74,7 +74,8 @@ const DarshanBookingPage = () => {
         setActiveTab(sectionId);
         const element = document.getElementById(sectionId);
         if (element) {
-            const yOffset = -140; // Adjust for sticky header + nav
+            const headerHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 140;
+            const yOffset = -(headerHeight + 56); // Dynamic header height + tab nav height
             const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
             window.scrollTo({ top: y, behavior: 'smooth' });
         }
@@ -123,11 +124,11 @@ const DarshanBookingPage = () => {
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
     // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
-    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Priority Entry`;
+    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance | Guided Darshan Assistance`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Priority Entry";
+        pageTitle = "Ayodhya Ram Mandir Darshan Assistance | Guided Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Priority Entry Jyotirlinga";
+        pageTitle = "Somnath Temple Darshan Assistance | Guided Darshan Assistance Jyotirlinga";
     }
 
     return (
@@ -135,7 +136,7 @@ const DarshanBookingPage = () => {
             <SEO
                 title={pageTitle}
                 description={fixCase(temple?.seoDescription) || `${(fixCase(temple?.description) || "").substring(0, 150)}...`}
-                keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
+                keywords={temple?.seoKeywords || ["Darshan Assistance", temple?.name || "Temple", temple?.location || "India", "Temple Darshan Guide", "Online Assistance"]}
                 image={temple?.image || ""}
             />
             {temple?.structuredData && (
@@ -192,11 +193,11 @@ const DarshanBookingPage = () => {
                             <p className="text-white/90 font-bold mt-2 text-lg tracking-wide uppercase">Bhimashankar Temple</p>
                         </div>
                     </div>
-                    
+
                     <div className="p-6 md:p-8 pt-6 overflow-y-auto flex-grow">
                         <DialogDescription asChild>
                             <div className="text-gray-700 text-sm md:text-base space-y-5 text-left leading-relaxed">
-                                
+
                                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 border-b border-gray-100 pb-3 mb-2 flex items-center gap-2">
                                     Temple Closed Until <span className="text-red-500">31 May 2026</span>
                                 </h3>
@@ -206,15 +207,15 @@ const DarshanBookingPage = () => {
                                 </p>
 
                                 <p><strong className="text-orange-700 font-bold">Pune, dated 7 April</strong> – The construction of a grand assembly hall (Sabhamandap) and development works in the surroundings of Shri Kshetra Bhimashankar Temple are progressing at a rapid pace. To ensure the safety of devotees, it has been decided to keep the temple closed for daily darshan from <strong className="text-red-600 bg-red-50 border border-red-100 px-2 py-0.5 rounded shadow-sm">9 April 2026 to 31 May 2026</strong>.</p>
-                                
+
                                 <p>In the backdrop of the Simhastha Kumbh Mela scheduled in Nashik (2027), a significant increase in devotees is anticipated. Consequently, infrastructure and facility development works are being undertaken to manage the anticipated footfall.</p>
-                                
+
                                 <p>The existing assembly hall was found inadequate, and the construction of a new grand Sabhamandap is underway. The old main Sabhamandap has been completely dismantled. Due to the presence of heavy machinery, large stones, and construction materials within the temple surroundings, it is unsafe to keep the temple open for darshan during this period.</p>
-                                
+
                                 <p>Approximately 75% of the Sabhamandap construction has been completed. The entry route has been completely closed to facilitate the stepped access pathway construction.</p>
-                                
+
                                 <p>Shri Kshetra Bhimashankar is a high rainfall region. Considering the likelihood of rainfall beginning in the first week of June, it is essential to complete the works before that period.</p>
-                                
+
                                 <div className="bg-gradient-to-br from-orange-50 to-amber-50 p-5 rounded-xl border border-orange-200 shadow-sm mt-6 flex gap-4 items-start">
                                     <span className="text-3xl mt-1 drop-shadow-sm">🙏</span>
                                     <p className="font-bold text-orange-950 leading-snug">
@@ -224,9 +225,9 @@ const DarshanBookingPage = () => {
                             </div>
                         </DialogDescription>
                     </div>
-                    
+
                     <DialogFooter className="px-6 md:px-8 pb-8 pt-2 sm:justify-center border-none flex-shrink-0 shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.05)] z-10">
-                        <Button 
+                        <Button
                             className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 focus:ring-4 focus:ring-red-500/20 text-white font-bold px-12 py-6 rounded-xl h-auto text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95"
                             onClick={() => setShowBhimashankarNotice(false)}
                         >
@@ -237,7 +238,10 @@ const DarshanBookingPage = () => {
             </Dialog>
 
             {/* New Hero Section */}
-            <div className="container mx-auto px-6 md:px-16 pt-32 md:pt-48 pb-8">
+            <div
+                className="container mx-auto px-6 md:px-16 pb-8"
+                style={{ paddingTop: "calc(var(--header-height, 140px) + 24px)" }}
+            >
                 {/* Breadcrumb and Share */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -247,9 +251,9 @@ const DarshanBookingPage = () => {
                         <ChevronRight className="w-4 h-4" />
                         <span className="text-foreground font-medium">{temple.name}</span>
                     </div>
-                    <ShareGuide 
-                        pageTitle={temple.name} 
-                        description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)} 
+                    <ShareGuide
+                        pageTitle={temple.name}
+                        description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)}
                     />
                 </div>
 
@@ -313,14 +317,17 @@ const DarshanBookingPage = () => {
                             className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
                             onClick={handleOpen}
                         >
-                            {temple.ctaText || "Book Now"}
+                            {temple.ctaText || "Request Assistance"}
                         </Button>
                     </div>
                 </div>
             </div>
 
             {/* Tab Navigation */}
-            <div className="sticky top-0 z-10 bg-white border-b shadow-sm">
+            <div
+                className="sticky z-10 bg-white border-b shadow-sm"
+                style={{ top: "var(--header-height, 140px)" }}
+            >
                 <div className="container mx-auto px-6 md:px-16">
                     <div className="flex items-center justify-center gap-8 overflow-x-auto py-4">
                         {["About", "Timings", "What We Provide", "Why Us", "Reviews", "Info & FAQs"].map((tab) => (
@@ -354,6 +361,18 @@ const DarshanBookingPage = () => {
                             <LinkifiedText text={temple.historyArchitectureDesc} className="whitespace-pre-line" />
                         )}
 
+                        {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
+                        <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
+                            <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
+                                Looking for VIP Darshan at {temple.name}?
+                            </h3>
+                            <p className="mb-4">
+                                Many devotees search for VIP Darshan or Special Darshan at {temple.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
+                            </p>
+                            <p>
+                                <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
+                            </p>
+                        </div>
                     </div>
                 </section>
 
@@ -563,7 +582,7 @@ const DarshanBookingPage = () => {
                     </h2>
                     <ul className="space-y-4">
                         {[
-                            "Priority queue guidance",
+                            "Guided entry assistance",
                             "Experienced spiritual coordinators",
                             "Senior & special care help",
                             "Devotee-first service approach",
@@ -626,7 +645,7 @@ const DarshanBookingPage = () => {
                             className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
                             onClick={handleOpen}
                         >
-                            Book Darshan
+                            Request Darshan Assistance
                         </Button>
                     </div>
                 </section>

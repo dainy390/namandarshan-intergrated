@@ -18,8 +18,8 @@ const articles = [
     },
     {
         id: 3,
-        title: "Tirupati Booking Tips",
-        excerpt: "How to book special darshan.",
+        title: "Tirupati Visit Tips",
+        excerpt: "How to get guided darshan assistance.",
         image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp_Image_2026-02-04_at_15.13.27_dynuus.jpg", // Using placeholder or tirupati if available
         link: "/blog/tirupati-balaji-darshan-booking-laddu-mystery"
     }

@@ -29,11 +29,11 @@ const CTASection = () => {
                 size="lg"
                 className="w-full bg-white text-primary hover:bg-white/90 font-semibold gap-2 px-8 h-14 text-lg"
               >
-                Book Darshan Now
+                Get Darshan assistance
                 <ArrowRight className="w-5 h-5" />
               </Button>
             </Link>
-            
+
             <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
               <a href="tel:+919311973199" className="flex-1 sm:flex-none">
                 <Button
@@ -45,9 +45,9 @@ const CTASection = () => {
                   Call: +91 93119 73199
                 </Button>
               </a>
-              <a 
-                href="https://wa.me/918796973199" 
-                target="_blank" 
+              <a
+                href="https://wa.me/918796973199"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-none"
               >
@@ -56,8 +56,8 @@ const CTASection = () => {
                   size="lg"
                   className="w-full border-white/30 bg-white/5 text-white hover:bg-white/20 gap-2 h-14"
                 >
-                  <svg 
-                    viewBox="0 0 24 24" 
+                  <svg
+                    viewBox="0 0 24 24"
                     className="w-4 h-4 fill-current text-white"
                     xmlns="http://www.w3.org/2000/svg"
                   >

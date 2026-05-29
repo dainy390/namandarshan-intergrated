@@ -61,7 +61,7 @@ const TirupatiBlog = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-amber-100">
-                                                                <h3 className="font-bold text-lg mb-4 text-amber-900 border-b border-amber-100 pb-3">Table of Contents</h3>
+                                <h3 className="font-bold text-lg mb-4 text-amber-900 border-b border-amber-100 pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -182,7 +182,7 @@ const TirupatiBlog = () => {
                                             </Link>
                                             <Link to="/darshan">
                                                 <Button size="lg" variant="outline" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-white/20 font-bold text-lg h-12">
-                                                    Book Get Assisted Darshan
+                                                    Get Assisted Darshan
                                                 </Button>
                                             </Link>
                                         </div>
@@ -196,20 +196,20 @@ const TirupatiBlog = () => {
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-amber-100 flex flex-col gap-8">
                                 <div>
-                                <h3 className="font-bold text-lg mb-4 text-amber-900 bg-amber-300 px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-amber-50 rounded-lg transition-colors border-b last:border-0 border-amber-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-amber-900 group-hover:text-amber-600 line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
-                                </div>
+                                    <h3 className="font-bold text-lg mb-4 text-amber-900 bg-amber-300 px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-amber-50 rounded-lg transition-colors border-b last:border-0 border-amber-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-amber-900 group-hover:text-amber-600 line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

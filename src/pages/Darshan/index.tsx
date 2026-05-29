@@ -30,8 +30,8 @@ const steps = [
     },
     {
         icon: <Ticket className="w-10 h-10 text-orange-600" />,
-        title: "Get VIP Pass",
-        description: "Receive confirmed e-pass and meet our guide at the venue."
+        title: "Get Darshan Assistance",
+        description: "Get confirmation and guided assistance for your scheduled temple visit."
     }
 ];
 
@@ -122,8 +122,8 @@ const Darshan = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Get Assisted Darshan Booking"
-                keywords={["Get Assisted Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
+                title="Guided Darshan Assistance"
+                keywords={["Guided Darshan Assistance", "Pandit Ji Accompaniment", "Temple Entry Pass", "Darshan Assistance India"]}
                 description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
             />
             <Header />
@@ -153,14 +153,13 @@ const Darshan = () => {
                 {/* Text Hero Section (Below Banner) */}
                 <div className="container mx-auto px-4 text-center mb-16 space-y-4">
                     <span className="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold tracking-wide uppercase mb-2">
-                        Skip the Queue
+                        Guided Darshan Assistance
                     </span>
                     <h1 className="font-display text-4xl md:text-6xl font-bold text-primary mb-4 drop-shadow-sm">
-                        Get Assisted Darshan Booking
+                        Guided Darshan Assistance
                     </h1>
                     <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
-                        Experience the divine presence without the hassle of long queues.
-                        Our prioritized darshan service ensures a peaceful and focused spiritual connection.
+                        A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance.
                     </p>
 
                 </div>
@@ -201,7 +200,7 @@ const Darshan = () => {
                         onInternationalChange={handleInternationalChange}
                         states={states}
                         internationalLocations={internationalLocations}
-                        placeholder="Search Get Assisted Darshans..."
+                        placeholder="Search Guided Darshan Assistance..."
                         className="mb-10"
                     />
 

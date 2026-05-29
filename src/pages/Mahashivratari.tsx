@@ -26,12 +26,12 @@ import { ShareGuide } from "@/components/common/ShareGuide";
 const content = {
   hero: {
     title: "एक रात, एक नमन, और महादेव का आशीर्वाद",
-    subtitle: "Mahashivratri Special Priority Darshan",
+    subtitle: "Mahashivratri Guided Darshan Assistance",
     desc: "Experience Divine Bliss at the 12 Jyotirlingas & Prominent Shiva Temples",
-    cta: "Book Darshan Now",
+    cta: "Connect with a Pandit Ji",
   },
   intro:
-    "Mahashivratri is the most sacred night devoted to Lord Shiva, when the universe resonates with divine energy, devotion, and transformation. It is believed that prayers offered on this auspicious occasion bring inner peace, remove obstacles, and invite powerful blessings into one’s life. On this holy night, lakhs of devotees gather at Shiva temples across India, especially at the 12 Jyotirlingas, making darshan extremely crowded and time-consuming. To help devotees experience Mahadev’s blessings peacefully, Naman Darshan presents a Mahashivratri Special Priority Darshan Service, thoughtfully curated for a smooth, spiritually fulfilling journey.",
+    "Mahashivratri is the most sacred night devoted to Lord Shiva, when the universe resonates with divine energy, devotion, and transformation. It is believed that prayers offered on this auspicious occasion bring inner peace, remove obstacles, and invite powerful blessings into one’s life. On this holy night, lakhs of devotees gather at Shiva temples across India, especially at the 12 Jyotirlingas, making darshan extremely crowded and time-consuming. To help devotees experience Mahadev’s blessings peacefully, Naman Darshan presents a Mahashivratri Guided Darshan Assistance Service, thoughtfully curated for a smooth, spiritually fulfilling journey. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance.",
   significance: [
     {
       title: "Why is Mahashivratri celebrated?",
@@ -87,11 +87,11 @@ const content = {
       "This is a once-a-year opportunity to seek Lord Shiva’s grace in its most powerful form.",
   },
   priorityDarshan: {
-    title: "Priority Darshan – Devotion Without Disturbance",
-    desc: "With our Priority / Assisted Darshan, devotees can experience Mahashivratri with comfort and devotion rather than exhaustion and uncertainty.",
+    title: "Guided Darshan Assistance – Devotion and Significance",
+    desc: "With our Guided Darshan Assistance, devotees can experience Mahashivratri with comfort and deep devotion, guided by the wisdom of a dedicated Pandit Ji.",
     benefits: [
-      "Significantly less waiting time than general queues",
-      "Smooth and guided entry at selected temples",
+      "Accompany and guidance by an experienced Pandit Ji",
+      "Comprehensive explanation of temple history and significance",
       "More time to pray and absorb the divine atmosphere",
       "Ideal for senior citizens, families, and time-bound devotees",
     ],
@@ -111,7 +111,7 @@ const content = {
   },
   whyChoose: [
     {
-      title: "Mahashivratri Priority Darshan assistance",
+      title: "Mahashivratri Guided Darshan Assistance",
       icon: <CheckCircle2 className="h-6 w-6 text-orange-500" />,
     },
     {
@@ -127,7 +127,7 @@ const content = {
       icon: <Phone className="h-6 w-6 text-orange-500" />,
     },
     {
-      title: "Trusted platform for temple darshan bookings",
+      title: "Trusted platform for temple darshan assistance",
       icon: <CheckCircle2 className="h-6 w-6 text-orange-500" />,
     },
   ],
@@ -153,7 +153,7 @@ const content = {
     },
     {
       q: "Is this service suitable for senior citizens?",
-      a: "Yes. Priority Darshan is especially helpful for senior citizens, families, and devotees who may find long queues difficult.",
+      a: "Yes. Guided Darshan Assistance is especially helpful for senior citizens, families, and devotees who want a meaningful and smooth temple visit.",
     },
     {
       q: "Can I book Mahashivratri darshan at short notice?",
@@ -176,13 +176,13 @@ const Mahashivratri = () => {
   return (
     <div className="min-h-screen bg-[#1a0b00]">
       <SEO
-        title="Mahashivratri 2026 Special Darshan | Naman Darshan"
-        description="Book Priority Darshan for Mahashivratri 2026 at 12 Jyotirlingas. Skip the queue and experience divine bliss with Naman Darshan."
+        title="Mahashivratri 2026 Guided Darshan Assistance | Naman Darshan"
+        description="Request Guided Darshan Assistance for Mahashivratri 2026 at 12 Jyotirlingas. Experience divine bliss and temple insights with a local Pandit Ji."
         keywords={[
           "mahashivratri 2026",
-          "mahashivratri darshan booking",
+          "mahashivratri darshan assistance",
           "Jyotirlinga darshan",
-          "priority darshan",
+          "Guided Darshan Assistance",
           "naman darshan",
         ]}
       />
@@ -222,7 +222,7 @@ const Mahashivratri = () => {
             </div>
 
             <p className="uppercase tracking-[0.3em] text-[#d68c45] text-base md:text-xl font-medium mb-8 animate-fade-in-up delay-300">
-              Special Priority Darshan
+              Guided Darshan Assistance
             </p>
 
             <p className="text-gray-200 text-lg md:text-2xl mb-12 font-light max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-400">
@@ -234,7 +234,7 @@ const Mahashivratri = () => {
               className="bg-gradient-to-r from-[#e65100] to-[#ff6d00] hover:from-[#bf360c] hover:to-[#e65100] text-white font-serif uppercase tracking-widest text-sm md:text-lg px-8 py-4 md:px-12 md:py-8 rounded-full shadow-[0_0_30px_rgba(230,81,0,0.6)] border border-[#ffcc80]/50 transition-all hover:scale-105 hover:shadow-[0_0_50px_rgba(230,81,0,0.8)] animate-fade-in-up delay-500"
               onClick={() => setIsBookingModalOpen(true)}
             >
-              Book Your Sacred Darshan
+              Request a Guide Now
             </Button>
           </div>
         </section>
@@ -408,7 +408,7 @@ const Mahashivratri = () => {
                     className="bg-[#FF9933] hover:bg-[#E68A00] text-black font-bold text-lg md:text-xl px-6 py-4 md:px-10 md:py-6 rounded-full shadow-xl"
                     onClick={() => setIsBookingModalOpen(true)}
                   >
-                    Book Priority Darshan Now
+                    Connect with a Pandit Ji
                   </Button>
                 </div>
               </div>
@@ -460,7 +460,7 @@ const Mahashivratri = () => {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <RevealOnScroll className="order-2 md:order-1">
               <h3 className="text-3xl font-serif font-bold text-[#d68c45] mb-8">
-                Who Should Book This Service?
+                Who is This Service For?
               </h3>
               <ul className="space-y-4">
                 {content.whoShouldBook.map((item, i) => (
@@ -533,11 +533,11 @@ const Mahashivratri = () => {
           <div className="container mx-auto px-4">
             <RevealOnScroll>
               <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#d68c45] mb-6">
-                Book Early – Limited Slots Available
+                Request Early – Limited Slots Available
               </h2>
               <p className="text-xl text-[#fcebd5]/80 max-w-2xl mx-auto mb-10">
-                Mahashivratri sees extremely high demand, and priority darshan
-                slots are limited. Early booking ensures better coordination and
+                Mahashivratri sees extremely high demand, and Guided Darshan Assistance
+                slots are limited. Early registration ensures better coordination and
                 a smoother experience.
               </p>
               <Button
@@ -545,7 +545,7 @@ const Mahashivratri = () => {
                 className="bg-[#d68c45] hover:bg-[#b56b2a] text-black font-bold text-lg md:text-xl px-8 py-4 md:px-12 md:py-6 rounded-full shadow-2xl transition-all hover:-translate-y-1 shadow-[#d68c45]/20"
                 onClick={() => setIsBookingModalOpen(true)}
               >
-                Book Your Mahashivratri Darshan
+                Request Guided Darshan Assistance
               </Button>
               <p className="mt-8 text-2xl font-serif text-[#deb887] font-bold">
                 Har Har Mahadev
@@ -559,9 +559,9 @@ const Mahashivratri = () => {
       <BookingModal
         isOpen={isBookingModalOpen}
         onClose={() => setIsBookingModalOpen(false)}
-        title="Mahashivratri Special Darshan"
+        title="Mahashivratri Guided Darshan Assistance"
         type="darshan"
-        serviceName="Mahashivratri Priority Darshan"
+        serviceName="Mahashivratri Guided Darshan Assistance"
         serviceId="mahashivratari"
       />
 

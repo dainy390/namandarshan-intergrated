@@ -684,100 +684,100 @@ const BhimashankarJyotirlinga = () => {
                                         <p className="mt-10 text-center text-xl font-medium text-slate-900 leading-relaxed italic border-t-2 border-emerald-200 pt-8">
                                             The peaceful environment of forests and mountains creates a deeply meditative spiritual experience.
                                         </p>
-                                                                  <section id="conclusion" className="p-8 md:p-12 rounded-[2rem] bg-gradient-to-br from-emerald-50 via-white to-emerald-50 border border-emerald-100 mb-8">
-                                        <h2 className="text-3xl font-bold text-slate-900 font-display mb-8 flex items-center gap-2">
-                                            <BookOpen className="w-8 h-8 text-emerald-500" /> Conclusion
-                                        </h2>
-                                        <div className="space-y-6 text-lg leading-8 text-slate-700">
-                                            <p>Bhimashankar Jyotirlinga is one of the most spiritually powerful shrines dedicated to Lord Shiva.</p>
-                                            <p>Surrounded by the serene forests and mountains of the Sahyadri Hills, the temple symbolizes divine protection, courage, devotion, and victory over negativity.</p>
-                                            <p>From the sacred legend of Bhimasura to the peaceful energy of the wildlife sanctuary, Bhimashankar offers devotees a truly unique blend of spirituality and nature.</p>
-                                            <p className="font-bold text-slate-900">For devotees of Lord Shiva, visiting Bhimashankar Jyotirlinga is not just a pilgrimage but a deeply transformative spiritual journey filled with peace, devotion, and divine blessings.</p>
-                                        </div>
-                                    </section>
-
-                                    <section id="faqs" className="mb-8">
-                                        <h2 className="text-3xl font-bold text-slate-900 font-display mb-8 flex items-center gap-2">
-                                            <HelpCircle className="w-8 h-8 text-emerald-500" /> Frequently Asked Questions
-                                        </h2>
-                                        <Accordion type="single" collapsible className="w-full space-y-4">
-                                            <AccordionItem value="item-1" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
-                                                <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Where is Bhimashankar Jyotirlinga located?</AccordionTrigger>
-                                                <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">Bhimashankar is located in Pune district, Maharashtra.</AccordionContent>
-                                            </AccordionItem>
-                                            <AccordionItem value="item-2" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
-                                                <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Why is Bhimashankar famous?</AccordionTrigger>
-                                                <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">It is one of the 12 Jyotirlingas and is associated with the legend of Bhimasura.</AccordionContent>
-                                            </AccordionItem>
-                                            <AccordionItem value="item-3" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
-                                                <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Which river originates near Bhimashankar?</AccordionTrigger>
-                                                <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">The sacred Bhima River is believed to originate near the temple.</AccordionContent>
-                                            </AccordionItem>
-                                            <AccordionItem value="item-4" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
-                                                <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">What is the best time to visit Bhimashankar?</AccordionTrigger>
-                                                <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">October to March is considered ideal for pleasant weather and comfortable trekking.</AccordionContent>
-                                            </AccordionItem>
-                                            <AccordionItem value="item-5" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
-                                                <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Is Bhimashankar suitable for trekking?</AccordionTrigger>
-                                                <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">Yes, Bhimashankar is popular among trekkers and pilgrims, especially through the scenic Sahyadri forest trails.</AccordionContent>
-                                            </AccordionItem>
-                                            <AccordionItem value="item-6" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
-                                                <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Can devotees perform Rudrabhishek at the temple?</AccordionTrigger>
-                                                <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">Yes, devotees can participate in special pujas and Abhishekam rituals at the temple.</AccordionContent>
-                                            </AccordionItem>
-                                        </Accordion>
-                                    </section>
-
-                                    <section className="bg-gradient-to-br from-orange-600 to-red-700 rounded-2xl p-8 text-white shadow-lg mb-8">
-                                        <div className="bg-orange-50 border-l-4 border-orange-500 p-6 md:p-8 rounded-r-2xl shadow-sm">
-                                            <h2 className="text-3xl md:text-4xl font-bold text-stone-900 font-display mb-5 leading-tight">
-                                                Plan Your Bhimashankar Jyotirlinga Yatra with Naman Darshan
+                                        <section id="conclusion" className="p-8 md:p-12 rounded-[2rem] bg-gradient-to-br from-emerald-50 via-white to-emerald-50 border border-emerald-100 mb-8">
+                                            <h2 className="text-3xl font-bold text-slate-900 font-display mb-8 flex items-center gap-2">
+                                                <BookOpen className="w-8 h-8 text-emerald-500" /> Conclusion
                                             </h2>
+                                            <div className="space-y-6 text-lg leading-8 text-slate-700">
+                                                <p>Bhimashankar Jyotirlinga is one of the most spiritually powerful shrines dedicated to Lord Shiva.</p>
+                                                <p>Surrounded by the serene forests and mountains of the Sahyadri Hills, the temple symbolizes divine protection, courage, devotion, and victory over negativity.</p>
+                                                <p>From the sacred legend of Bhimasura to the peaceful energy of the wildlife sanctuary, Bhimashankar offers devotees a truly unique blend of spirituality and nature.</p>
+                                                <p className="font-bold text-slate-900">For devotees of Lord Shiva, visiting Bhimashankar Jyotirlinga is not just a pilgrimage but a deeply transformative spiritual journey filled with peace, devotion, and divine blessings.</p>
+                                            </div>
+                                        </section>
 
-                                            <p className="text-lg leading-8 text-stone-700 mb-6">
-                                                Experience a spiritually peaceful journey to Bhimashankar with complete travel assistance and pilgrimage support.
-                                            </p>
+                                        <section id="faqs" className="mb-8">
+                                            <h2 className="text-3xl font-bold text-slate-900 font-display mb-8 flex items-center gap-2">
+                                                <HelpCircle className="w-8 h-8 text-emerald-500" /> Frequently Asked Questions
+                                            </h2>
+                                            <Accordion type="single" collapsible className="w-full space-y-4">
+                                                <AccordionItem value="item-1" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
+                                                    <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Where is Bhimashankar Jyotirlinga located?</AccordionTrigger>
+                                                    <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">Bhimashankar is located in Pune district, Maharashtra.</AccordionContent>
+                                                </AccordionItem>
+                                                <AccordionItem value="item-2" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
+                                                    <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Why is Bhimashankar famous?</AccordionTrigger>
+                                                    <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">It is one of the 12 Jyotirlingas and is associated with the legend of Bhimasura.</AccordionContent>
+                                                </AccordionItem>
+                                                <AccordionItem value="item-3" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
+                                                    <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Which river originates near Bhimashankar?</AccordionTrigger>
+                                                    <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">The sacred Bhima River is believed to originate near the temple.</AccordionContent>
+                                                </AccordionItem>
+                                                <AccordionItem value="item-4" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
+                                                    <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">What is the best time to visit Bhimashankar?</AccordionTrigger>
+                                                    <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">October to March is considered ideal for pleasant weather and comfortable trekking.</AccordionContent>
+                                                </AccordionItem>
+                                                <AccordionItem value="item-5" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
+                                                    <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Is Bhimashankar suitable for trekking?</AccordionTrigger>
+                                                    <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">Yes, Bhimashankar is popular among trekkers and pilgrims, especially through the scenic Sahyadri forest trails.</AccordionContent>
+                                                </AccordionItem>
+                                                <AccordionItem value="item-6" className="border rounded-2xl px-6 bg-white shadow-sm overflow-hidden border-slate-100">
+                                                    <AccordionTrigger className="text-lg font-bold hover:no-underline hover:text-emerald-600">Can devotees perform Rudrabhishek at the temple?</AccordionTrigger>
+                                                    <AccordionContent className="text-slate-600 text-[16px] leading-7 font-medium pb-6">Yes, devotees can participate in special pujas and Abhishekam rituals at the temple.</AccordionContent>
+                                                </AccordionItem>
+                                            </Accordion>
+                                        </section>
 
-                                            <div className="mb-8">
-                                                <p className="font-semibold text-stone-900 mb-4 text-lg">
-                                                    Our services include:
+                                        <section className="bg-gradient-to-br from-orange-600 to-red-700 rounded-2xl p-8 text-white shadow-lg mb-8">
+                                            <div className="bg-orange-50 border-l-4 border-orange-500 p-6 md:p-8 rounded-r-2xl shadow-sm">
+                                                <h2 className="text-3xl md:text-4xl font-bold text-stone-900 font-display mb-5 leading-tight">
+                                                    Plan Your Bhimashankar Jyotirlinga Yatra with Naman Darshan
+                                                </h2>
+
+                                                <p className="text-lg leading-8 text-stone-700 mb-6">
+                                                    Experience a spiritually peaceful journey to Bhimashankar with complete travel assistance and pilgrimage support.
                                                 </p>
 
-                                                <ul className="space-y-3">
-                                                    {[
-                                                        "Get Assisted Darshan Assistance",
-                                                        "Jyotirlinga Tour Packages",
-                                                        "Hotel Booking",
-                                                        "Transportation Services",
-                                                        "Temple Pooja Assistance",
-                                                        "Customized Pilgrimage Tours",
-                                                    ].map((item) => (
-                                                        <li key={item} className="flex items-start gap-3 text-stone-700 text-lg">
-                                                            <span className="mt-2 w-2 h-2 rounded-full bg-orange-500 shrink-0" />
-                                                            {item}
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
+                                                <div className="mb-8">
+                                                    <p className="font-semibold text-stone-900 mb-4 text-lg">
+                                                        Our services include:
+                                                    </p>
 
-                                            <div className="flex flex-col sm:flex-row gap-4">
-                                                <Link to="/darshan/bhimashankar-temple-vipdarshan">
-                                                    <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
-                                                        Book Get Assisted Darshan Online
-                                                    </button>
-                                                </Link>
-                                                <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">
-                                                    <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base flex items-center gap-2">
-                                                        WhatsApp Support
-                                                    </button>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </section>
+                                                    <ul className="space-y-3">
+                                                        {[
+                                                            "Get Assisted Darshan Assistance",
+                                                            "Jyotirlinga Tour Packages",
+                                                            "Hotel Booking",
+                                                            "Transportation Services",
+                                                            "Temple Pooja Assistance",
+                                                            "Customized Pilgrimage Tours",
+                                                        ].map((item) => (
+                                                            <li key={item} className="flex items-start gap-3 text-stone-700 text-lg">
+                                                                <span className="mt-2 w-2 h-2 rounded-full bg-orange-500 shrink-0" />
+                                                                {item}
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
 
-                                    <p className="text-center font-bold text-emerald-600 mt-8 mb-8 bg-emerald-50 py-4 rounded-xl border border-emerald-100 flex items-center justify-center gap-2 italic">
-                                        Jai Bhimashankar! 🙏🕉️ हर हर महादेव!
-                                    </p>        </section>
+                                                <div className="flex flex-col sm:flex-row gap-4">
+                                                    <Link to="/darshan/bhimashankar-temple-vipdarshan">
+                                                        <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
+                                                            Get Assisted Darshan Online
+                                                        </button>
+                                                    </Link>
+                                                    <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">
+                                                        <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base flex items-center gap-2">
+                                                            WhatsApp Support
+                                                        </button>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                        <p className="text-center font-bold text-emerald-600 mt-8 mb-8 bg-emerald-50 py-4 rounded-xl border border-emerald-100 flex items-center justify-center gap-2 italic">
+                                            Jai Bhimashankar! 🙏🕉️ हर हर महादेव!
+                                        </p>        </section>
                                 </div>
                             </div>
 

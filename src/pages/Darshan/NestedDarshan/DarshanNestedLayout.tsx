@@ -72,11 +72,11 @@ const DarshanNestedLayout = () => {
 
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
-    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Priority Entry`;
+    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance | Guided Darshan Assistance`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Priority Entry";
+        pageTitle = "Ayodhya Ram Mandir Darshan Assistance | Guided Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Priority Entry Jyotirlinga";
+        pageTitle = "Somnath Temple Darshan Assistance | Guided Darshan Assistance Jyotirlinga";
     }
 
     const tabs = [
@@ -92,12 +92,15 @@ const DarshanNestedLayout = () => {
             <SEO
                 title={pageTitle}
                 description={fixCase(temple?.seoDescription) || `${(fixCase(temple?.description) || "").substring(0, 150)}...`}
-                keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
+                keywords={temple?.seoKeywords || ["Darshan Assistance", temple?.name || "Temple", temple?.location || "India", "Temple Darshan Guide", "Online Assistance"]}
                 image={temple?.image || ""}
             />
             <Header />
 
-            <div className="container mx-auto px-6 md:px-16 pt-32 md:pt-48 pb-12">
+            <div
+                className="container mx-auto px-6 md:px-16 pb-12"
+                style={{ paddingTop: "calc(var(--header-height, 140px) + 24px)" }}
+            >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div className="relative group">
                         <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl relative">
@@ -158,7 +161,7 @@ const DarshanNestedLayout = () => {
                             className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
                             onClick={handleOpen}
                         >
-                            {temple.ctaText || "Book Now"}
+                            {temple.ctaText || "Request Assistance"}
                         </Button>
                     </div>
                     <div className="space-y-6">

@@ -183,7 +183,7 @@ const RamMandirBlog = () => {
                                             </Link>
                                             <Link to="/darshan">
                                                 <Button size="lg" variant="outline" className="w-full sm:w-auto border-stone-900 text-stone-900 hover:bg-white/20 font-bold text-lg h-12">
-                                                    Book VIP Services
+                                                    Get Guided Assistance
                                                 </Button>
                                             </Link>
                                         </div>

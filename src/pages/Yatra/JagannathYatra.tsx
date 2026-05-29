@@ -70,7 +70,7 @@ const JagannathYatra = () => {
                 keywords={[
                     "Jagannath Puri tour package from Kolkata",
                     "Puri Gangasagar tour package",
-                    "Jagannath Temple Get Assisted Darshan",
+                    "Jagannath Temple Guided Darshan Assistance",
                     "Konark Sun Temple tour",
                     "Odisha Golden Triangle tour",
                     "Puri Rath Yatra package 2026"
@@ -202,9 +202,9 @@ const JagannathYatra = () => {
                     </div>
 
                     <div className="mt-12 text-center">
-                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman Get Assisted Darshan</h3>
+                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Guided Darshan Assistance</h3>
                         <p className="text-gray-600 max-w-2xl mx-auto mb-8">
-                            Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+                            A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
                         </p>
                         <Button onClick={() => handleBooking("Jagannath General")} className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-6 text-lg rounded-full shadow-lg">
                             Start Your Yatra

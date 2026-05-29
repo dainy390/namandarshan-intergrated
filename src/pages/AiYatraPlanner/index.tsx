@@ -170,7 +170,7 @@ const AiYatraPlanner = () => {
                                         {[
                                             { name: "Yatra Packages", path: "/yatra" },
                                             { name: "Sacred Temples", path: "/temples" },
-                                            { name: "Book Darshan", path: "/darshan" },
+                                            { name: "Request Darshan Assistasnce", path: "/darshan" },
                                             { name: "Online Puja", path: "/puja" },
                                             { name: "Order Prasadam", path: "/prasadam" },
                                             { name: "Astrology Services", path: "/astro-naman" }
