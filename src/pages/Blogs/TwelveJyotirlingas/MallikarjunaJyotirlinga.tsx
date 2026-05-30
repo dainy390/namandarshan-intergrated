@@ -1590,7 +1590,7 @@ const MallikarjunaJyotirlingaBlog = () => {
 
                         <ul className="space-y-3">
                           {[
-                            "Get Assisted Darshan Assistance",
+                            "Request Darshan Assistance Assistance",
                             "Jyotirlinga Tour Packages",
                             "Hotel Booking",
                             "Temple Pooja Assistance",
@@ -1619,7 +1619,7 @@ const MallikarjunaJyotirlingaBlog = () => {
                       <div>
                         <Link to="/darshan">
                           <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
-                            Get Assisted Darshan Online
+                            Request Darshan Assistance Online
                           </button>
                         </Link>
                       </div>

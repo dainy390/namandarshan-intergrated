@@ -208,11 +208,11 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
     // Dynamic Title Logic based on user request
-    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Guided Darshan Assistance`;
+    let pageTitle = `${temple?.name || "Temple"} Request Darshan Assistance Booking | Guided Darshan Assistance`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Guided Darshan Assistance";
+        pageTitle = "Ayodhya Ram Mandir Request Darshan Assistance Booking | Guided Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Guided Darshan Assistance Jyotirlinga";
+        pageTitle = "Somnath Temple Request Darshan Assistance Booking | Guided Darshan Assistance Jyotirlinga";
     } else if (temple?.seoTitle && temple.seoTitle.includes("Booking | Guided Darshan Assistance")) {
         pageTitle = temple.seoTitle;
     }

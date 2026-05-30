@@ -72,7 +72,7 @@ const featuredDharamshalas = [
     name: "Kashi Seva Niwas",
     location: "Varanasi • 150m from Kashi Vishwanath",
     price: "₹250/night",
-    amenities: ["AC Rooms", "Get Assisted Darshan Available", "Meals", "Verified"],
+    amenities: ["AC Rooms", "Request Darshan Assistance Available", "Meals", "Verified"],
     buttonLabel: "Book Dharamshala near Kashi Vishwanath",
     slug: "kashi-seva-niwas"
   },
@@ -105,8 +105,8 @@ const faqs = [
     answer: "Many dharamshalas provide pure vegetarian meals (Satvik Bhojan) either included in the booking or at a nominal extra cost. You can check the specific amenities listed on each property's details page."
   },
   {
-    question: "How does Get Assisted Darshan booking integration work?",
-    answer: "For select temples, we offer bundled packages where you can book your stay and Get Assisted Darshan tickets together. Our team handles the coordination to ensure a seamless spiritual experience."
+    question: "How does Request Darshan Assistance booking integration work?",
+    answer: "For select temples, we offer bundled packages where you can book your stay and Request Darshan Assistance tickets together. Our team handles the coordination to ensure a seamless spiritual experience."
   },
   {
     question: "What is your cancellation and refund policy?",
@@ -116,16 +116,16 @@ const faqs = [
 
 const FaqItem = ({ question, answer }: { question: string, answer: string }) => {
   const [isOpen, setIsOpen] = useState(false);
-  
+
   return (
     <div className="bg-white rounded-xl border border-stone-200 shadow-sm overflow-hidden mb-3 transition-all duration-200">
-      <button 
+      <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full px-6 py-4 flex items-center justify-between font-bold text-stone-900 text-left focus:outline-none hover:bg-stone-50"
       >
         <span className="pr-4">{question}</span>
-        <svg 
-          className={`w-5 h-5 flex-shrink-0 text-stone-900 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
+        <svg
+          className={`w-5 h-5 flex-shrink-0 text-stone-900 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
           viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
         >
           <path d="M6 9l6 6 6-6"></path>
@@ -207,18 +207,23 @@ const AccommodationLanding = () => {
   }, []);
 
   const templesList = temples.length > 0 ? temples : popularTemples;
-  const visibleTemples = showAllTemples ? templesList : templesList.slice(0, 6);
 
-  const filteredTemples = templesList.filter(temple => {
+  // Filter temples list based on search query in real-time
+  const filteredTemplesList = templesList.filter((temple) => {
     const name = (temple?.name || "").toLowerCase();
     const location = (temple?.location || "").toLowerCase();
-    const query = (searchQuery || "").toLowerCase();
+    const query = (searchQuery || "").toLowerCase().trim();
     return name.includes(query) || location.includes(query);
   });
 
+  const visibleTemples = showAllTemples ? filteredTemplesList : filteredTemplesList.slice(0, 6);
+
+  const filteredTemples = filteredTemplesList;
+
   const getCountText = (templeName: string, templeSlug: string) => {
     const slugNorm = (templeSlug || templeName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    
+    const activeSlug = templeSlug || templeName || "";
+
     // Filter accommodations matching this temple and typeParam
     const matches = accommodations.filter((item) => {
       const itemType = (item.type || "").toLowerCase();
@@ -228,7 +233,32 @@ const AccommodationLanding = () => {
 
       const dbTempleNorm = (item.temple || "").toLowerCase().replace(/[^a-z0-9]/g, "");
       const dbSlugNorm = (item.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      return dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm) || dbSlugNorm.includes(slugNorm);
+      const dbNameNorm = (item.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+      // Check strict match first
+      if (dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm) || dbSlugNorm.includes(slugNorm)) {
+        return true;
+      }
+
+      // Fallback: Fuzzy word-based keyword matching (e.g. "golden", "kedarnath", "kashi", "tirupati")
+      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala"]);
+      const slugWords = activeSlug
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .split(/[\s-]+/)
+        .filter(word => word.length > 2 && !stopWords.has(word));
+
+      if (slugWords.length > 0) {
+        // If at least one unique keyword matches, consider it a match
+        const hasKeywordMatch = slugWords.some(word =>
+          dbTempleNorm.includes(word) ||
+          dbSlugNorm.includes(word) ||
+          dbNameNorm.includes(word)
+        );
+        if (hasKeywordMatch) return true;
+      }
+
+      return false;
     });
 
     const count = matches.length;
@@ -238,9 +268,12 @@ const AccommodationLanding = () => {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      const slug = searchQuery.toLowerCase().replace(/\s+/g, '-');
-      navigate(`/accommodation/${typeParam.toLowerCase()}/${slug}`);
+    setShowSuggestions(false);
+
+    // Smoothly scroll down to the filtered popular temples section
+    const target = document.getElementById("popular-temples-section");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -282,7 +315,7 @@ const AccommodationLanding = () => {
                 onBlur={() => setTimeout(() => setShowSuggestions(false), 300)}
                 className="w-full pl-12 pr-12 py-4 rounded-2xl border border-stone-200 bg-white focus:outline-none focus:ring-4 focus:ring-[#D77E1E]/10 focus:border-[#D77E1E] text-lg shadow-md transition-all duration-300 placeholder:text-stone-400"
               />
-              
+
               {searchQuery && (
                 <button
                   type="button"
@@ -298,12 +331,12 @@ const AccommodationLanding = () => {
                   </svg>
                 </button>
               )}
-              
+
               {/* Autocomplete Dropdown */}
               {showSuggestions && searchQuery.trim() !== "" && filteredTemples.length > 0 && (
                 <div className="absolute z-50 w-full mt-3 bg-white/95 backdrop-blur-md rounded-2xl border border-stone-100 shadow-2xl max-h-64 overflow-y-auto text-left py-2 transition-all duration-300">
                   {filteredTemples.map((temple) => (
-                    <div 
+                    <div
                       key={temple.id}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => {
@@ -349,48 +382,58 @@ const AccommodationLanding = () => {
         </div>
 
         {/* Popular Temples Section */}
-        <div className="mb-8 text-center">
+        <div id="popular-temples-section" className="mb-8 text-center scroll-mt-24">
           <h2 className="text-3xl md:text-4xl font-bold font-display text-stone-900 mb-10 tracking-tight">
             Popular Temples
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
-            {visibleTemples.map((temple) => (
-              <Link
-                to={`/accommodation/${typeParam.toLowerCase()}/${temple.slug}`}
-                key={temple.id}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 hover:shadow-md transition-all flex flex-col h-full"
-              >
-                <div className="h-64 overflow-hidden relative bg-[#ded7cc] flex items-center justify-center group-hover:bg-[#d4cdce] transition-colors duration-500">
-                  {temple.image ? (
-                    <img
-                      src={temple.image}
-                      alt={temple.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1600080644346-6084534a66fc?q=80&w=2070&auto=format&fit=crop";
-                      }}
-                    />
-                  ) : (
-                    <span className="text-stone-500 font-medium">[Image]</span>
-                  )}
-                </div>
-                <div className="p-6 flex flex-col flex-grow justify-start">
-                  <div className="mb-6">
-                    <h3 className="text-xl font-bold text-stone-900 mb-1">{temple.name}</h3>
-                    <p className="text-stone-500 text-sm mb-4">{temple.location}</p>
-                    <p className="text-[#D77E1E] font-medium font-sans">
-                      {getCountText(temple.name, temple.slug)}
-                    </p>
+          {visibleTemples.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+              {visibleTemples.map((temple) => (
+                <Link
+                  to={`/accommodation/${typeParam.toLowerCase()}/${temple.slug}`}
+                  key={temple.id}
+                  className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 hover:shadow-md transition-all flex flex-col h-full"
+                >
+                  <div className="h-64 overflow-hidden relative bg-[#ded7cc] flex items-center justify-center group-hover:bg-[#d4cdce] transition-colors duration-500">
+                    {temple.image ? (
+                      <img
+                        src={temple.image}
+                        alt={temple.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1600080644346-6084534a66fc?q=80&w=2070&auto=format&fit=crop";
+                        }}
+                      />
+                    ) : (
+                      <span className="text-stone-500 font-medium">[Image]</span>
+                    )}
                   </div>
-                  <div className="w-full mt-auto py-3 px-4 rounded-xl bg-[#D77E1E] border border-[#D77E1E] text-center text-sm sm:text-base text-white font-bold group-hover:bg-[#c2711b] group-hover:border-[#c2711b] transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
-                    Book {typeParam === "Hotel" ? "Hotel" : typeParam === "Ashram" ? "Ashram" : "Dharamshala"}
-                    <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  <div className="p-6 flex flex-col flex-grow justify-start">
+                    <div className="mb-6">
+                      <h3 className="text-xl font-bold text-stone-900 mb-1">{temple.name}</h3>
+                      <p className="text-stone-500 text-sm mb-4">{temple.location}</p>
+                      <p className="text-[#D77E1E] font-medium font-sans">
+                        {getCountText(temple.name, temple.slug)}
+                      </p>
+                    </div>
+                    <div className="w-full mt-auto py-3 px-4 rounded-xl bg-[#D77E1E] border border-[#D77E1E] text-center text-sm sm:text-base text-white font-bold group-hover:bg-[#c2711b] group-hover:border-[#c2711b] transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+                      Book {typeParam === "Hotel" ? "Hotel" : typeParam === "Ashram" ? "Ashram" : "Dharamshala"}
+                      <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 px-6 bg-white rounded-2xl border border-stone-200 max-w-xl mx-auto shadow-sm my-8">
+              <span className="text-4xl mb-4 block">🕉</span>
+              <h3 className="text-xl font-bold text-stone-900 mb-2">No Temples Found</h3>
+              <p className="text-stone-500 leading-relaxed">
+                We couldn't find any temples matching "{searchQuery}". Try searching for popular destinations like "Kedarnath", "Kashi", or "Tirupati".
+              </p>
+            </div>
+          )}
 
           {templesList.length > 6 && (
             <div className="mt-12 flex justify-center">

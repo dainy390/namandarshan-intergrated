@@ -129,7 +129,31 @@ const Accommodation = () => {
     const matchingDb = dbStays.filter(item => {
       const dbTempleNorm = (item.temple || "").toLowerCase().replace(/[^a-z0-9]/g, "");
       const dbSlugNorm = (item.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      return dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm) || dbSlugNorm.includes(slugNorm);
+      const dbNameNorm = (item.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+      // Check strict match first
+      if (dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm) || dbSlugNorm.includes(slugNorm)) {
+        return true;
+      }
+
+      // Fallback: Fuzzy word-based keyword matching (e.g. "golden", "kedarnath", "kashi", "tirupati")
+      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala"]);
+      const slugWords = (slug || "")
+        .toLowerCase()
+        .split("-")
+        .filter(word => word.length > 2 && !stopWords.has(word));
+
+      if (slugWords.length > 0) {
+        // If at least one unique keyword matches, consider it a match
+        const hasKeywordMatch = slugWords.some(word => 
+          dbTempleNorm.includes(word) || 
+          dbSlugNorm.includes(word) || 
+          dbNameNorm.includes(word)
+        );
+        if (hasKeywordMatch) return true;
+      }
+
+      return false;
     });
 
     if (matchingDb.length > 0) {
@@ -188,14 +212,17 @@ const Accommodation = () => {
       // 5. AC Room Filter
       if (filterAC) {
         const acStr = (item.ac || "").toLowerCase();
-        const matchesAC = acStr.includes("ac") && !acStr.includes("no ac");
+        const hasNoAC = acStr.includes("no ac") || acStr.includes("non-ac") || acStr.includes("non ac") || acStr.includes("no-ac") || acStr.includes("without ac");
+        const hasAC = acStr.includes("ac") || acStr.includes("air condition") || acStr.includes("air-condition");
+        const matchesAC = hasAC && !hasNoAC;
         if (!matchesAC) return false;
       }
 
       // 6. Food / Prasadam Filter
       if (filterMeals) {
         const foodStr = (item.food || "").toLowerCase();
-        const matchesFood = foodStr !== "none" && foodStr.trim() !== "";
+        const hasNoFood = foodStr.includes("none") || foodStr.includes("no food") || foodStr.includes("no meal") || foodStr.includes("no prasadam") || foodStr.includes("not available");
+        const matchesFood = foodStr.trim() !== "" && !hasNoFood;
         if (!matchesFood) return false;
       }
 

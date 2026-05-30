@@ -22,7 +22,7 @@ const JagannathMystery = () => {
     const recentPosts = [
         { title: "The Legend of Kedarnath: The Bull Form", link: "/blog/kedarnath-temple-yatra-history-legend" },
         { title: "Jagannath Puri Yatra Packages", link: "/jagannath-yatra" },
-        { title: "Book Get Assisted Darshan Online", link: "/darshan" }
+        { title: "Book Request Darshan Assistance Online", link: "/darshan" }
     ];
 
     const scrollToSection = (id: string) => {
@@ -134,7 +134,7 @@ const JagannathMystery = () => {
 
                                     <section id="plan-visit" className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl p-8 text-white">
                                         <h3 className="text-3xl font-bold mb-4">🙏 Witness the Miracles of Puri</h3>
-                                        <p className="text-lg mb-6 opacity-90">Experience the divine energy of the Char Dham of the East. Let us handle your travel and Get Assisted Darshan.</p>
+                                        <p className="text-lg mb-6 opacity-90">Experience the divine energy of the Char Dham of the East. Let us handle your travel and Request Darshan Assistance.</p>
                                         <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
                                             <Link to="/yatra" className="flex-1">
                                                 <Button size="lg" className="w-full bg-white text-purple-700 hover:bg-purple-50 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
@@ -143,7 +143,7 @@ const JagannathMystery = () => {
                                             </Link>
                                             <Link to="/darshan" className="flex-1">
                                                 <Button size="lg" className="w-full bg-stone-900 text-white hover:bg-stone-800 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
-                                                    Get Assisted Darshan
+                                                    Request Darshan Assistance
                                                 </Button>
                                             </Link>
                                         </div>

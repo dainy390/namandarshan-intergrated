@@ -91,8 +91,8 @@ const GokulChhadimarHoliBlog = () => {
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb & Share */}
-                    <BlogBreadcrumb 
-                        pageTitle="Chhadimar Holi in Gokul" 
+                    <BlogBreadcrumb
+                        pageTitle="Chhadimar Holi in Gokul"
                         description="Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide."
                     />
 
@@ -374,7 +374,7 @@ const GokulChhadimarHoliBlog = () => {
                                                 </li>
                                                 <li className="flex items-center gap-3">
                                                     <span className="bg-white text-orange-600 rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">✓</span>
-                                                    <span>Get Assisted Darshan Assistance</span>
+                                                    <span>Request Darshan Assistance Assistance</span>
                                                 </li>
                                                 <li className="flex items-center gap-3">
                                                     <span className="bg-white text-orange-600 rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">✓</span>

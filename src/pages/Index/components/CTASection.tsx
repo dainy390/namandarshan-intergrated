@@ -29,7 +29,7 @@ const CTASection = () => {
                 size="lg"
                 className="w-full bg-white text-primary hover:bg-white/90 font-semibold gap-2 px-8 h-14 text-lg"
               >
-                Get Darshan assistance
+                Get Darshan Assistance
                 <ArrowRight className="w-5 h-5" />
               </Button>
             </Link>

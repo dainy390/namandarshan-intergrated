@@ -182,7 +182,7 @@ const TirupatiBlog = () => {
                                             </Link>
                                             <Link to="/darshan">
                                                 <Button size="lg" variant="outline" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-white/20 font-bold text-lg h-12">
-                                                    Get Assisted Darshan
+                                                    Request Darshan Assistance
                                                 </Button>
                                             </Link>
                                         </div>
