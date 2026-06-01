@@ -31,7 +31,7 @@ const schemas = [
         "logo": "https://namandarshan.com/assets/naman-3UcdtI2V.webp",
         "description": "Naman Darshan is India's trusted platform for VIP temple darshan booking, online puja services, prasadam delivery, and spiritual travel packages.",
         "telephone": "+9187969 73199",
-        "email": "sales@namandarshan.com",
+        "email": "sales_naman@namandarshan.com",
         "sameAs": [
           "https://www.facebook.com/people/Naman-Darshan/61562897897801/",
           "https://www.instagram.com/namandarshanofficial/",
@@ -57,7 +57,7 @@ const schemas = [
           "name": "Naman Darshan",
           "url": "https://namandarshan.com/"
         },
-        "description": "Book VIP darshan at India's most sacred temples including Kashi Vishwanath, Ram Mandir Ayodhya, Tirupati Balaji, Somnath and Mahakaleshwar with priority entry services.",
+        "description": "Book Get Assisted Darshan at India's most sacred temples including Kashi Vishwanath, Ram Mandir Ayodhya, Tirupati Balaji, Somnath and Mahakaleshwar with priority entry services.",
         "areaServed": {
           "@type": "Country",
           "name": "India"
@@ -86,10 +86,10 @@ const schemas = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is Naman VIP Darshan?",
+        "name": "What is Naman Get Assisted Darshan?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Naman VIP Darshan allows devotees to skip long queues and experience priority entry at major temples across India with a seamless and guided spiritual experience."
+          "text": "Naman Get Assisted Darshan allows devotees to skip long queues and experience priority entry at major temples across India with a seamless and guided spiritual experience."
         }
       },
       {
@@ -102,18 +102,18 @@ const schemas = [
       },
       {
         "@type": "Question",
-        "name": "Is the VIP Darshan service suitable for senior citizens?",
+        "name": "Is the Get Assisted Darshan service suitable for senior citizens?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, VIP Darshan services are especially helpful for senior citizens as they reduce waiting time and provide comfortable access to temple darshan."
+          "text": "Yes, Get Assisted Darshan services are especially helpful for senior citizens as they reduce waiting time and provide comfortable access to temple darshan."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I book a VIP Darshan slot?",
+        "name": "How do I book a Get Assisted Darshan slot?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can easily book a VIP Darshan slot through the Namandarshan website by selecting the temple, choosing a suitable date, and completing the online booking process."
+          "text": "You can easily book a Get Assisted Darshan slot through the Namandarshan website by selecting the temple, choosing a suitable date, and completing the online booking process."
         }
       },
       {
@@ -153,9 +153,9 @@ const schemas = [
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "Ram Mandir VIP Darshan Booking",
+    "name": "Ram Mandir Get Assisted Darshan Booking",
     "image": "https://namandarshan.com/images/ram-mandir-darshan.jpg",
-    "description": "Book VIP Darshan at Ayodhya Ram Mandir with priority entry and guided temple assistance through Naman Darshan.",
+    "description": "Book Get Assisted Darshan at Ayodhya Ram Mandir with priority entry and guided temple assistance through Naman Darshan.",
     "brand": {
       "@type": "Brand",
       "name": "Naman Darshan"
@@ -184,7 +184,7 @@ const Index = () => {
         description="Book VIP temple darshan and online puja for Kashi Vishwanath, Tirupati Balaji, Mahakaleshwar and Ram Mandir with Naman Darshan. Skip queues with priority entry services."
         keywords={[
           "darshan",
-          "vip darshan",
+          "Get Assisted Darshan",
           "priority darshan",
           "temple booking",
           "online puja",

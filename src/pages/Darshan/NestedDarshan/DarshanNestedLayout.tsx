@@ -72,11 +72,11 @@ const DarshanNestedLayout = () => {
 
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
-    let pageTitle = `${temple?.name || "Temple"} VIP Darshan Booking | Priority Entry`;
+    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Priority Entry`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir VIP Darshan Booking | Priority Entry";
+        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Priority Entry";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple VIP Darshan Booking | Priority Entry Jyotirlinga";
+        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Priority Entry Jyotirlinga";
     }
 
     const tabs = [
@@ -177,8 +177,8 @@ const DarshanNestedLayout = () => {
                                 to={tab.path}
                                 className={({ isActive }) =>
                                     `text-sm md:text-base font-bold whitespace-nowrap pb-1 border-b-2 transition-all ${isActive
-                                        ? "text-orange-500 border-orange-500"
-                                        : "text-gray-600 border-transparent hover:text-orange-500"
+                                        ? "text-saffron border-saffron"
+                                        : "text-gray-600 border-transparent hover:text-saffron"
                                     }`
                                 }
                             >

@@ -123,7 +123,7 @@ const KashiBlog = () => {
                                     <section className="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-2xl p-8 text-white shadow-lg text-center transform hover:scale-[1.01] transition-transform">
                                         <h3 className="text-3xl font-bold mb-4">Experience Divinity in Kashi</h3>
                                         <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-                                            Witness the Ganga Aarti and have a hassle-free VIP Darshan. We handle Hotels, Boat Rides & Local Guidance.
+                                            Witness the Ganga Aarti and have a hassle-free Get Assisted Darshan. We handle Hotels, Boat Rides & Local Guidance.
                                         </p>
                                         <LeadForm triggerText="Plan Kashi Yatra" title="Plan Your Varanasi Trip" source="KashiBlog" />
                                     </section>

@@ -137,7 +137,7 @@ test.describe('Form Submissions', () => {
     await page.goto('/puja/sunderkand-path-puja', { waitUntil: 'domcontentloaded' });
     
     // Open a booking modal
-    await page.getByRole('button', { name: /Book Puja Request|Details & Sankalp|Book Now|Inquiry/i }).first().click();
+    await page.getByRole('button', { name: /Book Puja|Book Puja Request|Details & Sankalp|Book Now|Inquiry/i }).first().click();
     
     // Wait for modal to be visible
     await expect(page.locator('#name')).toBeVisible({ timeout: 10000 });
@@ -150,7 +150,7 @@ test.describe('Form Submissions', () => {
     await page.fill('#purpose', 'Test Purpose');
     
     // Submit
-    await page.getByRole('button', { name: /Confirm Booking|Submit Puja Request/i }).click();
+    await page.getByRole('button', { name: /Confirm Booking|Confirm Puja Booking|Submit Puja Request/i }).click();
 
     // Verify Thank You page
     await expect(page).toHaveURL(/\/thank-you/);

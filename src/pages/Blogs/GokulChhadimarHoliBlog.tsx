@@ -374,7 +374,7 @@ const GokulChhadimarHoliBlog = () => {
                                                 </li>
                                                 <li className="flex items-center gap-3">
                                                     <span className="bg-white text-orange-600 rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">✓</span>
-                                                    <span>VIP Darshan Assistance</span>
+                                                    <span>Get Assisted Darshan Assistance</span>
                                                 </li>
                                                 <li className="flex items-center gap-3">
                                                     <span className="bg-white text-orange-600 rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">✓</span>

@@ -115,6 +115,7 @@ const heroSlides: HeroSlide[] = [
     path: "/puja",
   },
 ];
+
 const useCountUp = (
   end: number,
   duration: number = 2000,
@@ -163,6 +164,7 @@ const useCountUp = (
     suffix,
   };
 };
+
 const bookingNotifications = [
   {
     name: "Mayank",
@@ -187,7 +189,7 @@ const bookingNotifications = [
   },
   {
     name: "Sneha",
-    service: "VIP Darshan",
+    service: "Get Assisted Darshan",
     temple: "Badrinath",
   },
   {
@@ -261,6 +263,7 @@ const HeroSection = () => {
     }, 7000);
     return () => clearInterval(interval);
   }, []);
+
   const stats = [
     {
       icon: Users,
@@ -291,6 +294,7 @@ const HeroSection = () => {
       label: "PUJA DONE",
     },
   ];
+
   const isInternational =
     heroSlides[currentSlide].path === "/international-temples";
 
@@ -449,14 +453,12 @@ const HeroSection = () => {
               </h1>
             </div>
 
-            <div className="max-w-2xl mx-auto mb-16 md:mb-24 animate-fade-in-up delay-200">
-              <div className="relative"></div>
-            </div>
+
           </div>
         )}
 
         {/* Bottom Bar: CTA Button + Stats Cards */}
-        <div className="absolute left-0 right-0 w-full bottom-8 md:bottom-12 px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 animate-fade-in-up delay-400">
+        <div className="absolute left-0 right-0 w-full bottom-16 md:bottom-20 px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 animate-fade-in-up delay-400">
 
           {/* Unified CTA Button */}
           {heroSlides[currentSlide].cta && (

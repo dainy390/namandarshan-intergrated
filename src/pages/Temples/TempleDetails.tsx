@@ -1,4 +1,9 @@
 import { useState, useEffect } from "react";
+
+// ── Global booking kill-switch ──────────────────────────────────────────────
+// Set to false to re-enable booking forms across all temple pages.
+const BOOKING_GLOBALLY_DISABLED = true;
+// ────────────────────────────────────────────────────────────────────────────
 import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
@@ -96,8 +101,21 @@ const TempleDetails = () => {
     useEffect(() => {
         if (!slug) return;
         fetch(getApiUrl(`/api/temples/${slug}`))
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) {
+                    // Temple is hidden or doesn't exist — treat as not found
+                    setLoading(false);
+                    return null;
+                }
+                return res.json();
+            })
             .then(data => {
+                if (!data) return; // 404 case handled above
+                // Guard against error objects like { message: 'Temple not found' }
+                if (data.message && !data.name) {
+                    setLoading(false);
+                    return;
+                }
                 setTemple(data);
                 setLoading(false);
             })
@@ -114,7 +132,11 @@ const TempleDetails = () => {
     const darshanBookingRoute = baseRoute && baseRoute.includes('#') ? baseRoute : `${baseRoute}#Timings`;
 
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-    if (!temple) return <div className="min-h-screen flex items-center justify-center">Temple not found</div>;
+    if (!temple) {
+        // Redirect to temples listing — handles both hidden and genuinely missing temples
+        navigate('/temples', { replace: true });
+        return null;
+    }
 
     return (
       <div className="min-h-screen flex flex-col bg-background">
@@ -136,18 +158,22 @@ const TempleDetails = () => {
           structuredData={temple.structuredData}
         />
         <Header />
-        <BookingModal
-          isOpen={isBookingOpen}
-          onClose={handleClose}
-          type="temple" // Fixed: strict enum matching
-          serviceName={temple ? temple.name : ""}
-        />
-        <RequestServiceModal
-          isOpen={isRequestModalOpen}
-          onClose={handleRequestClose}
-          templeName={temple ? temple.name : ""}
-          serviceType={requestServiceType}
-        />
+        {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (
+          <>
+            <BookingModal
+              isOpen={isBookingOpen}
+              onClose={handleClose}
+              type="temple"
+              serviceName={temple ? temple.name : ""}
+            />
+            <RequestServiceModal
+              isOpen={isRequestModalOpen}
+              onClose={handleRequestClose}
+              templeName={temple ? temple.name : ""}
+              serviceType={requestServiceType}
+            />
+          </>
+        )}
 
         {/* Hero Section */}
         <div className="relative h-[60vh] w-full mt-40 md:mt-44 lg:mt-48">
@@ -168,48 +194,49 @@ const TempleDetails = () => {
               <p className="font-display text-xl md:text-2xl italic opacity-90">
                 Experience the Divine
               </p>
-
-              {/* Offering Buttons Container */}
-              <div
-                className="flex flex-col items-center gap-6 mt-8 animate-fade-up"
-                style={{ animationDelay: "0.1s" }}
-              >
-                {/* Primary CTA - VIP Darshan */}
-                <Button
-                  onClick={handleOpen}
-                  className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white font-extrabold px-12 py-8 text-xl rounded-full shadow-[0_0_40px_-5px_var(--tw-shadow-color)] shadow-orange-500/50 transition-all hover:scale-105 flex items-center gap-3 border-2 border-white/30 animate-pulse-slow w-full md:w-auto min-w-[300px] justify-center"
+              {/* Booking CTAs — only shown when bookingEnabled */}
+              {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (
+                <div
+                  className="flex flex-col items-center gap-6 mt-8 animate-fade-up"
+                  style={{ animationDelay: "0.1s" }}
                 >
-                  <Ticket className="w-7 h-7" />
-                  BOOK VIP DARSHAN
-                </Button>
-
-                {/* Secondary Services Divider/Text */}
-                <div className="flex items-center gap-4 w-full max-w-md opacity-80">
-                  <div className="h-px bg-white/30 flex-1"></div>
-                  <span className="text-sm font-medium tracking-widest uppercase text-white/90">
-                    Other Divine Services
-                  </span>
-                  <div className="h-px bg-white/30 flex-1"></div>
-                </div>
-
-                {/* Secondary CTAs */}
-                <div className="flex flex-wrap justify-center gap-4 w-full">
+                  {/* Primary CTA - Get Assisted Darshan */}
                   <Button
-                    onClick={handleChadhavaClick}
-                    className="bg-black/40 hover:bg-orange-600/90 backdrop-blur-md text-white font-semibold px-6 py-6 rounded-2xl shadow-lg border border-white/20 hover:border-orange-400/50 transition-all hover:-translate-y-1 flex items-center gap-2 group flex-1 md:flex-none min-w-[200px] justify-center"
+                    onClick={handleOpen}
+                    className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white font-extrabold px-12 py-8 text-xl rounded-full shadow-[0_0_40px_-5px_var(--tw-shadow-color)] shadow-orange-500/50 transition-all hover:scale-105 flex items-center gap-3 border-2 border-white/30 animate-pulse-slow w-full md:w-auto min-w-[300px] justify-center"
                   >
-                    <Flower className="w-5 h-5 text-orange-400 group-hover:text-white transition-colors" />
-                    Book Chadhava
+                    <Ticket className="w-7 h-7" />
+                    BOOK Get Assisted Darshan
                   </Button>
-                  <Button
-                    onClick={handlePrasadamClick}
-                    className="bg-black/40 hover:bg-amber-500/90 backdrop-blur-md text-white font-semibold px-6 py-6 rounded-2xl shadow-lg border border-white/20 hover:border-amber-300/50 transition-all hover:-translate-y-1 flex items-center gap-2 group flex-1 md:flex-none min-w-[200px] justify-center"
-                  >
-                    <ShoppingBag className="w-5 h-5 text-amber-400 group-hover:text-white transition-colors" />
-                    Get Prasadam
-                  </Button>
+
+                  {/* Secondary Services Divider/Text */}
+                  <div className="flex items-center gap-4 w-full max-w-md opacity-80">
+                    <div className="h-px bg-white/30 flex-1"></div>
+                    <span className="text-sm font-medium tracking-widest uppercase text-white/90">
+                      Other Divine Services
+                    </span>
+                    <div className="h-px bg-white/30 flex-1"></div>
+                  </div>
+
+                  {/* Secondary CTAs */}
+                  <div className="flex flex-wrap justify-center gap-4 w-full">
+                    <Button
+                      onClick={handleChadhavaClick}
+                      className="bg-black/40 hover:bg-orange-600/90 backdrop-blur-md text-white font-semibold px-6 py-6 rounded-2xl shadow-lg border border-white/20 hover:border-orange-400/50 transition-all hover:-translate-y-1 flex items-center gap-2 group flex-1 md:flex-none min-w-[200px] justify-center"
+                    >
+                      <Flower className="w-5 h-5 text-orange-400 group-hover:text-white transition-colors" />
+                      Book Chadhava
+                    </Button>
+                    <Button
+                      onClick={handlePrasadamClick}
+                      className="bg-black/40 hover:bg-amber-500/90 backdrop-blur-md text-white font-semibold px-6 py-6 rounded-2xl shadow-lg border border-white/20 hover:border-amber-300/50 transition-all hover:-translate-y-1 flex items-center gap-2 group flex-1 md:flex-none min-w-[200px] justify-center"
+                    >
+                      <ShoppingBag className="w-5 h-5 text-amber-400 group-hover:text-white transition-colors" />
+                      Get Prasadam
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -550,17 +577,20 @@ const TempleDetails = () => {
                     </div>
                   )}
                 </div>
-
-                <Button
-                  size="lg"
-                  className="w-full text-lg font-bold shadow-lg hover:shadow-xl transition-all"
-                  onClick={handleOpen}
-                >
-                  Book VIP Darshan
-                </Button>
-                <p className="text-xs text-center text-muted-foreground mt-4">
-                  100% Secure Booking • Instant Confirmation
-                </p>
+                {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (
+                  <>
+                    <Button
+                      size="lg"
+                      className="w-full text-lg font-bold shadow-lg hover:shadow-xl transition-all"
+                      onClick={handleOpen}
+                    >
+                      Book Get Assisted Darshan
+                    </Button>
+                    <p className="text-xs text-center text-muted-foreground mt-4">
+                      100% Secure Booking • Instant Confirmation
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </div>

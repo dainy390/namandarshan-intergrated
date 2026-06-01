@@ -162,7 +162,7 @@ const ThankYou = () => {
             <footer className="bg-white border-t border-stone-100 py-2 md:py-4 flex-shrink-0">
                 <div className="container mx-auto px-4 text-center">
                     <p className="text-[9px] md:text-xs text-stone-400">
-                        © 2026 NAMAN VIP DARSHAN. All rights reserved.
+                        © 2026 NAMAN Get Assisted Darshan. All rights reserved.
                     </p>
                 </div>
             </footer>

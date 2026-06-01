@@ -68,7 +68,7 @@ const VrindavanYatra = () => {
                 keywords={[
                     "Mathura Vrindavan tour package from Delhi",
                     "Vrindavan 1 day tour package",
-                    "Banke Bihari VIP Darshan",
+                    "Banke Bihari Get Assisted Darshan",
                     "Prem Mandir light show timing",
                     "Govardhan Parikrama tour",
                     "Barsana Nandgaon tour"
@@ -201,7 +201,7 @@ const VrindavanYatra = () => {
                     </div>
 
                     <div className="mt-12 text-center">
-                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman VIP Darshan</h3>
+                        <h3 className="font-display text-2xl font-bold text-gray-800 mb-4">Experience divine ease with Naman Get Assisted Darshan</h3>
                         <p className="text-gray-600 max-w-2xl mx-auto mb-8">
                             Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
                         </p>

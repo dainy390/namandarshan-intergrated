@@ -99,9 +99,9 @@ const TopBar = () => {
 
                         <div className="hidden lg:block w-[1px] h-3 bg-primary-foreground/20"></div>
 
-                        <a href="mailto:sales@namandarshan.com" className="flex items-center gap-1.5 hover:text-white/80 transition-colors group">
+                        <a href="mailto:sales_naman@namandarshan.com" className="flex items-center gap-1.5 hover:text-white/80 transition-colors group">
                             <Mail className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:scale-110 transition-transform" />
-                            <span className="font-semibold">sales@namandarshan.com</span>
+                            <span className="font-semibold">sales_naman@namandarshan.com</span>
                         </a>
                     </div>
 

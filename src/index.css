@@ -149,7 +149,6 @@
     scroll-behavior: smooth;
     scroll-padding-top: 10rem;
     /* Adjusts for fixed header height (Header + TopBar) */
-    overflow-x: hidden;
     width: 100%;
     max-width: 100vw;
   }
@@ -157,7 +156,6 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
     width: 100%;
     max-width: 100vw;
     position: relative;
@@ -187,7 +185,7 @@
   /* Prevent any element from overflowing horizontally on mobile */
   body > * {
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -199,7 +197,7 @@
 #root {
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip prevents horizontal scroll without breaking position: sticky! */
   /* Reset any Vite template defaults */
   padding: 0;
   margin: 0;
@@ -578,6 +576,15 @@
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--primary));
   border-radius: 4px;
+}
+
+/* Hide scrollbar for elements with .no-scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }
 
 

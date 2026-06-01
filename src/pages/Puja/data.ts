@@ -18,42 +18,58 @@ export interface PujaData {
     seoTitle?: string;
     seoDescription?: string;
     seoKeywords?: string[];
+    whoShouldDo?: string[];
+    muhuratDays?: string;
+    muhuratTimes?: string;
+    templeDetails?: string;
 }
 
 export const pujas: PujaData[] = [
     {
-        id: "sunderkand-path-puja",
+        id: "sunderkand-paath-ayodhya-booking",
         title: "Personalized Sunderkand Paath in Ayodhya",
         gloryTitle: "Sunderkand in Ayodhya",
         image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_obzwdrobzwdrobzw_xff0xs.png", // Lord Hanuman/Ram related
-        description: "Experience the divine vibrations of Hanuman Ji at the holy birthplace of Shri Ram. We facilitate authentic Vedic recitations with your specific Name and Gotra to bring protection, peace, and prosperity to your home.",
-        about: "Sunderkand is the most blessed segment of the Ramayana. It portrays the devotion of Lord Hanuman towards Lord Rama. Reciting it is believed to remove afflictions, obstacles, and bring peace and prosperity to the devotee's life.",
-        benefits: "Removal of obstacles, strength, courage, peace of mind, and protection from negative energies.",
+        description: "Seek the blessings of Lord Rama and Lord Hanuman by performing a sacred, personalized Sunderkand Paath at the holy land of Ayodhya. Attain spiritual strength, courage, and relief from life's obstacles through this divine recitation.",
+        about: "What is Sunderkand Paath?\nSunderkand is the fifth book of the sacred Ramcharitmanas, authored by Saint Tulsidas. It chronicles the journey of Lord Hanuman to Lanka, his unwavering devotion to Lord Rama, and his triumph over negativity and obstacles. Unlike other chapters that focus on the battles of Lord Rama, Sunderkand highlights the heroism, intelligence, and supreme devotion of Lord Hanuman.\n\nPerforming a Sunderkand Paath is considered one of the most effective ways to seek the blessings of the Sankat Mochan (the remover of suffering). In the spiritual tradition, reciting or listening to these verses creates a protective shield (Kavach) around the devotee and their family. It is performed to invoke divine grace, remove malefic planetary influences, and ensure success in daunting endeavors. By performing this in Ayodhya—the birthplace of Lord Rama—the spiritual vibrations are exponentially amplified.\n\nRelated Pujas for Spiritual Growth\nEnhance your spiritual journey by combining your Sunderkand Paath with:\n• Rudrabhishek Puja: For divine grace and health.\n• Hanuman Chalisa Path: For daily strength and protection.\n• Ram Navami Special Puja: For family prosperity and joy.\n• Graha Shanti Puja: To neutralize specific planetary obstacles.",
+        benefits: "Removal of Obstacles: Known as the \"Sankat Mochan\" path, it helps overcome chronic problems and long-standing hurdles.\n\nProtection from Negative Energies: Creates an aura of positivity and protection against evil eyes and malevolent forces.\n\nMental Peace and Emotional Healing: The rhythmic chanting provides immense relief from anxiety, fear, and mental unrest.\n\nSuccess in Career & Business: Ideal for those seeking to overcome professional stagnation or looking for a breakthrough in their endeavors.\n\nHarmonious Family Life: Promotes domestic peace, dispels family conflicts, and invites prosperity into the household.\n\nAstrological Remedies: Highly recommended for those suffering from the negative effects of Saturn (Shani) or Mars (Mangal) in their birth chart.",
         samagri: "Hanuman Sindoor, Jasmine Oil, Red Flowers, Sweets (Laddoo), Betel Leaves.",
-        timing: "Tuesday or Saturday",
-        duration: "2 to 3 hours",
-        location: "Online / Temple",
-
-
+        timing: "Tuesdays or Saturdays (Auspicious Days)",
+        duration: "90 to 120 minutes",
+        location: "Ayodhya, Uttar Pradesh",
         imageFit: "contain",
+        whoShouldDo: [
+            "Individuals facing health recovery: Those seeking divine support during prolonged illnesses.",
+            "Families in crisis: Those struggling with domestic disharmony or unexplained financial losses.",
+            "Professionals: Individuals facing extreme pressure, fear of failure, or seeking new opportunities.",
+            "Spiritual Seekers: Devotees wishing to deepen their connection with Lord Hanuman and Lord Rama.",
+            "During Challenging Dashas: Essential for those going through difficult astrological periods like Shani Sade Sati or Dhaiya."
+        ],
+        muhuratDays: "Tuesdays, Saturdays, Full Moon (Purnima), or Hanuman Jayanti",
+        muhuratTimes: "Ideal for removing fear, debt, and planetary obstacles.",
+        templeDetails: "Ayodhya is the Janmabhoomi (birthplace) of Lord Rama. Performing Sunderkand Paath here carries a unique spiritual weight. The atmosphere of Ayodhya is saturated with the devotion of Lord Hanuman, who is believed to eternally guard the city. When your Sunderkand Paath is recited in this holy land, you are essentially performing it in the presence of the Lord himself, making it one of the most powerful spiritual interventions one can undertake.",
         process: [
-            { title: "Personal Sankalp Grahan", description: "Pandit Ji chants your Name and Purpose to establish your spiritual presence in the holy Dham." },
-            { title: "Complete Vedic Paath", description: "Full recitation of 60 chapters by Ayodhya Brahmins following traditional Gurukul Chhanda rhythms." },
-            { title: "WhatsApp Proof", description: "A personalized video recording of your Sankalp is sent to you immediately after completion for total faith." }
+            { title: "Sankalp Registration", description: "You provide your details (Name, Gotra, and specific intentions)." },
+            { title: "Pandit Assignment", description: "A qualified Vedic Pandit in Ayodhya is assigned to your specific Sunderkand Paath." },
+            { title: "Ritual Execution", description: "The Paath is conducted with full Vedic rituals at a sacred site in Ayodhya, with your name and Sankalp mentioned clearly." },
+            { title: "Evidence Shared", description: "You receive a video recording of the key moments of your personalized recitation." },
+            { title: "Blessings Delivered", description: "Divine Prasad and energized items are dispatched to your registered address." }
         ],
         faqs: [
-            { question: "Can I perform this puja online?", answer: "Yes, this puja is performed in Ayodhya/Temple and streamed live via WhatsApp/Zoom." },
-            { question: "What details are needed?", answer: "We need your Full Name, Gotra (if known), and current City for the Sankalp." },
-            { question: "Will I get Prasad?", answer: "Yes, dry Prasad and blessed threads (Raksha Sutra) can be couriered to your address upon request." }
+            { question: "Can I book a personalized Sunderkand Paath online?", answer: "Yes, you can easily book a personalized session through Namandarshan.com, and we will perform it on your behalf in Ayodhya." },
+            { question: "Is my name mentioned in the Sankalp?", answer: "Absolutely. The Pandit performs a dedicated Sankalp using your name and family details to ensure the benefits of the puja reach you directly." },
+            { question: "Will I receive proof of the puja?", answer: "Yes, we provide video clips and photos of the Sunderkand Paath performed for your specific Sankalp." },
+            { question: "Can NRIs book this puja?", answer: "Yes, we cater to devotees worldwide. We ensure that Prasad is carefully packed and shipped to your international location." },
+            { question: "How long does the recitation take?", answer: "A complete, dedicated Sunderkand Paath usually takes approximately 90 to 120 minutes of rhythmic, authentic recitation." }
         ],
         importance: [
             { title: "Kotwal of Ayodhya", description: "Hanuman Ji is the eternal protector of Ayodhya. A puja performed here ensures that your prayers reach the feet of Lord Ram with his divine recommendation." },
             { title: "Remedy for Shani Dosh", description: "Scriptures confirm Sunderkand as the supreme remedy for planetary imbalances, Shani Dosh, and mental distress. It infuses life with courage and wisdom." },
             { title: "Authentic Vibrations", description: "Chanting verses in the vibrations of Ayodhya Janmabhoomi multiplies the spiritual impact a thousandfold compared to regular recitations." }
         ],
-        seoTitle: "Sunderkand Path Ayodhya Booking | Online Hanuman Puja",
-        seoDescription: "Book personalized Sunderkand Path at Ayodhya. Experience divine vibrations of Hanuman Ji. Complete Vedic recitation with video proof.",
-        seoKeywords: ["sunderkand path ayodhya", "online hanuman puja", "ayodhya ram mandir puja", "personal sankalp rituals"]
+        seoTitle: "Personalized Sunderkand Paath in Ayodhya | Book Online for Divine Blessings",
+        seoDescription: "Experience the divine power of Sunderkand Paath in Ayodhya. Book your personalized Sunderkand recitation with verified Vedic Pandits for spiritual protection, success, and positivity. Prasad delivery included.",
+        seoKeywords: ["sunderkand path ayodhya", "online hanuman puja", "ayodhya ram mandir puja", "personal sankalp rituals", "sunderkand-paath-ayodhya-booking"]
     },
     {
         id: "shiv-rudrabhishek-puja",

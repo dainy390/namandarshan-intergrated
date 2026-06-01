@@ -72,7 +72,7 @@ const AartiDetailPage = () => {
             <img
               src={aarti.thumbnail}
               alt={aarti.title.english}
-              className="w-full h-[500px] object-cover"
+              className="w-full h-[500px] object-contain"
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />

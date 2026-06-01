@@ -123,11 +123,11 @@ const DarshanBookingPage = () => {
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
     // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
-    let pageTitle = `${temple?.name || "Temple"} VIP Darshan Booking | Priority Entry`;
+    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Priority Entry`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir VIP Darshan Booking | Priority Entry";
+        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Priority Entry";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple VIP Darshan Booking | Priority Entry Jyotirlinga";
+        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Priority Entry Jyotirlinga";
     }
 
     return (
@@ -327,8 +327,8 @@ const DarshanBookingPage = () => {
                             <button
                                 key={tab}
                                 className={`text-sm md:text-base font-bold whitespace-nowrap pb-1 border-b-2 transition-all ${activeTab === tab
-                                    ? "text-orange-500 border-orange-500"
-                                    : "text-gray-600 border-transparent hover:text-orange-500"
+                                    ? "text-saffron border-saffron"
+                                    : "text-gray-600 border-transparent hover:text-saffron"
                                     }`}
                                 onClick={() => scrollToSection(tab)}
                             >
