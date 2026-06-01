@@ -7,7 +7,7 @@ import { getApiUrl } from "@/utils/api";
 import { 
   ChevronRight, Phone, ArrowRight, CheckCircle2, Footprints, MapPin, 
   Utensils, Snowflake, Users, Accessibility, ArrowLeft, Calendar, Star, 
-  Compass, Info, ShieldCheck, Heart, Share2, Award, Wifi, ShieldAlert, Sparkles
+  Compass, Info, ShieldCheck, Heart, Share2, Award, Wifi, ShieldAlert, Sparkles, X, ChevronLeft
 } from "lucide-react";
 
 // Robust static mock fallback data to keep existing Ujjain and other pages loaded
@@ -79,6 +79,15 @@ const AccommodationDetails = () => {
   const navigate = useNavigate();
   const [stay, setStay] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
+  
+  // Image Viewer State
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const openViewer = (index: number) => {
+    setCurrentImageIndex(index);
+    setViewerOpen(true);
+  };
 
   const activePathType = window.location.pathname.includes("/hotel/")
     ? "Hotel"
@@ -153,7 +162,6 @@ const AccommodationDetails = () => {
     );
   }
 
-  // Gallery Management (Fill up with high-quality fallback pictures if not enough entered in DB)
   const defaultGallery = [
     "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=2025&auto=format&fit=crop",
@@ -163,7 +171,7 @@ const AccommodationDetails = () => {
   ];
 
   const stayImages = stay.images && stay.images.length > 0 
-    ? [...stay.images, ...defaultGallery].slice(0, 5)
+    ? stay.images
     : defaultGallery;
 
   const originalPrice = Math.round(Number(stay.price || 1000) * 1.35);
@@ -202,12 +210,14 @@ const AccommodationDetails = () => {
         }
       `}} />
 
-      <main className="flex-grow pt-48 md:pt-52 lg:pt-56 pb-24 px-4 md:px-8 lg:px-12 max-w-7xl mx-auto w-full">
+      <main className="flex-grow pt-48 md:pt-52 lg:pt-56 pb-32 lg:pb-24 px-4 md:px-8 lg:px-12 max-w-7xl mx-auto w-full">
         {/* Breadcrumbs */}
         <div className="flex items-center text-xs md:text-sm text-stone-500 mb-6 font-semibold flex-wrap gap-y-1">
           <Link to="/" className="hover:text-[#D77E1E] transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 mx-1.5 shrink-0" />
-          <Link to="/accommodation" className="hover:text-[#D77E1E] transition-colors">Accommodation</Link>
+          <Link to="/accommodation" className="hover:text-[#D77E1E] transition-colors">{stay.type || activePathType}</Link>
+          <ChevronRight className="w-3.5 h-3.5 mx-1.5 shrink-0" />
+          <Link to={`/accommodation/${temple_name}`} className="hover:text-[#D77E1E] transition-colors capitalize">{temple_name?.replace(/-/g, ' ')}</Link>
           <ChevronRight className="w-3.5 h-3.5 mx-1.5 shrink-0" />
           <span className="text-stone-700 capitalize font-bold">{stay.name}</span>
         </div>
@@ -264,10 +274,13 @@ const AccommodationDetails = () => {
           </div>
         </div>
 
-        {/* 2. MakeMyTrip Classic Mosaic Image Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-3 h-[260px] md:h-[400px] rounded-2xl overflow-hidden mb-8 shadow-sm">
+        {/* 2. Adaptive Mosaic Image Grid */}
+        <div className={`grid grid-cols-1 ${stayImages.length > 1 ? "md:grid-cols-5" : "md:grid-cols-1"} gap-3 h-[260px] md:h-[400px] rounded-2xl overflow-hidden mb-8 shadow-sm`}>
           {/* Main Large Image */}
-          <div className="md:col-span-3 h-full overflow-hidden relative group">
+          <div 
+            className={`${stayImages.length > 1 ? "md:col-span-3" : "w-full"} h-full overflow-hidden relative group cursor-pointer`}
+            onClick={() => openViewer(0)}
+          >
             <img 
               src={stayImages[0]} 
               alt={stay.name} 
@@ -276,25 +289,32 @@ const AccommodationDetails = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
           </div>
 
-          {/* Right side Grid of 4 Smaller Images */}
-          <div className="hidden md:grid md:col-span-2 grid-cols-2 grid-rows-2 gap-3 h-full">
-            {stayImages.slice(1, 5).map((imgUrl, idx) => (
-              <div key={idx} className="h-full overflow-hidden relative group">
-                <img 
-                  src={imgUrl} 
-                  alt={`${stay.name} gallery ${idx + 1}`} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                />
-                {idx === 3 && (
-                  <div className="absolute inset-0 bg-black/60 flex items-center justify-center backdrop-blur-[1px]">
-                    <span className="text-white font-extrabold text-xs md:text-sm tracking-wide uppercase flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-[#D77E1E]" /> + More Photos
-                    </span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          {/* Right side Grid of Smaller Images */}
+          {stayImages.length > 1 && (
+            <div className={`hidden md:grid md:col-span-2 gap-3 h-full ${stayImages.length === 2 ? 'grid-cols-1 grid-rows-1' : stayImages.length === 3 ? 'grid-cols-1 grid-rows-2' : stayImages.length === 4 ? 'grid-cols-2 grid-rows-2 [&>*:first-child]:col-span-2' : 'grid-cols-2 grid-rows-2'}`}>
+              {stayImages.slice(1, 5).map((imgUrl, idx) => (
+                <div 
+                  key={idx} 
+                  className="h-full overflow-hidden relative group cursor-pointer"
+                  onClick={() => openViewer(idx + 1)}
+                >
+                  <img 
+                    src={imgUrl} 
+                    alt={`${stay.name} gallery ${idx + 1}`} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                  />
+                  {/* + More Photos Overlay on the 5th image if there are more than 5 images */}
+                  {idx === 3 && stayImages.length > 5 && (
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center backdrop-blur-[1px] cursor-pointer">
+                      <span className="text-white font-extrabold text-xs md:text-sm tracking-wide uppercase flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-[#D77E1E]" /> + {stayImages.length - 5} More Photos
+                      </span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* 3. Main Detail Layout (Double Column) */}
@@ -401,6 +421,9 @@ const AccommodationDetails = () => {
                     </tbody>
                   </table>
                 </div>
+                <p className="text-[11px] md:text-xs text-stone-500 font-medium italic mt-2 px-2">
+                  *Note: Room rates may change depending on seasonal demand, festivals, and weekend rushes.
+                </p>
               </div>
             )}
 
@@ -418,17 +441,51 @@ const AccommodationDetails = () => {
                     />
                   </div>
                 )}
-                {stay.facilities && (
-                  <div className="space-y-3 pt-5 border-t border-stone-100">
-                    <h4 className="font-extrabold text-stone-900 text-sm md:text-base uppercase tracking-wider flex items-center gap-2">
-                      <Award className="w-4 h-4 text-[#D77E1E]" /> General Property Facilities
-                    </h4>
+                {/* Why Book Through Naman Darshan? */}
+                <div className="space-y-4 pt-5 border-t border-stone-100">
+                  <h4 className="font-extrabold text-stone-900 text-lg md:text-xl font-display flex items-center gap-2">
+                    <ShieldCheck className="w-6 h-6 text-[#D77E1E]" /> Why Book Through Naman Darshan?
+                  </h4>
+                  
+                  {stay.whyBookNaman ? (
                     <div 
-                      dangerouslySetInnerHTML={{ __html: stay.facilities }} 
+                      dangerouslySetInnerHTML={{ __html: stay.whyBookNaman }} 
                       className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed" 
                     />
+                  ) : (
+                    <p className="text-stone-600 text-sm md:text-base leading-relaxed">
+                      At Naman Darshan, we focus on making spiritual journeys smoother for families and pilgrims. We handpick and verify accommodations near India's most revered shrines so you can travel with absolute peace of mind.
+                    </p>
+                  )}
+
+                  <div className="pt-2 bg-stone-50 rounded-xl p-5 border border-stone-100">
+                    <h5 className="font-extrabold text-stone-900 mb-4 text-sm md:text-base uppercase tracking-wider">
+                      Benefits of Booking Through Naman Darshan
+                    </h5>
+                    {stay.benefitsNaman ? (
+                      <div 
+                        dangerouslySetInnerHTML={{ __html: stay.benefitsNaman }} 
+                        className="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-medium ul-list-styled" 
+                      />
+                    ) : (
+                      <ul className="space-y-3">
+                        {[
+                          "Thoroughly checked and verified hotel options",
+                          "Completely transparent pricing with zero hidden fees",
+                          "Direct assistance via WhatsApp and phone calls",
+                          "Special support tailored for families and senior citizens",
+                          "Reliable, local guidance for your stay layout",
+                          "A simplified, stress-free booking process close to the temples"
+                        ].map((benefit, i) => (
+                          <li key={i} className="flex items-start gap-3 text-sm md:text-base text-stone-700 font-medium">
+                            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                            <span>{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                )}
+                </div>
               </div>
             )}
 
@@ -558,8 +615,8 @@ const AccommodationDetails = () => {
                 </div>
               </div>
 
-              {/* Booking Actions */}
-              <div className="space-y-2">
+              {/* Desktop Booking Actions */}
+              <div className="hidden lg:block space-y-2">
                 {stay.phoneNumber ? (
                   <a 
                     href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`} 
@@ -585,6 +642,16 @@ const AccommodationDetails = () => {
                 </button>
               </div>
 
+              {/* Mobile Go Back Button */}
+              <div className="lg:hidden">
+                <button
+                  onClick={() => navigate(-1)}
+                  className="bg-white text-stone-800 border border-stone-300 hover:bg-stone-50 py-3 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1 shadow-sm transition-all text-center w-full"
+                >
+                  <ArrowLeft className="w-4 h-4 shrink-0" /> Go Back to Listings
+                </button>
+              </div>
+
               {/* Secure Booking Assurance */}
               <div className="text-[10px] text-stone-400 font-bold text-center flex items-center justify-center gap-1">
                 🛡 No Booking Charges • Best Price Guarantee
@@ -596,6 +663,89 @@ const AccommodationDetails = () => {
 
       </main>
       <Footer />
+
+      {/* Mobile Sticky Booking Bar (Puja Style) */}
+      <div className="fixed bottom-0 left-0 right-0 bg-stone-900 border-t border-stone-800 p-4 z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.3)] animate-in slide-in-from-bottom duration-500 lg:hidden">
+        <div className="container mx-auto flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            </div>
+            <div className="text-white min-w-0">
+              <p className="text-[10px] sm:text-xs text-stone-400 uppercase tracking-wider font-bold mb-0.5">Secure Your Room</p>
+              <p className="font-bold text-sm sm:text-base truncate">{stay.name}</p>
+            </div>
+          </div>
+          {stay.phoneNumber ? (
+            <a 
+              href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`} 
+              className="bg-[#D77E1E] hover:bg-orange-600 text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg shrink-0 text-sm sm:text-base transition-transform hover:scale-105 whitespace-nowrap"
+            >
+              Book Now
+            </a>
+          ) : (
+            <a 
+              href="tel:+918591222999" 
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg shrink-0 text-sm sm:text-base transition-transform hover:scale-105 whitespace-nowrap"
+            >
+              Support
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Fullscreen Image Viewer Modal */}
+      {viewerOpen && (
+        <div className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center backdrop-blur-sm">
+          {/* Close Button */}
+          <button 
+            onClick={() => setViewerOpen(false)}
+            className="absolute top-6 right-6 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 p-2 rounded-full transition-all z-10"
+          >
+            <X className="w-8 h-8" />
+          </button>
+
+          {/* Previous Button */}
+          {stayImages.length > 1 && (
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                setCurrentImageIndex((prev) => (prev === 0 ? stayImages.length - 1 : prev - 1));
+              }}
+              className="absolute left-4 md:left-10 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 p-3 rounded-full transition-all z-10"
+            >
+              <ChevronLeft className="w-8 h-8" />
+            </button>
+          )}
+
+          {/* Next Button */}
+          {stayImages.length > 1 && (
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                setCurrentImageIndex((prev) => (prev === stayImages.length - 1 ? 0 : prev + 1));
+              }}
+              className="absolute right-4 md:right-10 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 p-3 rounded-full transition-all z-10"
+            >
+              <ChevronRight className="w-8 h-8" />
+            </button>
+          )}
+
+          {/* Current Image */}
+          <div className="w-full max-w-6xl max-h-[90vh] px-4 md:px-20 flex flex-col items-center justify-center" onClick={() => setViewerOpen(false)}>
+            <img 
+              src={stayImages[currentImageIndex]} 
+              alt={`${stay.name} fullscreen`}
+              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            />
+            {/* Image Counter */}
+            <div className="text-white/60 font-bold mt-4 tracking-widest text-sm">
+              {currentImageIndex + 1} / {stayImages.length}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

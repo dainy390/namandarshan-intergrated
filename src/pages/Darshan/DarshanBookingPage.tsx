@@ -313,12 +313,21 @@ const DarshanBookingPage = () => {
                             Plan your darshan in advance.
                         </p>
 
-                        <Button
-                            className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                            onClick={handleOpen}
-                        >
-                            {temple.ctaText || "Request Assistance"}
-                        </Button>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <Button
+                                className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                onClick={handleOpen}
+                            >
+                                Request Darshan Assistance
+                            </Button>
+                            <Link to="/yatra-packages" className="w-full md:w-auto">
+                                <Button
+                                    className="w-full px-6 py-4 text-lg font-bold bg-[#7000B5] hover:bg-[#5a0091] text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                >
+                                    Book Full Package
+                                </Button>
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </div>

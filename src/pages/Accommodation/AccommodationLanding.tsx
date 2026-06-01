@@ -284,101 +284,156 @@ const AccommodationLanding = () => {
 
       <main className="flex-grow pt-52 md:pt-60 lg:pt-64 pb-24 px-4 md:px-8 lg:px-12 max-w-7xl mx-auto w-full">
         {/* Hero Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-stone-900 mb-6 tracking-tight">
-            Find <span className="text-[#D77E1E]">{typeParam === "Hotel" ? "Hotels" : typeParam === "Ashram" ? "Ashrams" : "Dharamshalas"}</span> Near Your Temple
-          </h1>
-          <p className="text-stone-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10">
-            Book trusted, verified {typeParam === "Hotel" ? "hotels" : typeParam === "Ashram" ? "ashrams" : "dharamshalas"} at pilgrimage destinations across India
-          </p>
-
-          {/* Search Bar */}
-          <form onSubmit={handleSearch} className="max-w-4xl mx-auto flex flex-col sm:flex-row gap-3.5 mb-10 relative">
-            <div className="relative flex-grow">
-              {/* Left Magnifying Glass Icon */}
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </div>
-
-              <input
-                type="text"
-                placeholder="Search temple name or location..."
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setShowSuggestions(true);
-                }}
-                onFocus={() => setShowSuggestions(true)}
-                onBlur={() => setTimeout(() => setShowSuggestions(false), 300)}
-                className="w-full pl-12 pr-12 py-4 rounded-2xl border border-stone-200 bg-white focus:outline-none focus:ring-4 focus:ring-[#D77E1E]/10 focus:border-[#D77E1E] text-lg shadow-md transition-all duration-300 placeholder:text-stone-400"
-              />
-
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setShowSuggestions(false);
-                  }}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition-colors p-1.5 rounded-full hover:bg-stone-100 focus:outline-none"
-                >
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              )}
-
-              {/* Autocomplete Dropdown */}
-              {showSuggestions && searchQuery.trim() !== "" && filteredTemples.length > 0 && (
-                <div className="absolute z-50 w-full mt-3 bg-white/95 backdrop-blur-md rounded-2xl border border-stone-100 shadow-2xl max-h-64 overflow-y-auto text-left py-2 transition-all duration-300">
-                  {filteredTemples.map((temple) => (
-                    <div
-                      key={temple.id}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => {
-                        setSearchQuery(temple.name);
-                        setShowSuggestions(false);
-                        navigate(`/accommodation/${typeParam.toLowerCase()}/${temple.slug}`);
-                      }}
-                      className="px-6 py-3.5 hover:bg-[#D77E1E]/5 transition-colors cursor-pointer flex items-center gap-4 border-b border-stone-50 last:border-0"
-                    >
-                      <div className="w-8 h-8 rounded-full bg-[#D77E1E]/10 flex items-center justify-center text-[#D77E1E] text-sm">
-                        📍
-                      </div>
-                      <div>
-                        <div className="font-bold text-stone-900">{temple.name}</div>
-                        <div className="text-sm text-stone-500">{temple.location}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-            <button
-              type="submit"
-              className="px-8 py-4 bg-gradient-to-r from-[#D77E1E] to-[#F2994A] text-white font-extrabold rounded-2xl hover:shadow-lg hover:shadow-orange-600/20 active:scale-[0.98] transition-all duration-300 text-lg flex items-center justify-center gap-2 shadow-md sm:w-auto w-full whitespace-nowrap"
-            >
-              <span>Search Stays</span>
-              <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </form>
-
-          {/* Filter Pills */}
-          <div className="flex flex-wrap justify-center gap-3 max-w-5xl mx-auto">
-            <FilterPill label="Tirupati Balaji" slug="tirupati-balaji" />
-            <FilterPill label="Kashi Vishwanath" slug="kashi-vishwanath" />
-            <FilterPill label="Ram Mandir Ayodhya" slug="ram-mandir" />
-            <FilterPill label="Mahakaleshwar" slug="mahakaleshwar" />
-            <FilterPill label="Kedarnath" slug="kedarnath" />
-            <FilterPill label="Golden Temple" slug="golden-temple" />
+        <div className="relative text-center mb-16 py-24 md:py-32 px-4 rounded-[2.5rem] overflow-hidden shadow-2xl mt-4">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="/assets/Home_page_banner/temples_banner_hq.webp" 
+              alt="Temple Accommodation Background" 
+              className="w-full h-full object-cover object-center"
+            />
+            {/* Gradient Overlay for better text readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
           </div>
+
+          <div className="relative z-10">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white mb-6 tracking-tight">
+              Find <span className="text-[#D77E1E] drop-shadow-md">{typeParam === "Hotel" ? "Hotels" : typeParam === "Ashram" ? "Ashrams" : "Dharamshalas"}</span> Near Your Temple
+            </h1>
+            <p className="text-stone-200 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10 font-medium drop-shadow-sm">
+              Book trusted, verified {typeParam === "Hotel" ? "hotels" : typeParam === "Ashram" ? "ashrams" : "dharamshalas"} at pilgrimage destinations across India
+            </p>
+
+            {/* Trust Badges */}
+            <div className="flex flex-wrap justify-center gap-4 md:gap-8 max-w-3xl mx-auto text-sm md:text-base font-semibold text-white/90">
+              <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-md border border-white/20">
+                <svg className="w-5 h-5 text-[#D77E1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Verified Properties</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-md border border-white/20">
+                <svg className="w-5 h-5 text-[#D77E1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>50k+ Trusted Users</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-md border border-white/20">
+                <svg className="w-5 h-5 text-[#D77E1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>24/7 Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Accommodation Type Tabs */}
+        <div className="max-w-4xl mx-auto flex justify-center mb-6 px-4">
+          <div className="bg-stone-100 p-1.5 rounded-2xl inline-flex shadow-sm">
+            {[
+              { id: "hotel", label: "Hotels", path: "/accommodation/hotel" },
+              { id: "ashram", label: "Ashrams", path: "/accommodation/ashram" },
+              { id: "dharamshala", label: "Dharamshalas", path: "/accommodation/dharamshala" },
+            ].map((tab) => {
+              const isActive = window.location.pathname.includes(`/${tab.id}`);
+              return (
+                <Link
+                  key={tab.id}
+                  to={tab.path}
+                  className={`px-6 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all duration-300 flex-1 text-center ${
+                    isActive
+                      ? "bg-white text-[#D77E1E] shadow-sm"
+                      : "text-stone-500 hover:text-stone-700 hover:bg-stone-200/50"
+                  }`}
+                >
+                  {tab.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Search Bar */}
+        <form onSubmit={handleSearch} className="max-w-4xl mx-auto flex flex-col sm:flex-row gap-3.5 mb-10 relative z-20 px-4">
+          <div className="relative flex-grow">
+            {/* Left Magnifying Glass Icon */}
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+
+            <input
+              type="text"
+              placeholder="Search temple name or location..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setShowSuggestions(true);
+              }}
+              onFocus={() => setShowSuggestions(true)}
+              onBlur={() => setTimeout(() => setShowSuggestions(false), 300)}
+              className="w-full pl-12 pr-12 py-4 rounded-2xl border border-stone-200 bg-white focus:outline-none focus:ring-4 focus:ring-[#D77E1E]/10 focus:border-[#D77E1E] text-lg shadow-xl transition-all duration-300 placeholder:text-stone-400 text-stone-900 font-medium"
+            />
+
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setShowSuggestions(false);
+                }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition-colors p-1.5 rounded-full hover:bg-stone-100 focus:outline-none"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            )}
+
+            {/* Autocomplete Dropdown */}
+            {showSuggestions && searchQuery.trim() !== "" && filteredTemples.length > 0 && (
+              <div className="absolute z-50 w-full mt-3 bg-white/95 backdrop-blur-md rounded-2xl border border-stone-100 shadow-2xl max-h-64 overflow-y-auto text-left py-2 transition-all duration-300">
+                {filteredTemples.map((temple) => (
+                  <div
+                    key={temple.id}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setSearchQuery(temple.name);
+                      setShowSuggestions(false);
+                      navigate(`/accommodation/${typeParam.toLowerCase()}/${temple.slug}`);
+                    }}
+                    className="px-6 py-3.5 hover:bg-[#D77E1E]/5 transition-colors cursor-pointer flex items-center gap-4 border-b border-stone-50 last:border-0"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-[#D77E1E]/10 flex items-center justify-center text-[#D77E1E] text-sm">
+                      📍
+                    </div>
+                    <div>
+                      <div className="font-bold text-stone-900">{temple.name}</div>
+                      <div className="text-sm text-stone-500">{temple.location}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <button
+            type="submit"
+            className="px-8 py-4 bg-gradient-to-r from-[#D77E1E] to-[#F2994A] text-white font-extrabold rounded-2xl hover:shadow-lg hover:shadow-orange-600/20 active:scale-[0.98] transition-all duration-300 text-lg flex items-center justify-center gap-2 shadow-md sm:w-auto w-full whitespace-nowrap"
+          >
+            <span>Search Stays</span>
+            <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        {/* Filter Pills */}
+        <div className="flex flex-wrap justify-center gap-3 max-w-5xl mx-auto mb-16">
+          <FilterPill label="Tirupati Balaji" slug="tirupati-balaji" />
+          <FilterPill label="Kashi Vishwanath" slug="kashi-vishwanath" />
+          <FilterPill label="Ram Mandir Ayodhya" slug="ram-mandir" />
+          <FilterPill label="Mahakaleshwar" slug="mahakaleshwar" />
+          <FilterPill label="Kedarnath" slug="kedarnath" />
+          <FilterPill label="Golden Temple" slug="golden-temple" />
         </div>
 
         {/* Popular Temples Section */}

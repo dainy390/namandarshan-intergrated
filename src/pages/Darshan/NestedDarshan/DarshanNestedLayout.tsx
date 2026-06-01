@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useSearchParams, Outlet, NavLink } from "react-router-dom";
+import { useParams, useSearchParams, Outlet, NavLink, Link } from "react-router-dom";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import { MapPin, Star } from "lucide-react";
@@ -157,12 +157,21 @@ const DarshanNestedLayout = () => {
 
                         <p className="text-gray-600 italic">Plan your darshan in advance.</p>
 
-                        <Button
-                            className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                            onClick={handleOpen}
-                        >
-                            {temple.ctaText || "Request Assistance"}
-                        </Button>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <Button
+                                className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                onClick={handleOpen}
+                            >
+                                Request Darshan Assistance
+                            </Button>
+                            <Link to="/yatra-packages" className="w-full md:w-auto">
+                                <Button
+                                    className="w-full px-6 py-4 text-lg font-bold bg-[#7000B5] hover:bg-[#5a0091] text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                >
+                                    Book Full Package
+                                </Button>
+                            </Link>
+                        </div>
                     </div>
                     <div className="space-y-6">
                         <ShareGuide className="md:sticky md:top-36" />
