@@ -69,9 +69,9 @@ const DevoteeWallPage = React.lazy(
   () => import("./pages/DevoteeWall/DevoteeWallPage"),
 );
 const ProfilePage = React.lazy(() => import("./pages/DevoteeWall/ProfilePage"));
-// const VolunteerPage = React.lazy(
-//   () => import("./pages/Volunteers/VoluenteerPage"),
-// );
+const VolunteerPage = React.lazy(
+  () => import("./pages/Volunteers/VoluenteerPage"),
+);
 
 const DarshanBookingPage = React.lazy(
   () => import("./pages/Darshan/DarshanBookingPage"),
@@ -374,7 +374,7 @@ const App = () => {
                           element={<DevoteeWallPage />}
                         />
                         <Route path="/profile" element={<ProfilePage />} />
-                        {/* <Route path="/volunteer" element={<VolunteerPage />} /> */}
+                        <Route path="/volunteer" element={<VolunteerPage />} />
                         <Route path="/darshan" element={<Darshan />} />
                         <Route
                           path="/darshan/:slug"
