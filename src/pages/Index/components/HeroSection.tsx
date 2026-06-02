@@ -377,7 +377,7 @@ const HeroSection = () => {
       </button>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 pt-24 pb-16 flex-grow flex flex-col justify-center">
+      <div className="relative z-10 container mx-auto px-4 pt-24 pb-16 flex-grow flex flex-col">
         {/* Custom Button for generic placement if defined */}
         {heroSlides[currentSlide].customButtonStyle && (
           <button
@@ -398,12 +398,15 @@ const HeroSection = () => {
               heroSlides[currentSlide].customButtonStyle as React.CSSProperties
             }
             aria-label={heroSlides[currentSlide].cta}
-            className="absolute"
+            className="absolute z-20"
           />
         )}
 
+        {/* Top spacer to lower the text slightly closer to center */}
+        <div className="flex-[1.2] min-h-[4rem]" />
+
         {!heroSlides[currentSlide].hideOverlay && (
-          <div className="w-full max-w-[90%] md:max-w-7xl mx-auto text-center text-white px-4">
+          <div className="w-full max-w-[90%] md:max-w-7xl mx-auto text-center text-white px-4 shrink-0">
             {/* Official Partner Badge
             <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in-up">
               <span className="text-xs font-bold tracking-widest uppercase text-white">Official Partner</span>
@@ -415,7 +418,7 @@ const HeroSection = () => {
 
             {/* Text Content Wrapper with Min Height to prevent CTA jumps */}
             <div
-              className={`h-[250px] md:h-[300px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+              className={`min-h-[160px] md:min-h-[200px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
                 ? "relative top-8 md:top-14"
                 : ""
                 }`}
@@ -457,8 +460,11 @@ const HeroSection = () => {
           </div>
         )}
 
+        {/* Bottom spacer to provide minimum separation */}
+        <div className="flex-[0.5] min-h-[2rem]" />
+
         {/* Bottom Bar: CTA Button + Stats Cards */}
-        <div className="absolute left-0 right-0 w-full bottom-16 md:bottom-20 px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 animate-fade-in-up delay-400">
+        <div className="w-full px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 animate-fade-in-up delay-400 shrink-0">
 
           {/* Unified CTA Button */}
           {heroSlides[currentSlide].cta && (
