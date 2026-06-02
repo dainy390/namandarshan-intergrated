@@ -46,15 +46,17 @@ const LiveDarshanDetail = () => {
             <main className="flex-grow pt-40 md:pt-48 pb-16">
                 {/* Breadcrumb and Share */}
                 <div className="container mx-auto px-4 mb-4">
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                        <div className="flex items-center gap-2 text-sm text-stone-500">
+                    <div className="flex flex-row flex-wrap justify-between items-center gap-4">
+                        <div className="flex items-center gap-2 text-sm text-stone-500 flex-wrap">
                             <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
                             <ChevronRight className="w-4 h-4" />
-                            <Link to="/live-darshan" className="hover:text-orange-600 transition-colors">Live Darshan</Link>
+                            <Link to="/live-darshan" className="hover:text-orange-600 transition-colors whitespace-nowrap">Live Darshan</Link>
                             <ChevronRight className="w-4 h-4" />
-                            <span className="text-stone-900 font-medium">{channel.name}</span>
+                            <span className="text-stone-900 font-medium whitespace-nowrap">{channel.name}</span>
                         </div>
-                        <ShareGuide />
+                        <div style={{ paddingRight: '80px' }} className="shrink-0 py-2">
+                            <ShareGuide />
+                        </div>
                     </div>
                 </div>
 

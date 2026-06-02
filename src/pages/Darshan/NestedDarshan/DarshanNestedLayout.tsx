@@ -72,11 +72,11 @@ const DarshanNestedLayout = () => {
 
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
-    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance | Guided Darshan Assistance`;
+    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Darshan Assistance | Guided Darshan Assistance";
+        pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Darshan Assistance | Guided Darshan Assistance Jyotirlinga";
+        pageTitle = "Somnath Temple Darshan Assistance Jyotirlinga";
     }
 
     const tabs = [
@@ -164,9 +164,9 @@ const DarshanNestedLayout = () => {
                             >
                                 Request Darshan Assistance
                             </Button>
-                            <Link to="/yatra-packages" className="w-full md:w-auto">
+                            <Link to="/yatra" className="w-full md:w-auto">
                                 <Button
-                                    className="w-full px-6 py-4 text-lg font-bold bg-[#7000B5] hover:bg-[#5a0091] text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                    className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
                                 >
                                     Book Full Package
                                 </Button>
@@ -181,8 +181,8 @@ const DarshanNestedLayout = () => {
 
             {/* Tab Navigation */}
             <div className="sticky top-0 z-40 bg-white border-b shadow-sm">
-                <div className="container mx-auto px-6 md:px-16">
-                    <div className="flex items-center justify-center gap-8 overflow-x-auto py-4">
+                <div className="container mx-auto px-6 md:px-16 max-w-5xl">
+                    <div className="flex items-center justify-between md:justify-center gap-6 md:gap-12 lg:gap-16 overflow-x-auto py-4 scrollbar-hide">
                         {tabs.map((tab) => (
                             <NavLink
                                 key={tab.name}

@@ -25,6 +25,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import LinkifiedText from "@/components/common/LinkifiedText";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import { liveChannels } from "@/data/liveDarshanData";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -81,6 +82,40 @@ const DarshanBookingPage = () => {
         }
     };
 
+    // Scrollspy logic to update active tab based on scroll position
+    useEffect(() => {
+        if (loading || !temple) return;
+
+        const sections = ["About", "Timings", "Why Us", "What We Provide", "Reviews", "Info & FAQs"];
+        const observerOptions = {
+            root: null,
+            rootMargin: "-200px 0px -40% 0px",
+            threshold: 0,
+        };
+
+        const observerCallback = (entries: IntersectionObserverEntry[]) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveTab(entry.target.id);
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+        const timeoutId = setTimeout(() => {
+            sections.forEach((sectionId) => {
+                const element = document.getElementById(sectionId);
+                if (element) observer.observe(element);
+            });
+        }, 500);
+
+        return () => {
+            clearTimeout(timeoutId);
+            observer.disconnect();
+        };
+    }, [loading, temple]);
+
     useEffect(() => {
         if (!slug) return;
         fetch(getApiUrl(`/api/darshan/${slug}`))
@@ -124,11 +159,11 @@ const DarshanBookingPage = () => {
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
     // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
-    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance | Guided Darshan Assistance`;
+    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Darshan Assistance | Guided Darshan Assistance";
+        pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Darshan Assistance | Guided Darshan Assistance Jyotirlinga";
+        pageTitle = "Somnath Temple Darshan Assistance Jyotirlinga";
     }
 
     return (
@@ -320,9 +355,9 @@ const DarshanBookingPage = () => {
                             >
                                 Request Darshan Assistance
                             </Button>
-                            <Link to="/yatra-packages" className="w-full md:w-auto">
+                            <Link to="/yatra" className="w-full md:w-auto">
                                 <Button
-                                    className="w-full px-6 py-4 text-lg font-bold bg-[#7000B5] hover:bg-[#5a0091] text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                    className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
                                 >
                                     Book Full Package
                                 </Button>
@@ -337,9 +372,9 @@ const DarshanBookingPage = () => {
                 className="sticky z-10 bg-white border-b shadow-sm"
                 style={{ top: "var(--header-height, 140px)" }}
             >
-                <div className="container mx-auto px-6 md:px-16">
-                    <div className="flex items-center justify-center gap-8 overflow-x-auto py-4">
-                        {["About", "Timings", "What We Provide", "Why Us", "Reviews", "Info & FAQs"].map((tab) => (
+                <div className="container mx-auto px-6 md:px-16 max-w-5xl">
+                    <div className="flex items-center justify-between md:justify-center gap-6 md:gap-12 lg:gap-16 overflow-x-auto py-4 scrollbar-hide">
+                        {["About", "Timings", "Why Us", "What We Provide", "Reviews", "Info & FAQs"].map((tab) => (
                             <button
                                 key={tab}
                                 className={`text-sm md:text-base font-bold whitespace-nowrap pb-1 border-b-2 transition-all ${activeTab === tab
@@ -519,8 +554,12 @@ const DarshanBookingPage = () => {
                         <div className="flex flex-col items-center">
                             <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
                                 <img
-                                    src={temple.mapImage || "https://t4.ftcdn.net/jpg/04/14/66/60/360_F_414666045_L7y5u0b1h1d3b0b1h1d3b0b1h1d3b0b1.jpg"} // Use dynamic or placeholder
+                                    src={slug?.includes('bhimashankar') ? "/images/bhimashankar_map.png" : (temple.mapImage || "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80")}
                                     alt={`${temple.name} Map Image`}
+                                    onError={(e) => {
+                                        if (slug?.includes('bhimashankar')) return; // Don't replace if it's our custom local image
+                                        (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80";
+                                    }}
                                     className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
                                 />
                                 <div className="absolute top-2 right-2 pointer-events-none">
@@ -563,24 +602,26 @@ const DarshanBookingPage = () => {
                 )}
 
                 {/* Live Darshan Section */}
-                <section id="LiveDarshan" className="scroll-mt-32">
-                    <div className="bg-orange-50/50 p-8 rounded-2xl border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6">
-                        <div className="space-y-2">
-                            <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 flex items-center gap-3">
-                                <Video className="w-8 h-8" />
-                                Watch Live Darshan
-                            </h2>
-                            <p className="text-lg text-gray-700">
-                                Can't visit in person? Experience the divine presence from anywhere.
-                            </p>
+                {liveChannels.find(channel => slug?.includes(channel.slug)) && (
+                    <section id="LiveDarshan" className="scroll-mt-32">
+                        <div className="bg-orange-50/50 p-8 rounded-2xl border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div className="space-y-2">
+                                <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 flex items-center gap-3">
+                                    <Video className="w-8 h-8" />
+                                    Watch Live Darshan
+                                </h2>
+                                <p className="text-lg text-gray-700">
+                                    Can't visit in person? Experience the divine presence from anywhere.
+                                </p>
+                            </div>
+                            <Link to={`/live-darshan/${liveChannels.find(channel => slug?.includes(channel.slug))?.slug}`}>
+                                <Button className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all h-auto">
+                                    Watch Now
+                                </Button>
+                            </Link>
                         </div>
-                        <Link to="/live-darshan">
-                            <Button className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all h-auto">
-                                Watch Now
-                            </Button>
-                        </Link>
-                    </div>
-                </section>
+                    </section>
+                )}
 
 
                 {/* Why Us Section */}
@@ -617,31 +658,36 @@ const DarshanBookingPage = () => {
                         </p>
                     )}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {/* Dynamic Services Rendering */}
-                        {(temple.services?.items || []).map((item: any, idx: number) => (
-                            <div key={idx} className="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
-                                <div className="mb-4">
-                                    {/* Placeholder Icon */}
-                                    <HandHeart className="w-8 h-8 text-orange-500" />
-                                </div>
-                                <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
-                                <LinkifiedText text={item.description} className="text-gray-600 leading-relaxed text-sm" />
-                            </div>
-                        ))}
-
-
-
-                        {/* Fallback for legacy data if new services are empty */}
-                        {(!temple.services?.items || temple.services.items.length === 0) && [
+                        {[
                             {
                                 title: "Personal Pickup Assistance",
-                                desc: "Pickup from nearby temple points or pre-decided locations.",
-                                icon: <Car className="w-8 h-8 text-orange-500" />
+                                desc: "Pickup from nearby temple points or pre-decided locations."
                             },
-                            // ... keep other items if really needed, or just rely on manual data entry
+                            {
+                                title: "Crowd Management",
+                                desc: "Guidance through the optimal entry gates to reduce waiting time."
+                            },
+                            {
+                                title: "Logistical Support",
+                                desc: "Help with locker facilities for belongings where items are restricted."
+                            },
+                            {
+                                title: "Senior-Friendly Care",
+                                desc: "Priority support ensuring elders reach comfortably with minimal strain."
+                            },
+                            {
+                                title: "Holistic Itinerary Guidance",
+                                desc: "Assistance planning visits to nearby sacred sites and temples."
+                            },
+                            {
+                                title: "Dedicated Darshan Assistance",
+                                desc: "End-to-end coordination from arrival to successful darshan."
+                            }
                         ].map((item, idx) => (
                             <div key={idx} className="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
-                                <div className="mb-4">{item.icon}</div>
+                                <div className="mb-4">
+                                    <HandHeart className="w-8 h-8 text-orange-500" />
+                                </div>
                                 <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
                                 <p className="text-gray-600 leading-relaxed text-sm">{item.desc}</p>
                             </div>
@@ -789,7 +835,7 @@ const DarshanBookingPage = () => {
                             {temple.crowdFreeExperience.ctaText && (
                                 <button
                                     onClick={handleOpen}
-                                    className="mt-6 w-full md:w-auto px-8 py-3 bg-[#7000B5] hover:bg-[#5a0091] text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2 h-auto whitespace-normal break-words"
+                                    className="mt-6 w-full md:w-auto px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2 h-auto whitespace-normal break-words"
                                 >
                                     <span>🕉️</span>
                                     {temple.crowdFreeExperience.ctaText}
