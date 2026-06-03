@@ -1,5 +1,5 @@
 import { useOutletContext } from 'react-router-dom';
-import { Clock, AlarmClock } from 'lucide-react';
+import { Clock, AlarmClock, Star } from 'lucide-react';
 import LinkifiedText from '@/components/common/LinkifiedText';
 
 const TempleSection: React.FC = () => {
@@ -32,6 +32,40 @@ const TempleSection: React.FC = () => {
                 </div>
             </section>
 
+            {/* Types of Darshan Section */}
+            <section id="Types-of-Darshan" className="scroll-mt-32">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
+                    <Star className="w-7 h-7 text-orange-500 fill-none" />
+                    Types of Darshan
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="bg-white p-6 rounded-2xl border border-orange-100/80 shadow-sm hover:shadow-md transition-all duration-300">
+                        <h3 className="font-display text-xl font-bold text-gray-900 mb-2">General Darshan</h3>
+                        <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                            Free entry for the public via the main queue system. Expect 1–3 hours wait time.
+                        </p>
+                    </div>
+                    <div className="bg-white p-6 rounded-2xl border border-orange-100/80 shadow-sm hover:shadow-md transition-all duration-300">
+                        <h3 className="font-display text-xl font-bold text-gray-900 mb-2">Sugam Darshan (Priority)</h3>
+                        <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                            A scheduled time-slot system designed to minimize wait times to 15–30 minutes.
+                        </p>
+                    </div>
+                    <div className="bg-white p-6 rounded-2xl border border-orange-100/80 shadow-sm hover:shadow-md transition-all duration-300">
+                        <h3 className="font-display text-xl font-bold text-gray-900 mb-2">Aarti Darshan</h3>
+                        <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                            Special access passes to sit or stand within the temple during the morning, noon, or evening Aartis.
+                        </p>
+                    </div>
+                    <div className="bg-white p-6 rounded-2xl border border-orange-100/80 shadow-sm hover:shadow-md transition-all duration-300">
+                        <h3 className="font-display text-xl font-bold text-gray-900 mb-2">Personalized Darshan Support</h3>
+                        <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                            Guided walkthrough and assistance by local experts to assist with custom rituals, priority passes, and smooth movement inside the temple complex.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             {/* Significance Section */}
             {temple.significance && (temple.significance.title || temple.significance.description || (temple.significance.points && temple.significance.points.length > 0)) && (
                 <section>
@@ -56,7 +90,7 @@ const TempleSection: React.FC = () => {
             <section id="Timings" className="scroll-mt-32">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
                     <Clock className="w-8 h-8" />
-                    {temple.scheduleSectionTitle || "Darshan & Seva Timings"}
+                    Darshan & Seva Timings
                 </h2>
 
                 {temple.scheduleDescription && (
@@ -72,7 +106,7 @@ const TempleSection: React.FC = () => {
                                     {temple.schedule && temple.schedule.length > 0 ? (
                                         temple.schedule.map((slot: any, index: number) => (
                                             <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                                <span className="font-medium">{slot.label ? `${slot.label}:` : ""}</span>
+                                                <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
                                                 <span>{slot.time}</span>
                                             </div>
                                         ))
@@ -91,7 +125,7 @@ const TempleSection: React.FC = () => {
                                 <div className="space-y-4 text-gray-700">
                                     {temple.scheduleSummer.map((slot: any, index: number) => (
                                         <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                            <span className="font-medium">{slot.label}:</span>
+                                            <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
                                             <span>{slot.time}</span>
                                         </div>
                                     ))}
@@ -105,7 +139,7 @@ const TempleSection: React.FC = () => {
                                 <div className="space-y-4 text-gray-700">
                                     {temple.scheduleWinter.map((slot: any, index: number) => (
                                         <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                            <span className="font-medium">{slot.label}:</span>
+                                            <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
                                             <span>{slot.time}</span>
                                         </div>
                                     ))}

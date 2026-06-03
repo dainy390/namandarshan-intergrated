@@ -38,6 +38,7 @@ const Footer = () => {
     // { name: "Volunteer", href: "/volunteer" },
     { name: "Privacy Policy", href: "/privacy-policy" },
     { name: "Terms & Conditions", href: "/terms-conditions" },
+    { name: "Disclaimer", href: "/disclaimer" },
   ];
 
   return (

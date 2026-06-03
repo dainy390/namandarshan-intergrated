@@ -82,11 +82,23 @@ const DarshanBookingPage = () => {
         }
     };
 
+    // Smoothly scroll active tab into view in the tab navigation bar
+    useEffect(() => {
+        const activeTabElement = document.querySelector(`[data-tab="${activeTab}"]`);
+        if (activeTabElement) {
+            activeTabElement.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "center"
+            });
+        }
+    }, [activeTab]);
+
     // Scrollspy logic to update active tab based on scroll position
     useEffect(() => {
         if (loading || !temple) return;
 
-        const sections = ["About", "Timings", "Why Us", "What We Provide", "Reviews", "Info & FAQs"];
+        const sections = ["About", "Timings", "Types of Darshan", "Why Us", "What Naman Darshan Provides", "Reviews", "Info & FAQs"];
         const observerOptions = {
             root: null,
             rootMargin: "-200px 0px -40% 0px",
@@ -369,18 +381,20 @@ const DarshanBookingPage = () => {
 
             {/* Tab Navigation */}
             <div
-                className="sticky z-10 bg-white border-b shadow-sm"
+                className="sticky z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-4"
                 style={{ top: "var(--header-height, 140px)" }}
             >
-                <div className="container mx-auto px-6 md:px-16 max-w-5xl">
-                    <div className="flex items-center justify-between md:justify-center gap-6 md:gap-12 lg:gap-16 overflow-x-auto py-4 scrollbar-hide">
-                        {["About", "Timings", "Why Us", "What We Provide", "Reviews", "Info & FAQs"].map((tab) => (
+                <div className="container mx-auto px-4 max-w-7xl">
+                    <div className="flex justify-between items-center text-sm font-bold text-stone-500 overflow-x-auto whitespace-nowrap gap-6 no-scrollbar pt-3">
+                        {["About", "Timings", "Types of Darshan", "Why Us", "What Naman Darshan Provides", "Reviews", "Info & FAQs"].map((tab) => (
                             <button
                                 key={tab}
-                                className={`text-sm md:text-base font-bold whitespace-nowrap pb-1 border-b-2 transition-all ${activeTab === tab
-                                    ? "text-saffron border-saffron"
-                                    : "text-gray-600 border-transparent hover:text-saffron"
-                                    }`}
+                                data-tab={tab}
+                                className={`transition-all duration-200 flex-shrink-0 pb-3 border-b-2 cursor-pointer ${
+                                    activeTab === tab
+                                        ? "text-saffron border-saffron font-extrabold"
+                                        : "text-stone-500 border-transparent hover:text-saffron"
+                                }`}
                                 onClick={() => scrollToSection(tab)}
                             >
                                 {tab}
@@ -391,7 +405,7 @@ const DarshanBookingPage = () => {
             </div>
 
             {/* Content Sections */}
-            <main className="flex-grow container mx-auto px-6 md:px-16 py-8 md:py-16 space-y-12 md:space-y-24">
+            <main className="flex-grow container mx-auto px-6 md:px-16 pt-2 md:pt-4 pb-8 md:pb-16 space-y-12 md:space-y-24">
 
                 {/* About Section */}
                 <section id="About" className="scroll-mt-32">
@@ -419,6 +433,131 @@ const DarshanBookingPage = () => {
                         </div>
                     </div>
                 </section>
+
+                {/* Timings Section */}
+                <section id="Timings" className="scroll-mt-32">
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
+                        <Clock className="w-8 h-8" />
+                        Darshan & Seva Timings
+                    </h2>
+
+                    {temple.scheduleDescription && (
+                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
+                    )}
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        {/* Left Column - Schedule */}
+                        <div>
+                            {/* Default Schedule - Only show if no seasonal schedule exists */}
+                            {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
+                                <>
+                                    <h3 className="font-bold text-xl text-gray-805 mb-6">{temple.name} Darshan Timing</h3>
+                                    <div className="space-y-4 text-gray-700">
+                                        {temple.schedule && temple.schedule.length > 0 ? (
+                                            temple.schedule.map((slot: any, index: number) => (
+                                                <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                    <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
+                                                    <span>{slot.time}</span>
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <div className="text-gray-500 italic py-4">
+                                                Timings will be updated soon.
+                                            </div>
+                                        )}
+                                    </div>
+                                </>
+                            )}
+
+                            {/* Summer Schedule */}
+                            {temple.scheduleSummer && temple.scheduleSummer.length > 0 && (
+                                <div className="mt-6 border-t pt-4">
+                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Summer Schedule</h4>
+                                    <div className="space-y-4 text-gray-700">
+                                        {temple.scheduleSummer.map((slot: any, index: number) => (
+                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
+                                                <span>{slot.time}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Winter Schedule */}
+                            {temple.scheduleWinter && temple.scheduleWinter.length > 0 && (
+                                <div className="mt-6 border-t pt-4">
+                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Winter Schedule</h4>
+                                    <div className="space-y-4 text-gray-700">
+                                        {temple.scheduleWinter.map((slot: any, index: number) => (
+                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
+                                                <span>{slot.time}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+
+                            {temple.scheduleNote && (
+                                <div className="flex items-start gap-2 mt-6 text-gray-700 text-lg italic">
+                                    <AlarmClock className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
+                                    <p>{temple.scheduleNote}</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Right Column - Map/Image */}
+                        <div className="flex flex-col items-center">
+                            <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
+                                <img
+                                    src={slug?.includes('bhimashankar') ? "/images/bhimashankar_map.png" : (temple.mapImage || "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80")}
+                                    alt={`${temple.name} Map Image`}
+                                    onError={(e) => {
+                                        if (slug?.includes('bhimashankar')) return; // Don't replace if it's our custom local image
+                                        (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80";
+                                    }}
+                                    className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
+                                />
+                                <div className="absolute top-2 right-2 pointer-events-none">
+                                    <span className="bg-white/90 px-2 py-0.5 rounded text-[10px] font-bold text-amber-900 shadow-sm border border-amber-200">Map</span>
+                                </div>
+                            </div>
+                            <a
+                                href={temple.googleMapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(temple.name + " " + temple.location)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-4 text-orange-500 font-bold hover:underline"
+                            >
+                                View on Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Types of Darshan Section */}
+                {temple.darshanOptions && temple.darshanOptions.length > 0 && (
+                    <section id="Types of Darshan" className="scroll-mt-32">
+                        <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
+                            <Star className="w-8 h-8" />
+                            Types of Darshan
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {temple.darshanOptions.map((option: any, idx: number) => (
+                                <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
+                                    <h3 className="font-bold text-xl text-gray-900 mb-3">{option.title}</h3>
+                                    <LinkifiedText text={option.description} className="text-gray-600 mb-4" />
+                                    {option.price && (
+                                        <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
+                                            {option.price}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
 
                 {/* Trust Points Section (New) */}
@@ -476,130 +615,6 @@ const DarshanBookingPage = () => {
                 )}
 
 
-                {/* Timings Section */}
-                <section id="Timings" className="scroll-mt-32">
-                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
-                        <Clock className="w-8 h-8" />
-                        {temple.scheduleSectionTitle || "Darshan & Seva Timings"}
-                    </h2>
-
-                    {temple.scheduleDescription && (
-                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
-                    )}
-
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                        {/* Left Column - Schedule */}
-                        <div>
-                            {/* Default Schedule - Only show if no seasonal schedule exists */}
-                            {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
-                                <>
-                                    <h3 className="font-bold text-xl text-gray-800 mb-6">{temple.name} Darshan Timing</h3>
-                                    <div className="space-y-4 text-gray-700">
-                                        {temple.schedule && temple.schedule.length > 0 ? (
-                                            temple.schedule.map((slot: any, index: number) => (
-                                                <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                                    <span className="font-medium">{slot.label ? `${slot.label}:` : ""}</span>
-                                                    <span>{slot.time}</span>
-                                                </div>
-                                            ))
-                                        ) : (
-                                            <div className="text-gray-500 italic py-4">
-                                                Timings will be updated soon.
-                                            </div>
-                                        )}
-                                    </div>
-                                </>
-                            )}
-
-                            {/* Summer Schedule */}
-                            {temple.scheduleSummer && temple.scheduleSummer.length > 0 && (
-                                <div className="mt-6 border-t pt-4">
-                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Summer Schedule</h4>
-                                    <div className="space-y-4 text-gray-700">
-                                        {temple.scheduleSummer.map((slot: any, index: number) => (
-                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                                <span className="font-medium">{slot.label}:</span>
-                                                <span>{slot.time}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Winter Schedule */}
-                            {temple.scheduleWinter && temple.scheduleWinter.length > 0 && (
-                                <div className="mt-6 border-t pt-4">
-                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Winter Schedule</h4>
-                                    <div className="space-y-4 text-gray-700">
-                                        {temple.scheduleWinter.map((slot: any, index: number) => (
-                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                                <span className="font-medium">{slot.label}:</span>
-                                                <span>{slot.time}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-
-                            {temple.scheduleNote && (
-                                <div className="flex items-start gap-2 mt-6 text-gray-700 text-lg italic">
-                                    <AlarmClock className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
-                                    <p>{temple.scheduleNote}</p>
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Right Column - Map/Image */}
-                        <div className="flex flex-col items-center">
-                            <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
-                                <img
-                                    src={slug?.includes('bhimashankar') ? "/images/bhimashankar_map.png" : (temple.mapImage || "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80")}
-                                    alt={`${temple.name} Map Image`}
-                                    onError={(e) => {
-                                        if (slug?.includes('bhimashankar')) return; // Don't replace if it's our custom local image
-                                        (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80";
-                                    }}
-                                    className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
-                                />
-                                <div className="absolute top-2 right-2 pointer-events-none">
-                                    <span className="bg-white/90 px-2 py-0.5 rounded text-[10px] font-bold text-amber-900 shadow-sm border border-amber-200">Map</span>
-                                </div>
-                            </div>
-                            <a
-                                href={temple.googleMapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(temple.name + " " + temple.location)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 text-orange-500 font-bold hover:underline"
-                            >
-                                View on Google Maps
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Darshan Options Section (New) */}
-                {temple.darshanOptions && temple.darshanOptions.length > 0 && (
-                    <section id="Options" className="scroll-mt-32">
-                        <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                            <Star className="w-8 h-8" />
-                            {temple.darshanOptionsTitle || "Available Darshan Options"}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {temple.darshanOptions.map((option: any, idx: number) => (
-                                <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
-                                    <h3 className="font-bold text-xl text-gray-900 mb-3">{option.title}</h3>
-                                    <LinkifiedText text={option.description} className="text-gray-600 mb-4" />
-                                    {option.price && (
-                                        <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
-                                            {option.price}
-                                        </div>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                )}
 
                 {/* Live Darshan Section */}
                 {liveChannels.find(channel => slug?.includes(channel.slug)) && (
@@ -647,10 +662,10 @@ const DarshanBookingPage = () => {
                 </section>
 
                 {/* What We Provide Section */}
-                <section id="What We Provide" className="scroll-mt-32">
+                <section id="What Naman Darshan Provides" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
                         <HandHeart className="w-8 h-8" />
-                        {temple.services?.title || "What Naman Darshan Provides"}
+                        What Naman Darshan Provides
                     </h2>
                     {temple.services?.description && (
                         <p className="text-lg text-gray-700 mb-8 w-full">
@@ -732,26 +747,7 @@ const DarshanBookingPage = () => {
 
 
 
-                {/* Guidelines Section */}
-                {temple.guidelines && temple.guidelines.length > 0 && (
-                    <section id="Guidelines" className="scroll-mt-32">
-                        <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                            <CheckCircle2 className="w-8 h-8" />
-                            {temple.guidelinesTitle || "Important Guidelines"}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {temple.guidelines.map((guide: any, idx: number) => (
-                                <div key={idx} className="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-orange-200 transition-colors">
-                                    <h3 className="font-bold text-lg text-gray-900 mb-3 flex items-start gap-2">
-                                        <span className="text-orange-500 mt-1">✓</span>
-                                        {guide.title}
-                                    </h3>
-                                    <LinkifiedText text={guide.description} className="text-gray-600 text-sm leading-relaxed pl-6" />
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                )}
+
 
 
 

@@ -103,6 +103,8 @@ const NewsDetail = React.lazy(() => import("./pages/NewsEvents/NewsDetail"));
 const Gallery = React.lazy(() => import("./pages/Gallery"));
 const TermsConditions = React.lazy(() => import("./pages/TermsConditions"));
 const PrivacyPolicy = React.lazy(() => import("./pages/PrivacyPolicy"));
+const Disclaimer = React.lazy(() => import("./pages/Disclaimer"));
+
 
 // Blog Routes
 const KedarnathBlog = React.lazy(() => import("./pages/Blogs/KedarnathBlog"));
@@ -731,6 +733,10 @@ const App = () => {
                         <Route
                           path="/privacy-policy"
                           element={<PrivacyPolicy />}
+                        />
+                        <Route
+                          path="/disclaimer"
+                          element={<Disclaimer />}
                         />
                         <Route
                           path="/crm"
