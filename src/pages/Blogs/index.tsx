@@ -52,7 +52,7 @@ const Blogs = () => {
     const [dynamicBlogs, setDynamicBlogs] = useState<any[]>([]);
 
     useEffect(() => {
-        fetch(getApiUrl('/api/blogs'))
+        fetch(getApiUrl('/api/blogs?limit=1000'))
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
