@@ -11,8 +11,8 @@ import { getApiUrl } from "@/utils/api";
 
 const sidebarLinks = [
     {
-        title: "Book a Darshan",
-        description: "VIP & Special Entry",
+        title: "Get Darshan Assistance",
+        description: "Guided & Seamless Entry",
         icon: <UserCheck className="w-5 h-5" />,
         link: "/darshan",
         color: "bg-blue-50 text-blue-600 hover:bg-blue-100"

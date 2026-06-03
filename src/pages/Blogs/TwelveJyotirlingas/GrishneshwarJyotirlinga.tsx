@@ -1413,7 +1413,7 @@ travel guide."
                       {/* Services */}
                       <ul className="space-y-5 max-w-4xl mb-10 sm:mb-12">
                         {[
-                          "Get Assisted Darshan Assistance",
+                          "Request Darshan Assistance Assistance",
                           "Hotel Booking",
                           "Transportation Services",
                           "Temple Pooja Assistance",
@@ -1444,7 +1444,7 @@ travel guide."
 
                         <Link to="/darshan">
                           <button className="w-full sm:w-auto bg-white hover:bg-orange-50 text-orange-700 font-bold py-3 px-7 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-3">
-                            Book Get Assisted Darshan
+                            Request Darshan Assistance
                             <ArrowRight className="w-5 h-5" />
                           </button>
                         </Link>

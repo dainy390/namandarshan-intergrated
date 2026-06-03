@@ -61,7 +61,7 @@ const TirupatiBlog = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-amber-100">
-                                                                <h3 className="font-bold text-lg mb-4 text-amber-900 border-b border-amber-100 pb-3">Table of Contents</h3>
+                                <h3 className="font-bold text-lg mb-4 text-amber-900 border-b border-amber-100 pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -167,11 +167,11 @@ const TirupatiBlog = () => {
                                         </p>
                                     </section>
 
-                                    <section id="plan-visit" className="bg-gradient-to-br from-yellow-500 to-amber-600 rounded-2xl p-8 text-white shadow-lg transform hover:scale-[1.01] transition-transform">
-                                        <h3 className="text-3xl font-bold mb-4 flex items-center gap-2">
+                                    <section id="plan-visit" className="bg-[#fff8f0] border-2 border-orange-100 rounded-2xl p-8 shadow-sm">
+                                        <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 text-orange-600">
                                             <span>🙏</span> Govinda! Govinda!
                                         </h3>
-                                        <p className="text-lg mb-6 opacity-90 text-white font-medium">
+                                        <p className="text-base mb-6 text-stone-700 font-medium">
                                             The spiritual vibration at Tirumala is potent. Let Naman Darshan handle your SED tickets, accommodation, and travel comfort so you can focus entirely on the Lord.
                                         </p>
                                         <div className="flex flex-col sm:flex-row gap-3">
@@ -196,20 +196,20 @@ const TirupatiBlog = () => {
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-amber-100 flex flex-col gap-8">
                                 <div>
-                                <h3 className="font-bold text-lg mb-4 text-amber-900 bg-amber-300 px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-amber-50 rounded-lg transition-colors border-b last:border-0 border-amber-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-amber-900 group-hover:text-amber-600 line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
-                                </div>
+                                    <h3 className="font-bold text-lg mb-4 text-amber-900 bg-amber-300 px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-amber-50 rounded-lg transition-colors border-b last:border-0 border-amber-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-amber-900 group-hover:text-amber-600 line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

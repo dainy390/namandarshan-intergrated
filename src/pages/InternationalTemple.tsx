@@ -178,7 +178,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
             points: [
                 ...(temple.darshanTimings || (temple.schedule && temple.schedule.length > 0) ? [{
                     label: "Darshan Timings",
-                    text: temple.darshanTimings || temple.schedule.map((s: any) => `${s.label}: ${s.time}`).join(", "),
+                    text: temple.darshanTimings || temple.schedule.map((s: any) => `${s.label ? s.label.replace(/:+$/, '') : ''}: ${s.time}`).join(", "),
                     icon: <Clock className="w-5 h-5 text-gray-400" />,
                 }] : []),
                 ...(temple.entryFee ? [{
@@ -208,13 +208,13 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
     // Dynamic Title Logic based on user request
-    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Priority Entry`;
+    let pageTitle = `${temple?.name || "Temple"} Request Darshan Assistance Booking`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Priority Entry";
+        pageTitle = "Ayodhya Ram Mandir Request Darshan Assistance Booking";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Priority Entry Jyotirlinga";
-    } else if (temple?.seoTitle && temple.seoTitle.includes("Booking | Priority Entry")) {
-        pageTitle = temple.seoTitle;
+        pageTitle = "Somnath Temple Request Darshan Assistance Booking Jyotirlinga";
+    } else if (temple?.seoTitle && temple.seoTitle.includes("Booking")) {
+        pageTitle = temple.seoTitle.replace(" | Guided Darshan Assistance", "");
     }
 
     return (
@@ -236,9 +236,9 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                             <span>/</span>
                             <span className="text-primary font-medium">International Temple</span>
                         </nav>
-                        <ShareGuide 
-                            pageTitle={temple.name} 
-                            description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)} 
+                        <ShareGuide
+                            pageTitle={temple.name}
+                            description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)}
                         />
                     </div>
                 </div>
@@ -532,25 +532,25 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
 
                 {/* Final CTA — hidden while BOOKING_GLOBALLY_DISABLED */}
                 {!BOOKING_GLOBALLY_DISABLED && (
-                <section className="py-16 md:py-24 bg-amber-50 border-t border-amber-100 text-center">
-                    <div className="container mx-auto px-4 relative z-10">
-                        <RevealOnScroll>
-                            <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#8B4513] mb-6">
-                                {temple.crowdFreeExperience?.title || "Experience Divine Grace"}
-                            </h2>
-                            <p className="text-xl text-stone-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                                {temple.crowdFreeExperience?.description || `Let ${temple.name} become your spiritual refuge.`}
-                            </p>
-                            <Button
-                                onClick={() => setIsBookingModalOpen(true)}
-                                size="lg"
-                                className="bg-[#d68c45] hover:bg-[#b56b2a] text-white font-bold text-lg md:text-xl px-6 py-4 md:px-12 md:py-8 h-auto whitespace-normal break-words max-w-full rounded-full shadow-2xl transition-all hover:scale-105"
-                            >
-                                {temple.crowdFreeExperience?.ctaText || "Plan Your Visit Now"}
-                            </Button>
-                        </RevealOnScroll>
-                    </div>
-                </section>
+                    <section className="py-16 md:py-24 bg-amber-50 border-t border-amber-100 text-center">
+                        <div className="container mx-auto px-4 relative z-10">
+                            <RevealOnScroll>
+                                <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#8B4513] mb-6">
+                                    {temple.crowdFreeExperience?.title || "Experience Divine Grace"}
+                                </h2>
+                                <p className="text-xl text-stone-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                                    {temple.crowdFreeExperience?.description || `Let ${temple.name} become your spiritual refuge.`}
+                                </p>
+                                <Button
+                                    onClick={() => setIsBookingModalOpen(true)}
+                                    size="lg"
+                                    className="bg-[#d68c45] hover:bg-[#b56b2a] text-white font-bold text-lg md:text-xl px-6 py-4 md:px-12 md:py-8 h-auto whitespace-normal break-words max-w-full rounded-full shadow-2xl transition-all hover:scale-105"
+                                >
+                                    {temple.crowdFreeExperience?.ctaText || "Plan Your Visit Now"}
+                                </Button>
+                            </RevealOnScroll>
+                        </div>
+                    </section>
                 )}
 
 

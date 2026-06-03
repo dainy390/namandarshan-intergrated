@@ -25,6 +25,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import LinkifiedText from "@/components/common/LinkifiedText";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import { liveChannels } from "@/data/liveDarshanData";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -74,11 +75,58 @@ const DarshanBookingPage = () => {
         setActiveTab(sectionId);
         const element = document.getElementById(sectionId);
         if (element) {
-            const yOffset = -140; // Adjust for sticky header + nav
+            const headerHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 140;
+            const yOffset = -(headerHeight + 56); // Dynamic header height + tab nav height
             const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
             window.scrollTo({ top: y, behavior: 'smooth' });
         }
     };
+
+    // Smoothly scroll active tab into view in the tab navigation bar
+    useEffect(() => {
+        const activeTabElement = document.querySelector(`[data-tab="${activeTab}"]`);
+        if (activeTabElement) {
+            activeTabElement.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "center"
+            });
+        }
+    }, [activeTab]);
+
+    // Scrollspy logic to update active tab based on scroll position
+    useEffect(() => {
+        if (loading || !temple) return;
+
+        const sections = ["About", "Timings", "Types of Darshan", "Why Us", "What Naman Darshan Provides", "Reviews", "Info & FAQs"];
+        const observerOptions = {
+            root: null,
+            rootMargin: "-200px 0px -40% 0px",
+            threshold: 0,
+        };
+
+        const observerCallback = (entries: IntersectionObserverEntry[]) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveTab(entry.target.id);
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+        const timeoutId = setTimeout(() => {
+            sections.forEach((sectionId) => {
+                const element = document.getElementById(sectionId);
+                if (element) observer.observe(element);
+            });
+        }, 500);
+
+        return () => {
+            clearTimeout(timeoutId);
+            observer.disconnect();
+        };
+    }, [loading, temple]);
 
     useEffect(() => {
         if (!slug) return;
@@ -123,11 +171,11 @@ const DarshanBookingPage = () => {
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
     // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
-    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Priority Entry`;
+    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Priority Entry";
+        pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Priority Entry Jyotirlinga";
+        pageTitle = "Somnath Temple Darshan Assistance Jyotirlinga";
     }
 
     return (
@@ -135,7 +183,7 @@ const DarshanBookingPage = () => {
             <SEO
                 title={pageTitle}
                 description={fixCase(temple?.seoDescription) || `${(fixCase(temple?.description) || "").substring(0, 150)}...`}
-                keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
+                keywords={temple?.seoKeywords || ["Darshan Assistance", temple?.name || "Temple", temple?.location || "India", "Temple Darshan Guide", "Online Assistance"]}
                 image={temple?.image || ""}
             />
             {temple?.structuredData && (
@@ -237,7 +285,10 @@ const DarshanBookingPage = () => {
             </Dialog>
 
             {/* New Hero Section */}
-            <div className="container mx-auto px-6 md:px-16 pt-32 md:pt-48 pb-8">
+            <div
+                className="container mx-auto px-6 md:px-16 pb-8"
+                style={{ paddingTop: "calc(var(--header-height, 140px) + 24px)" }}
+            >
                 {/* Breadcrumb and Share */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -309,27 +360,41 @@ const DarshanBookingPage = () => {
                             Plan your darshan in advance.
                         </p>
 
-                        <Button
-                            className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                            onClick={handleOpen}
-                        >
-                            {temple.ctaText || "Book Now"}
-                        </Button>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <Button
+                                className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                onClick={handleOpen}
+                            >
+                                Request Darshan Assistance
+                            </Button>
+                            <Link to="/yatra" className="w-full md:w-auto">
+                                <Button
+                                    className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                >
+                                    Book Full Package
+                                </Button>
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </div>
 
             {/* Tab Navigation */}
-            <div className="sticky top-0 z-10 bg-white border-b shadow-sm">
-                <div className="container mx-auto px-6 md:px-16">
-                    <div className="flex items-center justify-center gap-8 overflow-x-auto py-4">
-                        {["About", "Timings", "What We Provide", "Why Us", "Reviews", "Info & FAQs"].map((tab) => (
+            <div
+                className="sticky z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-4"
+                style={{ top: "var(--header-height, 140px)" }}
+            >
+                <div className="container mx-auto px-4 max-w-7xl">
+                    <div className="flex justify-between items-center text-sm font-bold text-stone-500 overflow-x-auto whitespace-nowrap gap-6 no-scrollbar pt-3">
+                        {["About", "Timings", "Types of Darshan", "Why Us", "What Naman Darshan Provides", "Reviews", "Info & FAQs"].map((tab) => (
                             <button
                                 key={tab}
-                                className={`text-sm md:text-base font-bold whitespace-nowrap pb-1 border-b-2 transition-all ${activeTab === tab
-                                    ? "text-saffron border-saffron"
-                                    : "text-gray-600 border-transparent hover:text-saffron"
-                                    }`}
+                                data-tab={tab}
+                                className={`transition-all duration-200 flex-shrink-0 pb-3 border-b-2 cursor-pointer ${
+                                    activeTab === tab
+                                        ? "text-saffron border-saffron font-extrabold"
+                                        : "text-stone-500 border-transparent hover:text-saffron"
+                                }`}
                                 onClick={() => scrollToSection(tab)}
                             >
                                 {tab}
@@ -340,7 +405,7 @@ const DarshanBookingPage = () => {
             </div>
 
             {/* Content Sections */}
-            <main className="flex-grow container mx-auto px-6 md:px-16 py-8 md:py-16 space-y-12 md:space-y-24">
+            <main className="flex-grow container mx-auto px-6 md:px-16 pt-2 md:pt-4 pb-8 md:pb-16 space-y-12 md:space-y-24">
 
                 {/* About Section */}
                 <section id="About" className="scroll-mt-32">
@@ -354,8 +419,145 @@ const DarshanBookingPage = () => {
                             <LinkifiedText text={temple.historyArchitectureDesc} className="whitespace-pre-line" />
                         )}
 
+                        {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
+                        <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
+                            <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
+                                Looking for VIP Darshan at {temple.name}?
+                            </h3>
+                            <p className="mb-4">
+                                Many devotees search for VIP Darshan or Special Darshan at {temple.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
+                            </p>
+                            <p>
+                                <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
+                            </p>
+                        </div>
                     </div>
                 </section>
+
+                {/* Timings Section */}
+                <section id="Timings" className="scroll-mt-32">
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
+                        <Clock className="w-8 h-8" />
+                        Darshan & Seva Timings
+                    </h2>
+
+                    {temple.scheduleDescription && (
+                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
+                    )}
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        {/* Left Column - Schedule */}
+                        <div>
+                            {/* Default Schedule - Only show if no seasonal schedule exists */}
+                            {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
+                                <>
+                                    <h3 className="font-bold text-xl text-gray-805 mb-6">{temple.name} Darshan Timing</h3>
+                                    <div className="space-y-4 text-gray-700">
+                                        {temple.schedule && temple.schedule.length > 0 ? (
+                                            temple.schedule.map((slot: any, index: number) => (
+                                                <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                    <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
+                                                    <span>{slot.time}</span>
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <div className="text-gray-500 italic py-4">
+                                                Timings will be updated soon.
+                                            </div>
+                                        )}
+                                    </div>
+                                </>
+                            )}
+
+                            {/* Summer Schedule */}
+                            {temple.scheduleSummer && temple.scheduleSummer.length > 0 && (
+                                <div className="mt-6 border-t pt-4">
+                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Summer Schedule</h4>
+                                    <div className="space-y-4 text-gray-700">
+                                        {temple.scheduleSummer.map((slot: any, index: number) => (
+                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
+                                                <span>{slot.time}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Winter Schedule */}
+                            {temple.scheduleWinter && temple.scheduleWinter.length > 0 && (
+                                <div className="mt-6 border-t pt-4">
+                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Winter Schedule</h4>
+                                    <div className="space-y-4 text-gray-700">
+                                        {temple.scheduleWinter.map((slot: any, index: number) => (
+                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                <span className="font-medium">{slot.label ? `${slot.label.replace(/:+$/, '')}:` : ""}</span>
+                                                <span>{slot.time}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+
+                            {temple.scheduleNote && (
+                                <div className="flex items-start gap-2 mt-6 text-gray-700 text-lg italic">
+                                    <AlarmClock className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
+                                    <p>{temple.scheduleNote}</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Right Column - Map/Image */}
+                        <div className="flex flex-col items-center">
+                            <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
+                                <img
+                                    src={slug?.includes('bhimashankar') ? "/images/bhimashankar_map.png" : (temple.mapImage || "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80")}
+                                    alt={`${temple.name} Map Image`}
+                                    onError={(e) => {
+                                        if (slug?.includes('bhimashankar')) return; // Don't replace if it's our custom local image
+                                        (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80";
+                                    }}
+                                    className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
+                                />
+                                <div className="absolute top-2 right-2 pointer-events-none">
+                                    <span className="bg-white/90 px-2 py-0.5 rounded text-[10px] font-bold text-amber-900 shadow-sm border border-amber-200">Map</span>
+                                </div>
+                            </div>
+                            <a
+                                href={temple.googleMapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(temple.name + " " + temple.location)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-4 text-orange-500 font-bold hover:underline"
+                            >
+                                View on Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Types of Darshan Section */}
+                {temple.darshanOptions && temple.darshanOptions.length > 0 && (
+                    <section id="Types of Darshan" className="scroll-mt-32">
+                        <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
+                            <Star className="w-8 h-8" />
+                            Types of Darshan
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {temple.darshanOptions.map((option: any, idx: number) => (
+                                <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
+                                    <h3 className="font-bold text-xl text-gray-900 mb-3">{option.title}</h3>
+                                    <LinkifiedText text={option.description} className="text-gray-600 mb-4" />
+                                    {option.price && (
+                                        <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
+                                            {option.price}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
 
                 {/* Trust Points Section (New) */}
@@ -413,146 +615,28 @@ const DarshanBookingPage = () => {
                 )}
 
 
-                {/* Timings Section */}
-                <section id="Timings" className="scroll-mt-32">
-                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
-                        <Clock className="w-8 h-8" />
-                        {temple.scheduleSectionTitle || "Darshan & Seva Timings"}
-                    </h2>
 
-                    {temple.scheduleDescription && (
-                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
-                    )}
-
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                        {/* Left Column - Schedule */}
-                        <div>
-                            {/* Default Schedule - Only show if no seasonal schedule exists */}
-                            {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
-                                <>
-                                    <h3 className="font-bold text-xl text-gray-800 mb-6">{temple.name} Darshan Timing</h3>
-                                    <div className="space-y-4 text-gray-700">
-                                        {temple.schedule && temple.schedule.length > 0 ? (
-                                            temple.schedule.map((slot: any, index: number) => (
-                                                <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                                    <span className="font-medium">{slot.label ? `${slot.label}:` : ""}</span>
-                                                    <span>{slot.time}</span>
-                                                </div>
-                                            ))
-                                        ) : (
-                                            <div className="text-gray-500 italic py-4">
-                                                Timings will be updated soon.
-                                            </div>
-                                        )}
-                                    </div>
-                                </>
-                            )}
-
-                            {/* Summer Schedule */}
-                            {temple.scheduleSummer && temple.scheduleSummer.length > 0 && (
-                                <div className="mt-6 border-t pt-4">
-                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Summer Schedule</h4>
-                                    <div className="space-y-4 text-gray-700">
-                                        {temple.scheduleSummer.map((slot: any, index: number) => (
-                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                                <span className="font-medium">{slot.label}:</span>
-                                                <span>{slot.time}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Winter Schedule */}
-                            {temple.scheduleWinter && temple.scheduleWinter.length > 0 && (
-                                <div className="mt-6 border-t pt-4">
-                                    <h4 className="font-semibold text-gray-800 mb-3 text-lg">Winter Schedule</h4>
-                                    <div className="space-y-4 text-gray-700">
-                                        {temple.scheduleWinter.map((slot: any, index: number) => (
-                                            <div key={index} className="flex justify-between py-2 border-b border-dashed border-gray-200">
-                                                <span className="font-medium">{slot.label}:</span>
-                                                <span>{slot.time}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-
-                            {temple.scheduleNote && (
-                                <div className="flex items-start gap-2 mt-6 text-gray-700 text-lg italic">
-                                    <AlarmClock className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
-                                    <p>{temple.scheduleNote}</p>
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Right Column - Map/Image */}
-                        <div className="flex flex-col items-center">
-                            <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
-                                <img
-                                    src={temple.mapImage || "https://t4.ftcdn.net/jpg/04/14/66/60/360_F_414666045_L7y5u0b1h1d3b0b1h1d3b0b1h1d3b0b1.jpg"} // Use dynamic or placeholder
-                                    alt={`${temple.name} Map Image`}
-                                    className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
-                                />
-                                <div className="absolute top-2 right-2 pointer-events-none">
-                                    <span className="bg-white/90 px-2 py-0.5 rounded text-[10px] font-bold text-amber-900 shadow-sm border border-amber-200">Map</span>
-                                </div>
+                {/* Live Darshan Section */}
+                {liveChannels.find(channel => slug?.includes(channel.slug)) && (
+                    <section id="LiveDarshan" className="scroll-mt-32">
+                        <div className="bg-orange-50/50 p-8 rounded-2xl border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div className="space-y-2">
+                                <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 flex items-center gap-3">
+                                    <Video className="w-8 h-8" />
+                                    Watch Live Darshan
+                                </h2>
+                                <p className="text-lg text-gray-700">
+                                    Can't visit in person? Experience the divine presence from anywhere.
+                                </p>
                             </div>
-                            <a
-                                href={temple.googleMapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(temple.name + " " + temple.location)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 text-orange-500 font-bold hover:underline"
-                            >
-                                View on Google Maps
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Darshan Options Section (New) */}
-                {temple.darshanOptions && temple.darshanOptions.length > 0 && (
-                    <section id="Options" className="scroll-mt-32">
-                        <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                            <Star className="w-8 h-8" />
-                            {temple.darshanOptionsTitle || "Available Darshan Options"}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {temple.darshanOptions.map((option: any, idx: number) => (
-                                <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
-                                    <h3 className="font-bold text-xl text-gray-900 mb-3">{option.title}</h3>
-                                    <LinkifiedText text={option.description} className="text-gray-600 mb-4" />
-                                    {option.price && (
-                                        <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
-                                            {option.price}
-                                        </div>
-                                    )}
-                                </div>
-                            ))}
+                            <Link to={`/live-darshan/${liveChannels.find(channel => slug?.includes(channel.slug))?.slug}`}>
+                                <Button className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all h-auto">
+                                    Watch Now
+                                </Button>
+                            </Link>
                         </div>
                     </section>
                 )}
-
-                {/* Live Darshan Section */}
-                <section id="LiveDarshan" className="scroll-mt-32">
-                    <div className="bg-orange-50/50 p-8 rounded-2xl border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6">
-                        <div className="space-y-2">
-                            <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 flex items-center gap-3">
-                                <Video className="w-8 h-8" />
-                                Watch Live Darshan
-                            </h2>
-                            <p className="text-lg text-gray-700">
-                                Can't visit in person? Experience the divine presence from anywhere.
-                            </p>
-                        </div>
-                        <Link to="/live-darshan">
-                            <Button className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all h-auto">
-                                Watch Now
-                            </Button>
-                        </Link>
-                    </div>
-                </section>
 
 
                 {/* Why Us Section */}
@@ -563,7 +647,7 @@ const DarshanBookingPage = () => {
                     </h2>
                     <ul className="space-y-4">
                         {[
-                            "Priority queue guidance",
+                            "Guided entry assistance",
                             "Experienced spiritual coordinators",
                             "Senior & special care help",
                             "Devotee-first service approach",
@@ -578,10 +662,10 @@ const DarshanBookingPage = () => {
                 </section>
 
                 {/* What We Provide Section */}
-                <section id="What We Provide" className="scroll-mt-32">
+                <section id="What Naman Darshan Provides" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
                         <HandHeart className="w-8 h-8" />
-                        {temple.services?.title || "What Naman Darshan Provides"}
+                        What Naman Darshan Provides
                     </h2>
                     {temple.services?.description && (
                         <p className="text-lg text-gray-700 mb-8 w-full">
@@ -589,31 +673,36 @@ const DarshanBookingPage = () => {
                         </p>
                     )}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {/* Dynamic Services Rendering */}
-                        {(temple.services?.items || []).map((item: any, idx: number) => (
-                            <div key={idx} className="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
-                                <div className="mb-4">
-                                    {/* Placeholder Icon */}
-                                    <HandHeart className="w-8 h-8 text-orange-500" />
-                                </div>
-                                <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
-                                <LinkifiedText text={item.description} className="text-gray-600 leading-relaxed text-sm" />
-                            </div>
-                        ))}
-
-
-
-                        {/* Fallback for legacy data if new services are empty */}
-                        {(!temple.services?.items || temple.services.items.length === 0) && [
+                        {[
                             {
                                 title: "Personal Pickup Assistance",
-                                desc: "Pickup from nearby temple points or pre-decided locations.",
-                                icon: <Car className="w-8 h-8 text-orange-500" />
+                                desc: "Pickup from nearby temple points or pre-decided locations."
                             },
-                            // ... keep other items if really needed, or just rely on manual data entry
+                            {
+                                title: "Crowd Management",
+                                desc: "Guidance through the optimal entry gates to reduce waiting time."
+                            },
+                            {
+                                title: "Logistical Support",
+                                desc: "Help with locker facilities for belongings where items are restricted."
+                            },
+                            {
+                                title: "Senior-Friendly Care",
+                                desc: "Priority support ensuring elders reach comfortably with minimal strain."
+                            },
+                            {
+                                title: "Holistic Itinerary Guidance",
+                                desc: "Assistance planning visits to nearby sacred sites and temples."
+                            },
+                            {
+                                title: "Dedicated Darshan Assistance",
+                                desc: "End-to-end coordination from arrival to successful darshan."
+                            }
                         ].map((item, idx) => (
                             <div key={idx} className="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
-                                <div className="mb-4">{item.icon}</div>
+                                <div className="mb-4">
+                                    <HandHeart className="w-8 h-8 text-orange-500" />
+                                </div>
                                 <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
                                 <p className="text-gray-600 leading-relaxed text-sm">{item.desc}</p>
                             </div>
@@ -626,7 +715,7 @@ const DarshanBookingPage = () => {
                             className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
                             onClick={handleOpen}
                         >
-                            Book Darshan
+                            Request Darshan Assistance
                         </Button>
                     </div>
                 </section>
@@ -658,26 +747,7 @@ const DarshanBookingPage = () => {
 
 
 
-                {/* Guidelines Section */}
-                {temple.guidelines && temple.guidelines.length > 0 && (
-                    <section id="Guidelines" className="scroll-mt-32">
-                        <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                            <CheckCircle2 className="w-8 h-8" />
-                            {temple.guidelinesTitle || "Important Guidelines"}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {temple.guidelines.map((guide: any, idx: number) => (
-                                <div key={idx} className="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-orange-200 transition-colors">
-                                    <h3 className="font-bold text-lg text-gray-900 mb-3 flex items-start gap-2">
-                                        <span className="text-orange-500 mt-1">✓</span>
-                                        {guide.title}
-                                    </h3>
-                                    <LinkifiedText text={guide.description} className="text-gray-600 text-sm leading-relaxed pl-6" />
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                )}
+
 
 
 
@@ -761,7 +831,7 @@ const DarshanBookingPage = () => {
                             {temple.crowdFreeExperience.ctaText && (
                                 <button
                                     onClick={handleOpen}
-                                    className="mt-6 w-full md:w-auto px-8 py-3 bg-[#7000B5] hover:bg-[#5a0091] text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2 h-auto whitespace-normal break-words"
+                                    className="mt-6 w-full md:w-auto px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2 h-auto whitespace-normal break-words"
                                 >
                                     <span>🕉️</span>
                                     {temple.crowdFreeExperience.ctaText}

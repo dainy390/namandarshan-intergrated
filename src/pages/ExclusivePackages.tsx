@@ -20,7 +20,7 @@ const yatraPackages = [
         image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2070&auto=format&fit=crop",
         duration: "6 Days / 5 Nights",
         location: "Dehradun",
-        description: "Luxury VIP spiritual journey with helicopter transfers and Get Assisted Darshan.",
+        description: "Premium spiritual journey with helicopter transfers and Guided Darshan Assistance.",
         slug: "/char-dham-yatra-helicopter-dehradun"
     },
     {
@@ -102,7 +102,7 @@ const ExclusivePackages = () => {
                         </h1>
                         <p className="text-lg text-stone-600 max-w-2xl mx-auto">
                             Experience the divine with our premium, all-inclusive spiritual journeys.
-                            From Get Assisted Darshan to luxury accommodation, we handle every detail.
+                            From Guided Darshan Assistance to premium accommodation, we handle every detail.
                         </p>
                         <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-8 rounded-full" />
                     </div>

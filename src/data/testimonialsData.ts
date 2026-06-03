@@ -15,7 +15,7 @@ export const testimonials = [
         avatar: "RS",
         image: man1,
         rating: 5,
-        text: "Amazing experience! The Get Assisted Darshan at Ram Mandir was seamless. No waiting in queues, and the prasad was delivered right to my home. Highly recommended!",
+        text: "Amazing experience! The Guided Darshan Assistance at Ram Mandir was seamless. Pandit Ji guided us through every step, and the prasad was delivered right to my home. Highly recommended!",
         temple: "Ram Mandir Darshan",
     },
     {
@@ -25,7 +25,7 @@ export const testimonials = [
         avatar: "PP",
         image: woman1,
         rating: 5,
-        text: "Booked Kedarnath Yatra package for my family. The arrangements were perfect - from helicopter booking to hotel stays. A truly divine experience!",
+        text: "Requested Kedarnath Yatra package for my family. The arrangements were perfect - from helicopter transfer to hotel stays. A truly divine experience!",
         temple: "Kedarnath Yatra",
     },
     {
@@ -45,7 +45,7 @@ export const testimonials = [
         avatar: "SV",
         image: woman2,
         rating: 5,
-        text: "Kashi Vishwanath Darshan was a dream come true. The guide was knowledgeable and the VIP access saved us hours. Thank you Naman!",
+        text: "Kashi Vishwanath Darshan was a dream come true. The Pandit Ji was knowledgeable, guided us beautifully, and saved us from confusion. Thank you Naman!",
         temple: "Kashi Vishwanath",
     },
     {
@@ -55,7 +55,7 @@ export const testimonials = [
         avatar: "AS",
         image: man3,
         rating: 4,
-        text: "Great experience booking the Chardham Yatra. Hotels were decent and the driver was very safe. Will definitely book again for my parents.",
+        text: "Great experience with the Chardham Yatra. Hotels were decent and the driver was very safe. Will definitely travel again with Naman for my parents.",
         temple: "Chardham Yatra",
     },
     {

@@ -876,7 +876,7 @@ const Puja = () => {
 
                             <p className="leading-relaxed"><span className="font-bold text-gray-900">5. Real Video and Gotra Names — </span> On completion, we provide a high-quality recorded video of the puja. The recording includes the priest chanting the Sankalp and the gotra/names you provided. For live-streamed pujas, a link or private viewing window is shared at the scheduled time.</p>
 
-                            <p className="leading-relaxed"><span className="font-bold text-gray-900">6. Ticket Bookings — </span> For special temple events or limited darshan slots, we issue digital tickets linked to your booking ID. Tickets are delivered via email and can be shown on arrival or used for priority access where applicable.</p>
+                            <p className="leading-relaxed"><span className="font-bold text-gray-900">6. Ticket Bookings — </span> For special temple events or limited darshan slots, we issue digital tickets linked to your booking ID. Tickets are delivered via email and can be shown on arrival or used for guided entry where applicable.</p>
 
                             <p className="leading-relaxed"><span className="font-bold text-gray-900">7. Shraddha Box Delivery — </span> If you opt for a Shraddha Box, it is prepared with prasad and ritual items blessed during the puja and dispatched to the address you provided. Tracking details are shared after dispatch.</p>
 
@@ -936,7 +936,7 @@ const Puja = () => {
                         <AccordionItem value="item-6">
                             <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>How do ticket bookings work for special events?</span></AccordionTrigger>
                             <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
-                                For special events, digital tickets are issued after payment. Tickets include event time, entry instructions, and your booking ID. Present the ticket on arrival or use it for priority access.
+                                For special events, digital tickets are issued after payment. Tickets include event time, entry instructions, and your booking ID. Present the ticket on arrival or use it for guided entry.
                             </AccordionContent>
                         </AccordionItem>
                     </Accordion>

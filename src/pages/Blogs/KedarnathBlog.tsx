@@ -191,12 +191,12 @@ const KedarnathBlog = () => {
                                         </p>
                                     </section>
 
-                                    <section id="plan-yatra" className="bg-gradient-to-br from-orange-600 to-red-700 rounded-2xl p-8 text-white shadow-lg transform hover:scale-[1.01] transition-transform">
-                                        <h3 className="text-3xl font-bold mb-4 flex items-center gap-2">
+                                    <section id="plan-yatra" className="bg-[#fff8f0] border-2 border-orange-100 rounded-2xl p-8 shadow-sm mt-8">
+                                        <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 text-orange-600">
                                             <span>🕉️</span> Plan Your Divine Yatra
                                         </h3>
-                                        <p className="text-lg mb-6 opacity-90">
-                                            Don't let logistics hinder your devotion. At Naman Darshan, we ensure your journey to the abode of Shiva is comfortable and memorable. From Helicopter tickets to Get Assisted Darshan assistance, we handle it all.
+                                        <p className="text-base mb-6 text-stone-700 font-medium">
+                                            Don't let logistics hinder your devotion. At Naman Darshan, we ensure your journey to the abode of Shiva is comfortable and memorable. From Helicopter transfers to Guided Darshan Assistance, we handle it all.
                                         </p>
                                         <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3 sm:gap-4 w-full">
                                             <Link to="/kedarnath-yatra" className="flex-1">
@@ -211,6 +211,7 @@ const KedarnathBlog = () => {
                                             </Link>
                                         </div>
                                     </section>
+
                                 </div>
                             </div>
 

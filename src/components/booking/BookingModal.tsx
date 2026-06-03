@@ -63,7 +63,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
         }
     }, [isOpen, user, initialRequest]);
 
-    const [legalDialog, setLegalDialog] = useState<"tc" | "privacy" | null>(null);
+    const [legalDialog, setLegalDialog] = useState<"tc" | "privacy" | "disclaimer" | null>(null);
     const [hasReadTC, setHasReadTC] = useState(true);
     const [hasReadPrivacy, setHasReadPrivacy] = useState(true);
 
@@ -235,14 +235,25 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                                                 e.stopPropagation();
                                                 setLegalDialog("tc");
                                             }}
-                                        >Terms & Conditions</span> and <span
+                                        >Terms & Conditions</span>{type === "darshan" ? ", " : " and "}<span
                                             className="text-[#B45309] font-bold hover:underline"
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 e.stopPropagation();
                                                 setLegalDialog("privacy");
                                             }}
-                                        >Privacy Policy</span>.
+                                        >Privacy Policy</span>{type === "darshan" && (
+                                            <>
+                                                {" "}and <span
+                                                    className="text-[#B45309] font-bold hover:underline"
+                                                    onClick={(e) => {
+                                                        e.preventDefault();
+                                                        e.stopPropagation();
+                                                        setLegalDialog("disclaimer");
+                                                    }}
+                                                >Disclaimer</span>
+                                            </>
+                                        )}.
                                     </Label>
                                 </div>
 
@@ -276,7 +287,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                 <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-hidden flex flex-col p-0 rounded-3xl border-none shadow-2xl [&>button]:hidden">
                     <div className="bg-[#B45309] p-6 text-white relative shrink-0">
                         <DialogTitle className="text-2xl font-display font-bold">
-                            {legalDialog === "tc" ? "Terms & Conditions" : "Privacy Policy"}
+                            {legalDialog === "tc" ? "Terms & Conditions" : legalDialog === "privacy" ? "Privacy Policy" : "Disclaimer"}
                         </DialogTitle>
                         <button
                             onClick={() => setLegalDialog(null)}
@@ -298,7 +309,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                                 <h4 className="font-bold text-stone-900">4. Responsibility</h4>
                                 <p>Namandarshan is responsible to complete your darshan but any loss of property or life during the travel or darshan is not the responsibility of Namandarshan.</p>
                             </div>
-                        ) : (
+                        ) : legalDialog === "privacy" ? (
                             <div className="space-y-4">
                                 <p>Naman Darshan understands your concern for privacy and makes sure of protecting the personal information of the customers.</p>
                                 <h4 className="font-bold text-stone-900">Information We Collect:</h4>
@@ -311,6 +322,12 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                                 <p>Information is shared with related service providers, including hotels, or bus services to provide reservation and booking to the customers.</p>
                                 <h4 className="font-bold text-stone-900">Security:</h4>
                                 <p>Sensitive information like Credit/Debit Card Details are mainly collected by the payment gateways and banks and not by Naman Darshan.</p>
+                            </div>
+                        ) : (
+                            <div className="space-y-4">
+                                <p>NamanDarshan provides professional pilgrimage assistance, ritual coordination, and darshan guidance services. Please be advised that NamanDarshan is an independent facilitator and is not affiliated with, nor a representative of, any temple trust or government authority.
+                                    <br /><br />
+                                    We do not offer, sell, or guarantee "VIP Darshan" tickets, priority access, or special entry passes. All darshan access, queue management, and ritual protocols are determined exclusively by the respective temple authorities and are subject to their rules, daily schedules, and real-time availability. Our services are limited to the professional facilitation, logistics, and guidance of your visit. By booking with us, you acknowledge that you are engaging a private service provider for assistance and coordination, not a direct provider of temple entry.</p>
                             </div>
                         )}
                     </div>

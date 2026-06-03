@@ -1,4 +1,4 @@
-export const generateSlug = (name: string, type: 'temple' | 'darshan' | 'puja' | 'chadhava' | 'prasadam'): string => {
+export const generateSlug = (name: string, type: 'temple' | 'darshan' | 'puja' | 'chadhava' | 'prasadam' | 'accommodation'): string => {
     if (!name) return "";
 
     let slug = name.toLowerCase()

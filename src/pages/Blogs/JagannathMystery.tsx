@@ -22,7 +22,7 @@ const JagannathMystery = () => {
     const recentPosts = [
         { title: "The Legend of Kedarnath: The Bull Form", link: "/blog/kedarnath-temple-yatra-history-legend" },
         { title: "Jagannath Puri Yatra Packages", link: "/jagannath-yatra" },
-        { title: "Book Get Assisted Darshan Online", link: "/darshan" }
+        { title: "Book Request Darshan Assistance Online", link: "/darshan" }
     ];
 
     const scrollToSection = (id: string) => {
@@ -34,7 +34,7 @@ const JagannathMystery = () => {
 
     return (
         <div className="min-h-screen bg-slate-50">
-            <SEO 
+            <SEO
                 title="Mysteries of Jagannath Puri: Where Science Bows to Divinity"
                 description="Explore the miraculous mysteries of Jagannath Temple in Puri, from the flag that flies against the wind to the Sudarshan Chakra that always faces you."
                 image="/assets/blogs/jagannath.jpg"
@@ -43,8 +43,8 @@ const JagannathMystery = () => {
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb & Share */}
-                    <BlogBreadcrumb 
-                        pageTitle="Mysteries of Jagannath Puri" 
+                    <BlogBreadcrumb
+                        pageTitle="Mysteries of Jagannath Puri"
                         description="Explore the miraculous mysteries of Jagannath Temple in Puri, where the physical laws of our universe seem to suspend."
                     />
 
@@ -52,7 +52,7 @@ const JagannathMystery = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
-                                                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
+                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -134,7 +134,7 @@ const JagannathMystery = () => {
 
                                     <section id="plan-visit" className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl p-8 text-white">
                                         <h3 className="text-3xl font-bold mb-4">🙏 Witness the Miracles of Puri</h3>
-                                        <p className="text-lg mb-6 opacity-90">Experience the divine energy of the Char Dham of the East. Let us handle your travel and Get Assisted Darshan.</p>
+                                        <p className="text-lg mb-6 opacity-90">Experience the divine energy of the Char Dham of the East. Let us handle your travel and Request Darshan Assistance.</p>
                                         <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
                                             <Link to="/yatra" className="flex-1">
                                                 <Button size="lg" className="w-full bg-white text-purple-700 hover:bg-purple-50 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
@@ -143,7 +143,7 @@ const JagannathMystery = () => {
                                             </Link>
                                             <Link to="/darshan" className="flex-1">
                                                 <Button size="lg" className="w-full bg-stone-900 text-white hover:bg-stone-800 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
-                                                    Book Get Assisted Darshan
+                                                    Request Darshan Assistance
                                                 </Button>
                                             </Link>
                                         </div>
@@ -157,20 +157,20 @@ const JagannathMystery = () => {
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
                                 <div>
-                                <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100"
-                                        >
-                                            <p className="text-sm font-medium text-slate-800 hover:text-primary line-clamp-2">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
-                                </div>
+                                    <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100"
+                                            >
+                                                <p className="text-sm font-medium text-slate-800 hover:text-primary line-clamp-2">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

@@ -20,7 +20,7 @@ const KedarnathLegend = () => {
     const recentPosts = [
         { title: "Mysteries of Jagannath Puri: Science or Miracle?", link: "/blogs/mysteries-of-jagannath-puri" },
         { title: "Char Dham Yatra: Complete Guide", link: "/char-dham-yatra" },
-        { title: "Get Assisted Darshan Services Explained", link: "/darshan" }
+        { title: "Guided Darshan Assistance Services Explained", link: "/darshan" }
     ];
 
     const scrollToSection = (id: string) => {
@@ -42,7 +42,7 @@ const KedarnathLegend = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
-                                                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
+                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -121,11 +121,11 @@ const KedarnathLegend = () => {
 
                                     <section id="plan-yatra" className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white">
                                         <h3 className="text-3xl font-bold mb-4">🙏 Plan Your Kedarnath Yatra</h3>
-                                        <p className="text-lg mb-6 opacity-90">Skip the queues. We handle Get Assisted Darshan, Helicopter bookings, and Premium stays.</p>
+                                        <p className="text-lg mb-6 opacity-90">We handle Guided Darshan Assistance, Helicopter bookings, and Premium stays.</p>
                                         <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
                                             <Link to="/darshan/kedarnath-dham-vipdarshan" className="flex-1">
                                                 <Button size="lg" className="w-full bg-white text-orange-700 hover:bg-orange-50 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
-                                                    Book Get Assisted Darshan
+                                                    Get Guided Assistance
                                                 </Button>
                                             </Link>
                                             <Link to="/kedarnath-yatra" className="flex-1">
@@ -144,20 +144,20 @@ const KedarnathLegend = () => {
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
                                 <div>
-                                <h3 className="font-bold text-lg mb-4 text-white bg-primary px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100"
-                                        >
-                                            <p className="text-sm font-medium text-slate-800 hover:text-primary line-clamp-2">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
-                                </div>
+                                    <h3 className="font-bold text-lg mb-4 text-white bg-primary px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100"
+                                            >
+                                                <p className="text-sm font-medium text-slate-800 hover:text-primary line-clamp-2">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

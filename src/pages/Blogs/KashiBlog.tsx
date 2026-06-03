@@ -41,7 +41,7 @@ const KashiBlog = () => {
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
-                                                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
+                                <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
                                         <button
@@ -123,7 +123,7 @@ const KashiBlog = () => {
                                     <section className="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-2xl p-8 text-white shadow-lg text-center transform hover:scale-[1.01] transition-transform">
                                         <h3 className="text-3xl font-bold mb-4">Experience Divinity in Kashi</h3>
                                         <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-                                            Witness the Ganga Aarti and have a hassle-free Get Assisted Darshan. We handle Hotels, Boat Rides & Local Guidance.
+                                            Witness the Ganga Aarti and have a hassle-free Request Darshan Assistance. We handle Hotels, Boat Rides & Local Guidance.
                                         </p>
                                         <LeadForm triggerText="Plan Kashi Yatra" title="Plan Your Varanasi Trip" source="KashiBlog" />
                                     </section>
@@ -136,20 +136,20 @@ const KashiBlog = () => {
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
                                 <div>
-                                <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-slate-800 group-hover:text-primary line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
-                                </div>
+                                    <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-slate-800 group-hover:text-primary line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

@@ -38,6 +38,7 @@ const Footer = () => {
     { name: "Volunteer", href: "/volunteer" },
     { name: "Privacy Policy", href: "/privacy-policy" },
     { name: "Terms & Conditions", href: "/terms-conditions" },
+    { name: "Disclaimer", href: "/disclaimer" },
   ];
 
   return (
@@ -54,7 +55,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-white/70 leading-relaxed">
-              Experience divine ease with Naman Get Assisted Darshan. Skip the queues and waiting times for a seamless, privileged spiritual journey. Prioritizing tranquility and reverence, we redefine your temple visits for an exclusive encounter with your deity.
+              Experience divine ease with Guided Darshan Assistance from Naman Darshan. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
             </p>
             <div className="flex gap-4">
               <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
@@ -154,7 +155,7 @@ const Footer = () => {
               Copyright 2026 by NAMANDARSHAN (Namandarshan is an alliance of Traininglobe Consultancy Private Limited)
             </p>
             <p className="text-white/50 text-xs text-center max-w-xl">
-              Get Assisted Darshan is only used as a colloquial term for Special Priority Darshan.
+              Guided Darshan Assistance is designed to provide dedicated guide and accompaniment services from local Pandit Jis for temple visits.
             </p>
           </div>
         </div>

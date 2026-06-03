@@ -20,7 +20,7 @@ const NewsEvents = () => {
         {
             title: "Vaishno Devi Yatra",
             date: "Feb 14, 2024",
-            desc: "Embark on the holy trek to Mata Vaishno Devi shrine with complete assistance and Get Assisted Darshan options.",
+            desc: "Embark on the holy trek to Mata Vaishno Devi shrine with complete assistance and Request Darshan Assistance options.",
             link: "#"
         }
     ];

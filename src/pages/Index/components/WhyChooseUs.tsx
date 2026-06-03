@@ -9,8 +9,8 @@ const WhyChooseUs = () => {
     },
     {
       icon: Clock,
-      title: "VIP Queue Skip",
-      description: "Skip long queues with our priority darshan booking system",
+      title: "Sacred Visit Assistance",
+      description: "Make your spiritual journey easier with organized darshan support services.",
     },
     {
       icon: Heart,

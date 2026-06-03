@@ -79,7 +79,7 @@ const LathmarHoliBlog = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Left Sidebar - Table of Contents */}
                         <aside className="lg:col-span-3 hidden lg:block">
-                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
+                            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100">
                                 <h3 className="font-bold text-lg mb-4 text-slate-900 border-b pb-3">Table of Contents</h3>
                                 <nav className="space-y-2">
                                     {tableOfContents.map((item) => (
@@ -256,7 +256,7 @@ const LathmarHoliBlog = () => {
                                             onClick={() => setIsBookingOpen(true)}
                                             className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
                                         >
-                                            Book Darshan / Request Callback
+                                            Request Darshan Assistasnce / Request Callback
                                         </button>
                                     </section>
 

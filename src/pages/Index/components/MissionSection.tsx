@@ -56,7 +56,7 @@ const MissionSection = () => {
                     {/* Content Column */}
                     <div className="space-y-6">
                         <p className="text-lg text-foreground/80 leading-relaxed text-justify">
-                            At Namandarshan, we bridge the gap between devotion and destination. We are dedicated to simplifying India’s spiritual journeys by offering seamless Priority Darshan, authentic Prasadam delivery, and detailed temple insights. We handle the logistics so you can focus entirely on your faith. Whether it is overcoming the barriers of distance or ensuring comfort for the elderly, we make sure the divine is always within your reach. Join our growing family of devotees and experience a pilgrimage that is as peaceful as the destination itself.
+                            At Namandarshan, we bridge the gap between devotion and destination. We are dedicated to simplifying India’s spiritual journeys by offering Guided Darshan Assistance, authentic Prasadam delivery, and detailed temple insights. We handle the logistics so you can focus entirely on your faith. Whether it is overcoming the barriers of distance or ensuring comfort for the elderly, we make sure the divine is always within your reach. Join our growing family of devotees and experience a pilgrimage that is as peaceful as the destination itself.
                         </p>
 
                         <div className="pt-4">

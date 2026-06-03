@@ -29,7 +29,7 @@ const schemas = [
         "name": "Naman Darshan",
         "url": "https://namandarshan.com/",
         "logo": "https://namandarshan.com/assets/naman-3UcdtI2V.webp",
-        "description": "Naman Darshan is India's trusted platform for VIP temple darshan booking, online puja services, prasadam delivery, and spiritual travel packages.",
+        "description": "Naman Darshan is India's trusted platform for Guided Darshan Assistance, online puja services, prasadam delivery, and spiritual travel packages.",
         "telephone": "+9187969 73199",
         "email": "sales_naman@namandarshan.com",
         "sameAs": [
@@ -51,19 +51,19 @@ const schemas = [
       },
       {
         "@type": "Service",
-        "name": "VIP Temple Darshan Booking",
+        "name": "Guided Darshan Assistance",
         "provider": {
           "@type": "Organization",
           "name": "Naman Darshan",
           "url": "https://namandarshan.com/"
         },
-        "description": "Book Get Assisted Darshan at India's most sacred temples including Kashi Vishwanath, Ram Mandir Ayodhya, Tirupati Balaji, Somnath and Mahakaleshwar with priority entry services.",
+        "description": "Experience Guided Darshan Assistance at India's most sacred temples including Kashi Vishwanath, Ram Mandir Ayodhya, Tirupati Balaji, Somnath and Mahakaleshwar with Guided Darshan Assistance services.",
         "areaServed": {
           "@type": "Country",
           "name": "India"
         },
         "serviceType": [
-          "VIP Temple Darshan",
+          "Guided Darshan Assistance",
           "Online Puja Booking",
           "Prasadam Delivery",
           "Pilgrimage Travel Packages"
@@ -86,10 +86,10 @@ const schemas = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is Naman Get Assisted Darshan?",
+        "name": "What is Guided Darshan Assistance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Naman Get Assisted Darshan allows devotees to skip long queues and experience priority entry at major temples across India with a seamless and guided spiritual experience."
+          "text": "Guided Darshan Assistance allows devotees to experience Guided Darshan Assistance at major temples across India with a seamless, personalized, and guided spiritual experience led by a knowledgeable Pandit Ji."
         }
       },
       {
@@ -97,23 +97,23 @@ const schemas = [
         "name": "Why should I choose Namandarshan for my temple visit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Namandarshan provides verified services, priority darshan booking, online puja services, prasadam delivery, and dedicated support to make your spiritual journey smooth and comfortable."
+          "text": "Namandarshan provides verified services, Guided Darshan Assistance, online puja services, prasadam delivery, and dedicated support to make your spiritual journey smooth and comfortable."
         }
       },
       {
         "@type": "Question",
-        "name": "Is the Get Assisted Darshan service suitable for senior citizens?",
+        "name": "Is the Guided Darshan Assistance service suitable for senior citizens?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, Get Assisted Darshan services are especially helpful for senior citizens as they reduce waiting time and provide comfortable access to temple darshan."
+          "text": "Yes, Guided Darshan Assistance services are especially helpful for senior citizens as they provide personalized guidance from a Pandit Ji and ensure comfortable access during temple visits."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I book a Get Assisted Darshan slot?",
+        "name": "How do I request Guided Darshan Assistance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can easily book a Get Assisted Darshan slot through the Namandarshan website by selecting the temple, choosing a suitable date, and completing the online booking process."
+          "text": "You can easily request Guided Darshan Assistance through the Namandarshan website by selecting the temple, choosing a suitable date, and completing the online request process."
         }
       },
       {
@@ -153,9 +153,9 @@ const schemas = [
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "Ram Mandir Get Assisted Darshan Booking",
+    "name": "Ram Mandir Guided Darshan Assistance",
     "image": "https://namandarshan.com/images/ram-mandir-darshan.jpg",
-    "description": "Book Get Assisted Darshan at Ayodhya Ram Mandir with priority entry and guided temple assistance through Naman Darshan.",
+    "description": "Experience Guided Darshan Assistance at Ayodhya Ram Mandir with a dedicated local Pandit Ji through Naman Darshan.",
     "brand": {
       "@type": "Brand",
       "name": "Naman Darshan"
@@ -180,15 +180,15 @@ const Index = () => {
     <div className="min-h-screen">
 
       <SEO
-        title="VIP Temple Darshan Booking in India | Naman Darshan"
-        description="Book VIP temple darshan and online puja for Kashi Vishwanath, Tirupati Balaji, Mahakaleshwar and Ram Mandir with Naman Darshan. Skip queues with priority entry services."
+        title="Guided Darshan Assistance in India | Naman Darshan"
+        description="Experience Guided Darshan Assistance and online puja for Kashi Vishwanath, Tirupati Balaji, Mahakaleshwar and Ram Mandir with Naman Darshan. Connect with a knowledgeable Pandit Ji."
         keywords={[
           "darshan",
-          "Get Assisted Darshan",
-          "priority darshan",
+          "Guided Darshan Assistance",
+          "Pandit Ji guidance",
           "temple booking",
           "online puja",
-          "fast darshan",
+          "Guided Darshan",
           "temple entry pass"
         ]}
         schemas={schemas}

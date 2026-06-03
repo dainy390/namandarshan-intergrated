@@ -140,7 +140,7 @@ const ChardhamBlog = () => {
                                     <section className="bg-gradient-to-br from-indigo-700 to-purple-800 rounded-2xl p-8 text-white shadow-lg text-center transform hover:scale-[1.01] transition-transform">
                                         <h3 className="text-3xl font-bold mb-4">Plan a Safe Chardham Yatra</h3>
                                         <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-                                            We provide Medical Support, Oxygen Cylinders, Comfortable Hotels, and Get Assisted Darshan assistance.
+                                            We provide Medical Support, Oxygen Cylinders, Comfortable Hotels, and Request Darshan Assistance assistance.
                                         </p>
                                         <Link to="/char-dham-yatra">
                                             <Button size="lg" className="w-full sm:w-auto bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-lg h-12 shadow-md">
@@ -157,20 +157,20 @@ const ChardhamBlog = () => {
                         <aside className="lg:col-span-3">
                             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-40 md:top-48 lg:top-52 border border-slate-100 flex flex-col gap-8">
                                 <div>
-                                <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
-                                <div className="space-y-4 mt-6">
-                                    {recentPosts.map((post, index) => (
-                                        <Link
-                                            key={index}
-                                            to={post.link}
-                                            className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
-                                        >
-                                            <p className="text-sm font-medium text-slate-800 group-hover:text-primary line-clamp-2 transition-colors">
-                                                {post.title}
-                                            </p>
-                                        </Link>
-                                    ))}
-                                </div>
+                                    <h3 className="font-bold text-lg mb-4 bg-primary text-white px-4 py-3 -mx-6 -mt-6 rounded-t-xl">Recent Posts</h3>
+                                    <div className="space-y-4 mt-6">
+                                        {recentPosts.map((post, index) => (
+                                            <Link
+                                                key={index}
+                                                to={post.link}
+                                                className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b last:border-0 border-slate-100 group"
+                                            >
+                                                <p className="text-sm font-medium text-slate-800 group-hover:text-primary line-clamp-2 transition-colors">
+                                                    {post.title}
+                                                </p>
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </aside>

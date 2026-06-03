@@ -154,10 +154,10 @@ const ChaitraNavratri2026Blog = () => {
 
                                 {/* Hero Image */}
                                 <div className="relative">
-                                    <img 
-                                        src="/assets/ChaitraNavratri2026.png" 
-                                        alt="Chaitra Navratri 2026 Celebration" 
-                                        className="w-full h-auto" 
+                                    <img
+                                        src="/assets/ChaitraNavratri2026.png"
+                                        alt="Chaitra Navratri 2026 Celebration"
+                                        className="w-full h-auto"
                                     />
                                     <div className="absolute top-4 left-4">
                                         <span className="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
@@ -189,7 +189,7 @@ const ChaitraNavratri2026Blog = () => {
                                         <p className="mb-6">
                                             Following the Hindu Luni-Solar calendar, Chaitra Navratri begins on the Pratipada Tithi of the Chaitra month and continues for nine days. Performing rituals during the correct muhurat is believed to align devotees with powerful cosmic energies.
                                         </p>
-                                        
+
                                         <div className="bg-red-50 rounded-2xl p-6 border border-red-100 mb-8">
                                             <div className="overflow-x-auto">
                                                 <table className="w-full text-left">
@@ -266,7 +266,7 @@ const ChaitraNavratri2026Blog = () => {
                                         <p className="mb-6">
                                             The first day of Navratri begins with the sacred ritual of <strong>Ghatsthapana</strong>. This symbolizes the invocation of Goddess Durga into the household, representing the universe and divine energy.
                                         </p>
-                                        
+
                                         <div className="my-8">
                                             <img src="/assets/Ghatsthapana2026_v2.png" alt="Ghatsthapana Ritual" className="w-full h-auto rounded-2xl shadow-md border border-slate-100" />
                                             <p className="text-sm text-center text-slate-500 mt-2 font-medium italic">Kalash Sthapana — Invoking the Divine Feminine Energy</p>
@@ -514,7 +514,7 @@ const ChaitraNavratri2026Blog = () => {
                                     <p className="text-xs text-slate-300 mb-4 leading-relaxed">Let us organize your Navratri temple visit with expertise and care.</p>
                                     <Link to="/darshan">
                                         <button className="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-bold py-2 rounded-lg transition-all transform hover:scale-105 shadow-md">
-                                            Book Darshan
+                                            Request Darshan Assistasnce
                                         </button>
                                     </Link>
                                 </div>

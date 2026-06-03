@@ -35,7 +35,7 @@ const PinkMoon2026Blog = () => {
                 "Full moon April India timing",
                 "spiritual meaning of full moon",
                 "temple darshan on Purnima",
-                "online darshan booking India"
+                "online darshan assistance India"
             ],
             "datePublished": "2026-03-30",
             "author": {
@@ -101,7 +101,7 @@ const PinkMoon2026Blog = () => {
         <div className="min-h-screen bg-slate-50">
             <SEO
                 title="April Full Moon 2026 (Pink Moon): Date, Time, Spiritual Meaning & Significance"
-                description="Complete guide to April Full Moon 2026 (Pink Moon). Learn about the date, time (IST), spiritual meaning, Chaitra Purnima significance, and temple darshan booking."
+                description="Complete guide to April Full Moon 2026 (Pink Moon). Learn about the date, time (IST), spiritual meaning, Chaitra Purnima significance, and temple darshan assistance."
                 keywords={[
                     "April Full Moon 2026",
                     "Pink Moon 2026 date and time",
@@ -109,7 +109,7 @@ const PinkMoon2026Blog = () => {
                     "Full moon April India timing",
                     "spiritual meaning of full moon",
                     "temple darshan on Purnima",
-                    "online darshan booking India",
+                    "online darshan assistance India",
                     "Purnima vrat significance",
                     "April moon phases 2026",
                     "Hindu festivals April 2026"
@@ -160,10 +160,10 @@ const PinkMoon2026Blog = () => {
 
                                 {/* Hero Image content */}
                                 <div className="relative group overflow-hidden">
-                                    <img 
-                                        src="/assets/PinkMoon2026_Main.png" 
-                                        alt="April Full Moon 2026 Pink Moon" 
-                                        className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700" 
+                                    <img
+                                        src="/assets/PinkMoon2026_Main.png"
+                                        alt="April Full Moon 2026 Pink Moon"
+                                        className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
                                     />
                                     <div className="absolute top-6 left-6">
                                         <span className="bg-orange-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-xl">
@@ -281,7 +281,7 @@ const PinkMoon2026Blog = () => {
                                             <BookOpen className="w-8 h-8 text-orange-500" /> Importance in Hindu Tradition (Chaitra Purnima 2026)
                                         </h2>
                                         <p className="mb-6">In India, this Full Moon coincides with <strong>Chaitra Purnima</strong>, an important spiritual day.</p>
-                                        
+
                                         <div className="bg-orange-50 rounded-2xl p-8 border border-orange-100 shadow-inner">
                                             <h3 className="text-xl font-bold text-orange-900 mb-4">Key Significance:</h3>
                                             <ul className="space-y-4">
@@ -311,7 +311,7 @@ const PinkMoon2026Blog = () => {
                                                 </ul>
                                             </div>
                                             <div className="flex flex-col justify-center items-center p-6 bg-gradient-to-br from-orange-500 to-red-600 text-white rounded-2xl shadow-lg">
-                                                <p className="text-sm italic font-medium opacity-90 text-center">"This makes it a highly auspicious day for temple visits and puja bookings."</p>
+                                                <p className="text-sm italic font-medium opacity-90 text-center">"This makes it a highly auspicious day for temple visits and puja services."</p>
                                             </div>
                                         </div>
                                     </section>
@@ -320,10 +320,10 @@ const PinkMoon2026Blog = () => {
 
                                     {/* Requested placement of secondary image */}
                                     <div className="my-10 group overflow-hidden rounded-2xl shadow-lg">
-                                        <img 
-                                            src="/assets/PinkMoon2026_Secondary.png" 
-                                            alt="April Full Moon Astronomical Details" 
-                                            className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700" 
+                                        <img
+                                            src="/assets/PinkMoon2026_Secondary.png"
+                                            alt="April Full Moon Astronomical Details"
+                                            className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
                                         />
                                         <p className="text-sm text-center text-slate-400 mt-4 italic font-medium">Celestial Dynamics of the 2026 Pink Moon</p>
                                     </div>
@@ -399,7 +399,7 @@ const PinkMoon2026Blog = () => {
                                         <div className="bg-red-50 p-6 rounded-2xl border border-red-100 flex items-start gap-4 mt-8">
                                             <Info className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
                                             <p className="text-red-900 font-medium leading-relaxed">
-                                                Temples are often extremely crowded during Purnima. This is where online darshan booking platforms like <strong>Naman Darshan</strong> become extremely useful.
+                                                Temples are often extremely crowded during Purnima. This is where online darshan assistance platforms like <strong>Naman Darshan</strong> become extremely useful.
                                             </p>
                                         </div>
                                     </section>
@@ -411,8 +411,8 @@ const PinkMoon2026Blog = () => {
                                         </h2>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10 mb-10">
                                             {[
-                                                "Book temple darshan online",
-                                                "Schedule special pujas",
+                                                "Get guided temple darshan assistance",
+                                                "Schedule sacred pujas",
                                                 "Offer prasad and chadhava",
                                                 "Avoid long queues & crowds"
                                             ].map((item, idx) => (
@@ -498,7 +498,7 @@ const PinkMoon2026Blog = () => {
                                                 { q: "What is the significance of April Full Moon in India?", a: "It coincides with Chaitra Purnima, a sacred day for fasting, puja, and temple visits." },
                                                 { q: "Which zodiac sign is the April Full Moon in 2026?", a: "Astronomically, it is in Virgo, while astrologically it is considered in Libra." },
                                                 { q: "Why is this Full Moon important for festivals?", a: "It is the Paschal Full Moon, which determines the date of Easter." },
-                                                { q: "Can I book temple darshan on Purnima online?", a: "Yes, platforms like Naman Darshan allow easy online darshan and puja booking to avoid crowds." }
+                                                { q: "Can I book temple darshan on Purnima online?", a: "Yes, platforms like Naman Darshan allow easy guided darshan and puja assistance to avoid crowds." }
                                             ].map((faq, i) => (
                                                 <div key={i} className="group p-6 bg-white border border-slate-100 rounded-2xl shadow-sm hover:shadow-md transition-all hover:bg-orange-50/20">
                                                     <h3 className="font-bold text-slate-800 mb-2">{faq.q}</h3>
@@ -539,10 +539,10 @@ const PinkMoon2026Blog = () => {
                                 <div className="bg-slate-900 rounded-2xl p-8 text-white text-center shadow-2xl relative overflow-hidden group">
                                     <div className="absolute top-0 right-0 -mr-12 -mt-12 w-32 h-32 bg-orange-500 opacity-20 rounded-full transform rotate-12 transition-transform group-hover:scale-150 duration-700" />
                                     <h4 className="font-display font-bold text-xl mb-4 italic tracking-tight">Avoid Purnima Rush?</h4>
-                                    <p className="text-xs text-slate-400 mb-8 leading-relaxed font-medium">Secure your VIP entry and special rituals before they book out.</p>
+                                    <p className="text-xs text-slate-400 mb-8 leading-relaxed font-medium">Secure your guided darshan and sacred rituals in advance.</p>
                                     <Link to="/darshan">
                                         <button className="w-full bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold py-4 rounded-xl transition-all transform hover:scale-105 hover:shadow-xl shadow-orange-500/20 active:scale-95 duration-200 uppercase tracking-widest">
-                                            Book Darshan
+                                            Request Darshan Assistance
                                         </button>
                                     </Link>
                                 </div>

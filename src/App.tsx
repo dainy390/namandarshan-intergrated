@@ -103,6 +103,8 @@ const NewsDetail = React.lazy(() => import("./pages/NewsEvents/NewsDetail"));
 const Gallery = React.lazy(() => import("./pages/Gallery"));
 const TermsConditions = React.lazy(() => import("./pages/TermsConditions"));
 const PrivacyPolicy = React.lazy(() => import("./pages/PrivacyPolicy"));
+const Disclaimer = React.lazy(() => import("./pages/Disclaimer"));
+
 
 // Blog Routes
 const KedarnathBlog = React.lazy(() => import("./pages/Blogs/KedarnathBlog"));
@@ -255,8 +257,9 @@ const VaidyanathJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"),
 );
 const OmkareshwarJyotirling = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"))
-// const Accommodation = React.lazy(() => import("./pages/Accommodation"));
-// const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/AccommodationLanding"));
+const Accommodation = React.lazy(() => import("./pages/Accommodation"));
+const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/AccommodationLanding"));
+const AccommodationDetails = React.lazy(() => import("./pages/Accommodation/AccommodationDetails"));
 const queryClient = new QueryClient();
 
 
@@ -412,9 +415,51 @@ const App = () => {
                           path="/chadhava/:slug"
                           element={<ChadhavaDetails />}
                         />
-                        {/* <Route
-                          path="/accommodation/:slug"
+                        {/* Standalone detail pages */}
+                        <Route
+                          path="/accommodation/dharamshala/:temple_name/:dharamshala_name"
+                          element={<AccommodationDetails />}
+                        />
+                        <Route
+                          path="/accommodation/hotel/:temple_name/:dharamshala_name"
+                          element={<AccommodationDetails />}
+                        />
+                        <Route
+                          path="/accommodation/ashram/:temple_name/:dharamshala_name"
+                          element={<AccommodationDetails />}
+                        />
+
+                        <Route
+                          path="/accommodation/:category/detail/:dharamshala_name"
+                          element={<AccommodationDetails />}
+                        />
+
+                        {/* Stays listing by city/temple pages */}
+                        <Route
+                          path="/accommodation/dharamshala/:slug"
                           element={<Accommodation />}
+                        />
+                        <Route
+                          path="/accommodation/hotel/:slug"
+                          element={<Accommodation />}
+                        />
+                        <Route
+                          path="/accommodation/ashram/:slug"
+                          element={<Accommodation />}
+                        />
+
+                        {/* Stays category landing pages */}
+                        <Route
+                          path="/accommodation/dharamshala"
+                          element={<AccommodationLanding />}
+                        />
+                        <Route
+                          path="/accommodation/hotel"
+                          element={<AccommodationLanding />}
+                        />
+                        <Route
+                          path="/accommodation/ashram"
+                          element={<AccommodationLanding />}
                         />
                         <Route
                           path="/accommodation"
@@ -423,7 +468,7 @@ const App = () => {
                         <Route
                           path="/dharamshala"
                           element={<AccommodationLanding />}
-                        /> */}
+                        />
                         <Route path="/astro-naman" element={<Astro />} />
                         <Route
                           path="/astro/:tab?"
@@ -688,6 +733,10 @@ const App = () => {
                         <Route
                           path="/privacy-policy"
                           element={<PrivacyPolicy />}
+                        />
+                        <Route
+                          path="/disclaimer"
+                          element={<Disclaimer />}
                         />
                         <Route
                           path="/crm"

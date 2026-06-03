@@ -101,6 +101,9 @@ const TermsConditions = () => {
                         <p>
                             Due to Banking Procedures, Refund in credit cards may take a duration of 72 hours while it may take 7 days in case of net banking transactions
                         </p>
+                        <p>
+                            As a guided darshan facilitation service provider, Naman Darshan is not responsible for cancellations, delays, or disruptions arising from decisions of temple authorities, administrative restrictions, adverse weather conditions, natural calamities, security concerns, or any other circumstances beyond our control. In such cases, any eligible refund will be processed after deduction of applicable platform and service fees.
+                        </p>
 
                         <h3 className="text-xl font-bold mt-8 mb-4 text-stone-900">9. Refunds in cases where Hotel is declared as Insolvent or Bankrupt</h3>
                         <p>

@@ -6,12 +6,12 @@ const DarshanSection: React.FC = () => {
     const { temple, fixCase } = useOutletContext<{ temple: any; fixCase: (t: string) => string }>();
     return (
         <div className="space-y-12 md:space-y-24">
-            {/* Darshan Options Section */}
+            {/* Types of Darshan Section */}
             {temple.darshanOptions && temple.darshanOptions.length > 0 && (
-                <section id="Darshan" className="scroll-mt-32">
+                <section id="Types of Darshan" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
                         <Star className="w-8 h-8" />
-                        {temple.darshanOptionsTitle || "Available Darshan Options"}
+                        Types of Darshan
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {temple.darshanOptions.map((option: any, idx: number) => (
@@ -54,26 +54,7 @@ const DarshanSection: React.FC = () => {
                 </section>
             )}
 
-            {/* Guidelines Section */}
-            {temple.guidelines && temple.guidelines.length > 0 && (
-                <section id="Guidelines" className="scroll-mt-32">
-                    <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                        <CheckCircle2 className="w-8 h-8" />
-                        {temple.guidelinesTitle || "Important Guidelines"}
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {temple.guidelines.map((guide: any, idx: number) => (
-                            <div key={idx} className="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-orange-200 transition-colors">
-                                <h3 className="font-bold text-lg text-gray-900 mb-3 flex items-start gap-2">
-                                    <span className="text-orange-500 mt-1">✓</span>
-                                    {fixCase(guide.title)}
-                                </h3>
-                                <LinkifiedText text={fixCase(guide.description)} className="text-gray-600 text-sm leading-relaxed pl-6" />
-                            </div>
-                        ))}
-                    </div>
-                </section>
-            )}
+
         </div>
     );
 };

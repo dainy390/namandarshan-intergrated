@@ -762,7 +762,7 @@ const NageshwarJyotirlinga = () => {
 
                         <ul className="space-y-3">
                           {[
-                            "Get Assisted Darshan Assistance",
+                            "Request Darshan Assistance Assistance",
                             "Jyotirlinga Tour Packages",
                             "Hotel Booking",
                             "Transportation Services",
@@ -780,7 +780,7 @@ const NageshwarJyotirlinga = () => {
                       <div className="flex flex-col sm:flex-row gap-4">
                         <Link to="/darshan/nageshwar-jyotirlinga-temple-vipdarshan">
                           <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
-                            Book Get Assisted Darshan Online
+                            Request Darshan Assistance Online
                           </button>
                         </Link>
                         <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">

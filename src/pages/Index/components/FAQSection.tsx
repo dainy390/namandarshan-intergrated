@@ -8,32 +8,32 @@ import {
 const FAQSection = () => {
     const faqs = [
         {
-            question: "What is Naman Get Assisted Darshan?",
-            answer: "Naman Get Assisted Darshan is our exclusive service designed to redefine your temple visits. We transform chaotic trips into seamless, privileged spiritual journeys by managing all the logistics, so you can step into the world of divine ease."
+            question: "What is Guided Darshan Assistance?",
+            answer: "Guided Darshan Assistance is our personalized service where a knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, ensuring a peaceful and spiritually enriching experience."
         },
         {
             question: "Why should I choose Namandarshan for my temple visit?",
-            answer: "We understand the deep spiritual bond between you and the deity. Our service eliminates the hassles of long queues and tedious waiting times, allowing you to prioritize tranquility and focus solely on the joy of your divine encounter."
+            answer: "We understand the deep spiritual bond between you and the deity. Our service provides dedicated accompaniment and guidance from local Pandit Jis, allowing you to prioritize tranquility and focus solely on the joy of your divine encounter."
         },
         {
             question: "Is Namandarshan just a booking platform?",
             answer: "No, we are more than that. We act as your \"Reliable Friend\" and trusted partner throughout your pilgrimage. From planning to darshan, we are committed to ensuring your visit is memorable, comfortable, and deeply spiritual."
         },
         {
-            question: "Is the Get Assisted Darshan service suitable for senior citizens?",
-            answer: "Absolutely. Our \"Easy Temple Visits\" philosophy is perfect for the elderly. We ensure special care and shorter wait times so that age or health never becomes a barrier to receiving blessings."
+            question: "Is the Guided Darshan Assistance service suitable for senior citizens?",
+            answer: "Absolutely. Our \"Easy Temple Visits\" philosophy is perfect for the elderly. We ensure special care and supportive accompaniment from a Pandit Ji so that age or health never becomes a barrier to receiving blessings."
         },
         {
-            question: "How do I book a Get Assisted Darshan slot?",
-            answer: "Booking is simple. Just select your desired temple on our homepage, choose your preferred date, and select the \"Get Assisted Darshan\" option. We handle the rest and send you a confirmed schedule."
+            question: "How do I request Guided Darshan Assistance?",
+            answer: "Requesting assistance is simple. Just select your desired temple on our homepage, choose your preferred date, and select the \"Guided Darshan Assistance\" option. We handle the coordination and send you a confirmed schedule."
         },
         {
             question: "Can I get Prasadam if I am unable to visit the temple personally?",
             answer: "Yes! Through our \"Prasadam at Doorstep\" service, we deliver authentic, sanctified offerings from India’s most revered temples directly to your home, keeping you connected to the divine from anywhere."
         },
         {
-            question: "Which temples are covered under Naman Get Assisted Darshan?",
-            answer: "We cover major temples across India. Please check our \"Temple Trails\" section for the most up-to-date list of shrines where our VIP services are available."
+            question: "Which temples are covered under Guided Darshan Assistance?",
+            answer: "We cover major temples across India. Please check our \"Temple Trails\" section for the most up-to-date list of shrines where our Guided Darshan Assistance is available."
         }
     ];
 

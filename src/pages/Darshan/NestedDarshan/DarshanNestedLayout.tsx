@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useSearchParams, Outlet, NavLink } from "react-router-dom";
+import { useParams, useSearchParams, Outlet, NavLink, Link } from "react-router-dom";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import { MapPin, Star } from "lucide-react";
@@ -72,11 +72,11 @@ const DarshanNestedLayout = () => {
 
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
-    let pageTitle = `${temple?.name || "Temple"} Get Assisted Darshan Booking | Priority Entry`;
+    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance`;
     if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Get Assisted Darshan Booking | Priority Entry";
+        pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Get Assisted Darshan Booking | Priority Entry Jyotirlinga";
+        pageTitle = "Somnath Temple Darshan Assistance Jyotirlinga";
     }
 
     const tabs = [
@@ -92,12 +92,15 @@ const DarshanNestedLayout = () => {
             <SEO
                 title={pageTitle}
                 description={fixCase(temple?.seoDescription) || `${(fixCase(temple?.description) || "").substring(0, 150)}...`}
-                keywords={temple?.seoKeywords || ["Darshan Booking", temple?.name || "Temple", temple?.location || "India", "Temple Darshan", "Online Booking"]}
+                keywords={temple?.seoKeywords || ["Darshan Assistance", temple?.name || "Temple", temple?.location || "India", "Temple Darshan Guide", "Online Assistance"]}
                 image={temple?.image || ""}
             />
             <Header />
 
-            <div className="container mx-auto px-6 md:px-16 pt-32 md:pt-48 pb-12">
+            <div
+                className="container mx-auto px-6 md:px-16 pb-12"
+                style={{ paddingTop: "calc(var(--header-height, 140px) + 24px)" }}
+            >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div className="relative group">
                         <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl relative">
@@ -154,12 +157,21 @@ const DarshanNestedLayout = () => {
 
                         <p className="text-gray-600 italic">Plan your darshan in advance.</p>
 
-                        <Button
-                            className="w-full md:w-auto px-8 py-6 text-xl font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                            onClick={handleOpen}
-                        >
-                            {temple.ctaText || "Book Now"}
-                        </Button>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <Button
+                                className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                onClick={handleOpen}
+                            >
+                                Request Darshan Assistance
+                            </Button>
+                            <Link to="/yatra" className="w-full md:w-auto">
+                                <Button
+                                    className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                >
+                                    Book Full Package
+                                </Button>
+                            </Link>
+                        </div>
                     </div>
                     <div className="space-y-6">
                         <ShareGuide className="md:sticky md:top-36" />
@@ -168,17 +180,17 @@ const DarshanNestedLayout = () => {
             </div>
 
             {/* Tab Navigation */}
-            <div className="sticky top-0 z-40 bg-white border-b shadow-sm">
-                <div className="container mx-auto px-6 md:px-16">
-                    <div className="flex items-center justify-center gap-8 overflow-x-auto py-4">
+            <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-12">
+                <div className="container mx-auto px-4 max-w-7xl">
+                    <div className="flex justify-between items-center text-sm font-bold text-stone-500 overflow-x-auto whitespace-nowrap gap-6 no-scrollbar pt-3">
                         {tabs.map((tab) => (
                             <NavLink
                                 key={tab.name}
                                 to={tab.path}
                                 className={({ isActive }) =>
-                                    `text-sm md:text-base font-bold whitespace-nowrap pb-1 border-b-2 transition-all ${isActive
-                                        ? "text-saffron border-saffron"
-                                        : "text-gray-600 border-transparent hover:text-saffron"
+                                    `transition-all duration-200 flex-shrink-0 pb-3 border-b-2 cursor-pointer ${isActive
+                                        ? "text-saffron border-saffron font-extrabold"
+                                        : "text-stone-500 border-transparent hover:text-saffron"
                                     }`
                                 }
                             >

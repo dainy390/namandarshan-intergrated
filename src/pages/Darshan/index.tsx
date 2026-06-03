@@ -30,8 +30,8 @@ const steps = [
     },
     {
         icon: <Ticket className="w-10 h-10 text-orange-600" />,
-        title: "Get VIP Pass",
-        description: "Receive confirmed e-pass and meet our guide at the venue."
+        title: "Get Darshan Assistance",
+        description: "Get confirmation and guided assistance for your scheduled temple visit."
     }
 ];
 
@@ -163,7 +163,7 @@ const Darshan = () => {
                         Guided Darshan Assistance
                     </h1>
                     <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
-                       A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance.
+                        A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance.
                     </p>
 
                 </div>
@@ -204,7 +204,7 @@ const Darshan = () => {
                         onInternationalChange={handleInternationalChange}
                         states={states}
                         internationalLocations={internationalLocations}
-                        placeholder="Search Get Assisted Darshans..."
+                        placeholder="Search Guided Darshan Assistance..."
                         className="mb-10"
                     />
 

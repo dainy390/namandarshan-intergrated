@@ -4,16 +4,16 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { 
-  ChevronRight, 
-  Calendar, 
-  ArrowBigRight, 
-  Clock, 
-  MapPin, 
-  Heart, 
-  ShieldCheck, 
-  Zap, 
-  History, 
+import {
+  ChevronRight,
+  Calendar,
+  ArrowBigRight,
+  Clock,
+  MapPin,
+  Heart,
+  ShieldCheck,
+  Zap,
+  History,
   ExternalLink,
   Phone,
   LayoutDashboard,
@@ -463,7 +463,7 @@ const KedarnathJyotirlinga = () => {
                     <div className="space-y-6 text-lg leading-8 text-slate-700">
                       <p>Kedarnath Temple is believed to be more than a thousand years old. According to tradition, the original temple was built by the Pandavas.</p>
                       <p>Later, the temple was revived and reconstructed by Adi Shankaracharya in the 8th century.</p>
-                      
+
                       <div id="shankaracharya" className="bg-sky-50 p-6 rounded-2xl border border-sky-100">
                         <h3 className="text-xl font-bold text-slate-900 mb-3">Adi Shankaracharya Connection</h3>
                         <p>Adi Shankaracharya played a major role in reviving Hindu pilgrimage traditions across India. It is believed that he attained samadhi near Kedarnath Temple. A memorial dedicated to Adi Shankaracharya stands behind the temple.</p>
@@ -480,7 +480,7 @@ const KedarnathJyotirlinga = () => {
                   <section id="architecture" className="p-8 md:p-12 rounded-[2rem] border border-slate-200 bg-white shadow-sm">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 font-display mb-8">Architecture of Kedarnath Temple</h2>
                     <p className="text-lg leading-8 text-slate-700 mb-10">Kedarnath Temple is built using massive stone slabs and reflects ancient Himalayan temple architecture. The temple structure is designed to withstand extreme weather conditions and heavy snowfall.</p>
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                       <div className="space-y-6">
                         <h3 className="text-2xl font-bold text-slate-900 font-display border-b-2 border-sky-500 pb-2 inline-block">Main Features</h3>
@@ -662,7 +662,7 @@ const KedarnathJyotirlinga = () => {
                         </ul>
                       </div>
                     </div>
-                    
+
                     <div className="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-6">
                         <Tent className="w-8 h-8 text-sky-600" />
@@ -782,7 +782,7 @@ const KedarnathJyotirlinga = () => {
                         <ul className="space-y-3">
                           {[
                             "Kedarnath Helicopter Booking",
-                            "Get Assisted Darshan Assistance",
+                            "Request Darshan Assistance Assistance",
                             "Char Dham Yatra Packages",
                             "Hotel Booking",
                             "Transportation Services",
@@ -799,7 +799,7 @@ const KedarnathJyotirlinga = () => {
                       <div className="flex flex-col sm:flex-row gap-4">
                         <Link to="/darshan/kedarnath-dham-vipdarshan">
                           <button className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base">
-                            Book Get Assisted Darshan Online
+                            Request Darshan Assistance Online
                           </button>
                         </Link>
                         <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">

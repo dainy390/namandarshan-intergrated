@@ -168,11 +168,11 @@ const RamMandirBlog = () => {
                                         </p>
                                     </section>
 
-                                    <section id="plan-visit" className="bg-gradient-to-br from-orange-400 to-yellow-500 rounded-2xl p-8 text-white shadow-lg transform hover:scale-[1.01] transition-transform">
-                                        <h3 className="text-3xl font-bold mb-4 flex items-center gap-2">
+                                    <section id="plan-visit" className="bg-[#fff8f0] border-2 border-orange-100 rounded-2xl p-8 shadow-sm">
+                                        <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 text-orange-600">
                                             <span>🚩</span> Plan Your Ayodhya Yatra
                                         </h3>
-                                        <p className="text-lg mb-6 opacity-90 text-stone-900 font-medium">
+                                        <p className="text-base mb-6 text-stone-700 font-medium">
                                             Witness history with your own eyes. Naman Darshan makes your pilgrimage seamless with premium accommodation and guided darshan tours.
                                         </p>
                                         <div className="flex flex-col sm:flex-row gap-3">
@@ -181,9 +181,9 @@ const RamMandirBlog = () => {
                                                     View Ayodhya Packages
                                                 </Button>
                                             </Link>
-                                            <Link to="/darshan">
-                                                <Button size="lg" variant="outline" className="w-full sm:w-auto border-stone-900 text-stone-900 hover:bg-white/20 font-bold text-lg h-12">
-                                                    Book VIP Services
+                                            <Link to="/darshan" className="flex-1">
+                                                <Button size="lg" variant="outline" className="w-full border-orange-600 text-orange-600 hover:bg-orange-50 font-bold text-sm h-12 bg-transparent hover:text-orange-600">
+                                                    Get Guided Assistance
                                                 </Button>
                                             </Link>
                                         </div>

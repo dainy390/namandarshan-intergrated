@@ -59,7 +59,7 @@ const ThankYou = () => {
 
     return (
         <div className="min-h-svh flex flex-col bg-stone-50">
-            <SEO 
+            <SEO
                 title="Thank You | Naman Darshan"
                 description="Thank you for your submission. You will be redirected shortly."
             />
@@ -79,7 +79,7 @@ const ThankYou = () => {
                 <div className="w-full max-w-2xl bg-white rounded-[1.5rem] md:rounded-[2rem] shadow-2xl border border-stone-100 overflow-hidden relative flex flex-col my-4">
                     {/* Background decoration */}
                     <div className="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 bg-orange-50 rounded-full -mr-12 -mt-12 md:-mr-16 md:-mt-16 opacity-50 pointer-events-none" />
-                    
+
                     <div className="relative z-10 p-4 md:p-6 text-center flex flex-col">
                         <div className="flex-shrink-0">
                             <div className="w-10 h-10 md:w-16 md:h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2 md:mb-3 animate-bounce-slow">
@@ -102,7 +102,7 @@ const ThankYou = () => {
                                 {countdown}
                             </div>
                             <div className="w-full bg-stone-200 h-1 rounded-full overflow-hidden">
-                                <div 
+                                <div
                                     className="h-full bg-orange-500 transition-all duration-1000 ease-linear"
                                     style={{ width: `${(countdown / 10) * 100}%` }}
                                 />
@@ -134,8 +134,8 @@ const ThankYou = () => {
                             </h3>
                             <div className="grid grid-cols-2 gap-2 md:gap-3 content-center pb-2">
                                 {recommendations.map((item) => (
-                                    <Link 
-                                        key={item.title} 
+                                    <Link
+                                        key={item.title}
                                         to={item.path}
                                         replace={true}
                                         className="group p-2 md:p-3 bg-white border border-stone-50 shadow-sm rounded-lg md:rounded-xl hover:border-orange-200 transition-all hover:shadow-md text-center flex flex-col items-center justify-center"
@@ -162,7 +162,7 @@ const ThankYou = () => {
             <footer className="bg-white border-t border-stone-100 py-2 md:py-4 flex-shrink-0">
                 <div className="container mx-auto px-4 text-center">
                     <p className="text-[9px] md:text-xs text-stone-400">
-                        © 2026 NAMAN Get Assisted Darshan. All rights reserved.
+                        © 2026 NAMAN Request Darshan Assistance. All rights reserved.
                     </p>
                 </div>
             </footer>

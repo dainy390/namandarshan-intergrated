@@ -203,7 +203,7 @@ const LadduMarHoliBlog = () => {
                                             onClick={() => setIsBookingOpen(true)}
                                             className="w-full bg-white text-stone-900 font-bold py-3.5 rounded-xl hover:bg-rose-50 transition-colors shadow-lg mt-2 relative z-10 cursor-pointer max-w-sm"
                                         >
-                                            Book Darshan / Request Callback
+                                            Request Darshan Assistasnce / Request Callback
                                         </button>
                                     </section>
 

@@ -78,19 +78,20 @@ const TempleCard = ({ temple }: TempleCardProps) => {
                         </p>
                     </div>
 
-                    <div className="mt-auto pt-4 border-t border-border/50 flex gap-2">
-                        <Link to={linkPath} className="flex-1">
+                    <div className="mt-auto pt-4 border-t border-border/50 flex flex-col gap-2">
+                        <Link to={linkPath} className="w-full">
                             <Button variant="outline" className="w-full font-medium">
                                 View More
                             </Button>
                         </Link>
+
                         <Button
-                            className="flex-1 font-medium"
+                            className="w-full font-medium"
                             onClick={handleOpen}
                         >
-                            Book Darshan
+                            Request Darshan Assistance
                         </Button>
-                    </div>
+                </div>
                 </div>
             </div>
         </>

@@ -207,7 +207,7 @@ export const mockStays: Stay[] = [
         hasFood: true,
         hasParking: true,
         recommended: true,
-        description: 'Traditional Marwari styled palace offering royal hospitality, marble suites, therapeutic ayurvedic spas, and priority Darshan VIP escorts.',
+        description: 'Traditional Marwari styled palace offering royal hospitality, marble suites, therapeutic ayurvedic spas, and guided Darshan Pandit Ji assistance.',
         policies: [
             'Strict adherence to traditional dress codes is requested.',
             'Vedic wellness therapies can be pre-booked.',
