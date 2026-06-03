@@ -174,14 +174,14 @@ const TirupatiBlog = () => {
                                         <p className="text-lg mb-6 opacity-90 text-white font-medium">
                                             The spiritual vibration at Tirumala is potent. Let Naman Darshan handle your SED tickets, accommodation, and travel comfort so you can focus entirely on the Lord.
                                         </p>
-                                        <div className="flex flex-col sm:flex-row gap-4">
+                                        <div className="flex flex-col sm:flex-row gap-3">
                                             <Link to="/yatra">
-                                                <Button size="lg" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-amber-900 font-bold text-lg h-12">
+                                                <Button size="lg" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-amber-900 font-bold text-sm h-12">
                                                     View Tirupati Packages
                                                 </Button>
                                             </Link>
                                             <Link to="/darshan">
-                                                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-white/20 font-bold text-lg h-12">
+                                                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-white/20 font-bold text-sm h-12">
                                                     Book Get Assisted Darshan
                                                 </Button>
                                             </Link>

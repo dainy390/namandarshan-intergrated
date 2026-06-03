@@ -92,6 +92,10 @@ const Darshan = () => {
             return matchesSearch && isInternational && temple.location.includes(selectedInternational);
         }
 
+        if (selectedState === "all_states") {
+            return matchesSearch && !isInternational;
+        }
+
         if (selectedState !== "all") {
             return matchesSearch && !isInternational && temple.location.includes(selectedState);
         }
@@ -122,9 +126,9 @@ const Darshan = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Get Assisted Darshan Booking"
+                title="Temple Darshan Assistance in India | Naman Darshan"
                 keywords={["Get Assisted Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
-                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                description="Get temple-specific darshan assistance for leading temples across India including Kashi Vishwanath Temple, Tirumala Venkateswara Temple, Mahakaleshwar Jyotirlinga and Ram Mandir. Get guidance for temple visits, darshan timings, local coordination, special darshan assistance and temple procedures for a smooth devotional experience. "
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
@@ -153,14 +157,13 @@ const Darshan = () => {
                 {/* Text Hero Section (Below Banner) */}
                 <div className="container mx-auto px-4 text-center mb-16 space-y-4">
                     <span className="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold tracking-wide uppercase mb-2">
-                        Skip the Queue
+                        Guided Darshan Assistance
                     </span>
                     <h1 className="font-display text-4xl md:text-6xl font-bold text-primary mb-4 drop-shadow-sm">
-                        Get Assisted Darshan Booking
+                        Guided Darshan Assistance
                     </h1>
                     <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
-                        Experience the divine presence without the hassle of long queues.
-                        Our prioritized darshan service ensures a peaceful and focused spiritual connection.
+                       A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance.
                     </p>
 
                 </div>

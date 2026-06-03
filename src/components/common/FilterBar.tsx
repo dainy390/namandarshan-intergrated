@@ -49,7 +49,8 @@ const FilterBar: React.FC<FilterBarProps> = ({
                             <SelectValue placeholder="Domestic (State)" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All States</SelectItem>
+                            <SelectItem value="all">All Temples (Reset)</SelectItem>
+                            <SelectItem value="all_states">All States</SelectItem>
                             {states.map((state) => (
                                 <SelectItem key={state} value={state}>
                                     {state}

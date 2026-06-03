@@ -198,14 +198,14 @@ const KedarnathBlog = () => {
                                         <p className="text-lg mb-6 opacity-90">
                                             Don't let logistics hinder your devotion. At Naman Darshan, we ensure your journey to the abode of Shiva is comfortable and memorable. From Helicopter tickets to Get Assisted Darshan assistance, we handle it all.
                                         </p>
-                                        <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
+                                        <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3 sm:gap-4 w-full">
                                             <Link to="/kedarnath-yatra" className="flex-1">
-                                                <Button size="lg" className="w-full bg-white text-orange-700 hover:bg-orange-50 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
+                                                <Button size="lg" className="w-full bg-white text-orange-700 hover:bg-orange-50 font-bold text-sm sm:text-lg h-auto sm:h-14 py-3 sm:py-2 px-4 sm:px-8 whitespace-normal text-center leading-tight">
                                                     View Kedarnath Packages
                                                 </Button>
                                             </Link>
                                             <Link to="/darshan/kedarnath-dham-vipdarshan" className="flex-1">
-                                                <Button size="lg" className="w-full bg-stone-900 text-white hover:bg-stone-800 font-bold text-xs sm:text-lg h-14 py-2 px-2 sm:px-8 whitespace-normal text-center leading-tight">
+                                                <Button size="lg" className="w-full bg-stone-900 text-white hover:bg-stone-800 font-bold text-sm sm:text-lg h-auto sm:h-14 py-3 sm:py-2 px-4 sm:px-8 whitespace-normal text-center leading-tight">
                                                     Book Helicopter / VIP
                                                 </Button>
                                             </Link>
