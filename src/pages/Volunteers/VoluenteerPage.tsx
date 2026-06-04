@@ -74,7 +74,7 @@ const VolunteerPage = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        
+
         if (!formData.fullName || !formData.email || !formData.mobile) {
             import("sonner").then(({ toast }) => toast.error("Please fill in all required fields"));
             return;
@@ -362,7 +362,7 @@ const VolunteerPage = () => {
                                     To maintain the sanctity of our divine mission, volunteer registrations are exclusive to our community members. Please sign in to continue.
                                 </p>
                                 <Link to="/login">
-                                    <Button className="bg-sacred-orange hover:bg-sacred-orange/90 text-white px-12 py-8 rounded-2xl text-xl font-black shadow-xl shadow-sacred-orange/30 transition-all hover:-translate-y-1 active:scale-95">
+                                    <Button className="bg-sacred-orange hover:bg-sacred-orange/90 text-white px-12 py-8 rounded-2xl text-sm sm:text-xl font-black shadow-xl shadow-sacred-orange/30 transition-all hover:-translate-y-1 active:scale-95">
                                         Sign In to Volunteer <ChevronRight className="ml-2 w-6 h-6" />
                                     </Button>
                                 </Link>
@@ -437,48 +437,48 @@ const VolunteerPage = () => {
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                                     <div className="space-y-3">
                                                         <Label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Full Name</Label>
-                                                        <Input 
+                                                        <Input
                                                             name="fullName"
-                                                            placeholder="Your Name" 
-                                                            value={formData.fullName} 
+                                                            placeholder="Your Name"
+                                                            value={formData.fullName}
                                                             onChange={handleInputChange}
-                                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 px-6 focus:bg-white transition-all text-gray-900 font-medium" 
+                                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 px-6 focus:bg-white transition-all text-gray-900 font-medium"
                                                         />
                                                     </div>
                                                     <div className="space-y-3">
                                                         <Label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Email Address</Label>
-                                                        <Input 
+                                                        <Input
                                                             name="email"
-                                                            type="email" 
-                                                            placeholder="email@domain.com" 
-                                                            value={formData.email} 
+                                                            type="email"
+                                                            placeholder="email@domain.com"
+                                                            value={formData.email}
                                                             onChange={handleInputChange}
-                                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 px-6 focus:bg-white transition-all text-gray-900 font-medium" 
+                                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 px-6 focus:bg-white transition-all text-gray-900 font-medium"
                                                         />
                                                     </div>
                                                     <div className="space-y-3">
                                                         <Label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Mobile Number</Label>
                                                         <div className="relative">
                                                             <Phone className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                                                            <Input 
+                                                            <Input
                                                                 name="mobile"
-                                                                type="tel" 
-                                                                placeholder="Phone Number" 
+                                                                type="tel"
+                                                                placeholder="Phone Number"
                                                                 value={formData.mobile}
                                                                 onChange={handleInputChange}
-                                                                className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 pl-14 pr-6 focus:bg-white transition-all text-gray-900 font-medium" 
+                                                                className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 pl-14 pr-6 focus:bg-white transition-all text-gray-900 font-medium"
                                                             />
                                                         </div>
                                                     </div>
                                                     <div className="grid grid-cols-2 gap-4">
                                                         <div className="space-y-3">
                                                             <Label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Birth Date</Label>
-                                                            <Input 
+                                                            <Input
                                                                 name="birthDate"
-                                                                type="date" 
+                                                                type="date"
                                                                 value={formData.birthDate}
                                                                 onChange={handleInputChange}
-                                                                className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 px-6 focus:bg-white transition-all text-gray-900 font-medium" 
+                                                                className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 px-6 focus:bg-white transition-all text-gray-900 font-medium"
                                                             />
                                                         </div>
                                                         <div className="space-y-3">
@@ -576,13 +576,13 @@ const VolunteerPage = () => {
                                             </div> */}
 
                                             <div className="pt-10">
-                                                <Button 
+                                                <Button
                                                     type="submit"
                                                     disabled={isSubmitting}
-                                                    className="w-full bg-sacred-orange hover:bg-sacred-orange/90 text-white py-10 rounded-[2rem] text-2xl font-black shadow-2xl shadow-sacred-orange/20 transition-all hover:scale-[1.02] active:scale-95 group disabled:opacity-70 disabled:cursor-not-allowed"
+                                                    className="w-full bg-sacred-orange hover:bg-sacred-orange/90 text-white py-10 rounded-[2rem] text-sm font-black shadow-2xl shadow-sacred-orange/20 transition-all hover:scale-[1.02] active:scale-95 group disabled:opacity-70 disabled:cursor-not-allowed sm:text-2xl"
                                                 >
                                                     {isSubmitting ? "Submitting..." : "Submit Seva Application"}
-                                                    {!isSubmitting && <Sparkles className="ml-3 w-8 h-8 group-hover:rotate-12 transition-transform" />}
+                                                    {!isSubmitting && <Sparkles className="ml-3 w-8 h-8 group-hover:rotate-12 transition-transform " />}
                                                 </Button>
                                                 <div className="mt-8 flex items-center justify-center gap-6 text-xs font-bold uppercase tracking-widest text-gray-400">
                                                     <Link to="/terms-conditions" className="hover:text-sacred-orange transition-colors">Terms</Link>
