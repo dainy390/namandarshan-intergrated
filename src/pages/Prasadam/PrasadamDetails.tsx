@@ -18,6 +18,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
@@ -46,6 +54,8 @@ const PrasadamDetails = () => {
     whatsapp: "",
     address: "",
   });
+
+  const [loginPopUp, setLoginPopUp] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -136,6 +146,12 @@ const PrasadamDetails = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+
+    if (!user) {
+      setLoginPopUp(true);
+      setIsLoading(false);
+      return;
+    }
 
     const orderData = {
       type: "prasadam",
@@ -762,6 +778,36 @@ const PrasadamDetails = () => {
                 <PrasadamCard key={item.id} {...item} />
               ))}
           </div>
+
+          <Dialog open={loginPopUp} onOpenChange={setLoginPopUp}>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle>Login Required</DialogTitle>
+                <DialogDescription>
+                  Please login to continue with your booking and order
+                  placement.
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="flex justify-end gap-2 mt-4">
+                <Button variant="outline" onClick={() => setLoginPopUp(false)}>
+                  Cancel
+                </Button>
+
+                <Button
+                  onClick={() =>
+                    navigate(
+                      `/login?redirect=${encodeURIComponent(
+                        window.location.pathname,
+                      )}`,
+                    )
+                  }
+                >
+                  Login
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </main>
       <Footer />
