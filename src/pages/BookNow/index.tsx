@@ -10,6 +10,19 @@ import debounce from "lodash/debounce";
 import { useCallback } from "react";
 import { getApiUrl } from "@/utils/api";
 
+const loadScript = (src) => {
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = () => {
+      resolve(true);
+    };
+    script.onerror = () => {
+      resolve(false);
+    };
+    document.body.appendChild(script);
+  });
+};
 
 const BookNow = () => {
   const { id } = useParams();
@@ -55,7 +68,6 @@ const BookNow = () => {
     fetchBookingDetails();
   }, [id]);
 
-
   useEffect(() => {
     if (!user || !orderDetail) return;
 
@@ -92,7 +104,6 @@ const BookNow = () => {
     },
   ];
 
-
   const handleQuantityChange = (itemId, serviceId, change) => {
     setOrderDetail((prev) => {
       const updatedItems = prev.items.map((item) => {
@@ -124,7 +135,9 @@ const BookNow = () => {
         const updatedItems = prev.items.filter((item) => item._id !== itemId);
 
         const newTotal = updatedItems.reduce(
-          (acc, item) => acc + item.price * (item.quantity || 1) || acc + item.pricing.totalAmount,
+          (acc, item) =>
+            acc + item.price * (item.quantity || 1) ||
+            acc + item.pricing.totalAmount,
           0,
         );
 
@@ -134,7 +147,6 @@ const BookNow = () => {
           totalAmount: newTotal,
         };
       });
-
 
       await fetch(getApiUrl(`/api/package/remove-item/${orderDetail._id}`), {
         method: "PUT",
@@ -148,6 +160,7 @@ const BookNow = () => {
 
   const handleBuyNow = async (e: React.FormEvent) => {
     e.preventDefault();
+
     setIsLoading(true);
     try {
       // console.log("Submitting Order Data:", orderData);
@@ -161,9 +174,8 @@ const BookNow = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
-      
+
       if (res.ok) {
-        console.log("Hereee");
         const data = await res.json();
         console.log("Payment Creation Response:", data);
         const options = {
@@ -217,10 +229,17 @@ const BookNow = () => {
               });
           },
         };
-      
+
+        const RazScriptRes = await loadScript(
+          "https://checkout.razorpay.com/v1/checkout.js",
+        );
+
+        if (!RazScriptRes) {
+          alert("Razropay failed to load!!");
+          return;
+        }
 
         const rzp = new window.Razorpay(options);
-
 
         rzp.on("payment.failed", async function (response) {
           console.log("Payment Failed:", response);
@@ -372,10 +391,12 @@ const BookNow = () => {
                             </div>
 
                             {item.pricing.packagingFee > 0 && (
-                              <div>Package Fee + Delivery Fee: ₹{item.pricing.packagingFee + item.pricing.deliveryFee}</div>
+                              <div>
+                                Package Fee + Delivery Fee: ₹
+                                {item.pricing.packagingFee +
+                                  item.pricing.deliveryFee}
+                              </div>
                             )}
-
-          
 
                             <div className="font-semibold text-stone-800 pt-1">
                               Total: ₹{item.pricing.totalAmount}
@@ -387,7 +408,9 @@ const BookNow = () => {
                       {item.type === "booking" && (
                         <p className="text-stone-500 mt-2">
                           {/* {item.bookingDetails?.date?.slice(0, 10)} |{" "} */}
-                          {item.price ? `₹${item.price}` : "Price not available"}
+                          {item.price
+                            ? `₹${item.price}`
+                            : "Price not available"}
                         </p>
                       )}
                     </div>
