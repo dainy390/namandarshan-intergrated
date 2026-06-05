@@ -10,8 +10,6 @@ import debounce from "lodash/debounce";
 import { useCallback } from "react";
 import { getApiUrl } from "@/utils/api";
 
-
-
 const BookNow = () => {
   const { id } = useParams();
   const [isLoading, setIsLoading] = useState(false);
@@ -166,6 +164,7 @@ const BookNow = () => {
       if (res.ok) {
         const data = await res.json();
         console.log("Payment Creation Response:", data);
+        console.log(import.meta.env.VITE_RZP_KEY_ID);
         const options = {
           key: import.meta.env.VITE_RZP_KEY_ID,
           amount: data.amount,
@@ -182,7 +181,17 @@ const BookNow = () => {
             color: "#ff0000",
           },
           handler: function (response) {
-            console.log("Payment Success calling Verify-Payment", response);
+
+            
+            console.log("=== HANDLER FIRED ===");
+            console.log(response);
+
+            console.log(
+              "Verify URL:",
+              getApiUrl("/api/package/verify-payment"),
+            );
+
+
             fetch(getApiUrl("/api/package/verify-payment"), {
               method: "POST",
               headers: {
