@@ -86,7 +86,10 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                             className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white shadow-md font-semibold text-lg py-6"
                             onClick={handleOpen}
                         >
-                            Request Darshan Assistance
+                            {slug === "dwarkadhish-darshan-vipdarshan" ||
+                            slug === "somnath-jyotirlinga-darshan-vipdarshan"
+                                ? "Book Full Yatra Package"
+                                : "Request Darshan Assistance"}
                         </Button>
                     </div>
                 </div>

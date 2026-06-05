@@ -27,6 +27,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
 
     const formId = `booking-temple-${slug}`;
     const isBookingOpen = searchParams.get("form") === formId;
+    const isYatraTemple = slug === "dwarkadhish-temple" || slug === "shree-somnath-jyotirling-temple";
 
     const handleOpen = () => {
         setSearchParams(prev => {
@@ -79,18 +80,20 @@ const TempleCard = ({ temple }: TempleCardProps) => {
                     </div>
 
                     <div className="mt-auto pt-4 border-t border-border/50 flex flex-col gap-2">
-                        <Link to={linkPath} className="w-full">
-                            <Button variant="outline" className="w-full font-medium">
-                                View More
-                            </Button>
-                        </Link>
+                <Link to={linkPath} className="w-full">
+                    <Button variant="outline" className="w-full font-medium">
+                    View More
+                    </Button>
+                </Link>
 
-                        <Button
-                            className="w-full font-medium"
-                            onClick={handleOpen}
-                        >
-                            Request Darshan Assistance
-                        </Button>
+                <Button
+                    className="w-full font-medium"
+                    onClick={handleOpen}
+                >
+                    {isYatraTemple
+                    ? "Book Full Yatra Package"
+                    : "Request Darshan Assistance"}
+                </Button>
                 </div>
                 </div>
             </div>

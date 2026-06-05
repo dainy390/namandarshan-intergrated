@@ -40,7 +40,7 @@ const DarshanBookingPage = () => {
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
 
     const [showBhimashankarNotice, setShowBhimashankarNotice] = useState(false);
-
+    const isYatraTemple = slug === "dwarkadhish-darshan-vipdarshan" || slug === "somnath-jyotirlinga-darshan-vipdarshan";
     useEffect(() => {
         if (slug === 'bhimashankar-temple-vipdarshan') {
             setShowBhimashankarNotice(true);
@@ -361,19 +361,23 @@ const DarshanBookingPage = () => {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4">
+                        {!isYatraTemple && (
                             <Button
-                                className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                                onClick={handleOpen}
+                            className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                            onClick={handleOpen}
                             >
-                                Request Darshan Assistance
+                            Request Darshan Assistance
                             </Button>
-                            <Link to="/yatra" className="w-full md:w-auto">
-                                <Button
-                                    className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                                >
-                                    Book Full Package
-                                </Button>
-                            </Link>
+                        )}
+
+                        <div className="w-full md:w-auto">
+                            <Button
+                            className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                            onClick={handleOpen}
+                            >
+                            {isYatraTemple ? "Book Full Yatra Package" : "Book Full Package"}
+                            </Button>
+                        </div>
                         </div>
                     </div>
                 </div>
