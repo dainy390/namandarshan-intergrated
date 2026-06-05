@@ -10,19 +10,7 @@ import debounce from "lodash/debounce";
 import { useCallback } from "react";
 import { getApiUrl } from "@/utils/api";
 
-const loadScript = (src) => {
-  return new Promise((resolve) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.onload = () => {
-      resolve(true);
-    };
-    script.onerror = () => {
-      resolve(false);
-    };
-    document.body.appendChild(script);
-  });
-};
+
 
 const BookNow = () => {
   const { id } = useParams();
@@ -230,15 +218,6 @@ const BookNow = () => {
               });
           },
         };
-
-        const RazScriptRes = await loadScript(
-          "https://checkout.razorpay.com/v1/checkout.js",
-        );
-
-        if (!RazScriptRes) {
-          alert("Razropay failed to load!!");
-          return;
-        }
 
         const rzp = new window.Razorpay(options);
 
