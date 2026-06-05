@@ -169,7 +169,7 @@ const BookNow = () => {
       //     headers: { "Content-Type": "application/json" },
       //     body: JSON.stringify(orderData)
       // });
-
+      console.log("Calling Create Payment API for Package ID");
       const res = await fetch(getApiUrl(`/api/package/${id}/create-payment`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -194,6 +194,7 @@ const BookNow = () => {
             color: "#ff0000",
           },
           handler: function (response) {
+            console.log("Payment Success calling Verify-Payment", response);
             fetch(getApiUrl("/api/package/verify-payment"), {
               method: "POST",
               headers: {
