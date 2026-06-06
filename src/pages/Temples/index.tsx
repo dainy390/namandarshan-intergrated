@@ -105,7 +105,7 @@ const Temples = () => {
         }
 
         // If "All Domestic" is selected, show all domestic temples
-        if (selectedState === "all_domestic") {
+        if (selectedState === "all_states") {
             return matchesSearch && !isInternational;
         }
 

@@ -74,7 +74,6 @@ const Header = () => {
     { name: "Yatra Packages", href: "/yatra" },
     { name: "Prasadam", href: "/prasadam" },
     { name: "Chadhava", href: "/chadhava" },
-    // { name: "Volunteer", href: "/volunteer" },
   ];
 
   return (
@@ -111,10 +110,10 @@ const Header = () => {
             {/* Auth Links */}
             <div className="hidden md:flex items-center gap-2">
               <Link
-                to="/referral"
+                to="/volunteer"
                 className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
               >
-                {/* Join Naman Parivaar */} Spread Sanatan Dharma
+                {/* Join Naman Parivaar */} Volunteer with Purpose
               </Link>
 
               {isLoading ? (

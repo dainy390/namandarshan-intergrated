@@ -92,7 +92,7 @@ const Darshan = () => {
             return matchesSearch && isInternational && temple.location.includes(selectedInternational);
         }
 
-        if (selectedState === "all_domestic") {
+        if (selectedState === "all_states") {
             return matchesSearch && !isInternational;
         }
 
@@ -126,9 +126,9 @@ const Darshan = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Guided Darshan Assistance"
-                keywords={["Guided Darshan Assistance", "Pandit Ji Accompaniment", "Temple Entry Pass", "Darshan Assistance India"]}
-                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                title="Temple Darshan Assistance in India | Naman Darshan"
+                keywords={["Get Assisted Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
+                description="Get temple-specific darshan assistance for leading temples across India including Kashi Vishwanath Temple, Tirumala Venkateswara Temple, Mahakaleshwar Jyotirlinga and Ram Mandir. Get guidance for temple visits, darshan timings, local coordination, special darshan assistance and temple procedures for a smooth devotional experience. "
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">

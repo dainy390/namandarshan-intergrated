@@ -57,7 +57,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
                                 {onInternationalChange ? "All Temples (Reset)" : "All States"}
                             </SelectItem>
                             {onInternationalChange && (
-                                <SelectItem value="all_domestic">All Domestic</SelectItem>
+                                <SelectItem value="all_states">All Domestic</SelectItem>
                             )}
                             {states.map((state) => (
                                 <SelectItem key={state} value={state}>

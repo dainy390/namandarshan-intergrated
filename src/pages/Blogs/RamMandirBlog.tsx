@@ -175,9 +175,9 @@ const RamMandirBlog = () => {
                                         <p className="text-base mb-6 text-stone-700 font-medium">
                                             Witness history with your own eyes. Naman Darshan makes your pilgrimage seamless with premium accommodation and guided darshan tours.
                                         </p>
-                                        <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
-                                            <Link to="/ayodhya-yatra" className="flex-1">
-                                                <Button size="lg" className="w-full bg-orange-600 text-white hover:bg-orange-700 font-bold text-sm h-12 whitespace-normal text-center leading-tight border-none">
+                                        <div className="flex flex-col sm:flex-row gap-3">
+                                            <Link to="/ayodhya-yatra">
+                                                <Button size="lg" className="w-full sm:w-auto bg-stone-900 text-white hover:bg-stone-800 font-bold text-sm h-12">
                                                     View Ayodhya Packages
                                                 </Button>
                                             </Link>

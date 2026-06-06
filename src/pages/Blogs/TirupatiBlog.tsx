@@ -174,15 +174,15 @@ const TirupatiBlog = () => {
                                         <p className="text-base mb-6 text-stone-700 font-medium">
                                             The spiritual vibration at Tirumala is potent. Let Naman Darshan handle your SED tickets, accommodation, and travel comfort so you can focus entirely on the Lord.
                                         </p>
-                                        <div className="flex flex-row justify-center sm:justify-start gap-2 sm:gap-4 w-full">
-                                            <Link to="/yatra" className="flex-1">
-                                                <Button size="lg" className="w-full bg-orange-600 text-white hover:bg-orange-700 font-bold text-sm h-12 whitespace-normal text-center leading-tight border-none">
+                                        <div className="flex flex-col sm:flex-row gap-3">
+                                            <Link to="/yatra">
+                                                <Button size="lg" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-amber-900 font-bold text-sm h-12">
                                                     View Tirupati Packages
                                                 </Button>
                                             </Link>
-                                            <Link to="/darshan" className="flex-1">
-                                                <Button size="lg" variant="outline" className="w-full border-orange-600 text-orange-600 hover:bg-orange-50 font-bold text-sm h-12 bg-transparent hover:text-orange-600">
-                                                    Request Darshan Assistance
+                                            <Link to="/darshan">
+                                                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-amber-900/80 text-white hover:bg-white/20 font-bold text-sm h-12">
+                                                    Book Get Assisted Darshan
                                                 </Button>
                                             </Link>
                                         </div>
