@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
 import { useNavigate } from "react-router-dom";
+import { generateSlug } from "@/utils/slugUtils";
 
 interface TempleCardProps {
   temple: {
@@ -16,8 +17,6 @@ interface TempleCardProps {
     seoKeywords?: string;
   };
 }
-
-import { generateSlug } from "@/utils/slugUtils";
 
 const TempleCard = ({ temple }: TempleCardProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -32,6 +31,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
 
   const formId = `booking-temple-${slug}`;
   const isBookingOpen = searchParams.get("form") === formId;
+  const isYatraTemple = slug === "dwarkadhish-temple" || slug === "shree-somnath-jyotirling-temple";
 
   const handleOpen = () => {
     setSearchParams(
@@ -40,7 +40,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
         newParams.set("form", formId);
         return newParams;
       },
-      { replace: false },
+      { replace: false }
     );
   };
 
@@ -51,7 +51,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
         newParams.delete("form");
         return newParams;
       },
-      { replace: true },
+      { replace: true }
     );
   };
 
@@ -98,10 +98,9 @@ const TempleCard = ({ temple }: TempleCardProps) => {
 
             <Button
               className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white shadow-md font-semibold text-lg py-6"
-              onClick={()=>handleOpen()}
+              onClick={() => handleOpen()}
             >
-              {slug === "dwarkadhish-temple" ||
-              slug === "shree-somnath-jyotirling-temple"
+              {isYatraTemple
                 ? "Book full Yatra Package"
                 : "Request Darshan Assistance"}
             </Button>

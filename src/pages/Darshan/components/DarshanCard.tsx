@@ -90,10 +90,10 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                            handleOpen();
                         }}
                         >
-                        {slug === "dwarkadhish-darshan-vipdarshan" ||
-                        slug === "somnath-jyotirlinga-darshan-vipdarshan"
-                            ? "Book Full Yatra Package"
-                            : "Request Darshan Assistance"}
+                            {slug === "dwarkadhish-darshan-vipdarshan" ||
+                            slug === "somnath-jyotirlinga-darshan-vipdarshan"
+                                ? "Book Full Yatra Package"
+                                : "Request Darshan Assistance"}
                         </Button>
                     </div>
                 </div>
