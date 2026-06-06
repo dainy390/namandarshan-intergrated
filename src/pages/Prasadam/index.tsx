@@ -80,6 +80,7 @@ const Prasadam = () => {
                         onStateChange={setSelectedState}
                         states={states}
                         placeholder="Search prasadam..."
+                        selectedState={selectedState}
                         className="mb-10 max-w-4xl mx-auto"
                     />
 

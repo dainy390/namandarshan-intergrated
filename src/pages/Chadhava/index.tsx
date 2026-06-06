@@ -199,6 +199,7 @@ const Chadhava = () => {
                     onStateChange={setSelectedState}
                     states={templeNames}
                     placeholder="Search offerings..."
+                    selectedState={selectedState}
                     className="mb-10 max-w-4xl mx-auto"
                 />
 

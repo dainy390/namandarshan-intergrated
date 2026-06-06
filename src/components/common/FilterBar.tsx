@@ -18,6 +18,8 @@ interface FilterBarProps {
     internationalLocations?: string[];
     className?: string;
     placeholder?: string;
+    selectedState?: string;
+    selectedInternational?: string;
 }
 
 const FilterBar: React.FC<FilterBarProps> = ({
@@ -27,7 +29,9 @@ const FilterBar: React.FC<FilterBarProps> = ({
     states,
     internationalLocations = [],
     className = "",
-    placeholder = "Search..."
+    placeholder = "Search...",
+    selectedState,
+    selectedInternational
 }) => {
     return (
         <div className={`bg-white p-4 rounded-xl shadow-sm border border-stone-100 mb-8 ${className}`}>
@@ -44,12 +48,17 @@ const FilterBar: React.FC<FilterBarProps> = ({
                 {/* Domestic State Filter */}
                 <div className="flex items-center gap-2 w-full md:w-auto">
                     <Filter className="text-orange-500 h-4 w-4" />
-                    <Select onValueChange={onStateChange}>
+                    <Select value={selectedState === "all" ? "" : selectedState} onValueChange={onStateChange}>
                         <SelectTrigger className="w-full md:w-[180px] bg-stone-50 border-stone-200">
                             <SelectValue placeholder="Domestic (State)" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All States</SelectItem>
+                            <SelectItem value="all">
+                                {onInternationalChange ? "All Temples (Reset)" : "All States"}
+                            </SelectItem>
+                            {onInternationalChange && (
+                                <SelectItem value="all_domestic">All Domestic</SelectItem>
+                            )}
                             {states.map((state) => (
                                 <SelectItem key={state} value={state}>
                                     {state}
@@ -63,7 +72,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
                 {onInternationalChange && (
                     <div className="flex items-center gap-2 w-full md:w-auto border-l md:pl-4 border-stone-200">
                         <Filter className="text-blue-500 h-4 w-4" />
-                        <Select onValueChange={onInternationalChange}>
+                        <Select value={selectedInternational === "all" ? "" : selectedInternational} onValueChange={onInternationalChange}>
                             <SelectTrigger className="w-full md:w-[180px] bg-stone-50 border-stone-200">
                                 <SelectValue placeholder="International" />
                             </SelectTrigger>

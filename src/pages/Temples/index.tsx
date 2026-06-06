@@ -104,6 +104,11 @@ const Temples = () => {
             return matchesSearch && isInternational && temple.location?.includes(selectedInternational);
         }
 
+        // If "All Domestic" is selected, show all domestic temples
+        if (selectedState === "all_domestic") {
+            return matchesSearch && !isInternational;
+        }
+
         // If a Domestic State is selected, ONLY show domestic temples matching that state
         if (selectedState !== "all") {
             return matchesSearch && !isInternational && temple.location?.includes(selectedState);
@@ -166,6 +171,8 @@ const Temples = () => {
                         states={states}
                         internationalLocations={internationalLocations}
                         placeholder="Search temples..."
+                        selectedState={selectedState}
+                        selectedInternational={selectedInternational}
                         className="max-w-4xl mx-auto mb-12"
                     />
 
