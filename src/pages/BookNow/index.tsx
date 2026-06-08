@@ -156,7 +156,7 @@ const BookNow = () => {
       //     body: JSON.stringify(orderData)
       // });
       console.log("Calling Create Payment API for Package ID");
-      const res = await fetch(getApiUrl(`/api/package/${id}/create-payment`), {
+      const res = await fetch(getApiUrl(`/api/package/${user?._id}/create-payment`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
@@ -169,8 +169,8 @@ const BookNow = () => {
           key: import.meta.env.VITE_RZP_KEY_ID,
           amount: data.amount,
           currency: data.currency,
-          name: "Your Company Name",
-          description: "Test Transaction",
+          name: "Namandarshan",
+          description: "Booking Payment",
           order_id: data.razorpayOrderId,
           prefill: {
             name: "Your Name",
