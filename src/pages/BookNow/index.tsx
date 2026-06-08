@@ -336,7 +336,7 @@ const BookNow = () => {
                   >
                     <div>
                       <h3 className="text-xl font-semibold">
-                        {item.serviceName || "Service"}
+                        {item.serviceType || "Service"}
                       </h3>
 
                       {item.type === "order" && (

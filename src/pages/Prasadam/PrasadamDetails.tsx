@@ -208,7 +208,7 @@ const PrasadamDetails = () => {
             `Order for ${quantity} packs of ${prasadam.title} placed successfully!`,
           );
           markConverted();
-          navigate(`/booking/${packageResult.package._id}`);
+          navigate(`/booking`);
           setFormData({
             name: "",
             mobile: "",

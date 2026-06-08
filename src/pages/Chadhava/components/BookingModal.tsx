@@ -126,7 +126,7 @@ const BookingModal = ({
           });
           markConverted();
           onClose();
-          navigate(`/booking/${order.package._id}`);
+          navigate(`/booking`);
         }
 
         // const message = `Namaste 🙏\n\nI want to offer Chadhava.\n\n*Name:* ${formData.name}\n*Seva:* ${selectedOffering?.name}\n*Gotra:* ${formData.gotra}\n*Message:* ${formData.message}\n\nPlease confirm.`;
