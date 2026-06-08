@@ -40,7 +40,7 @@ const BookNow = () => {
 
   useEffect(() => {
     let fetchBookingDetails = async () => {
-      let res = await fetch(getApiUrl(`/api/package/${id}`), {
+      let res = await fetch(getApiUrl(`/api/package/user/${user?._id}`), {
         method: "GET",
         headers: { "Content-Type": "application/json", "x-user-id": user._id },
       });

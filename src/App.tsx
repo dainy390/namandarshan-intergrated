@@ -369,7 +369,7 @@ const App = () => {
                         />
                         <Route element={<ProtectedRoute authType="user" />}>
                           <Route
-                            path="/booking/:id"
+                            path="/booking"
                             element={<BookNowPage />}
                           />
                         </Route>
