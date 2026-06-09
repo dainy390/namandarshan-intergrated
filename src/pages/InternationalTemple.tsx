@@ -260,7 +260,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                                 {content.hero.location}
                             </div>
                             <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-4 md:mb-6 leading-tight">
-                                {pageTitle}
+                                {temple.name}
                             </h1>
                             <p className="text-lg md:text-2xl text-stone-200 font-light max-w-3xl mx-auto mb-6 md:mb-8 px-4">
                                 {fixCase(content.hero.subtitle)}

@@ -323,7 +323,7 @@ const DarshanBookingPage = () => {
 
                         <div>
                             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                                {pageTitle}
+                                {temple.name}
                             </h1>
                         </div>
 
