@@ -66,11 +66,11 @@ const BookingModal = ({
     e.preventDefault();
     setIsLoading(true);
 
-    if (!user) {
-      setLoginPopUp(true);
-      setIsLoading(false);
-      return;
-    }
+    // if (!user) {
+    //   setLoginPopUp(true);
+    //   setIsLoading(false);
+    //   return;
+    // }
 
     const bookingData = {
       type: "chadhava",
@@ -87,6 +87,8 @@ const BookingModal = ({
       },
     };
 
+     localStorage.setItem("phoneNumber", formData.whatsapp);
+
     try {
       const res = await fetch(getApiUrl("/api/bookings"), {
         method: "POST",
@@ -97,7 +99,9 @@ const BookingModal = ({
       if (res.ok) {
         const chadhavaDetails = await res.json();
         const packageData = {
-          userId: user._id,
+          name: chadhavaDetails.userDetails.name,
+          email: chadhavaDetails.userDetails.email,
+          phoneNumber: chadhavaDetails.userDetails.whatsapp,
           item: {
             serviceType: "chadhava",
             type: "booking",
@@ -112,7 +116,6 @@ const BookingModal = ({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-user-id": user._id,
           },
           body: JSON.stringify(packageData),
         });

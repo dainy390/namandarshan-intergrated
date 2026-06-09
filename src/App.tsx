@@ -367,13 +367,10 @@ const App = () => {
                           path="/char-dham-yatra-helicopter-dehradun"
                           element={<HelicopterCharDham />}
                         />
-                        <Route element={<ProtectedRoute authType="user" />}>
                           <Route
                             path="/booking"
                             element={<BookNowPage />}
                           />
-                        </Route>
-
                         <Route path="/temples" element={<Temples />} />
                         <Route
                           path="/temples/:slug"

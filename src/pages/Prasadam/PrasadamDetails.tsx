@@ -147,11 +147,11 @@ const PrasadamDetails = () => {
     e.preventDefault();
     setIsLoading(true);
 
-    if (!user) {
-      setLoginPopUp(true);
-      setIsLoading(false);
-      return;
-    }
+    // if (!user) {
+    //   setLoginPopUp(true);
+    //   setIsLoading(false);
+    //   return;
+    // }
 
     const orderData = {
       type: "prasadam",
@@ -170,6 +170,8 @@ const PrasadamDetails = () => {
       },
     };
 
+    localStorage.setItem("phoneNumber", formData.mobile);
+
     try {
       console.log("Submitting Order Data:", orderData);
       const res = await fetch(getApiUrl("/api/bookings"), {
@@ -182,7 +184,9 @@ const PrasadamDetails = () => {
       if (res.ok) {
         const prasadamRes = await res.json();
         const packageData = {
-          userId: user._id,
+          name: prasadamRes.userDetails.name,
+          phoneNumber: prasadamRes.userDetails.mobile,
+          email: prasadamRes.userDetails.email,
           item: {
             type: "order",
             serviceId: prasadamRes._id,
@@ -196,8 +200,7 @@ const PrasadamDetails = () => {
         let packageRes = await fetch(getApiUrl("/api/package"), {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
-            "x-user-id": user._id,
+            "Content-Type": "application/json"
           },
           body: JSON.stringify(packageData),
         });

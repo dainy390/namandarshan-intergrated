@@ -40,9 +40,10 @@ const BookNow = () => {
 
   useEffect(() => {
     let fetchBookingDetails = async () => {
-      let res = await fetch(getApiUrl(`/api/package/user/${user?._id}`), {
+      const phoneNumber = localStorage.getItem("phoneNumber");
+      let res = await fetch(getApiUrl(`/api/package/${phoneNumber}`), {
         method: "GET",
-        headers: { "Content-Type": "application/json", "x-user-id": user._id },
+        headers: { "Content-Type": "application/json" },
       });
       if (res.ok) {
         let data = await res.json();
@@ -52,7 +53,7 @@ const BookNow = () => {
       }
     };
     fetchBookingDetails();
-  }, [id]);
+  }, []);
 
   useEffect(() => {
     if (!user || !orderDetail) return;
@@ -136,8 +137,8 @@ const BookNow = () => {
 
       await fetch(getApiUrl(`/api/package/remove-item/${orderDetail._id}`), {
         method: "PUT",
-        headers: { "Content-Type": "application/json", "x-user-id": user._id },
-        body: JSON.stringify({ itemId, userId: user._id }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId }),
       });
     } catch (err) {
       console.error(err);
@@ -155,16 +156,15 @@ const BookNow = () => {
       //     headers: { "Content-Type": "application/json" },
       //     body: JSON.stringify(orderData)
       // });
+      let phoneNumber = localStorage.getItem("phoneNumber");
       console.log("Calling Create Payment API for Package ID");
-      const res = await fetch(getApiUrl(`/api/package/${user?._id}/create-payment`), {
+      const res = await fetch(getApiUrl(`/api/package/${phoneNumber}/create-payment`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
 
       if (res.ok) {
         const data = await res.json();
-        console.log("Payment Creation Response:", data);
-        console.log(import.meta.env.VITE_RZP_KEY_ID);
         const options = {
           key: import.meta.env.VITE_RZP_KEY_ID,
           amount: data.amount,
@@ -196,7 +196,6 @@ const BookNow = () => {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                "x-user-id": user._id,
               },
               body: JSON.stringify({
                 packageId: data.packageId,
@@ -211,7 +210,7 @@ const BookNow = () => {
                   navigate("/thank-you", {
                     state: {
                       whatsappLink: `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(
-                        `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${user.name}\n*Booking ID:* ${id}\n\nPlease confirm my booking and provide further details.`,
+                        `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${data.order.name}\n*Booking ID:* ${data.order._id}\n\nPlease confirm my booking and provide further details.`,
                       )}&type=phone_number&app_absent=0`,
                       returnUrl: `/`,
                     },
