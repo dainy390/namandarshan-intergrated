@@ -125,11 +125,33 @@ const TempleDetails = () => {
       });
   }, [slug]);
 
-  const baseRoute = temple?.darshan_cta_url
-    ? temple.darshan_cta_url
+  const getNormalizedRoute = (url?: string) => {
+    if (!url) return "";
+    if (url.startsWith("http://") || url.startsWith("https://")) {
+      try {
+        const parsed = new URL(url);
+        return parsed.pathname + parsed.search + parsed.hash;
+      } catch (e) {
+        console.error("Failed to parse cta url:", e);
+        const match = url.match(/^https?:\/\/[^\/]+(\/.*)/);
+        if (match && match[1]) {
+          return match[1];
+        }
+      }
+    }
+    return url;
+  };
+
+  const ctaUrl = temple?.darshan_cta_url ? getNormalizedRoute(temple.darshan_cta_url) : "";
+  const baseRoute = ctaUrl
+    ? ctaUrl
     : (temple?.slug ? `/darshan/${temple.slug}` : `/darshan/${slug}`);
 
-  const darshanBookingRoute = baseRoute && baseRoute.includes('#') ? baseRoute : `${baseRoute}#Timings`;
+  const [routeWithoutHash, hashPart] = baseRoute.split('#');
+  const targetSection = hashPart || 'Timings';
+  const cleanBookingRoute = routeWithoutHash.includes('?') 
+    ? `${routeWithoutHash}&tab=${targetSection}`
+    : `${routeWithoutHash}?tab=${targetSection}`;
 
   if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   if (!temple) {
@@ -537,7 +559,7 @@ const TempleDetails = () => {
                   )}
 
                 <div className="mt-4">
-                  <Link to={darshanBookingRoute} className="block w-full">
+                  <Link to={cleanBookingRoute} className="block w-full">
                     <Button
                       size="lg"
                       className="w-full bg-orange-600 text-white rounded-3xl py-4 font-semibold shadow-xl hover:bg-orange-700 transition-all"

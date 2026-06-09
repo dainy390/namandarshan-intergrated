@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useParams, Link, useSearchParams } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { useParams, Link, useSearchParams, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
@@ -31,9 +31,12 @@ import InternationalTemple from "../InternationalTemple";
 
 const DarshanBookingPage = () => {
     const { slug } = useParams();
+    const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
     const [temple, setTemple] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const hasScrolledRef = useRef(false);
+    const scrollTimerRef = useRef<any>(null);
 
     // URL Tracking Logic
     const formId = `booking-darshan-${slug}`;
@@ -69,7 +72,9 @@ const DarshanBookingPage = () => {
         }, { replace: true });
     };
 
-    const [activeTab, setActiveTab] = useState("About");
+    const [activeTab, setActiveTab] = useState(() => {
+        return new URLSearchParams(window.location.search).get("tab") || "About";
+    });
 
     const scrollToSection = (sectionId: string) => {
         setActiveTab(sectionId);
@@ -141,20 +146,39 @@ const DarshanBookingPage = () => {
                 }
                 setTemple(data);
                 setLoading(false);
-
-                // Handle hash scroll after data is loaded and DOM is updated
-                const hash = window.location.hash.replace('#', '');
-                if (hash) {
-                    setTimeout(() => {
-                        scrollToSection(hash);
-                    }, 100);
-                }
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
                 setLoading(false);
             });
     }, [slug]);
+
+    useEffect(() => {
+        if (loading || !temple || hasScrolledRef.current) return;
+        const targetSection = searchParams.get("tab") || location.state?.scrollToSection || window.location.hash.replace('#', '');
+        if (targetSection) {
+            hasScrolledRef.current = true;
+            scrollTimerRef.current = setTimeout(() => {
+                scrollToSection(targetSection);
+            }, 200);
+
+            if (searchParams.has("tab")) {
+                setSearchParams(prev => {
+                    const newParams = new URLSearchParams(prev);
+                    newParams.delete("tab");
+                    return newParams;
+                }, { replace: true });
+            }
+        }
+    }, [loading, temple, searchParams, location.state, setSearchParams]);
+
+    useEffect(() => {
+        return () => {
+            if (scrollTimerRef.current) {
+                clearTimeout(scrollTimerRef.current);
+            }
+        };
+    }, []);
 
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
     if (!temple) return <div className="min-h-screen flex items-center justify-center">Temple not found</div>;
