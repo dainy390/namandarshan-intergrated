@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CTASection = () => {
@@ -66,6 +66,37 @@ const CTASection = () => {
                   WhatsApp: +91 87969 73199
                 </Button>
               </a>
+            </div>
+          </div>
+
+          {/* Email Contacts */}
+          <div className="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-6 mb-8 text-white/90">
+            <div className="flex items-center gap-2">
+              <Mail className="w-4 h-4" />
+              <span>
+                For Grievance:{" "}
+                <a
+                  href="mailto:support@namandarshan.com"
+                  className="underline hover:text-white"
+                >
+                  support@namandarshan.com
+                </a>
+              </span>
+            </div>
+
+            <div className="hidden md:block text-white/40">|</div>
+
+            <div className="flex items-center gap-2">
+              <Mail className="w-4 h-4" />
+              <span>
+                For Sales:{" "}
+                <a
+                  href="mailto:sales@namandarshan.com"
+                  className="underline hover:text-white"
+                >
+                  sales@namandarshan.com
+                </a>
+              </span>
             </div>
           </div>
 
