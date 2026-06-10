@@ -93,7 +93,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                             {slug === "dwarkadhish-darshan-vipdarshan" ||
                             slug === "somnath-jyotirlinga-darshan-vipdarshan"
                                 ? "Book Full Yatra Package"
-                                : "Request Darshan Assistance"}
+                                : "Book Guided Darshan"}
                         </Button>
                     </div>
                 </div>

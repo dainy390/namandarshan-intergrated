@@ -102,7 +102,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
             >
               {isYatraTemple
                 ? "Book full Yatra Package"
-                : "Request Darshan Assistance"}
+                : "Book Guided Darshan"}
             </Button>
           </div>
         </div>
