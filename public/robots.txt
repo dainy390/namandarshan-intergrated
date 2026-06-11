@@ -33,6 +33,8 @@ Disallow: /pages
 Disallow: /pages/
 Disallow: /uttarakhand-prasadam
 Disallow: /search*
+Disallow: /wp-admin/
+Disallow: /wp-includes/
 
 Allow: /wp-content/uploads/
 
