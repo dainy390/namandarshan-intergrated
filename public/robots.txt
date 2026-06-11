@@ -23,6 +23,16 @@ Disallow: /*/feed/
 Disallow: /*uc_content_tabs*
 Disallow: /wp-json/
 Disallow: /langs/
+Disallow: /wp-content/
+Disallow: /yatra_testing/
+Disallow: /testing/
+Disallow: /add-ons/
+Disallow: /elementor-hf/
+Disallow: /crm-logout/
+Disallow: /pages
+Disallow: /pages/
+Disallow: /uttarakhand-prasadam
+Disallow: /search*
 
 Allow: /wp-content/uploads/
 
