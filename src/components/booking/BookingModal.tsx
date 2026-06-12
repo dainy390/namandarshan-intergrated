@@ -235,14 +235,14 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
                                                 e.stopPropagation();
                                                 setLegalDialog("tc");
                                             }}
-                                        >Terms & Conditions</span>{type === "darshan" ? ", " : " and "}<span
+                                        >Terms & Conditions</span>{type === "darshan" || type === "temple" ? ", " : " and "}<span
                                             className="text-[#B45309] font-bold hover:underline"
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 e.stopPropagation();
                                                 setLegalDialog("privacy");
                                             }}
-                                        >Privacy Policy</span>{type === "darshan" && (
+                                        >Privacy Policy</span>{type === "darshan" || type === "temple" && (
                                             <>
                                                 {" "}and <span
                                                     className="text-[#B45309] font-bold hover:underline"
