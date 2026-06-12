@@ -24,11 +24,72 @@ import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
+const getNormalizedRoute = (url?: string) => {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    try {
+      const parsed = new URL(url);
+      return parsed.pathname + parsed.search + parsed.hash;
+    } catch (e) {
+      console.error("Failed to parse cta url:", e);
+      const match = url.match(/^https?:\/\/[^\/]+(\/.*)/);
+      if (match && match[1]) {
+        return match[1];
+      }
+    }
+  }
+  return url;
+};
+
+const TEMPLE_TO_DARSHAN_SLUG_MAP: Record<string, string> = {
+  "badrinath-temple": "badrinath-temple-darshan-vipdarshan",
+  "mahakaleshwar-jyotirlinga-temple": "mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+  "dwarkadhish-temple": "dwarkadhish-darshan-vipdarshan",
+  "swaminarayan-akshardham-mandir-temple": "swaminarayan-akshardham-vipdarshan",
+  "shree-somnath-jyotirling-temple": "somnath-jyotirlinga-darshan-vipdarshan",
+  "jagannath-temple": "jagannath-temple-darshan-vipdarshan",
+  "kalighat-kali-temple": "kalighat-kali-temple-darshan-vipdarshan",
+  "kedarnath-temple": "kedarnath-dham-vipdarshan",
+  "banke-bihari-temple": "banke-bihari-temple-vrindavan-vipdarshan",
+  "vaishno-devi-temple": "mata-vaishno-devi-vipdarshan",
+  "the-kamakhya-temple": "kamakhya-temple-vipdarshan",
+  "sai-baba-mandir-temple": "shirdi-sai-baba-temple-vipdarshan",
+  "meenakshi-temple": "meenakshi-amman-darshan-vipdarshan",
+  "siddhivinayak-temple": "shri-siddhivinayak-ganapati-temple-vipdarshan",
+  "omkareshwar-temple": "omkareshwar-jyotirlinga-darshan-vipdarshan",
+  "sabarimala-temple": "sabarimala-sastha-temple-pathanamthitta-vipdarshan",
+  "trinetra-ganesh-temple": "trinetra-ganesha-temple-vipdarshan",
+  "iskcon-temple": "iskcon-temple-bangalore-vipdarshan",
+  "bhimashankar-jyotirlinga-temple": "bhimashankar-temple-vipdarshan",
+  "dakshineswar-kali-temple": "dakshineswar-kali-temple-darshan-vipdarshan",
+  "sri-lakshmi-narasimha-swamy-temple": "sri-lakshmi-narasimha-swamy-devasthanam-vipdarshan",
+  "salasar-dham-temple": "salasar-dham-mandir-vipdarshan",
+  "besakih-great-temple-the-mother-temple-of-bali-temple": "besakih-great-temple-vipdarshan",
+  "brihadeswara-temple-the-great-living-chola-marvel-temple": "brihadeswara-temple-vipdarshan",
+  "khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple": "khatu-shyam-ji-temple-vipdarshan",
+  "sri-peddamma-thalli-temple": "divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan",
+  "chilkur-balaji-temple-visa-balaji-temple": "chilkur-balaji-temple-visa-balaji-vipdarshan",
+  "nathdwara-shrinathji-temple": "divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan",
+  "shree-krishna-janmabhoomi-temple": "divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan",
+  "trimbakeshwar-jyotirlinga-temple": "trimbakeshwar-jyotirlinga-vipdarshan",
+  "ram-janmabhoomi-temple": "ram-mandir-darshan-vipdarshan",
+  "the-golden-temple": "golden-temple-amritsar-vipdarshan",
+  "sri-sita-ramachandraswamy-temple": "sri-sita-ramachandraswamy-temple-vipdarshan",
+  "sita-ramachandraswamy-temple-telangana-temple": "sri-sita-ramachandraswamy-temple-vipdarshan",
+  "vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple": "vontimitta-kodandarama-swamy-temple-vipdarshan",
+  "vontimitta-ram-mandir": "vontimitta-kodandarama-swamy-temple-vipdarshan",
+  "sri-male-mahadeshwara-swamy-temple": "male-mahadeshwara-hills-vipdarshan",
+  "male-mahadeshwara-hills-temple": "male-mahadeshwara-hills-vipdarshan",
+  "naina-devi-temple": "shri-naina-devi-temple-vipdarshan",
+  "sri-venkateswara-swami-temple": "tirupati-balaji-temple-vipdarshan"
+};
+
 const TempleDetails = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const [temple, setTemple] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [hasDarshanPage, setHasDarshanPage] = useState(true);
 
   // URL Tracking Logic
   const [searchParams, setSearchParams] = useSearchParams();
@@ -100,6 +161,7 @@ const TempleDetails = () => {
 
   useEffect(() => {
     if (!slug) return;
+    setLoading(true);
     fetch(getApiUrl(`/api/temples/${slug}`))
       .then(res => {
         if (!res.ok) {
@@ -109,7 +171,7 @@ const TempleDetails = () => {
         }
         return res.json();
       })
-      .then(data => {
+      .then(async data => {
         if (!data) return; // 404 case handled above
         // Guard against error objects like { message: 'Temple not found' }
         if (data.message && !data.name) {
@@ -117,6 +179,38 @@ const TempleDetails = () => {
           return;
         }
         setTemple(data);
+
+        // Check if darshan page exists
+        const mappedSlug = data.slug ? (TEMPLE_TO_DARSHAN_SLUG_MAP[data.slug] || data.slug) : slug;
+        const ctaUrl = data.darshan_cta_url ? getNormalizedRoute(data.darshan_cta_url) : "";
+        const baseRoute = ctaUrl
+          ? ctaUrl
+          : `/darshan/${mappedSlug}`;
+
+        const match = baseRoute.match(/^\/darshan\/([^?#]+)/);
+        const darshanSlug = match ? match[1] : null;
+
+        if (darshanSlug) {
+          try {
+            const darshanRes = await fetch(getApiUrl(`/api/darshan/${darshanSlug}`));
+            if (darshanRes.ok) {
+              const darshanData = await darshanRes.json();
+              if (darshanData && !darshanData.message && darshanData.name) {
+                setHasDarshanPage(true);
+              } else {
+                setHasDarshanPage(false);
+              }
+            } else {
+              setHasDarshanPage(false);
+            }
+          } catch (err) {
+            console.error("Failed to verify darshan page:", err);
+            setHasDarshanPage(false);
+          }
+        } else {
+          setHasDarshanPage(true);
+        }
+
         setLoading(false);
       })
       .catch(err => {
@@ -125,27 +219,11 @@ const TempleDetails = () => {
       });
   }, [slug]);
 
-  const getNormalizedRoute = (url?: string) => {
-    if (!url) return "";
-    if (url.startsWith("http://") || url.startsWith("https://")) {
-      try {
-        const parsed = new URL(url);
-        return parsed.pathname + parsed.search + parsed.hash;
-      } catch (e) {
-        console.error("Failed to parse cta url:", e);
-        const match = url.match(/^https?:\/\/[^\/]+(\/.*)/);
-        if (match && match[1]) {
-          return match[1];
-        }
-      }
-    }
-    return url;
-  };
-
+  const mappedSlug = temple?.slug ? (TEMPLE_TO_DARSHAN_SLUG_MAP[temple.slug] || temple.slug) : slug;
   const ctaUrl = temple?.darshan_cta_url ? getNormalizedRoute(temple.darshan_cta_url) : "";
   const baseRoute = ctaUrl
     ? ctaUrl
-    : (temple?.slug ? `/darshan/${temple.slug}` : `/darshan/${slug}`);
+    : `/darshan/${mappedSlug}`;
 
   const [routeWithoutHash, hashPart] = baseRoute.split('#');
   const targetSection = hashPart || 'Timings';
@@ -559,14 +637,24 @@ const TempleDetails = () => {
                   )}
 
                 <div className="mt-4">
-                  <Link to={cleanBookingRoute} className="block w-full">
+                  {hasDarshanPage ? (
+                    <Link to={cleanBookingRoute} className="block w-full">
+                      <Button
+                        size="lg"
+                        className="w-full bg-orange-600 text-white rounded-3xl py-4 font-semibold shadow-xl hover:bg-orange-700 transition-all"
+                      >
+                        View Detailed Darshan Timing
+                      </Button>
+                    </Link>
+                  ) : (
                     <Button
                       size="lg"
-                      className="w-full bg-orange-600 text-white rounded-3xl py-4 font-semibold shadow-xl hover:bg-orange-700 transition-all"
+                      disabled
+                      className="w-full bg-gray-300 text-gray-500 rounded-3xl py-4 font-semibold cursor-not-allowed border border-gray-200"
                     >
                       View Detailed Darshan Timing
                     </Button>
-                  </Link>
+                  )}
                 </div>
 
                 {temple.address && (
