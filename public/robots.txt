@@ -35,6 +35,8 @@ Disallow: /uttarakhand-prasadam
 Disallow: /search*
 Disallow: /wp-admin/
 Disallow: /wp-includes/
+Disallow: /baidyanath-temple
+Disallow: /baidyanath-temple/
 
 Allow: /wp-content/uploads/
 

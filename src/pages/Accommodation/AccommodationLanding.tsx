@@ -206,6 +206,41 @@ const AccommodationLanding = () => {
       });
   }, []);
 
+  const getAccommodationCount = (templeName: string, templeSlug: string) => {
+    const slugNorm = (templeSlug || templeName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const activeSlug = templeSlug || templeName || "";
+
+    const matches = accommodations.filter((item) => {
+      const dbTempleNorm = (item.temple || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const dbSlugNorm = (item.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const dbNameNorm = (item.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+      if (dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm) || dbSlugNorm.includes(slugNorm)) {
+        return true;
+      }
+
+      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri"]);
+      const slugWords = activeSlug
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .split(/[\s-]+/)
+        .filter(word => word.length > 2 && !stopWords.has(word));
+
+      if (slugWords.length > 0) {
+        const hasKeywordMatch = slugWords.some(word =>
+          dbTempleNorm.includes(word) ||
+          dbSlugNorm.includes(word) ||
+          dbNameNorm.includes(word)
+        );
+        if (hasKeywordMatch) return true;
+      }
+
+      return false;
+    });
+
+    return matches.length;
+  };
+
   const templesList = temples.length > 0 ? temples : popularTemples;
 
   // Filter temples list based on search query in real-time
@@ -219,6 +254,84 @@ const AccommodationLanding = () => {
   const visibleTemples = showAllTemples ? filteredTemplesList : filteredTemplesList.slice(0, 6);
 
   const filteredTemples = filteredTemplesList;
+
+  // Helper to map database temple names to temple slugs
+  const getTempleSlug = (templeName: string) => {
+    if (!templeName) return "badrinath-temple";
+    const normDbTemple = templeName.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    const match = templesList.find(t => {
+      const normName = (t.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const normSlug = (t.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      return normName.includes(normDbTemple) || normDbTemple.includes(normName) || normSlug.includes(normDbTemple) || normDbTemple.includes(normSlug);
+    });
+
+    if (match) return match.slug;
+
+    const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri"]);
+    const dbWords = templeName
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .split(/[\s-]+/)
+      .filter(word => word.length > 2 && !stopWords.has(word));
+
+    if (dbWords.length > 0) {
+      const fuzzyMatch = templesList.find(t => {
+        const normName = (t.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const normSlug = (t.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        return dbWords.some(word => normName.includes(word) || normSlug.includes(word));
+      });
+      if (fuzzyMatch) return fuzzyMatch.slug;
+    }
+
+    if (normDbTemple.includes("badrinath")) return "badrinath-temple";
+    if (normDbTemple.includes("kedarnath")) return "kedarnath-temple";
+    if (normDbTemple.includes("golden")) return "the-golden-temple";
+    if (normDbTemple.includes("vaishno")) return "vaishno-devi-temple";
+    if (normDbTemple.includes("kashi") || normDbTemple.includes("vishwanath")) return "kashi-vishwanath-temple";
+    if (normDbTemple.includes("somnath")) return "somnath-temple";
+    if (normDbTemple.includes("mahakaleshwar") || normDbTemple.includes("ujjain")) return "mahakaleshwar-temple";
+
+    return templeName.toLowerCase().trim().replace(/[\s_]+/g, "-").replace(/[^a-z0-9-]/g, "");
+  };
+
+  // Filter accommodations to show actual hotels added in the temples up to 4 featured hotels
+  const dbFeatured = accommodations
+    .filter((item) => {
+      const itemType = (item.type || "").toLowerCase();
+      const targetType = typeParam.toLowerCase();
+      return itemType.includes(targetType) || targetType.includes(itemType);
+    })
+    .slice(0, 4);
+
+  const displayedFeatured = dbFeatured.length > 0 ? dbFeatured.map((item, idx) => {
+    const amenities = [];
+    if (item.ac && !item.ac.toLowerCase().includes("no ac")) amenities.push("AC Rooms");
+    if (item.food && !item.food.toLowerCase().includes("none")) amenities.push("Meals");
+    if (item.accessibility && !item.accessibility.toLowerCase().includes("stairs only")) amenities.push("Senior Friendly");
+    if (item.verified) amenities.push("Verified");
+    if (amenities.length < 3 && item.occupancy) amenities.push(item.occupancy);
+
+    const tSlug = getTempleSlug(item.temple);
+
+    return {
+      id: item._id || idx,
+      name: item.name,
+      location: `${item.temple} • ${item.distance || ''} from temple`,
+      price: `₹${item.price}/night`,
+      amenities,
+      buttonLabel: `Book ${typeParam} near ${item.temple}`,
+      slug: item.slug,
+      templeSlug: tSlug,
+      image: item.images && item.images[0] ? item.images[0] : null
+    };
+  }) : featuredDharamshalas;
+
+  const totalCount = accommodations.filter((item) => {
+    const itemType = (item.type || "").toLowerCase();
+    const targetType = typeParam.toLowerCase();
+    return itemType.includes(targetType) || targetType.includes(itemType);
+  }).length;
 
   const getCountText = (templeName: string, templeSlug: string) => {
     const slugNorm = (templeSlug || templeName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -241,7 +354,7 @@ const AccommodationLanding = () => {
       }
 
       // Fallback: Fuzzy word-based keyword matching (e.g. "golden", "kedarnath", "kashi", "tirupati")
-      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala"]);
+      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri"]);
       const slugWords = activeSlug
         .toLowerCase()
         .replace(/[^a-z0-9\s-]/g, "")
@@ -522,22 +635,30 @@ const AccommodationLanding = () => {
           </div>
 
           <div className="text-sm text-stone-500 font-medium mb-4 text-center md:text-left">
-            Showing 24 {typeParam === "Hotel" ? "hotels" : typeParam === "Ashram" ? "ashrams" : "dharamshalas"} · Sorted by: Closest to Temple
+            Showing {totalCount > 0 ? totalCount : 24} {typeParam === "Hotel" ? "hotels" : typeParam === "Ashram" ? "ashrams" : "dharamshalas"} · Sorted by: Closest to Temple
           </div>
 
           <div className="flex flex-col gap-4">
-            {featuredDharamshalas.map((dharamshala) => (
+            {displayedFeatured.map((dharamshala) => (
               <div key={dharamshala.id} className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow">
                 {/* Photo Placeholder */}
                 <div className="w-full md:w-56 h-48 md:h-auto rounded-xl overflow-hidden relative bg-[#ded7cc] flex items-center justify-center flex-shrink-0">
-                  <span className="text-stone-500 font-medium">[Photo]</span>
+                  {dharamshala.image ? (
+                    <img 
+                      src={dharamshala.image} 
+                      alt={dharamshala.name} 
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-stone-500 font-medium">[Photo]</span>
+                  )}
                 </div>
 
                 {/* Content */}
                 <div className="flex-grow flex flex-col py-2">
                   <div className="mb-3">
                     <h3 className="text-xl font-bold text-stone-900 mb-1">
-                      {dharamshala.name.replace("Dharamshala", typeParam)}
+                      {dharamshala.name}
                     </h3>
                     <p className="text-stone-600 text-sm font-medium">
                       {dharamshala.location} <span className="mx-1">•</span> {dharamshala.price}
@@ -559,11 +680,11 @@ const AccommodationLanding = () => {
 
                   {/* Buttons */}
                   <div className="mt-auto flex flex-col sm:flex-row gap-3">
-                    <Link to={`/accommodation/${typeParam.toLowerCase()}/${dharamshala.slug}`} className="px-6 py-2.5 rounded-xl border border-stone-300 text-stone-800 font-bold text-center hover:bg-stone-50 transition-colors">
+                    <Link to={`/accommodation/${typeParam.toLowerCase()}/detail/${dharamshala.slug}`} className="px-6 py-2.5 rounded-xl border border-stone-300 text-stone-800 font-bold text-center hover:bg-stone-50 transition-colors">
                       View Details
                     </Link>
-                    <Link to={`/accommodation/${typeParam.toLowerCase()}/${dharamshala.slug}?book=true`} className="px-6 py-2.5 rounded-xl bg-[#D77E1E] border border-[#D77E1E] text-white font-bold text-center hover:bg-[#c2711b] hover:border-[#c2711b] transition-colors shadow-sm">
-                      {dharamshala.buttonLabel.replace("Dharamshala", typeParam)}
+                    <Link to={`/accommodation/${typeParam.toLowerCase()}/${dharamshala.templeSlug || dharamshala.slug}`} className="px-6 py-2.5 rounded-xl bg-[#D77E1E] border border-[#D77E1E] text-white font-bold text-center hover:bg-[#c2711b] hover:border-[#c2711b] transition-colors shadow-sm">
+                      {dharamshala.buttonLabel}
                     </Link>
                   </div>
                 </div>
