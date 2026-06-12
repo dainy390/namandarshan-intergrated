@@ -140,17 +140,14 @@
     },
     {
       "source": "/ttbm_places/gendarmenmarkt-taubenstr",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/travel-organizer/jagannath-yatra-packages/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/elementor-hf/home-duplicate-147",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -160,12 +157,10 @@
     },
     {
       "source": "/travel-category/iskcon-mayapur/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/crm-login",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -180,7 +175,6 @@
     },
     {
       "source": "/travel-category/varadharaja-perumal-temple/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -190,7 +184,6 @@
     },
     {
       "source": "/travel-category/udupi-sri-krishna-matha/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -200,12 +193,10 @@
     },
     {
       "source": "/wp-admin/admin.php",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/travel-category/mahakaleshwar-jyotirlinga/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -225,27 +216,22 @@
     },
     {
       "source": "/travel-category/chamundeshwari-temple/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/product/68e36caf94276/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/travel-category/swaminarayan-akshardham-mandir/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/elementor-hf/my-account-4",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/elementor-hf/vrindavan-yatra-2",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -260,27 +246,22 @@
     },
     {
       "source": "/product/68e1094555784/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/travel/shodashopachar-puja-kedarnath",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/wp-includes/css/dashicons.min.css",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/wp-includes/js/tinymce/skins/wordpress/wp-content.css",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/wp-admin",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -295,7 +276,6 @@
     },
     {
       "source": "/tour/baidyanath-temple",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -310,12 +290,10 @@
     },
     {
       "source": "/tour/badrinath-temple",
-      "statusCode": 410,
       "destination": "/"
     },
     {
       "source": "/elementor-hf/home1-2-2",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -350,7 +328,6 @@
     },
     {
       "source": "/ttbm_guide/rabiul",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -360,12 +337,10 @@
     },
     {
       "source": "/wp-includes/js/wp-emoji-release.min.js",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/elementor-hf/header",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -385,7 +360,6 @@
     },
     {
       "source": "/tour/kamakhyay-temple",
-      "statusCode": 410,
       "destination": "/"
     },
     {
@@ -395,7 +369,6 @@
     },
     {
       "source": "/wp-content/uploads/(.*)",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -420,12 +393,10 @@
     },
     {
       "source": "/travel/vrindavan-yatra-package-2",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/yatra-specials",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -440,7 +411,6 @@
     },
     {
       "source": "/elementor-hf/footer",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -475,37 +445,30 @@
     },
     {
       "source": "/wp-includes/(.*)",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/wp-admin/(.*)",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/elementor-hf/(.*)",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/(.*)/feed",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/product/(.*)",
-      "statusCode": 410,
       "destination": "/"
     },
     {
       "source": "/author/user/(.*)",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/(.*)-sitemap.xml",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -555,7 +518,6 @@
     },
     {
       "source": "/ttbm_guide/shamim",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -585,7 +547,6 @@
     },
     {
       "source": "/shodashopachar-puja-kedarnath",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -635,7 +596,6 @@
     },
     {
       "source": "/bhimashankar-laghu-rudrabhishek",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -660,7 +620,6 @@
     },
     {
       "source": "/haridwar-navgrah-dosh-nivaran-puja",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -670,12 +629,10 @@
     },
     {
       "source": "/kedartnath-yatra",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/yatra_specials",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -1230,82 +1187,66 @@
     },
     {
       "source": "/chandi-devi-temple-vip-darshan-haridwar",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/Effortless",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/add-ons",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/orchid-grid-2",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/lotus-grid-2",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/ttbm_places/alexanderplatz-alexa",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/ttbm_places/rotes-rathaus-neptune-fountain",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/ttbm_guide/sumon",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/category/uncategorized",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/pages-2",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/elementor-hf/home1-2",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/ttbm_places/brandenburger-tor",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/crm-logout",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/yatra_testing",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/testing",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
       "source": "/wp-content/plugins/(.*)",
-      "statusCode": 404,
       "destination": "/404"
     },
     {
@@ -1374,11 +1315,6 @@
       "permanent": true
     },
     {
-      "source": "/temples/mehandipur-balaji-temple?book=open",
-      "destination": "/temples/mehandipur-balaji-temple",
-      "permanent": true
-    },
-    {
       "source": "/darshan/kalighat-kali-temple-vipdarshan",
       "destination": "/darshan/kalighat-kali-temple-darshan-vipdarshan",
       "permanent": true
@@ -1434,18 +1370,8 @@
       "permanent": true
     },
     {
-      "source": "/temples/kashi-vishwanath-temple?book=open",
-      "destination": "/temples/kashi-vishwanath-temple",
-      "permanent": true
-    },
-    {
       "source": "/darshan/omkareshwar-temple-vipdarshan",
       "destination": "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/temples/belur-math-temple?book=open",
-      "destination": "/temples/belur-math-temple",
       "permanent": true
     },
     {
@@ -1456,11 +1382,6 @@
     {
       "source": "/darshan/omkareshwar-jyotirlinga-vipdarshan",
       "destination": "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/temples/varadharaja-perumal-temple?book=open",
-      "destination": "/temples/varadharaja-perumal-temple",
       "permanent": true
     },
     {
@@ -1579,21 +1500,6 @@
       "permanent": true
     },
     {
-      "source": "/mehandipur-balaji-temple?book=open",
-      "destination": "/temples/mehandipur-balaji-temple",
-      "permanent": true
-    },
-    {
-      "source": "/parasnath-digambar-jain-temple?book=open",
-      "destination": "/temples/parasnath-digambar-jain-temple",
-      "permanent": true
-    },
-    {
-      "source": "/lingaraj-temple-bhubaneswar-odisha?book=open",
-      "destination": "/temples/lingaraj-temple",
-      "permanent": true
-    },
-    {
       "source": "/sai-baba-mandir",
       "destination": "/temples/sai-baba-mandir-temple",
       "permanent": true
@@ -1614,18 +1520,8 @@
       "permanent": true
     },
     {
-      "source": "/badrinath-temple?book=open",
-      "destination": "/temples/badrinath-temple",
-      "permanent": true
-    },
-    {
       "source": "/travel/ram-janmabhoomi",
       "destination": "/temples/ram-janmabhoomi-temple",
-      "permanent": true
-    },
-    {
-      "source": "/palitana-jain-tirth-temple?book=open",
-      "destination": "/temples/palitana-jain-tirth-temple",
       "permanent": true
     },
     {
@@ -1645,7 +1541,6 @@
     },
     {
       "source": "/baidyanath-temple",
-      "statusCode": 410,
       "destination": "/404"
     },
     {
