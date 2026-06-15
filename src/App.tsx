@@ -106,6 +106,7 @@ const Gallery = React.lazy(() => import("./pages/Gallery"));
 const TermsConditions = React.lazy(() => import("./pages/TermsConditions"));
 const PrivacyPolicy = React.lazy(() => import("./pages/PrivacyPolicy"));
 const Disclaimer = React.lazy(() => import("./pages/Disclaimer"));
+const DeleteAccount = React.lazy(() => import("./pages/DeleteAccount"));
 
 
 // Blog Routes
@@ -751,6 +752,10 @@ const App = () => {
                         <Route
                           path="/disclaimer"
                           element={<Disclaimer />}
+                        />
+                        <Route
+                          path="/delete-account"
+                          element={<DeleteAccount />}
                         />
                         <Route
                           path="/crm"
