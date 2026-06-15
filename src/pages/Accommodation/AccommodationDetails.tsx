@@ -4,9 +4,9 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
-import { 
-  ChevronRight, Phone, ArrowRight, CheckCircle2, Footprints, MapPin, 
-  Utensils, Snowflake, Users, Accessibility, ArrowLeft, Calendar, Star, 
+import {
+  ChevronRight, Phone, ArrowRight, CheckCircle2, Footprints, MapPin,
+  Utensils, Snowflake, Users, Accessibility, ArrowLeft, Calendar, Star,
   Compass, Info, ShieldCheck, Heart, Share2, Award, Wifi, ShieldAlert, Sparkles, X, ChevronLeft
 } from "lucide-react";
 
@@ -79,7 +79,7 @@ const AccommodationDetails = () => {
   const navigate = useNavigate();
   const [stay, setStay] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
-  
+
   // Image Viewer State
   const [viewerOpen, setViewerOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -89,9 +89,9 @@ const AccommodationDetails = () => {
     setViewerOpen(true);
   };
 
-  const activePathType = window.location.pathname.includes("/hotel/")
+  const activePathType = window.location.pathname.includes("/hotels")
     ? "Hotel"
-    : window.location.pathname.includes("/ashram/")
+    : window.location.pathname.includes("/ashrams")
       ? "Ashram"
       : "Dharamshala";
 
@@ -149,7 +149,7 @@ const AccommodationDetails = () => {
             <ShieldAlert className="w-16 h-16 text-[#D77E1E] mx-auto mb-4" />
             <h2 className="text-2xl md:text-3xl font-bold font-display text-stone-900 mb-2">Property Details Not Found</h2>
             <p className="text-stone-500 mb-6 text-sm md:text-base">The accommodation details could not be retrieved. It might have been updated, or check your URL.</p>
-            <Link 
+            <Link
               to="/"
               className="inline-flex items-center gap-2 bg-[#D77E1E] text-white font-extrabold px-6 py-3.5 rounded-xl shadow-md hover:bg-[#c2711b] transition-all text-sm"
             >
@@ -170,7 +170,7 @@ const AccommodationDetails = () => {
     "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=2070&auto=format&fit=crop"
   ];
 
-  const stayImages = stay.images && stay.images.length > 0 
+  const stayImages = stay.images && stay.images.length > 0
     ? stay.images
     : defaultGallery;
 
@@ -181,14 +181,15 @@ const AccommodationDetails = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F5F9] font-sans text-stone-800">
-      <SEO 
-        title={`${stay.name} Stays Near ${stay.temple || temple_name?.replace(/-/g, ' ')} | Naman Darshan`} 
+      <SEO
+        title={`${stay.name} Stays Near ${stay.temple || temple_name?.replace(/-/g, ' ')} | Naman Darshan`}
         description={stay.metaDescription || `Reserve your room at ${stay.name} close to ${stay.temple} with Naman Darshan.`}
       />
       <Header />
 
       {/* Dynamic Style block to strictly normalize Quill rich-text outputs and maintain perfect size consistency */}
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         .rich-text-content * {
           font-size: inherit !important;
           font-family: inherit !important;
@@ -215,9 +216,9 @@ const AccommodationDetails = () => {
         <div className="flex items-center text-xs md:text-sm text-stone-500 mb-6 font-semibold flex-wrap gap-y-1">
           <Link to="/" className="hover:text-[#D77E1E] transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 mx-1.5 shrink-0" />
-          <Link to="/accommodation" className="hover:text-[#D77E1E] transition-colors">{stay.type || activePathType}</Link>
+          <Link to={activePathType === "Hotel" ? "/yatra/hotels" : activePathType === "Ashram" ? "/yatra/ashrams" : "/yatra/dharamshalas"} className="hover:text-[#D77E1E] transition-colors">{stay.type || activePathType}</Link>
           <ChevronRight className="w-3.5 h-3.5 mx-1.5 shrink-0" />
-          <Link to={`/accommodation/${temple_name}`} className="hover:text-[#D77E1E] transition-colors capitalize">{temple_name?.replace(/-/g, ' ')}</Link>
+          <Link to={activePathType === "Hotel" ? `/yatra/hotels/${temple_name}` : activePathType === "Ashram" ? `/yatra/ashrams/${temple_name}` : `/yatra/dharamshalas/${temple_name}`} className="hover:text-[#D77E1E] transition-colors capitalize">{temple_name?.replace(/-/g, ' ')}</Link>
           <ChevronRight className="w-3.5 h-3.5 mx-1.5 shrink-0" />
           <span className="text-stone-700 capitalize font-bold">{stay.name}</span>
         </div>
@@ -277,14 +278,14 @@ const AccommodationDetails = () => {
         {/* 2. Adaptive Mosaic Image Grid */}
         <div className={`grid grid-cols-1 ${stayImages.length > 1 ? "md:grid-cols-5" : "md:grid-cols-1"} gap-3 h-[260px] md:h-[400px] rounded-2xl overflow-hidden mb-8 shadow-sm`}>
           {/* Main Large Image */}
-          <div 
+          <div
             className={`${stayImages.length > 1 ? "md:col-span-3" : "w-full"} h-full overflow-hidden relative group cursor-pointer`}
             onClick={() => openViewer(0)}
           >
-            <img 
-              src={stayImages[0]} 
-              alt={stay.name} 
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            <img
+              src={stayImages[0]}
+              alt={stay.name}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
           </div>
@@ -293,15 +294,15 @@ const AccommodationDetails = () => {
           {stayImages.length > 1 && (
             <div className={`hidden md:grid md:col-span-2 gap-3 h-full ${stayImages.length === 2 ? 'grid-cols-1 grid-rows-1' : stayImages.length === 3 ? 'grid-cols-1 grid-rows-2' : stayImages.length === 4 ? 'grid-cols-2 grid-rows-2 [&>*:first-child]:col-span-2' : 'grid-cols-2 grid-rows-2'}`}>
               {stayImages.slice(1, 5).map((imgUrl, idx) => (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="h-full overflow-hidden relative group cursor-pointer"
                   onClick={() => openViewer(idx + 1)}
                 >
-                  <img 
-                    src={imgUrl} 
-                    alt={`${stay.name} gallery ${idx + 1}`} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                  <img
+                    src={imgUrl}
+                    alt={`${stay.name} gallery ${idx + 1}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* + More Photos Overlay on the 5th image if there are more than 5 images */}
                   {idx === 3 && stayImages.length > 5 && (
@@ -319,10 +320,10 @@ const AccommodationDetails = () => {
 
         {/* 3. Main Detail Layout (Double Column) */}
         <div className="flex flex-col lg:flex-row gap-8 items-start relative">
-          
+
           {/* LEFT COLUMN: Property info, Room details, amenities, landmarks */}
           <div className="flex-grow w-full lg:max-w-[70%] space-y-8">
-            
+
             {/* Highlights Bar */}
             <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 grid grid-cols-2 md:grid-cols-4 gap-4 divide-y-0 divide-x divide-stone-100">
               <div className="flex items-center gap-3">
@@ -369,8 +370,8 @@ const AccommodationDetails = () => {
                 <h3 className="font-extrabold text-stone-900 text-lg border-b border-stone-100 pb-3 flex items-center gap-2">
                   <Info className="w-5 h-5 text-[#D77E1E]" /> About the Property
                 </h3>
-                <div 
-                  dangerouslySetInnerHTML={{ __html: stay.about }} 
+                <div
+                  dangerouslySetInnerHTML={{ __html: stay.about }}
                   className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                 />
               </div>
@@ -382,8 +383,8 @@ const AccommodationDetails = () => {
                 <h3 className="font-extrabold text-stone-900 text-lg border-b border-stone-100 pb-3 flex items-center gap-2">
                   <Star className="w-4.5 h-4.5 text-[#D77E1E] fill-current" /> Why Choose {stay.name}
                 </h3>
-                <div 
-                  dangerouslySetInnerHTML={{ __html: stay.whyChoose }} 
+                <div
+                  dangerouslySetInnerHTML={{ __html: stay.whyChoose }}
                   className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                 />
               </div>
@@ -435,9 +436,9 @@ const AccommodationDetails = () => {
                     <h4 className="font-extrabold text-stone-900 text-sm md:text-base uppercase tracking-wider flex items-center gap-2">
                       <Wifi className="w-4 h-4 text-emerald-600" /> In-Room Amenities
                     </h4>
-                    <div 
-                      dangerouslySetInnerHTML={{ __html: stay.amenities }} 
-                      className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed" 
+                    <div
+                      dangerouslySetInnerHTML={{ __html: stay.amenities }}
+                      className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                     />
                   </div>
                 )}
@@ -446,11 +447,11 @@ const AccommodationDetails = () => {
                   <h4 className="font-extrabold text-stone-900 text-lg md:text-xl font-display flex items-center gap-2">
                     <ShieldCheck className="w-6 h-6 text-[#D77E1E]" /> Why Book Through Naman Darshan?
                   </h4>
-                  
+
                   {stay.whyBookNaman ? (
-                    <div 
-                      dangerouslySetInnerHTML={{ __html: stay.whyBookNaman }} 
-                      className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed" 
+                    <div
+                      dangerouslySetInnerHTML={{ __html: stay.whyBookNaman }}
+                      className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                     />
                   ) : (
                     <p className="text-stone-600 text-sm md:text-base leading-relaxed">
@@ -463,9 +464,9 @@ const AccommodationDetails = () => {
                       Benefits of Booking Through Naman Darshan
                     </h5>
                     {stay.benefitsNaman ? (
-                      <div 
-                        dangerouslySetInnerHTML={{ __html: stay.benefitsNaman }} 
-                        className="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-medium ul-list-styled" 
+                      <div
+                        dangerouslySetInnerHTML={{ __html: stay.benefitsNaman }}
+                        className="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-medium ul-list-styled"
                       />
                     ) : (
                       <ul className="space-y-3">
@@ -526,8 +527,8 @@ const AccommodationDetails = () => {
                 <h3 className="font-extrabold text-stone-900 text-lg flex items-center gap-2">
                   📋 House Guidelines & Standard Rules
                 </h3>
-                <div 
-                  dangerouslySetInnerHTML={{ __html: stay.rules }} 
+                <div
+                  dangerouslySetInnerHTML={{ __html: stay.rules }}
                   className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                 />
               </div>
@@ -618,21 +619,21 @@ const AccommodationDetails = () => {
               {/* Desktop Booking Actions */}
               <div className="hidden lg:block space-y-2">
                 {stay.phoneNumber ? (
-                  <a 
-                    href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`} 
+                  <a
+                    href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`}
                     className="bg-[#D77E1E] text-white hover:bg-[#c2711b] py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm transition-all text-center w-full"
                   >
                     <Phone className="w-4 h-4 shrink-0" /> Call to Book Room
                   </a>
                 ) : (
-                  <a 
-                    href="tel:+918591222999" 
+                  <a
+                    href="tel:+918591222999"
                     className="bg-emerald-600 text-white hover:bg-emerald-700 py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm transition-all text-center w-full"
                   >
                     <Phone className="w-4 h-4 shrink-0" /> Contact Support
                   </a>
                 )}
-                
+
                 {/* Back button */}
                 <button
                   onClick={() => navigate(-1)}
@@ -677,15 +678,15 @@ const AccommodationDetails = () => {
             </div>
           </div>
           {stay.phoneNumber ? (
-            <a 
-              href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`} 
+            <a
+              href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`}
               className="bg-[#D77E1E] hover:bg-orange-600 text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg shrink-0 text-sm sm:text-base transition-transform hover:scale-105 whitespace-nowrap"
             >
               Book Now
             </a>
           ) : (
-            <a 
-              href="tel:+918591222999" 
+            <a
+              href="tel:+918591222999"
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg shrink-0 text-sm sm:text-base transition-transform hover:scale-105 whitespace-nowrap"
             >
               Support
@@ -698,7 +699,7 @@ const AccommodationDetails = () => {
       {viewerOpen && (
         <div className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center backdrop-blur-sm">
           {/* Close Button */}
-          <button 
+          <button
             onClick={() => setViewerOpen(false)}
             className="absolute top-6 right-6 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 p-2 rounded-full transition-all z-10"
           >
@@ -707,7 +708,7 @@ const AccommodationDetails = () => {
 
           {/* Previous Button */}
           {stayImages.length > 1 && (
-            <button 
+            <button
               onClick={(e) => {
                 e.stopPropagation();
                 setCurrentImageIndex((prev) => (prev === 0 ? stayImages.length - 1 : prev - 1));
@@ -720,7 +721,7 @@ const AccommodationDetails = () => {
 
           {/* Next Button */}
           {stayImages.length > 1 && (
-            <button 
+            <button
               onClick={(e) => {
                 e.stopPropagation();
                 setCurrentImageIndex((prev) => (prev === stayImages.length - 1 ? 0 : prev + 1));
@@ -733,8 +734,8 @@ const AccommodationDetails = () => {
 
           {/* Current Image */}
           <div className="w-full max-w-6xl max-h-[90vh] px-4 md:px-20 flex flex-col items-center justify-center" onClick={() => setViewerOpen(false)}>
-            <img 
-              src={stayImages[currentImageIndex]} 
+            <img
+              src={stayImages[currentImageIndex]}
               alt={`${stay.name} fullscreen`}
               className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
               onClick={(e) => e.stopPropagation()}

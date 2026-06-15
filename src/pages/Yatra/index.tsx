@@ -234,7 +234,7 @@ const Yatra = () => {
                             </div>
                             <div className="z-10 mt-6 flex justify-between items-center">
                                 <Link
-                                    to="/accommodation/hotel"
+                                    to="/yatra/hotels"
                                     className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold rounded-xl transition-all shadow-sm flex items-center gap-1.5 hover:scale-[1.02] cursor-pointer"
                                 >
                                     Explore Hotels <ArrowRight className="w-3.5 h-3.5" />
@@ -259,7 +259,7 @@ const Yatra = () => {
                             </div>
                             <div className="z-10 mt-6 flex justify-between items-center">
                                 <Link
-                                    to="/accommodation/dharamshala"
+                                    to="/yatra/dharamshalas"
                                     className="px-5 py-2.5 bg-[#D77E1E] hover:bg-[#b86a16] text-white text-xs font-extrabold rounded-xl transition-all shadow-sm flex items-center gap-1.5 hover:scale-[1.02] cursor-pointer"
                                 >
                                     Explore Dharamshalas <ArrowRight className="w-3.5 h-3.5" />
@@ -284,7 +284,7 @@ const Yatra = () => {
                             </div>
                             <div className="z-10 mt-6 flex justify-between items-center">
                                 <Link
-                                    to="/accommodation/ashram"
+                                    to="/yatra/ashrams"
                                     className="px-5 py-2.5 bg-teal-500 hover:bg-teal-600 text-slate-950 text-xs font-extrabold rounded-xl transition-all shadow-sm flex items-center gap-1.5 hover:scale-[1.02] cursor-pointer"
                                 >
                                     Explore Ashrams <ArrowRight className="w-3.5 h-3.5" />

@@ -35,7 +35,7 @@ const CustomSelect = ({
     align?: "left" | "right";
 }) => {
     const [isOpen, setIsOpen] = useState(false);
-    
+
     // Find active label
     const activeOption = options.find(opt => opt.value === value);
     const displayLabel = activeOption ? activeOption.label : label;
@@ -55,7 +55,7 @@ const CustomSelect = ({
                 <>
                     {/* Backdrop */}
                     <div className="fixed inset-0 z-[80]" onClick={() => setIsOpen(false)} />
-                    
+
                     {/* Popover List */}
                     <div className={`absolute top-full ${align === "left" ? "left-0" : "right-0"} mt-2 w-[220px] bg-white rounded-2xl shadow-2xl border border-stone-150 py-1.5 z-[90] max-h-[250px] overflow-y-auto animate-in fade-in zoom-in-95 duration-100 scrollbar-thin`}>
                         {options.map((opt) => (
@@ -66,11 +66,10 @@ const CustomSelect = ({
                                     onChange(opt.value);
                                     setIsOpen(false);
                                 }}
-                                className={`w-full text-left px-4 py-2 text-xs md:text-sm font-semibold transition-colors flex items-center justify-between ${
-                                    opt.value === value
+                                className={`w-full text-left px-4 py-2 text-xs md:text-sm font-semibold transition-colors flex items-center justify-between ${opt.value === value
                                         ? "bg-orange-50 text-[#D77E1E]"
                                         : "text-stone-750 hover:bg-stone-50"
-                                }`}
+                                    }`}
                             >
                                 <span className="truncate">{opt.label}</span>
                                 {opt.value === value && <Check className="h-3.5 w-3.5 text-[#D77E1E]" />}
@@ -201,7 +200,7 @@ const Puja = () => {
     const [selectedTemple, setSelectedTemple] = useState("all");
     const [selectedProblem, setSelectedProblem] = useState("all");
     const [selectedFestival, setSelectedFestival] = useState("all");
-    
+
     // Custom Deity & Puja Dropdown States
     const [isDeityModalOpen, setIsDeityModalOpen] = useState(false);
     const [tempSelectedDeities, setTempSelectedDeities] = useState<string[]>([]);
@@ -227,18 +226,18 @@ const Puja = () => {
     const dynamicFilterOptions = useMemo(() => {
         const categories = new Set<string>(["Popular Pujas", "Problem Based Pujas", "Festival Pujas", "Temple Wise Pujas"]);
         const problems = new Set<string>([
-            "Debt, financial stagnancy", "Marriage obstacles", "Progeny / childlessness", 
-            "Justice, disputes", "Beauty, marital bliss, career", "Negative energies, evil eye", 
+            "Debt, financial stagnancy", "Marriage obstacles", "Progeny / childlessness",
+            "Justice, disputes", "Beauty, marital bliss, career", "Negative energies, evil eye",
             "Health, abundance", "Health, negative energies"
         ]);
         const festivals = new Set<string>([
-            "Phalguna Mela / Shyam Utsav", "Janmashtami", "Radhashtami / Krishna festivals", 
+            "Phalguna Mela / Shyam Utsav", "Janmashtami", "Radhashtami / Krishna festivals",
             "Navratri", "Akshaya Tritiya (once a year)"
         ]);
         const temples = new Set<string>([
-            "Dharmasthala", "Kotilingala", "Punyalingeswara Swamy Kshetram", "Kotappakonda", 
-            "Amaralingeswara Swamy Temple", "Mangalagiri", "Ekambareswarar Temple, Kanchipuram", 
-            "Gangotri Temple", "MM Hills", "Ayodhya Ram Mandir", "Kashi Vishwanath", 
+            "Dharmasthala", "Kotilingala", "Punyalingeswara Swamy Kshetram", "Kotappakonda",
+            "Amaralingeswara Swamy Temple", "Mangalagiri", "Ekambareswarar Temple, Kanchipuram",
+            "Gangotri Temple", "MM Hills", "Ayodhya Ram Mandir", "Kashi Vishwanath",
             "Kedarnath", "Shakti Peeth"
         ]);
 
@@ -262,7 +261,7 @@ const Puja = () => {
         const key = (slug || String(id)).toLowerCase().trim();
         const matched = pujaMetadataLookup[key];
         if (matched) return matched;
-        
+
         // Smart fallback logic for any new dynamic database-seeded pujas:
         const lowerSlug = key.toLowerCase();
         let matchedDeity = "All Deities";
@@ -276,7 +275,7 @@ const Puja = () => {
         else if (lowerSlug.includes("krishna") || lowerSlug.includes("vishnu") || lowerSlug.includes("shyam") || lowerSlug.includes("badrinath")) matchedDeity = "Lord Vishnu";
         else if (lowerSlug.includes("shani")) matchedDeity = "Shani Dev";
         else if (lowerSlug.includes("surya")) matchedDeity = "Surya Dev";
-        
+
         return {
             deity: matchedDeity,
             category: "Popular Pujas",
@@ -286,20 +285,20 @@ const Puja = () => {
 
     const filteredPujas = pujas.filter(puja => {
         const meta = getPujaMetadata(puja.id, puja.slug);
-        
+
         // Exact title match gets priority and bypasses deity filters for superior search UX!
-        const isExactTitleSearchMatch = searchQuery.trim() !== "" && 
+        const isExactTitleSearchMatch = searchQuery.trim() !== "" &&
             puja.title.toLowerCase().includes(searchQuery.toLowerCase().trim());
 
         const matchesSearch = puja.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             puja.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
             puja.about.toLowerCase().includes(searchQuery.toLowerCase());
-            
+
         // Check if there are any applied filters
-        const matchesDeity = isExactTitleSearchMatch || appliedDeities.length === 0 || 
+        const matchesDeity = isExactTitleSearchMatch || appliedDeities.length === 0 ||
             appliedDeities.some(filterName => {
                 const isExactPuja = pujas.some(p => p.title.toLowerCase() === filterName.toLowerCase());
-                
+
                 if (isExactPuja) {
                     return puja.title.toLowerCase() === filterName.toLowerCase();
                 } else {
@@ -324,12 +323,12 @@ const Puja = () => {
         const matchesCategory = selectedCategory === "all" || pujaCategory === selectedCategory;
         const matchesTemple = selectedCategory !== "Temple Wise Pujas" || selectedTemple === "all" || pujaTemple.toLowerCase().includes(selectedTemple.toLowerCase());
 
-        const matchesProblem = selectedCategory !== "Problem Based Pujas" || 
-            selectedProblem === "all" || 
+        const matchesProblem = selectedCategory !== "Problem Based Pujas" ||
+            selectedProblem === "all" ||
             (puja.problemAddressed && puja.problemAddressed === selectedProblem);
 
-        const matchesFestival = selectedCategory !== "Festival Pujas" || 
-            selectedFestival === "all" || 
+        const matchesFestival = selectedCategory !== "Festival Pujas" ||
+            selectedFestival === "all" ||
             (puja.festival && puja.festival === selectedFestival);
 
         // Mode filter strictly based on database checkbox fields from CRM
@@ -408,31 +407,31 @@ const Puja = () => {
                                             </picture>
                                             {/* Text Overlay matching Recommendation */}
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/10 md:bg-gradient-to-r md:from-black/90 md:via-black/60 md:to-transparent flex flex-col justify-end pb-20 pt-12 md:justify-center p-5 md:p-12 lg:p-20 items-start">
-                                                
+
                                                 {/* Pre-title Badge */}
                                                 <span className="text-[#D77E1E] font-extrabold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-4 bg-[#FFF9F2] px-3 py-1 rounded-full border border-orange-100 shadow-sm animate-pulse">
                                                     {slide.subtitle} • {slide.title}
                                                 </span>
-                                                
+
                                                 {/* Keyword-Rich H1 Headline */}
                                                 <h1 className="font-display text-2xl md:text-5xl lg:text-6xl font-bold text-white mb-3 md:mb-4 leading-tight drop-shadow-md select-none max-w-2xl">
                                                     Sacred Puja Bookings at India's Holiest Temples
-                                                 </h1>
-                                                
+                                                </h1>
+
                                                 {/* Sub-headline / Trust Ticker */}
                                                 <p className="text-gray-300 text-xs md:text-sm lg:text-base max-w-xl mb-6 md:mb-8 font-medium leading-relaxed">
                                                     Performed by verified pandits · Video proof guaranteed · Prasad delivered
                                                 </p>
 
-                                                 {/* Trust Ticker */}
-                                                 <div className="inline-flex items-center gap-x-4 gap-y-1.5 flex-wrap bg-amber-900/70 backdrop-blur-sm border border-amber-500/30 px-5 py-2.5 rounded-full text-xs md:text-sm font-bold text-white shadow-lg mb-6 md:mb-8">
-                                                     <span className="text-amber-400">4,200+ Pujas</span>
-                                                     <span className="text-white/30 hidden sm:inline">•</span>
-                                                     <span className="text-amber-400">500+ Pandits</span>
-                                                     <span className="text-white/30 hidden sm:inline">•</span>
-                                                     <span className="text-white">Video Proof Guaranteed</span>
-                                                 </div>
-                                                
+                                                {/* Trust Ticker */}
+                                                <div className="inline-flex items-center gap-x-4 gap-y-1.5 flex-wrap bg-amber-900/70 backdrop-blur-sm border border-amber-500/30 px-5 py-2.5 rounded-full text-xs md:text-sm font-bold text-white shadow-lg mb-6 md:mb-8">
+                                                    <span className="text-amber-400">4,200+ Pujas</span>
+                                                    <span className="text-white/30 hidden sm:inline">•</span>
+                                                    <span className="text-amber-400">500+ Pandits</span>
+                                                    <span className="text-white/30 hidden sm:inline">•</span>
+                                                    <span className="text-white">Video Proof Guaranteed</span>
+                                                </div>
+
                                                 {/* Double CTA Buttons */}
                                                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
                                                     {/* Primary CTA (Saffron) */}
@@ -449,7 +448,7 @@ const Puja = () => {
                                                     >
                                                         Book a Puja Now
                                                     </button>
-                                                    
+
                                                     {/* Call Us CTA (Green) */}
                                                     <a
                                                         href="tel:+919311973199"
@@ -465,7 +464,7 @@ const Puja = () => {
                                 ))}
                             </CarouselContent>
                         </Carousel>
-                        
+
                         {/* Bottom Trust Badges Bar */}
                         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-orange-950/95 via-amber-950/95 to-orange-950/95 backdrop-blur-md border-t border-orange-500/20 py-2 px-3 md:py-3.5 md:px-6 z-20">
                             <div className="flex flex-wrap items-center justify-center gap-x-4 md:gap-x-12 gap-y-1 text-[10px] md:text-sm font-bold text-white/90 tracking-wide">
@@ -486,7 +485,7 @@ const Puja = () => {
                                 <span className="text-white/30 font-light hidden md:block text-base select-none">•</span>
                                 <div className="flex items-center gap-1.5 md:gap-3">
                                     <Users className="w-3.5 h-3.5 md:w-4 h-4 text-orange-400 shrink-0" />
-                                    <span>Sewa Team</span>
+                                    <span>Seva Team</span>
                                 </div>
                             </div>
                         </div>
@@ -534,10 +533,10 @@ const Puja = () => {
                                         className="w-full h-11 px-3 bg-stone-50 border border-stone-200 rounded-xl text-stone-700 font-semibold text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-[#D77E1E] cursor-pointer flex items-center justify-between gap-1 transition-all hover:bg-stone-100"
                                     >
                                         <span className="truncate">
-                                            {appliedDeities.length === 0 
-                                                ? "Deity: All" 
-                                                : appliedDeities.length === 1 
-                                                    ? `${appliedDeities[0]}` 
+                                            {appliedDeities.length === 0
+                                                ? "Deity: All"
+                                                : appliedDeities.length === 1
+                                                    ? `${appliedDeities[0]}`
                                                     : `${appliedDeities.length} Selected`}
                                         </span>
                                         <ChevronDown className={`h-4 w-4 text-stone-500 shrink-0 transition-transform duration-200 ${isDeityModalOpen ? "rotate-180" : ""}`} />
@@ -545,7 +544,7 @@ const Puja = () => {
 
                                     {/* Dropdown popover catch-outside invisible catcher */}
                                     {isDeityModalOpen && (
-                                        <div 
+                                        <div
                                             className="fixed inset-0 z-[80]"
                                             onClick={() => setIsDeityModalOpen(false)}
                                         />
@@ -555,116 +554,115 @@ const Puja = () => {
                                     {isDeityModalOpen && (
                                         <>
                                             {/* Mobile-only backdrop blurry overlay */}
-                                            <div 
+                                            <div
                                                 className="fixed inset-0 bg-stone-900/40 backdrop-blur-sm z-[90] md:hidden"
                                                 onClick={() => setIsDeityModalOpen(false)}
                                             />
 
                                             {/* Floating Dropdown Card container */}
                                             <div className="fixed md:absolute md:top-full md:right-0 md:mt-2 w-[92vw] sm:w-[480px] md:w-[600px] bg-white rounded-3xl shadow-2xl border border-stone-150 p-4 md:p-5 z-[100] left-1/2 md:left-auto transform -translate-x-1/2 md:translate-x-0 top-1/2 md:top-auto -translate-y-1/2 md:translate-y-0 max-h-[85vh] md:max-h-[500px] flex flex-col animate-in fade-in zoom-in duration-200">
-                                                 {/* Header */}
-                                                 <div className="flex items-center justify-between mb-3 border-b border-stone-100 pb-2.5">
-                                                     <h3 className="text-base md:text-lg font-bold text-stone-900 flex items-center gap-2">
-                                                         <span>Puja Filters</span>
-                                                         <span className="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full font-semibold">
-                                                             {tempSelectedDeities.length} Selected
-                                                         </span>
-                                                     </h3>
-                                                     <button 
-                                                         type="button"
-                                                         onClick={() => setIsDeityModalOpen(false)}
-                                                         className="p-1 rounded-full hover:bg-stone-100 transition-colors text-stone-400 hover:text-stone-700"
-                                                     >
-                                                         <X className="h-5 w-5" />
-                                                     </button>
-                                                 </div>
+                                                {/* Header */}
+                                                <div className="flex items-center justify-between mb-3 border-b border-stone-100 pb-2.5">
+                                                    <h3 className="text-base md:text-lg font-bold text-stone-900 flex items-center gap-2">
+                                                        <span>Puja Filters</span>
+                                                        <span className="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full font-semibold">
+                                                            {tempSelectedDeities.length} Selected
+                                                        </span>
+                                                    </h3>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setIsDeityModalOpen(false)}
+                                                        className="p-1 rounded-full hover:bg-stone-100 transition-colors text-stone-400 hover:text-stone-700"
+                                                    >
+                                                        <X className="h-5 w-5" />
+                                                    </button>
+                                                </div>
 
 
 
-                                                 {/* Modal Search Bar */}
-                                                 <div className="relative mb-3.5">
-                                                     <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-stone-400 h-4 w-4" />
-                                                     <input
-                                                         type="text"
-                                                         placeholder="Search specific pujas..."
-                                                         value={modalSearchQuery}
-                                                         onChange={(e) => setModalSearchQuery(e.target.value)}
-                                                         className="w-full pl-9.5 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-stone-850 placeholder-stone-450 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-[#D77E1E] transition-all font-semibold text-xs h-9"
-                                                     />
-                                                 </div>
+                                                {/* Modal Search Bar */}
+                                                <div className="relative mb-3.5">
+                                                    <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-stone-400 h-4 w-4" />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Search specific pujas..."
+                                                        value={modalSearchQuery}
+                                                        onChange={(e) => setModalSearchQuery(e.target.value)}
+                                                        className="w-full pl-9.5 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-stone-850 placeholder-stone-450 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-[#D77E1E] transition-all font-semibold text-xs h-9"
+                                                    />
+                                                </div>
 
-                                                 {/* Grid */}
-                                                 <div className="overflow-y-auto pr-1 flex-grow scrollbar-thin scrollbar-thumb-stone-200">
-                                                     <div className="grid gap-3 p-1 grid-cols-2 sm:grid-cols-3">
-                                                         {pujas
-                                                                 .filter(p => p.title.toLowerCase().includes(modalSearchQuery.toLowerCase()))
-                                                                 .map((pujaItem) => {
-                                                                     const isSelected = tempSelectedDeities.includes(pujaItem.title);
-                                                                     return (
-                                                                         <div 
-                                                                             key={pujaItem.id}
-                                                                             onClick={() => {
-                                                                                 if (isSelected) {
-                                                                                     setTempSelectedDeities(tempSelectedDeities.filter(d => d !== pujaItem.title));
-                                                                                 } else {
-                                                                                     setTempSelectedDeities([...tempSelectedDeities, pujaItem.title]);
-                                                                                 }
-                                                                             }}
-                                                                             className="group cursor-pointer flex flex-col items-center select-none"
-                                                                         >
-                                                                             {/* Image Card Container */}
-                                                                             <div className="relative w-full aspect-[4/3] bg-stone-50 border border-stone-100 rounded-2xl overflow-hidden shadow-sm transition-all group-hover:scale-[1.03] duration-250">
-                                                                                 <img 
-                                                                                     src={pujaItem.image} 
-                                                                                     alt={pujaItem.title}
-                                                                                     className="w-full h-full object-cover"
-                                                                                     onError={(e) => {
-                                                                                         (e.target as HTMLImageElement).src = "/assets/naman.webp";
-                                                                                     }}
-                                                                                 />
-                                                                                 
-                                                                                 {/* Checkbox Overlay */}
-                                                                                 <div 
-                                                                                     className={`absolute top-1.5 right-1.5 h-5 w-5 rounded-md flex items-center justify-center border shadow transition-all ${
-                                                                                         isSelected 
-                                                                                             ? 'bg-[#2563EB] border-[#2563EB] text-white' 
-                                                                                             : 'bg-white/80 backdrop-blur-xs border-stone-300 text-transparent'
-                                                                                     }`}
-                                                                                 >
-                                                                                     <Check className="h-3 w-3 stroke-[3]" />
-                                                                                 </div>
-                                                                             </div>
-                                                                             
-                                                                             {/* Title */}
-                                                                             <span className="mt-1.5 text-stone-750 font-bold text-[10px] sm:text-xs text-center leading-snug line-clamp-2 w-full group-hover:text-orange-600 transition-colors">
-                                                                                 {pujaItem.title}
-                                                                             </span>
-                                                                         </div>
-                                                                     );
-                                                                 })}
-                                                     </div>
-                                                 </div>
+                                                {/* Grid */}
+                                                <div className="overflow-y-auto pr-1 flex-grow scrollbar-thin scrollbar-thumb-stone-200">
+                                                    <div className="grid gap-3 p-1 grid-cols-2 sm:grid-cols-3">
+                                                        {pujas
+                                                            .filter(p => p.title.toLowerCase().includes(modalSearchQuery.toLowerCase()))
+                                                            .map((pujaItem) => {
+                                                                const isSelected = tempSelectedDeities.includes(pujaItem.title);
+                                                                return (
+                                                                    <div
+                                                                        key={pujaItem.id}
+                                                                        onClick={() => {
+                                                                            if (isSelected) {
+                                                                                setTempSelectedDeities(tempSelectedDeities.filter(d => d !== pujaItem.title));
+                                                                            } else {
+                                                                                setTempSelectedDeities([...tempSelectedDeities, pujaItem.title]);
+                                                                            }
+                                                                        }}
+                                                                        className="group cursor-pointer flex flex-col items-center select-none"
+                                                                    >
+                                                                        {/* Image Card Container */}
+                                                                        <div className="relative w-full aspect-[4/3] bg-stone-50 border border-stone-100 rounded-2xl overflow-hidden shadow-sm transition-all group-hover:scale-[1.03] duration-250">
+                                                                            <img
+                                                                                src={pujaItem.image}
+                                                                                alt={pujaItem.title}
+                                                                                className="w-full h-full object-cover"
+                                                                                onError={(e) => {
+                                                                                    (e.target as HTMLImageElement).src = "/assets/naman.webp";
+                                                                                }}
+                                                                            />
 
-                                                 {/* Action Buttons */}
-                                                 <div className="flex items-center gap-3 border-t border-stone-100 pt-3 mt-3">
-                                                     <button
-                                                         type="button"
-                                                         onClick={() => setTempSelectedDeities([])}
-                                                         className="flex-1 py-2 px-4 bg-white hover:bg-stone-50 border border-stone-200 rounded-xl text-stone-700 font-bold text-xs md:text-sm transition-all"
-                                                     >
-                                                         Clear Filter
-                                                     </button>
-                                                     <button
-                                                         type="button"
-                                                         onClick={() => {
-                                                             setAppliedDeities(tempSelectedDeities);
-                                                             setIsDeityModalOpen(false);
-                                                         }}
-                                                         className="flex-1 py-2 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl text-white font-bold text-xs md:text-sm transition-all shadow-md shadow-blue-500/20"
-                                                     >
-                                                         Apply Filter
-                                                     </button>
-                                                 </div>
+                                                                            {/* Checkbox Overlay */}
+                                                                            <div
+                                                                                className={`absolute top-1.5 right-1.5 h-5 w-5 rounded-md flex items-center justify-center border shadow transition-all ${isSelected
+                                                                                        ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                                                                                        : 'bg-white/80 backdrop-blur-xs border-stone-300 text-transparent'
+                                                                                    }`}
+                                                                            >
+                                                                                <Check className="h-3 w-3 stroke-[3]" />
+                                                                            </div>
+                                                                        </div>
+
+                                                                        {/* Title */}
+                                                                        <span className="mt-1.5 text-stone-750 font-bold text-[10px] sm:text-xs text-center leading-snug line-clamp-2 w-full group-hover:text-orange-600 transition-colors">
+                                                                            {pujaItem.title}
+                                                                        </span>
+                                                                    </div>
+                                                                );
+                                                            })}
+                                                    </div>
+                                                </div>
+
+                                                {/* Action Buttons */}
+                                                <div className="flex items-center gap-3 border-t border-stone-100 pt-3 mt-3">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setTempSelectedDeities([])}
+                                                        className="flex-1 py-2 px-4 bg-white hover:bg-stone-50 border border-stone-200 rounded-xl text-stone-700 font-bold text-xs md:text-sm transition-all"
+                                                    >
+                                                        Clear Filter
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setAppliedDeities(tempSelectedDeities);
+                                                            setIsDeityModalOpen(false);
+                                                        }}
+                                                        className="flex-1 py-2 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl text-white font-bold text-xs md:text-sm transition-all shadow-md shadow-blue-500/20"
+                                                    >
+                                                        Apply Filter
+                                                    </button>
+                                                </div>
                                             </div>
                                         </>
                                     )}
@@ -754,23 +752,23 @@ const Puja = () => {
                         {(appliedDeities.length > 0 || selectedCategory !== "all" || selectedTemple !== "all" || searchQuery !== "" || selectedPujaMode !== "all") && (
                             <div className="flex flex-wrap items-center gap-2 mt-3.5 pt-3 border-t border-stone-100">
                                 <span className="text-xs font-bold text-stone-400">Active Filters:</span>
-                                
+
                                 {searchQuery && (
                                     <span className="flex items-center gap-1 text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full">
                                         Query: "{searchQuery}"
                                         <button onClick={() => setSearchQuery("")} className="hover:text-red-500 font-bold ml-1 text-sm leading-none">×</button>
                                     </span>
                                 )}
-                                
+
                                 {appliedDeities.map(deity => (
                                     <span key={deity} className="flex items-center gap-1 text-[11px] font-bold bg-orange-50 text-[#D77E1E] px-2.5 py-1 rounded-full border border-orange-100">
                                         Deity: {deity}
-                                        <button 
+                                        <button
                                             onClick={() => {
                                                 const updated = appliedDeities.filter(d => d !== deity);
                                                 setAppliedDeities(updated);
                                                 setTempSelectedDeities(updated);
-                                            }} 
+                                            }}
                                             className="hover:text-red-500 font-bold ml-1 text-sm leading-none"
                                         >
                                             ×
@@ -870,7 +868,7 @@ const Puja = () => {
 
                             <p className="leading-relaxed"><span className="font-bold text-gray-900">2. Submit Request — </span> Submit the form to create a provisional booking request. You will receive an automated acknowledgement email or SMS with a reference number.</p>
 
-                            <p className="leading-relaxed"><span className="font-bold text-gray-900">3. Sewa Team Contact — </span> Our Sewa team contacts you to confirm Sankalp details, clarify gotra and name pronunciations, confirm the puja date/time, and explain payment options. They also confirm whether you want a real-time video, recorded video, or both.</p>
+                            <p className="leading-relaxed"><span className="font-bold text-gray-900">3. Seva Team Contact — </span> Our Seva team contacts you to confirm Sankalp details, clarify gotra and name pronunciations, confirm the puja date/time, and explain payment options. They also confirm whether you want a real-time video, recorded video, or both.</p>
 
                             <p className="leading-relaxed"><span className="font-bold text-gray-900">4. Order Booking — </span> After confirmation and payment, your booking is finalized. You receive a booking confirmation with a unique order ID and expected puja schedule.</p>
 
@@ -880,11 +878,11 @@ const Puja = () => {
 
                             <p className="leading-relaxed"><span className="font-bold text-gray-900">7. Shraddha Box Delivery — </span> If you opt for a Shraddha Box, it is prepared with prasad and ritual items blessed during the puja and dispatched to the address you provided. Tracking details are shared after dispatch.</p>
 
-                            <p className="leading-relaxed"><span className="font-bold text-gray-900">8. Follow-up — </span> After the puja, our Sewa team confirms delivery of the video and Shraddha Box, and records any feedback or additional requests for future services.</p>
+                            <p className="leading-relaxed"><span className="font-bold text-gray-900">8. Follow-up — </span> After the puja, our Seva team confirms delivery of the video and Shraddha Box, and records any feedback or additional requests for future services.</p>
 
                             <div className="leading-relaxed mt-8">
-                                <h1 className="text-3xl font-bold text-gray-900 mb-3">Sewa Team Contact</h1>
-                                Our Sewa team will reach out from an official NAMANDARSHAN number or email. Typical contact steps: confirmation call or WhatsApp message, payment guidance, and final puja schedule confirmation. If you prefer a specific contact method, mention it in the Sankalp form.
+                                <h1 className="text-3xl font-bold text-gray-900 mb-3">Seva Team Contact</h1>
+                                Our Seva team will reach out from an official NAMANDARSHAN number or email. Typical contact steps: confirmation call or WhatsApp message, payment guidance, and final puja schedule confirmation. If you prefer a specific contact method, mention it in the Sankalp form.
                             </div>
 
                             <div className="leading-relaxed mt-8">
@@ -906,13 +904,13 @@ const Puja = () => {
                         <AccordionItem value="item-1">
                             <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>How do I book a Puja?</span></AccordionTrigger>
                             <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
-                                Choose the puja, click Details & Sankalp, fill the Sankalp form with names, gotra, date preference and submit. Our Sewa team will confirm and guide payment.
+                                Choose the puja, click Details & Sankalp, fill the Sankalp form with names, gotra, date preference and submit. Our Seva team will confirm and guide payment.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-2">
                             <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>What happens after I submit the Sankalp form?</span></AccordionTrigger>
                             <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
-                                You receive an acknowledgement. The Sewa team calls or messages to confirm details, finalize the date/time, and provide payment instructions.
+                                You receive an acknowledgement. The Seva team calls or messages to confirm details, finalize the date/time, and provide payment instructions.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-3">
@@ -930,7 +928,7 @@ const Puja = () => {
                         <AccordionItem value="item-5">
                             <AccordionTrigger className="text-left font-semibold text-lg hover:text-orange-600"><span>How are Gotra names handled in chanting?</span></AccordionTrigger>
                             <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed bg-[#FFFBEB] p-4 rounded-md">
-                                Priests chant the gotra and names exactly as provided. For clarity, include phonetic spelling if the name is uncommon. We confirm pronunciations during the Sewa team call.
+                                Priests chant the gotra and names exactly as provided. For clarity, include phonetic spelling if the name is uncommon. We confirm pronunciations during the Seva team call.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-6">

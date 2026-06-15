@@ -44,6 +44,86 @@
   ],
   "redirects": [
     {
+      "source": "/media/aarti/:slug",
+      "destination": "/bhajan-aarti/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/media/aarti",
+      "destination": "/bhajan-aarti",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/hotel/detail/:dharamshala_name",
+      "destination": "/yatra/hotels/detail/:dharamshala_name",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/hotel/:temple_name/:dharamshala_name",
+      "destination": "/yatra/hotels/:temple_name/:dharamshala_name",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/hotel/:slug",
+      "destination": "/yatra/hotels/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/hotel",
+      "destination": "/yatra/hotels",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/ashram/detail/:dharamshala_name",
+      "destination": "/yatra/ashrams/detail/:dharamshala_name",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/ashram/:temple_name/:dharamshala_name",
+      "destination": "/yatra/ashrams/:temple_name/:dharamshala_name",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/ashram/:slug",
+      "destination": "/yatra/ashrams/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/ashram",
+      "destination": "/yatra/ashrams",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/dharamshala/detail/:dharamshala_name",
+      "destination": "/yatra/dharamshalas/detail/:dharamshala_name",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/dharamshala/:temple_name/:dharamshala_name",
+      "destination": "/yatra/dharamshalas/:temple_name/:dharamshala_name",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/dharamshala/:slug",
+      "destination": "/yatra/dharamshalas/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation/dharamshala",
+      "destination": "/yatra/dharamshalas",
+      "permanent": true
+    },
+    {
+      "source": "/dharamshala",
+      "destination": "/yatra/dharamshalas",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation",
+      "destination": "/yatra/dharamshalas",
+      "permanent": true
+    },
+    {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap.xml",
       "permanent": true

@@ -145,8 +145,8 @@ const Holi2026Blog = () => {
 
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4 mb-6">
-                    <BlogBreadcrumb 
-                        pageTitle="Holi Festival 2026 Guide" 
+                    <BlogBreadcrumb
+                        pageTitle="Holi Festival 2026 Guide"
                         description="Discover Holi Festival 2026 history, rituals, Holika Dahan rules, and spiritual significance in this complete guide."
                     />
                 </div>
@@ -266,7 +266,7 @@ const Holi2026Blog = () => {
                                 <div className="border-l-4 border-red-500 pl-6 py-2">
                                     <h3 className="text-xl font-bold text-gray-900 mb-2">Holashtak Period Significance</h3>
                                     <p className="text-gray-700">
-                                        The period known as <strong>Holashtak</strong> begins on the eighth day (Ashtami) of the bright half of Phalguna and continues until Purnima. During these eight days, auspicious activities like weddings or housewarmings are generally avoided as it is considered a spiritually sensitive time.
+                                        The period known as <strong>Holashtak</strong> begins on the eighth day (Ashtami) of the bright half of Phalguna and continues until Purnima. During these eight days, auspicious activities like weddings or houSevarmings are generally avoided as it is considered a spiritually sensitive time.
                                     </p>
                                 </div>
                                 <div className="border-l-4 border-red-500 pl-6 py-2">

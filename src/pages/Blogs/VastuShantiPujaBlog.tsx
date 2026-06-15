@@ -126,15 +126,15 @@ const VastuShantiPujaBlog = () => {
                             <div className="bg-white rounded-[2.5rem] shadow-sm overflow-hidden border border-slate-100">
                                 {/* Top Decoration */}
                                 <div className="h-2 w-full bg-gradient-to-r from-orange-400 via-red-500 to-orange-400" />
-                                
+
                                 <div className="p-8 md:p-14 lg:p-16">
                                     <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-8 leading-[1.1] tracking-tight">
                                         Vastu Shanti Puja: Why It’s Essential Before Entering a New Home & How to Book It Online
                                     </h1>
-                                    
+
                                     <div className="flex flex-wrap items-center gap-4 mb-10 pb-8 border-b border-slate-100">
                                         <div className="flex items-center gap-2 bg-orange-50 text-orange-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-                                            <ShieldCheck className="w-4 h-4" /> Housewarming Guide
+                                            <ShieldCheck className="w-4 h-4" /> HouSevarming Guide
                                         </div>
                                         <div className="flex items-center gap-1.5 text-sm text-slate-500 font-medium">
                                             <Clock className="w-4 h-4 text-orange-500" /> 8 min read
@@ -146,10 +146,10 @@ const VastuShantiPujaBlog = () => {
 
                                     {/* Main Image */}
                                     <div className="relative group overflow-hidden mb-12 rounded-[2rem] shadow-2xl">
-                                        <img 
-                                            src="/assets/VastuShantiPujaBlog.jpg" 
-                                            alt="Vastu Shanti Puja Havan Ritual" 
-                                            className="w-full h-auto transform group-hover:scale-105 transition-transform duration-1000" 
+                                        <img
+                                            src="/assets/VastuShantiPujaBlog.jpg"
+                                            alt="Vastu Shanti Puja Havan Ritual"
+                                            className="w-full h-auto transform group-hover:scale-105 transition-transform duration-1000"
                                         />
                                         <div className="absolute inset-0 bg-black/10 transition-opacity group-hover:opacity-0 pointer-events-none" />
                                     </div>
@@ -203,7 +203,7 @@ const VastuShantiPujaBlog = () => {
                                                 </div>
                                                 <p className="mb-8 font-medium italic">"Performing Vastu Shanti at the right time ensures your home starts with positive energy and divine protection."</p>
                                                 <ul className="space-y-4 font-bold text-slate-800">
-                                                    <li className="flex items-center gap-3 text-lg"><MapPin className="w-5 h-5 text-orange-500" /> Griha Pravesh (Housewarming)</li>
+                                                    <li className="flex items-center gap-3 text-lg"><MapPin className="w-5 h-5 text-orange-500" /> Griha Pravesh (HouSevarming)</li>
                                                     <li className="flex items-center gap-3 text-lg"><MapPin className="w-5 h-5 text-orange-500" /> Buying a new flat or house</li>
                                                     <li className="flex items-center gap-3 text-lg"><MapPin className="w-5 h-5 text-orange-500" /> After reconstruction</li>
                                                     <li className="flex items-center gap-3 text-lg"><MapPin className="w-5 h-5 text-orange-500" /> Addressing constant problems</li>
@@ -248,7 +248,7 @@ const VastuShantiPujaBlog = () => {
                                                     "Offering fruits, grains, flowers, and prasad"
                                                 ].map((step, i) => (
                                                     <div key={i} className="flex gap-4 p-6 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-shadow group">
-                                                        <div className="bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-lg group-hover:bg-orange-600 transition-colors">{i+1}</div>
+                                                        <div className="bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-lg group-hover:bg-orange-600 transition-colors">{i + 1}</div>
                                                         <p className="font-bold text-slate-800">{step}</p>
                                                     </div>
                                                 ))}
@@ -300,7 +300,7 @@ const VastuShantiPujaBlog = () => {
                                                             <s.icon className="w-16 h-16 text-white" />
                                                         </div>
                                                         <div className="relative z-10">
-                                                            <div className="text-orange-200 font-sans font-black text-3xl mb-4 opacity-40">{i+1}</div>
+                                                            <div className="text-orange-200 font-sans font-black text-3xl mb-4 opacity-40">{i + 1}</div>
                                                             <h4 className="text-white font-bold text-xs uppercase tracking-[0.2em] mb-2">{s.step}</h4>
                                                             <p className="text-white/70 text-[10px] font-medium tracking-tight leading-relaxed">{s.desc}</p>
                                                         </div>
@@ -376,7 +376,7 @@ const VastuShantiPujaBlog = () => {
                                 <div className="bg-white rounded-3xl shadow-sm p-8 border border-slate-100 group transition-all hover:border-orange-200">
                                     <h3 className="font-bold text-sm text-slate-400 uppercase tracking-[0.2em] mb-6 border-b border-light pb-4">Volume Keywords</h3>
                                     <div className="flex flex-wrap gap-2">
-                                        {["vastu shanti puja", "griha pravesh", "housewarming", "online pooja", "vastu vidhi", "vastu devta"].map((k, i) => (
+                                        {["vastu shanti puja", "griha pravesh", "houSevarming", "online pooja", "vastu vidhi", "vastu devta"].map((k, i) => (
                                             <span key={i} className="text-[10px] px-3 py-1 bg-slate-50 rounded-lg border border-slate-100 font-bold hover:bg-orange-100 hover:text-orange-600 transition-colors cursor-default tracking-tighter">#{k}</span>
                                         ))}
                                     </div>

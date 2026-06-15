@@ -137,7 +137,7 @@ const Accommodation = () => {
       }
 
       // Fallback: Fuzzy word-based keyword matching (e.g. "golden", "kedarnath", "kashi", "tirupati")
-      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala"]);
+      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "devi", "dham", "sri", "shri", "yatra", "gate", "road", "bhawan", "niwas"]);
       const slugWords = (slug || "")
         .toLowerCase()
         .split("-")
@@ -289,7 +289,7 @@ const Accommodation = () => {
         <div className="flex items-center text-xs md:text-sm text-stone-500 mb-6 font-medium">
           <Link to="/" className="hover:text-[#D77E1E] transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 mx-1.5" />
-          <Link to={`/accommodation/${categoryPrefix}`} className="hover:text-[#D77E1E] transition-colors capitalize">{typeParam === "Hotel" ? "Hotels" : typeParam === "Ashram" ? "Ashrams" : "Dharamshalas"}</Link>
+          <Link to={typeParam === "Hotel" ? "/yatra/hotels" : typeParam === "Ashram" ? "/yatra/ashrams" : "/yatra/dharamshalas"} className="hover:text-[#D77E1E] transition-colors capitalize">{typeParam === "Hotel" ? "Hotels" : typeParam === "Ashram" ? "Ashrams" : "Dharamshalas"}</Link>
           <ChevronRight className="w-3.5 h-3.5 mx-1.5" />
           <span className="text-stone-800 font-bold capitalize">Near {slug?.replace(/-/g, ' ')}</span>
         </div>
@@ -643,7 +643,7 @@ const Accommodation = () => {
                           </button>
                         )}
                         <Link 
-                          to={`/accommodation/${categoryPrefix}/${slug || "temple"}/${item.slug}`}
+                          to={typeParam === "Hotel" ? `/yatra/hotels/${slug || "temple"}/${item.slug}` : typeParam === "Ashram" ? `/yatra/ashrams/${slug || "temple"}/${item.slug}` : `/yatra/dharamshalas/${slug || "temple"}/${item.slug}`}
                           className="bg-white text-stone-800 border border-stone-300 hover:bg-stone-50 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1 shadow-sm transition-colors text-center whitespace-nowrap"
                         >
                           View Details <ArrowRight className="w-4 h-4 shrink-0" />
