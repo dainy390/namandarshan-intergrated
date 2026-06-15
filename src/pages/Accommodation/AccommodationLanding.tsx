@@ -147,9 +147,15 @@ const FilterPill = ({ label, slug }: { label: string, slug: string }) => {
       ? "ashram"
       : "dharamshala";
 
+  const targetPath = activeType === "hotel"
+    ? `/yatra/hotels/${slug}`
+    : activeType === "ashram"
+      ? `/yatra/ashrams/${slug}`
+      : `/yatra/dharamshalas/${slug}`;
+
   return (
     <Link
-      to={`/accommodation/${activeType}/${slug}`}
+      to={targetPath}
       className="px-6 py-2 rounded-full font-medium text-sm transition-all shadow-sm bg-white text-[#D77E1E] border border-[#D77E1E] hover:bg-[#D77E1E] hover:text-white"
     >
       {label}
@@ -219,7 +225,7 @@ const AccommodationLanding = () => {
         return true;
       }
 
-      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri"]);
+      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri", "devi", "gate", "road", "bhawan", "niwas"]);
       const slugWords = activeSlug
         .toLowerCase()
         .replace(/[^a-z0-9\s-]/g, "")
@@ -268,7 +274,7 @@ const AccommodationLanding = () => {
 
     if (match) return match.slug;
 
-    const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri"]);
+    const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri", "devi", "gate", "road", "bhawan", "niwas"]);
     const dbWords = templeName
       .toLowerCase()
       .replace(/[^a-z0-9\s-]/g, "")
@@ -354,7 +360,7 @@ const AccommodationLanding = () => {
       }
 
       // Fallback: Fuzzy word-based keyword matching (e.g. "golden", "kedarnath", "kashi", "tirupati")
-      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri"]);
+      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri", "devi", "gate", "road", "bhawan", "niwas"]);
       const slugWords = activeSlug
         .toLowerCase()
         .replace(/[^a-z0-9\s-]/g, "")
@@ -439,9 +445,9 @@ const AccommodationLanding = () => {
         <div className="max-w-4xl mx-auto flex justify-center mb-6 px-4">
           <div className="bg-stone-100 p-1.5 rounded-2xl inline-flex shadow-sm">
             {[
-              { id: "hotel", label: "Hotels", path: "/accommodation/hotel" },
-              { id: "ashram", label: "Ashrams", path: "/accommodation/ashram" },
-              { id: "dharamshala", label: "Dharamshalas", path: "/accommodation/dharamshala" },
+              { id: "hotel", label: "Hotels", path: "/yatra/hotels" },
+              { id: "ashram", label: "Ashrams", path: "/yatra/ashrams" },
+              { id: "dharamshala", label: "Dharamshalas", path: "/yatra/dharamshalas" },
             ].map((tab) => {
               const isActive = window.location.pathname.includes(`/${tab.id}`);
               return (
@@ -511,7 +517,12 @@ const AccommodationLanding = () => {
                     onClick={() => {
                       setSearchQuery(temple.name);
                       setShowSuggestions(false);
-                      navigate(`/accommodation/${typeParam.toLowerCase()}/${temple.slug}`);
+                      const targetPath = typeParam === "Hotel"
+                        ? `/yatra/hotels/${temple.slug}`
+                        : typeParam === "Ashram"
+                          ? `/yatra/ashrams/${temple.slug}`
+                          : `/yatra/dharamshalas/${temple.slug}`;
+                      navigate(targetPath);
                     }}
                     className="px-6 py-3.5 hover:bg-[#D77E1E]/5 transition-colors cursor-pointer flex items-center gap-4 border-b border-stone-50 last:border-0"
                   >
@@ -559,7 +570,7 @@ const AccommodationLanding = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
               {visibleTemples.map((temple) => (
                 <Link
-                  to={`/accommodation/${typeParam.toLowerCase()}/${temple.slug}`}
+                  to={typeParam === "Hotel" ? `/yatra/hotels/${temple.slug}` : typeParam === "Ashram" ? `/yatra/ashrams/${temple.slug}` : `/yatra/dharamshalas/${temple.slug}`}
                   key={temple.id}
                   className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 hover:shadow-md transition-all flex flex-col h-full"
                 >
@@ -680,10 +691,10 @@ const AccommodationLanding = () => {
 
                   {/* Buttons */}
                   <div className="mt-auto flex flex-col sm:flex-row gap-3">
-                    <Link to={`/accommodation/${typeParam.toLowerCase()}/detail/${dharamshala.slug}`} className="px-6 py-2.5 rounded-xl border border-stone-300 text-stone-800 font-bold text-center hover:bg-stone-50 transition-colors">
+                    <Link to={typeParam === "Hotel" ? `/yatra/hotels/detail/${dharamshala.slug}` : typeParam === "Ashram" ? `/yatra/ashrams/detail/${dharamshala.slug}` : `/yatra/dharamshalas/detail/${dharamshala.slug}`} className="px-6 py-2.5 rounded-xl border border-stone-300 text-stone-800 font-bold text-center hover:bg-stone-50 transition-colors">
                       View Details
                     </Link>
-                    <Link to={`/accommodation/${typeParam.toLowerCase()}/${dharamshala.templeSlug || dharamshala.slug}`} className="px-6 py-2.5 rounded-xl bg-[#D77E1E] border border-[#D77E1E] text-white font-bold text-center hover:bg-[#c2711b] hover:border-[#c2711b] transition-colors shadow-sm">
+                    <Link to={typeParam === "Hotel" ? `/yatra/hotels/${dharamshala.templeSlug || dharamshala.slug}` : typeParam === "Ashram" ? `/yatra/ashrams/${dharamshala.templeSlug || dharamshala.slug}` : `/yatra/dharamshalas/${dharamshala.templeSlug || dharamshala.slug}`} className="px-6 py-2.5 rounded-xl bg-[#D77E1E] border border-[#D77E1E] text-white font-bold text-center hover:bg-[#c2711b] hover:border-[#c2711b] transition-colors shadow-sm">
                       {dharamshala.buttonLabel}
                     </Link>
                   </div>

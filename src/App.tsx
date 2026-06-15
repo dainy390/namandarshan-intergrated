@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import FloatingActionButtons from "./components/layout/FloatingActionButtons";
@@ -280,6 +280,17 @@ const ExternalRedirect = ({ url }: { url: string }) => {
   );
 };
 
+const ParamsRedirect = ({ targetPattern }: { targetPattern: string }) => {
+  const params = useParams();
+  let target = targetPattern;
+  Object.entries(params).forEach(([key, value]) => {
+    if (value) {
+      target = target.replace(`:${key}`, value);
+    }
+  });
+  return <Navigate to={target} replace />;
+};
+
 const App = () => {
   const AMPLIFY_URL = "https://main.d2j2dgxrbts39r.amplifyapp.com";
 
@@ -411,9 +422,14 @@ const App = () => {
                           />
                         </Route>
 
-                        <Route path="/media/aarti" element={<Arti />}></Route>
+                        <Route path="/media/aarti" element={<Navigate to="/bhajan-aarti" replace />} />
                         <Route
                           path="/media/aarti/:slug"
+                          element={<ParamsRedirect targetPattern="/bhajan-aarti/:slug" />}
+                        />
+                        <Route path="/bhajan-aarti" element={<Arti />}></Route>
+                        <Route
+                          path="/bhajan-aarti/:slug"
                           element={<AartiDetails />}
                         ></Route>
                         <Route path="/puja" element={<Puja />} />
@@ -432,14 +448,26 @@ const App = () => {
                         {/* Standalone detail pages */}
                         <Route
                           path="/accommodation/dharamshala/:temple_name/:dharamshala_name"
+                          element={<ParamsRedirect targetPattern="/yatra/dharamshalas/:temple_name/:dharamshala_name" />}
+                        />
+                        <Route
+                          path="/yatra/dharamshalas/:temple_name/:dharamshala_name"
                           element={<AccommodationDetails />}
                         />
                         <Route
                           path="/accommodation/hotel/:temple_name/:dharamshala_name"
+                          element={<ParamsRedirect targetPattern="/yatra/hotels/:temple_name/:dharamshala_name" />}
+                        />
+                        <Route
+                          path="/yatra/hotels/:temple_name/:dharamshala_name"
                           element={<AccommodationDetails />}
                         />
                         <Route
                           path="/accommodation/ashram/:temple_name/:dharamshala_name"
+                          element={<ParamsRedirect targetPattern="/yatra/ashrams/:temple_name/:dharamshala_name" />}
+                        />
+                        <Route
+                          path="/yatra/ashrams/:temple_name/:dharamshala_name"
                           element={<AccommodationDetails />}
                         />
 
@@ -447,41 +475,89 @@ const App = () => {
                           path="/accommodation/:category/detail/:dharamshala_name"
                           element={<AccommodationDetails />}
                         />
+                        <Route
+                          path="/accommodation/hotel/detail/:dharamshala_name"
+                          element={<ParamsRedirect targetPattern="/yatra/hotels/detail/:dharamshala_name" />}
+                        />
+                        <Route
+                          path="/yatra/hotels/detail/:dharamshala_name"
+                          element={<AccommodationDetails />}
+                        />
+                        <Route
+                          path="/accommodation/ashram/detail/:dharamshala_name"
+                          element={<ParamsRedirect targetPattern="/yatra/ashrams/detail/:dharamshala_name" />}
+                        />
+                        <Route
+                          path="/yatra/ashrams/detail/:dharamshala_name"
+                          element={<AccommodationDetails />}
+                        />
+                        <Route
+                          path="/accommodation/dharamshala/detail/:dharamshala_name"
+                          element={<ParamsRedirect targetPattern="/yatra/dharamshalas/detail/:dharamshala_name" />}
+                        />
+                        <Route
+                          path="/yatra/dharamshalas/detail/:dharamshala_name"
+                          element={<AccommodationDetails />}
+                        />
 
                         {/* Stays listing by city/temple pages */}
                         <Route
                           path="/accommodation/dharamshala/:slug"
+                          element={<ParamsRedirect targetPattern="/yatra/dharamshalas/:slug" />}
+                        />
+                        <Route
+                          path="/yatra/dharamshalas/:slug"
                           element={<Accommodation />}
                         />
                         <Route
                           path="/accommodation/hotel/:slug"
+                          element={<ParamsRedirect targetPattern="/yatra/hotels/:slug" />}
+                        />
+                        <Route
+                          path="/yatra/hotels/:slug"
                           element={<Accommodation />}
                         />
                         <Route
                           path="/accommodation/ashram/:slug"
+                          element={<ParamsRedirect targetPattern="/yatra/ashrams/:slug" />}
+                        />
+                        <Route
+                          path="/yatra/ashrams/:slug"
                           element={<Accommodation />}
                         />
 
                         {/* Stays category landing pages */}
                         <Route
                           path="/accommodation/dharamshala"
+                          element={<Navigate to="/yatra/dharamshalas" replace />}
+                        />
+                        <Route
+                          path="/yatra/dharamshalas"
                           element={<AccommodationLanding />}
                         />
                         <Route
                           path="/accommodation/hotel"
+                          element={<Navigate to="/yatra/hotels" replace />}
+                        />
+                        <Route
+                          path="/yatra/hotels"
                           element={<AccommodationLanding />}
                         />
                         <Route
                           path="/accommodation/ashram"
+                          element={<Navigate to="/yatra/ashrams" replace />}
+                        />
+                        <Route
+                          path="/yatra/ashrams"
                           element={<AccommodationLanding />}
                         />
                         <Route
                           path="/accommodation"
-                          element={<AccommodationLanding />}
+                          element={<Navigate to="/yatra/dharamshalas" replace />}
                         />
                         <Route
                           path="/dharamshala"
-                          element={<AccommodationLanding />}
+                          element={<Navigate to="/yatra/dharamshalas" replace />}
                         />
                         <Route path="/astro-naman" element={<Astro />} />
                         <Route
