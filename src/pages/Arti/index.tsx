@@ -199,14 +199,13 @@ const AartiPage = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by name, deity or tag..."
+                placeholder="search arti , bhajans"
                 className="w-full pl-12 pr-4 py-4 bg-stone-50 border border-stone-200 rounded-2xl text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all text-base font-medium"
               />
             </div>
 
             {/* Filter Options */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full lg:w-auto">
-              <span className="text-xs font-bold text-stone-400 uppercase tracking-wider whitespace-nowrap">Filter Collection:</span>
               <div className="flex flex-wrap items-center gap-3">
                 {[
                   { id: "all", label: "All", count: aarties.length },
@@ -259,13 +258,6 @@ const AartiPage = () => {
                       </div>
                     </div>
                     <span>{option.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black ${
-                      filterType === option.id
-                        ? "bg-white/25 text-white"
-                        : "bg-stone-100 text-stone-500"
-                    }`}>
-                      {option.count}
-                    </span>
                   </label>
                 ))}
               </div>

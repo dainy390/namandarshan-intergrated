@@ -233,10 +233,17 @@ const AccommodationLanding = () => {
         .filter(word => word.length > 2 && !stopWords.has(word));
 
       if (slugWords.length > 0) {
+        const getWords = (str: string) =>
+          (str || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 0);
+
+        const templeWords = getWords(item.temple);
+        const slugWordsList = getWords(item.slug);
+        const nameWords = getWords(item.name);
+
         const hasKeywordMatch = slugWords.some(word =>
-          dbTempleNorm.includes(word) ||
-          dbSlugNorm.includes(word) ||
-          dbNameNorm.includes(word)
+          templeWords.includes(word) ||
+          slugWordsList.includes(word) ||
+          nameWords.includes(word)
         );
         if (hasKeywordMatch) return true;
       }
@@ -368,11 +375,18 @@ const AccommodationLanding = () => {
         .filter(word => word.length > 2 && !stopWords.has(word));
 
       if (slugWords.length > 0) {
+        const getWords = (str: string) =>
+          (str || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 0);
+
+        const templeWords = getWords(item.temple);
+        const slugWordsList = getWords(item.slug);
+        const nameWords = getWords(item.name);
+
         // If at least one unique keyword matches, consider it a match
         const hasKeywordMatch = slugWords.some(word =>
-          dbTempleNorm.includes(word) ||
-          dbSlugNorm.includes(word) ||
-          dbNameNorm.includes(word)
+          templeWords.includes(word) ||
+          slugWordsList.includes(word) ||
+          nameWords.includes(word)
         );
         if (hasKeywordMatch) return true;
       }
