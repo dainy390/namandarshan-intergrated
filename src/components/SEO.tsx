@@ -101,12 +101,9 @@ const SEO = ({
         if (typeof data === 'object') {
             try {
                 return (
-                   <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(data),
-                    }}
-                    />
+                    <script type="application/ld+json">
+                        {JSON.stringify(data)}
+                    </script>
                 );
             } catch (e) {
                 console.error("Failed to stringify structured data object", e);
@@ -127,23 +124,17 @@ const SEO = ({
 
                 if (matches.length > 0) {
                     return matches.map((content, idx) => (
-                        <script
-                        type="application/ld+json"
-                        dangerouslySetInnerHTML={{
-                            __html: data,
-                        }}
-                        />
+                        <script key={idx} type="application/ld+json">
+                            {content}
+                        </script>
                     ));
                 }
             }
 
             return (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(data),
-                    }}
-                />
+                <script type="application/ld+json">
+                    {data.trim()}
+                </script>
             );
         }
 
@@ -202,12 +193,9 @@ const SEO = ({
 
             {/* JSON-LD Schemas */}
             {schemas && schemas.map((schema, index) => (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(schema),
-                    }}
-                />
+                <script key={index} type="application/ld+json">
+                    {JSON.stringify(schema)}
+                </script>
             ))}
 
             {renderStructuredData(structuredData)}
