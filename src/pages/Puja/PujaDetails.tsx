@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PujaBookingModal from "@/components/booking/PujaBookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import TempleCard from "@/pages/Temples/components/TempleCard";
 
 import PujaPricingTiers from "./components/PujaPricingTiers";
 import PujaBenefits from "./components/PujaBenefits";
@@ -43,6 +44,29 @@ const PujaDetails = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const formId = "puja-booking";
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(searchParams.get("form") === formId);
+    const [suggestedTemples, setSuggestedTemples] = useState<any[]>([]);
+    const [templesLoading, setTemplesLoading] = useState(true);
+
+    useEffect(() => {
+        setTemplesLoading(true);
+        fetch(getApiUrl("/api/temples"))
+            .then(res => res.json())
+            .then(data => {
+                let list = [];
+                if (data.success && Array.isArray(data.data)) {
+                    list = data.data;
+                } else if (Array.isArray(data)) {
+                    list = data;
+                }
+                const shuffled = [...list].sort(() => 0.5 - Math.random());
+                setSuggestedTemples(shuffled.slice(0, 3));
+                setTemplesLoading(false);
+            })
+            .catch(err => {
+                console.error("Failed to load suggested temples:", err);
+                setTemplesLoading(false);
+            });
+    }, []);
 
     useEffect(() => {
         setIsBookingModalOpen(searchParams.get("form") === formId);
@@ -454,6 +478,26 @@ const PujaDetails = () => {
                 {/* 10. Related Pujas (Mobile Only) */}
                 <div id="related" className="container mx-auto px-4 max-w-7xl scroll-mt-48 lg:hidden">
                     <RelatedPujas currentSlug={slug} />
+                </div>
+
+                {/* Suggested Temples Section */}
+                <div className="container mx-auto px-4 max-w-7xl mt-12 mb-16">
+                    <h3 className="font-display text-2xl font-bold text-stone-900 mb-6 flex items-center gap-2">
+                        <span>🕉</span> Suggested Temples to Explore
+                    </h3>
+                    {templesLoading ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {[1, 2, 3].map((n) => (
+                                <div key={n} className="h-80 bg-white rounded-3xl border border-stone-250 animate-pulse shadow-sm" />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {suggestedTemples.map((temple) => (
+                                <TempleCard key={temple._id} temple={temple} />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </main>
 

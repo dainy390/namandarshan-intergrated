@@ -134,13 +134,9 @@ const matchTemple = (item: any, targetSlug: string): boolean => {
       (str || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 0);
 
     const templeWords = getWords(itemTemple);
-    const slugWordsList = getWords(item.slug);
-    const nameWords = getWords(item.name);
 
     const hasKeywordMatch = slugWords.some(word => 
-      templeWords.includes(word) || 
-      slugWordsList.includes(word) || 
-      nameWords.includes(word)
+      templeWords.includes(word)
     );
     if (hasKeywordMatch) return true;
   }
@@ -574,10 +570,10 @@ const Accommodation = () => {
                 return (
                   <div 
                     key={item._id} 
-                    className="bg-white rounded-2xl border border-stone-200 hover:border-[#D77E1E]/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col md:flex-row overflow-hidden w-full relative"
+                    className="bg-white rounded-2xl border border-stone-200 hover:border-[#D77E1E]/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col md:flex-row overflow-hidden w-full relative md:h-[195px]"
                   >
                     {/* Left: Image Blocks */}
-                    <div className="w-full md:w-80 h-64 md:h-auto shrink-0 relative bg-[#FAF9F5]">
+                    <div className="w-full md:w-72 h-48 md:h-full shrink-0 relative bg-[#FAF9F5]">
                       <img 
                         src={displayImage} 
                         alt={item.name} 
@@ -595,111 +591,81 @@ const Accommodation = () => {
                     </div>
 
                     {/* Middle: Rich Details Area */}
-                    <div className="p-6 flex-grow flex flex-col justify-between border-b md:border-b-0 md:border-r border-stone-100">
-                      <div>
-                        {/* Rating block (Desktop only) */}
-                        <div className="hidden md:flex items-center gap-2 mb-2">
-                          <div className="bg-[#D77E1E]/10 px-2 py-0.5 rounded text-xs font-extrabold text-[#D77E1E] flex items-center gap-1">
-                            <Star className="w-3.5 h-3.5 fill-[#D77E1E] text-transparent" /> {ratingScore}
-                          </div>
-                          <span className="text-stone-800 text-xs font-extrabold">{ratingBadge}</span>
-                          <span className="text-stone-400 text-xs font-bold">({reviews} ratings)</span>
+                    <div className="p-5 flex-grow flex flex-col justify-center border-b md:border-b-0 md:border-r border-stone-100 md:h-full overflow-hidden">
+                      {/* Rating block (Desktop only) */}
+                      <div className="hidden md:flex items-center gap-2 mb-1.5">
+                        <div className="bg-[#D77E1E]/10 px-2 py-0.5 rounded text-[10px] sm:text-xs font-extrabold text-[#D77E1E] flex items-center gap-1">
+                          <Star className="w-3.5 h-3.5 fill-[#D77E1E] text-transparent" /> {ratingScore}
                         </div>
-
-                        <h3 className="font-extrabold font-display text-xl sm:text-2xl text-stone-900 tracking-tight leading-tight hover:text-[#D77E1E] transition-colors mb-2.5">
-                          {item.name}
-                        </h3>
-
-                        {/* Location Sub-line */}
-                        <div className="flex flex-wrap items-center gap-y-2 gap-x-3 text-sm text-stone-500 font-semibold mb-4">
-                          <span className="flex items-center gap-1 font-bold text-stone-600">
-                            <MapPin className="w-4 h-4 text-rose-500 shrink-0" /> {item.temple}
-                          </span>
-                          {item.distance && (
-                            <span className="flex items-center gap-1 bg-stone-100 text-stone-600 px-2.5 py-0.5 rounded-full text-xs font-bold">
-                              <Footprints className="w-3.5 h-3.5 text-stone-400" /> {item.distance} from gate
-                            </span>
-                          )}
-                          {item.walkingTime && (
-                            <span className="flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-0.5 rounded-full text-xs font-bold">
-                              🚶 {item.walkingTime} walk
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Subtitle / Catchphrase */}
-                        {item.subtitle && (
-                          <p className="text-stone-600 text-sm font-semibold italic mb-5 pl-3 border-l-2 border-[#D77E1E]/40">
-                            "{item.subtitle}"
-                          </p>
-                        )}
+                        <span className="text-stone-850 text-xs font-extrabold">{ratingBadge}</span>
+                        <span className="text-stone-400 text-xs font-bold">({reviews} ratings)</span>
                       </div>
 
-                      {/* Amenities Horizontal Pills */}
-                      <div className="flex flex-wrap gap-2 pt-2 border-t border-stone-50">
-                        <span className="bg-stone-50 text-stone-600 border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1.5">
-                          <Utensils className="w-3.5 h-3.5 text-stone-400" /> {item.food || "No food service"}
+                      <h3 className="font-bold font-display text-lg sm:text-xl text-stone-900 tracking-tight leading-snug hover:text-[#D77E1E] transition-colors mb-2">
+                        {item.name}
+                      </h3>
+
+                      {/* Location Sub-line */}
+                      <div className="flex flex-wrap items-center gap-y-1.5 gap-x-2.5 text-xs sm:text-sm text-stone-500 font-semibold">
+                        <span className="flex items-center gap-1 font-bold text-stone-600">
+                          <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" /> {item.temple}
                         </span>
-                        <span className="bg-stone-50 text-stone-600 border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1.5">
-                          <Snowflake className="w-3.5 h-3.5 text-stone-400" /> {item.ac || "Non-AC"}
-                        </span>
-                        {item.occupancy && (
-                          <span className="bg-stone-50 text-stone-600 border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1.5">
-                            <Users className="w-3.5 h-3.5 text-[#2E86C1]" /> {item.occupancy}
+                        {item.distance && (
+                          <span className="flex items-center gap-1 bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full text-xs font-bold">
+                            <Footprints className="w-3.5 h-3.5 text-stone-400" /> {item.distance} from gate
                           </span>
                         )}
-                        {item.accessibility && (
-                          <span className="hidden sm:inline-flex bg-stone-50 text-stone-600 border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-extrabold items-center gap-1.5">
-                            <Accessibility className="w-3.5 h-3.5 text-[#2E86C1]" /> {item.accessibility}
+                        {item.walkingTime && (
+                          <span className="flex items-center gap-1 bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full text-xs font-bold">
+                            🚶 {item.walkingTime.toLowerCase().includes("walk") ? item.walkingTime : `${item.walkingTime} walk`}
                           </span>
                         )}
                       </div>
                     </div>
 
                     {/* Right: OTA Booking Panel */}
-                    <div className="p-6 md:w-64 shrink-0 flex flex-row md:flex-col justify-between md:justify-center items-center md:items-end gap-4 bg-stone-50/50 md:bg-white text-right">
+                    <div className="p-5 md:w-60 shrink-0 flex flex-row md:flex-col justify-between items-center md:items-end gap-3 bg-stone-50/50 md:bg-white text-right md:h-full">
                       {/* Price Section */}
                       <div className="text-left md:text-right">
-                        <div className="flex items-center gap-1.5 md:justify-end text-stone-400 text-xs font-bold line-through">
+                        <div className="flex items-center gap-1.5 md:justify-end text-stone-400 text-[11px] font-bold line-through">
                           ₹{originalPrice}
                         </div>
-                        <div className="flex items-baseline gap-1 md:justify-end">
-                          <span className="text-stone-900 text-2xl sm:text-3xl font-black font-display text-[#D77E1E]">
+                        <div className="flex items-baseline gap-0.5 md:justify-end">
+                          <span className="text-stone-900 text-xl sm:text-2xl font-black font-display text-[#D77E1E]">
                             ₹{item.price || "800"}
                           </span>
-                          <span className="text-stone-500 text-[11px] font-bold">/ night</span>
+                          <span className="text-stone-500 text-[10px] font-bold">/ night</span>
                         </div>
-                        <span className="text-[10px] text-stone-400 font-semibold block mt-0.5">
+                        <span className="text-[9px] text-stone-400 font-semibold block mt-0.5">
                           + ₹{Math.round(Number(item.price || 800) * 0.12)} taxes & fees
                         </span>
                       </div>
 
                       {/* Action buttons */}
-                      <div className="flex flex-col sm:flex-row md:flex-col gap-2 w-auto md:w-full">
+                      <div className="flex flex-row md:flex-col gap-2 w-auto md:w-full">
                         {item.phoneNumber ? (
                           <a 
                             href={`tel:${item.phoneNumber.replace(/\s+/g, '')}`} 
-                            className="bg-[#D77E1E] text-white hover:bg-[#c2711b] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer text-center whitespace-nowrap"
+                            className="bg-[#D77E1E] text-white hover:bg-[#c2711b] px-3.5 py-2 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1 shadow-sm transition-colors cursor-pointer text-center whitespace-nowrap"
                           >
-                            <Phone className="w-4 h-4 shrink-0" /> Call to Book
+                            <Phone className="w-3.5 h-3.5 shrink-0" /> Call to Book
                           </a>
                         ) : (
                           <button 
                             disabled 
-                            className="bg-stone-200 text-stone-400 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm cursor-not-allowed text-center whitespace-nowrap"
+                            className="bg-stone-200 text-stone-400 px-3.5 py-2 rounded-xl font-bold text-[11px] sm:text-xs cursor-not-allowed text-center whitespace-nowrap"
                           >
                             Booking Full
                           </button>
                         )}
                         <Link 
                           to={typeParam === "Hotel" ? `/yatra/hotels/${slug || "temple"}/${item.slug}` : typeParam === "Ashram" ? `/yatra/ashrams/${slug || "temple"}/${item.slug}` : `/yatra/dharamshalas/${slug || "temple"}/${item.slug}`}
-                          className="bg-white text-stone-800 border border-stone-300 hover:bg-stone-50 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1 shadow-sm transition-colors text-center whitespace-nowrap"
+                          className="bg-white text-stone-800 border border-stone-300 hover:bg-stone-50 px-3.5 py-2 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1 shadow-sm transition-colors text-center whitespace-nowrap"
                         >
-                          View Details <ArrowRight className="w-4 h-4 shrink-0" />
+                          View Details <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                         </Link>
                       </div>
                     </div>
-
                   </div>
                 );
               })

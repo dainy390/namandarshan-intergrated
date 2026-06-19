@@ -226,13 +226,9 @@ const matchTemple = (item: any, targetSlug: string): boolean => {
       (str || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 0);
 
     const templeWords = getWords(itemTemple);
-    const slugWordsList = getWords(item.slug);
-    const nameWords = getWords(item.name);
 
     const hasKeywordMatch = slugWords.some(word => 
-      templeWords.includes(word) || 
-      slugWordsList.includes(word) || 
-      nameWords.includes(word)
+      templeWords.includes(word)
     );
     if (hasKeywordMatch) return true;
   }
@@ -677,7 +673,7 @@ const AccommodationLanding = () => {
             {displayedFeatured.map((dharamshala) => (
               <div key={dharamshala.id} className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow">
                 {/* Photo Placeholder */}
-                <div className="w-full md:w-56 h-48 md:h-auto rounded-xl overflow-hidden relative bg-[#ded7cc] flex items-center justify-center flex-shrink-0">
+                <div className="w-full md:w-56 h-48 md:h-44 rounded-xl overflow-hidden relative bg-[#ded7cc] flex items-center justify-center flex-shrink-0">
                   {dharamshala.image ? (
                     <img 
                       src={dharamshala.image} 
