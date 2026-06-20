@@ -49,7 +49,7 @@ const yatraPackages = [
     },
     {
         title: "Kedarnath Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kedarnath-300x300_ftg56k.webp",
+        image: "/assets/kedarnath_4k.png",
         duration: "5 Days / 4 Nights",
         location: "Uttarakhand",
         description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
@@ -57,7 +57,7 @@ const yatraPackages = [
     },
     {
         title: "Jagannath Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/7.2-1_oy202e.jpg",
+        image: "/assets/jagannath_4k.png",
         duration: "4 Days / 3 Nights",
         location: "Puri, Odisha",
         description: "Visit the sacred land of Mahaprabhu Jagannath.",
@@ -65,7 +65,7 @@ const yatraPackages = [
     },
     {
         title: "Vrindavan Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Mathura-Vrindavan-Spiritual-haven-for-devotees-Prem-Mandir-Image-3-300x200_epa3t3.webp",
+        image: "/assets/vrindavan_4k.png",
         duration: "3 Days / 2 Nights",
         location: "Uttar Pradesh",
         description: "Experience the divine love of Radha and Krishna in Vrindavan.",
@@ -203,6 +203,46 @@ const Yatra = () => {
                 {/* Search Section */}
                 <TempleSearch temples={temples} />
 
+                {/* Packages Grid */}
+                <div id="packages" className="container mx-auto px-4 mt-16">
+                    <div className="text-center mb-10">
+                        <h2 className="font-display text-3xl font-bold text-primary">Trending Yatra Packages</h2>
+                        <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-4 rounded-full mb-6" />
+                        <Link to="/exclusive-temple-darshan-packeges">
+                            <Button variant="outline" className="border-orange-500 text-orange-600 hover:bg-orange-50">
+                                View All Packages <ArrowRight className="ml-2 w-4 h-4" />
+                            </Button>
+                        </Link>
+                    </div>
+
+                    <Carousel
+                        opts={{
+                            align: "start",
+                            loop: true,
+                        }}
+                        plugins={[
+                            Autoplay({
+                                delay: 3000,
+                            }),
+                        ]}
+                        className="w-full max-w-6xl mx-auto relative"
+                    >
+                        <CarouselContent>
+                            {yatraPackages.map((pkg, index) => (
+                                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                                    <div className="h-full py-2">
+                                        <YatraPackageCard {...pkg} />
+                                    </div>
+                                </CarouselItem>
+                            ))}
+                        </CarouselContent>
+                        <div className="hidden md:block">
+                            <CarouselPrevious className="-left-4 lg:-left-12" />
+                            <CarouselNext className="-right-4 lg:-right-12" />
+                        </div>
+                    </Carousel>
+                </div>
+
                 {/* Accommodation Banners Section */}
                 <div className="container mx-auto px-4 mt-16 mb-8 text-left">
                     <div className="text-center mb-10">
@@ -321,46 +361,6 @@ const Yatra = () => {
 
                 {/* State Destination Map */}
                 <StateDestinationMap temples={temples} />
-
-                {/* Packages Grid */}
-                <div id="packages" className="container mx-auto px-4">
-                    <div className="text-center mb-10">
-                        <h2 className="font-display text-3xl font-bold text-primary">Trending Yatra Packages</h2>
-                        <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-4 rounded-full mb-6" />
-                        <Link to="/exclusive-temple-darshan-packeges">
-                            <Button variant="outline" className="border-orange-500 text-orange-600 hover:bg-orange-50">
-                                View All Packages <ArrowRight className="ml-2 w-4 h-4" />
-                            </Button>
-                        </Link>
-                    </div>
-
-                    <Carousel
-                        opts={{
-                            align: "start",
-                            loop: true,
-                        }}
-                        plugins={[
-                            Autoplay({
-                                delay: 3000,
-                            }),
-                        ]}
-                        className="w-full max-w-6xl mx-auto relative"
-                    >
-                        <CarouselContent>
-                            {yatraPackages.map((pkg, index) => (
-                                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                                    <div className="h-full py-2">
-                                        <YatraPackageCard {...pkg} />
-                                    </div>
-                                </CarouselItem>
-                            ))}
-                        </CarouselContent>
-                        <div className="hidden md:block">
-                            <CarouselPrevious className="-left-4 lg:-left-12" />
-                            <CarouselNext className="-right-4 lg:-right-12" />
-                        </div>
-                    </Carousel>
-                </div>
 
                 {/* Explore by Region */}
                 <div className="bg-stone-100 mt-20 pb-20">

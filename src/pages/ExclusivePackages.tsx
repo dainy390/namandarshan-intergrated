@@ -33,7 +33,7 @@ const yatraPackages = [
     },
     {
         title: "Kedarnath Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kedarnath-300x300_ftg56k.webp",
+        image: "/assets/kedarnath_4k.png",
         duration: "5 Days / 4 Nights",
         location: "Uttarakhand",
         description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
@@ -41,7 +41,7 @@ const yatraPackages = [
     },
     {
         title: "Jagannath Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/7.2-1_oy202e.jpg",
+        image: "/assets/jagannath_4k.png",
         duration: "4 Days / 3 Nights",
         location: "Puri, Odisha",
         description: "Visit the sacred land of Mahaprabhu Jagannath.",
@@ -49,7 +49,7 @@ const yatraPackages = [
     },
     {
         title: "Vrindavan Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Mathura-Vrindavan-Spiritual-haven-for-devotees-Prem-Mandir-Image-3-300x200_epa3t3.webp",
+        image: "/assets/vrindavan_4k.png",
         duration: "3 Days / 2 Nights",
         location: "Uttar Pradesh",
         description: "Experience the divine love of Radha and Krishna in Vrindavan.",

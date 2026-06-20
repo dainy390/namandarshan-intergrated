@@ -157,6 +157,17 @@ const AartiDetailPage = () => {
     return url;
   };
 
+  const isYouTubeUrl = (url: string) => {
+    if (!url) return false;
+    return url.includes("youtube.com") || url.includes("youtu.be");
+  };
+
+  const getResolvedVideoUrl = (url: string) => {
+    if (!url) return "";
+    if (url.startsWith("http://") || url.startsWith("https://")) return url;
+    return getApiUrl(url);
+  };
+
   // Convert slug to readable text
   const formatSlug = (slugText: string) => {
     return slugText
@@ -566,13 +577,23 @@ const AartiDetailPage = () => {
                     </h2>
                   </div>
                   <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video max-w-3xl mx-auto border border-orange-100 bg-black">
-                    <iframe
-                      src={getEmbedUrl(aarti.videoUrl)}
-                      title={aarti.title.english}
-                      className="absolute inset-0 w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
+                    {isYouTubeUrl(aarti.videoUrl) ? (
+                      <iframe
+                        src={getEmbedUrl(aarti.videoUrl)}
+                        title={aarti.title.english}
+                        className="absolute inset-0 w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    ) : (
+                      <video
+                        src={getResolvedVideoUrl(aarti.videoUrl)}
+                        controls
+                        playsInline
+                        preload="auto"
+                        className="absolute inset-0 w-full h-full object-contain"
+                      />
+                    )}
                   </div>
                 </div>
               )}

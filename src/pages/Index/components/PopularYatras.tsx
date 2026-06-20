@@ -13,7 +13,7 @@ const PopularYatras = () => {
       id: "kedarnath",
       title: "Kedarnath Yatra",
       description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
-      image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kedarnath-300x300_ftg56k.webp",
+      image: "/assets/kedarnath_4k.png",
       link: "/kedarnath-yatra",
       duration: "5 Days / 4 Nights",
       location: "Uttarakhand"
@@ -22,7 +22,7 @@ const PopularYatras = () => {
       id: "vrindavan",
       title: "Vrindavan Yatra",
       description: "Experience the divine love of Radha and Krishna in Vrindavan.",
-      image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Mathura-Vrindavan-Spiritual-haven-for-devotees-Prem-Mandir-Image-3-300x200_epa3t3.webp",
+      image: "/assets/vrindavan_4k.png",
       link: "/vrindavan-yatra",
       duration: "3 Days / 2 Nights",
       location: "Uttar Pradesh"

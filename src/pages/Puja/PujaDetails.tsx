@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Helmet } from 'react-helmet-async';
 import { getApiUrl } from "@/utils/api";
-import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight } from "lucide-react";
+import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight, Music, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 import SacredRitualProcess from "./components/SacredRitualProcess";
 import { Button } from "@/components/ui/button";
@@ -101,6 +101,20 @@ const PujaDetails = () => {
                     });
             });
     }, [slug]);
+
+    const getEmbedUrl = (url: string) => {
+        if (!url) return "";
+        if (url.includes("youtube.com/embed/")) return url;
+        if (url.includes("youtube.com/watch?v=")) {
+            const id = url.split("v=")[1]?.split("&")[0];
+            return `https://www.youtube.com/embed/${id}`;
+        }
+        if (url.includes("youtu.be/")) {
+            const id = url.split("youtu.be/")[1]?.split("?")[0];
+            return `https://www.youtube.com/embed/${id}`;
+        }
+        return url;
+    };
 
     const handleOpen = () => {
         setSearchParams(prev => {
@@ -392,6 +406,49 @@ const PujaDetails = () => {
                             <div id="packages" className="scroll-mt-80 lg:hidden">
                                 <PujaPricingTiers onBook={handleBooking} />
                             </div>
+
+                            {/* Audio Player */}
+                            {puja.audioUrl && (
+                                <div id="audio" className="scroll-mt-80 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+                                    <div className="flex items-center gap-3 mb-6">
+                                        <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                                            <Music className="w-6 h-6 text-orange-600" />
+                                        </div>
+                                        <h3 className="font-display text-2xl font-bold text-stone-900">
+                                            Listen to {puja.title}
+                                        </h3>
+                                    </div>
+                                    <div className="bg-stone-50 p-6 rounded-2xl border border-stone-100">
+                                        <audio controls className="w-full">
+                                            <source src={puja.audioUrl} type="audio/mpeg" />
+                                            Your browser does not support the audio element.
+                                        </audio>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Watch Video */}
+                            {puja.videoUrl && (
+                                <div id="video" className="scroll-mt-80 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+                                    <div className="flex items-center gap-3 mb-6">
+                                        <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                                            <Video className="w-6 h-6 text-orange-600" />
+                                        </div>
+                                        <h3 className="font-display text-2xl font-bold text-stone-900">
+                                            Watch {puja.title} Video
+                                        </h3>
+                                    </div>
+                                    <div className="relative rounded-2xl overflow-hidden shadow-md aspect-video max-w-3xl mx-auto border border-stone-100 bg-black">
+                                        <iframe
+                                            src={getEmbedUrl(puja.videoUrl)}
+                                            title={puja.title}
+                                            className="absolute inset-0 w-full h-full"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowFullScreen
+                                        ></iframe>
+                                    </div>
+                                </div>
+                            )}
 
                             <div id="reviews" className="scroll-mt-80">
                                 <PujaTestimonials puja={puja} />
