@@ -14,11 +14,95 @@ import PujaCard from "@/pages/Puja/components/PujaCard";
 import PrasadamCard from "@/pages/Prasadam/components/PrasadamCard";
 import ChadhavaCard from "@/pages/Chadhava/components/ChadhavaCard";
 
+const getTranslatedAarti = (rawAarti: any, isHindi: boolean) => {
+  if (!rawAarti) return null;
+  if (isHindi) return rawAarti;
+
+  const translated = { ...rawAarti };
+
+  if (rawAarti.slug === "शिव-जी-की-आरती–ॐ-जय-शिव-ओंकारा-Lyrics") {
+    translated.title = {
+      hindi: rawAarti.title?.hindi,
+      english: "Shiv Ji Ki Aarti - Om Jai Shiv Omkara"
+    };
+    translated.about = "This Aarti is one of the most popular Aartis of Lord Shiva. Its composition describes the various forms, attributes, and divine glory of Shiva. Through the Aarti, devotees remember the oneness of Lord Shiva, Brahma, and Vishnu, as well as the divine mysteries of the preservation, creation, and destruction of the universe.";
+    translated.spiritualSignificance = `<ul>
+  <li>This Aarti describes both the manifest (Sagun) and unmanifest (Nirakar) forms of Lord Shiva.</li>
+  <li>The Aarti conveys the message of unity among Brahma, Vishnu, and Mahesh (Shiva).</li>
+  <li>Lord Shiva is presented not only as the destroyer of the universe but also as a benevolent and compassionate deity.</li>
+  <li>Singing the Aarti provides peace of mind, stability, and spiritual strength.</li>
+  <li>Devotion to Shiva inspires one to overcome ego, anger, and negative thoughts.</li>
+</ul>`;
+    translated.benefits = [
+      "1. Peace of Mind: Regular recitation of the Aarti calms the mind and helps reduce stress.",
+      "2. Positive Energy: Performing the Shiva Aarti at home increases spiritual atmosphere and positivity.",
+      "3. Protection from Fear and Negativity: Lord Shiva is considered the remover of obstacles. His Aarti increases willpower and courage.",
+      "4. Spiritual Progress: Regular Aarti fosters devotion, meditation, and surrender to God.",
+      "5. Family Peace and Happiness: Performing the Aarti with family enhances mutual love, harmony, and goodwill."
+    ];
+    translated.bestTime = `<h3><strong>In Daily Worship</strong></h3>
+<ul>
+  <li>In the morning after taking a bath</li>
+  <li>In the evening after lighting the lamp</li>
+</ul>
+<h3><strong>On Special Occasions</strong></h3>
+<ul>
+  <li>Mondays</li>
+  <li>Pradosh Vrat</li>
+  <li>Monthly Shivratri</li>
+  <li>Mahashivratri</li>
+  <li>Sawan and Shravan month</li>
+  <li>Kartik month</li>
+  <li>Before starting any important work</li>
+</ul>`;
+    translated.howToSing = `<h3><strong>1. Preparation of Worship Place</strong></h3>
+<ul>
+  <li>Install a Shivling or idol of Lord Shiva.</li>
+  <li>Keep the place clean.</li>
+</ul>
+<h3><strong>2. Worship Materials</strong></h3>
+<ul>
+  <li>Lamp (ghee or oil)</li>
+  <li>Incense sticks</li>
+  <li>Flowers</li>
+  <li>Bael leaves (Belpatra)</li>
+  <li>Water or Holy Ganges water</li>
+  <li>Aarti plate</li>
+</ul>
+<h3><strong>3. Worship Ceremony</strong></h3>
+<ul>
+  <li>Offer water, holy water, bael leaves, and flowers to the Shivling.</li>
+  <li>Chant the mantra "Om Namah Shivaya".</li>
+</ul>
+<h3><strong>4. Perform Aarti</strong></h3>
+<ul>
+  <li>Light the lamp and sing the Aarti.</li>
+  <li>Rotate the Aarti plate clockwise in front of the deity.</li>
+</ul>
+<h3><strong>5. Prayer</strong></h3>
+<ul>
+  <li>Offer prayers after the Aarti according to your faith.</li>
+  <li>Distribute Prasadam.</li>
+</ul>`;
+  }
+
+  if (translated.title?.english && /[\u0900-\u097F]/.test(translated.title.english)) {
+    if (translated.title.english.includes("शिव जी की आरती")) {
+      translated.title = {
+        ...translated.title,
+        english: "Shiv Ji Ki Aarti - Om Jai Shiv Omkara"
+      };
+    }
+  }
+
+  return translated;
+};
+
 const AartiDetailPage = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
 
-  const [aarti, setAarti] = useState<any>(null);
+  const [rawAarti, setRawAarti] = useState<any>(null);
   const [allAartis, setAllAartis] = useState<any[]>([]);
   const [allTemples, setAllTemples] = useState<any[]>([]);
   const [allPujas, setAllPujas] = useState<any[]>([]);
@@ -148,7 +232,7 @@ const AartiDetailPage = () => {
         const result = await response.json();
 
         if(result.success){
-            setAarti(result.data);
+            setRawAarti(result.data);
         }
       } catch (error) {
         console.log(error);
@@ -161,22 +245,24 @@ const AartiDetailPage = () => {
   }, [slug]);
 
   useEffect(() => {
-    if (aarti && allAartis.length > 0) {
-      if (aarti.relatedAartis && aarti.relatedAartis.length > 0) {
-        setSuggestedAartis(aarti.relatedAartis);
+    if (rawAarti && allAartis.length > 0) {
+      if (rawAarti.relatedAartis && rawAarti.relatedAartis.length > 0) {
+        setSuggestedAartis(rawAarti.relatedAartis);
       } else {
-        const random = [...allAartis].filter(a => a.slug !== aarti.slug).sort(() => 0.5 - Math.random()).slice(0, 3).map(a => a.slug);
+        const random = [...allAartis].filter(a => a.slug !== rawAarti.slug).sort(() => 0.5 - Math.random()).slice(0, 3).map(a => a.slug);
         setSuggestedAartis(random);
       }
 
-      if (aarti.relatedBhajans && aarti.relatedBhajans.length > 0) {
-        setSuggestedBhajans(aarti.relatedBhajans);
+      if (rawAarti.relatedBhajans && rawAarti.relatedBhajans.length > 0) {
+        setSuggestedBhajans(rawAarti.relatedBhajans);
       } else {
-        const random = [...allAartis].filter(a => a.slug !== aarti.slug).sort(() => 0.5 - Math.random()).slice(0, 3).map(a => a.slug);
+        const random = [...allAartis].filter(a => a.slug !== rawAarti.slug).sort(() => 0.5 - Math.random()).slice(0, 3).map(a => a.slug);
         setSuggestedBhajans(random);
       }
     }
-  }, [aarti, allAartis]);
+  }, [rawAarti, allAartis]);
+
+  const aarti = getTranslatedAarti(rawAarti, isHindi);
 
   if (loading) {
     return (
@@ -861,7 +947,8 @@ const AartiDetailPage = () => {
                   {suggestedAartis.map((item: any, i: number) => {
                     const isString = typeof item === 'string';
                     const slug = isString ? item : item.slug;
-                    const found = isString ? allAartis.find((a: any) => a.slug === slug) : null;
+                    const foundRaw = isString ? allAartis.find((a: any) => a.slug === slug) : null;
+                    const found = foundRaw ? getTranslatedAarti(foundRaw, isHindi) : null;
                     
                     const title = found 
                       ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title
@@ -913,7 +1000,8 @@ const AartiDetailPage = () => {
                   {suggestedBhajans.map((item: any, i: number) => {
                     const isString = typeof item === 'string';
                     const slug = isString ? item : item.slug;
-                    const found = isString ? allAartis.find((a: any) => a.slug === slug) : null;
+                    const foundRaw = isString ? allAartis.find((a: any) => a.slug === slug) : null;
+                    const found = foundRaw ? getTranslatedAarti(foundRaw, isHindi) : null;
                     
                     const title = found 
                       ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title

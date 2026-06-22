@@ -304,7 +304,9 @@ const AartiPage = () => {
                         </h2>
 
                         <p className="text-orange-100 text-sm mt-1">
-                          {aarti.title.english}
+                          {aarti.title.english && /[\u0900-\u097F]/.test(aarti.title.english) && aarti.slug === "शिव-जी-की-आरती–ॐ-जय-शिव-ओंकारा-Lyrics"
+                            ? "Shiv Ji Ki Aarti - Om Jai Shiv Omkara"
+                            : aarti.title.english}
                         </p>
                       </div>
                     </div>
