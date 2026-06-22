@@ -30,7 +30,6 @@ const AartiDetailPage = () => {
 
   const [loading, setLoading] = useState(true);
 
-<<<<<<< HEAD
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -66,10 +65,9 @@ const AartiDetailPage = () => {
       setProgress(time);
     }
   };
-=======
+
   const [suggestedAartis, setSuggestedAartis] = useState<any[]>([]);
   const [suggestedBhajans, setSuggestedBhajans] = useState<any[]>([]);
->>>>>>> 684afc0 (feat(aarti): Unified Aarti layout with auto-suggest sidebar and rich cards)
 
   useEffect(() => {
     const fetchAllAartis = async () => {
