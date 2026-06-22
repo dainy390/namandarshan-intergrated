@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useParams, Link, useSearchParams } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { useParams, Link, useSearchParams, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
@@ -31,16 +31,20 @@ import InternationalTemple from "../InternationalTemple";
 
 const DarshanBookingPage = () => {
     const { slug } = useParams();
+    const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
     const [temple, setTemple] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const hasScrolledRef = useRef(false);
+    const scrollTimerRef = useRef<any>(null);
 
     // URL Tracking Logic
     const formId = `booking-darshan-${slug}`;
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
 
     const [showBhimashankarNotice, setShowBhimashankarNotice] = useState(false);
-
+    const isYatraTemple = slug === "dwarkadhish-darshan-vipdarshan" || slug === "somnath-jyotirlinga-darshan-vipdarshan";
+    const hideGuidedDarshan = slug === "dwarkadhish-darshan-vipdarshan";
     useEffect(() => {
         if (slug === 'bhimashankar-temple-vipdarshan') {
             setShowBhimashankarNotice(true);
@@ -69,7 +73,9 @@ const DarshanBookingPage = () => {
         }, { replace: true });
     };
 
-    const [activeTab, setActiveTab] = useState("About");
+    const [activeTab, setActiveTab] = useState(() => {
+        return new URLSearchParams(window.location.search).get("tab") || "About";
+    });
 
     const scrollToSection = (sectionId: string) => {
         setActiveTab(sectionId);
@@ -141,20 +147,39 @@ const DarshanBookingPage = () => {
                 }
                 setTemple(data);
                 setLoading(false);
-
-                // Handle hash scroll after data is loaded and DOM is updated
-                const hash = window.location.hash.replace('#', '');
-                if (hash) {
-                    setTimeout(() => {
-                        scrollToSection(hash);
-                    }, 100);
-                }
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
                 setLoading(false);
             });
     }, [slug]);
+
+    useEffect(() => {
+        if (loading || !temple || hasScrolledRef.current) return;
+        const targetSection = searchParams.get("tab") || location.state?.scrollToSection || window.location.hash.replace('#', '');
+        if (targetSection) {
+            hasScrolledRef.current = true;
+            scrollTimerRef.current = setTimeout(() => {
+                scrollToSection(targetSection);
+            }, 200);
+
+            if (searchParams.has("tab")) {
+                setSearchParams(prev => {
+                    const newParams = new URLSearchParams(prev);
+                    newParams.delete("tab");
+                    return newParams;
+                }, { replace: true });
+            }
+        }
+    }, [loading, temple, searchParams, location.state, setSearchParams]);
+
+    useEffect(() => {
+        return () => {
+            if (scrollTimerRef.current) {
+                clearTimeout(scrollTimerRef.current);
+            }
+        };
+    }, []);
 
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
     if (!temple) return <div className="min-h-screen flex items-center justify-center">Temple not found</div>;
@@ -323,7 +348,7 @@ const DarshanBookingPage = () => {
 
                         <div>
                             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                                {pageTitle}
+                                {temple.name}
                             </h1>
                         </div>
 
@@ -361,19 +386,25 @@ const DarshanBookingPage = () => {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4">
+
+                        {!hideGuidedDarshan && (
                             <Button
-                                className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                                onClick={handleOpen}
+                            className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                            onClick={handleOpen}
                             >
-                                Request Darshan Assistance
+                            Book Guided Darshan
                             </Button>
-                            <Link to="/yatra" className="w-full md:w-auto">
-                                <Button
-                                    className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                                >
-                                    Book Full Package
-                                </Button>
-                            </Link>
+                        )}
+
+                        <div className="w-full md:w-auto">
+                            <Button
+                            className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                            onClick={handleOpen}
+                            >
+                            {isYatraTemple ? "Book Full Yatra Package" : "Book Full Package"}
+                            </Button>
+                        </div>
+
                         </div>
                     </div>
                 </div>
@@ -419,18 +450,7 @@ const DarshanBookingPage = () => {
                             <LinkifiedText text={temple.historyArchitectureDesc} className="whitespace-pre-line" />
                         )}
 
-                        {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
-                        <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
-                            <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
-                                Looking for VIP Darshan at {temple.name}?
-                            </h3>
-                            <p className="mb-4">
-                                Many devotees search for VIP Darshan or Special Darshan at {temple.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
-                            </p>
-                            <p>
-                                <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
-                            </p>
-                        </div>
+                      
                     </div>
                 </section>
 
@@ -715,7 +735,7 @@ const DarshanBookingPage = () => {
                             className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
                             onClick={handleOpen}
                         >
-                            Request Darshan Assistance
+                            Book Guided Darshan
                         </Button>
                     </div>
                 </section>
@@ -839,8 +859,21 @@ const DarshanBookingPage = () => {
                             )}
                         </div>
                     </section>
-                )}
 
+                    
+                )}
+                {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
+                <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
+                    <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
+                        Looking for VIP Darshan at {temple.name}?
+                    </h3>
+                    <p className="mb-4">
+                        Many devotees search for VIP Darshan or Special Darshan at {temple.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
+                    </p>
+                    <p>
+                        <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
+                    </p>
+                </div>
             </main>
             <Footer />
         </div >

@@ -2,7 +2,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { ShareGuide } from "@/components/common/ShareGuide";
-import { Flame, Music2, Heart, BookOpen, ArrowRight } from "lucide-react";
+import { Flame, Music2, Heart, BookOpen, ArrowRight, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getApiUrl } from "@/utils/api";
@@ -42,6 +42,8 @@ const sampleAartis = [
 
 const AartiPage = () => {
   const [aarties, setAarties] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterType, setFilterType] = useState<"all" | "aarti" | "bhajan">("all");
 
   useEffect(() => {
     const fetchAarti = async () => {
@@ -57,6 +59,35 @@ const AartiPage = () => {
 
     fetchAarti();
   }, []);
+
+  const filteredAarties = aarties.filter((aarti: any) => {
+    // 1. Search Query
+    const searchLower = searchQuery.toLowerCase();
+    const matchesSearch = 
+      (aarti.title?.english || "").toLowerCase().includes(searchLower) ||
+      (aarti.title?.hindi || "").toLowerCase().includes(searchLower) ||
+      (aarti.deity?.english || "").toLowerCase().includes(searchLower) ||
+      (aarti.deity?.hindi || "").toLowerCase().includes(searchLower) ||
+      (aarti.tags || []).some((tag: string) => tag.toLowerCase().includes(searchLower));
+
+    if (!matchesSearch) return false;
+
+    // 2. Type Filter
+    const englishTitle = (aarti.title?.english || "").toLowerCase();
+    const hindiTitle = (aarti.title?.hindi || "").toLowerCase();
+    const tags = (aarti.tags || []).map((t: string) => t.toLowerCase());
+    
+    const isAarti = 
+      englishTitle.includes("aarti") || 
+      hindiTitle.includes("आरती") || 
+      tags.includes("aarti") || 
+      tags.includes("आरती");
+
+    if (filterType === "aarti") return isAarti;
+    if (filterType === "bhajan") return !isAarti;
+    return true;
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
@@ -158,52 +189,143 @@ const AartiPage = () => {
           </div>
         </div>
 
+        {/* Search and Filter Section */}
+        <div className="container mx-auto px-4 mb-12">
+          <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-orange-100/80 flex flex-col lg:flex-row gap-6 items-center justify-between">
+            {/* Search Input */}
+            <div className="relative w-full lg:max-w-2xl">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="search arti , bhajans"
+                className="w-full pl-12 pr-4 py-4 bg-stone-50 border border-stone-200 rounded-2xl text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all text-base font-medium"
+              />
+            </div>
+
+            {/* Filter Options */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full lg:w-auto">
+              <div className="flex flex-wrap items-center gap-3">
+                {[
+                  { id: "all", label: "All", count: aarties.length },
+                  { 
+                    id: "aarti", 
+                    label: "Aarti", 
+                    count: aarties.filter((a: any) => {
+                      const et = (a.title?.english || "").toLowerCase();
+                      const ht = (a.title?.hindi || "").toLowerCase();
+                      const tg = (a.tags || []).map((t: string) => t.toLowerCase());
+                      return et.includes("aarti") || ht.includes("आरती") || tg.includes("aarti") || tg.includes("आरती");
+                    }).length 
+                  },
+                  { 
+                    id: "bhajan", 
+                    label: "Bhajan", 
+                    count: aarties.filter((a: any) => {
+                      const et = (a.title?.english || "").toLowerCase();
+                      const ht = (a.title?.hindi || "").toLowerCase();
+                      const tg = (a.tags || []).map((t: string) => t.toLowerCase());
+                      return !(et.includes("aarti") || ht.includes("आरती") || tg.includes("aarti") || tg.includes("आरती"));
+                    }).length 
+                  }
+                ].map((option) => (
+                  <label
+                    key={option.id}
+                    className={`flex items-center gap-3 px-5 py-2.5 rounded-xl border text-sm font-black cursor-pointer transition-all duration-300 select-none ${
+                      filterType === option.id
+                        ? "bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-100/50"
+                        : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50 hover:border-stone-300"
+                    }`}
+                  >
+                    <div className="relative flex items-center justify-center">
+                      <input
+                        type="radio"
+                        name="filterType"
+                        value={option.id}
+                        checked={filterType === option.id}
+                        onChange={() => setFilterType(option.id as any)}
+                        className="sr-only"
+                      />
+                      <div className={`w-4.5 h-4.5 rounded-full border-2 flex items-center justify-center transition-all ${
+                        filterType === option.id
+                          ? "border-white bg-white"
+                          : "border-stone-300 bg-stone-50"
+                      }`}>
+                        {filterType === option.id && (
+                          <div className="w-2 h-2 rounded-full bg-orange-600" />
+                        )}
+                      </div>
+                    </div>
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Aarti Cards */}
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-            {aarties.map((aarti) => (
-              <div
-                key={aarti.slug}
-                className="group bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-orange-100"
-              >
-                {/* Image */}
-                <div className="relative h-72 overflow-hidden">
-                  <img
-                    src={aarti.thumbnail}
-                    alt={aarti.title.hindi}
-                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700"
-                  />
+            {filteredAarties.length > 0 ? (
+              filteredAarties.map((aarti) => {
+                const et = (aarti.title?.english || "").toLowerCase();
+                const ht = (aarti.title?.hindi || "").toLowerCase();
+                const tg = (aarti.tags || []).map((t: string) => t.toLowerCase());
+                const isAarti = et.includes("aarti") || ht.includes("आरती") || tg.includes("aarti") || tg.includes("आरती");
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                return (
+                  <div
+                    key={aarti.slug}
+                    className="group bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-orange-100"
+                  >
+                    {/* Image */}
+                    <div className="relative h-72 overflow-hidden">
+                      <img
+                        src={aarti.thumbnail}
+                        alt={aarti.title.hindi}
+                        className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700"
+                      />
 
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <div className="inline-flex items-center gap-2 bg-orange-500/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-white mb-3">
-                      <Flame className="w-3 h-3" />
-                      {aarti.deity.hindi}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                      <div className="absolute bottom-6 left-6 right-6">
+                        <div className="inline-flex items-center gap-2 bg-orange-500/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-white mb-3">
+                          <Flame className="w-3 h-3" />
+                          {aarti.deity.hindi}
+                        </div>
+
+                        <h2 className="text-2xl font-black text-white leading-tight">
+                          {aarti.title.hindi}
+                        </h2>
+
+                        <p className="text-orange-100 text-sm mt-1">
+                          {aarti.title.english}
+                        </p>
+                      </div>
                     </div>
 
-                    <h2 className="text-2xl font-black text-white leading-tight">
-                      {aarti.title.hindi}
-                    </h2>
-
-                    <p className="text-orange-100 text-sm mt-1">
-                      {aarti.title.english}
-                    </p>
+                    {/* Content */}
+                    <div className="p-7">
+                      <Link
+                        to={`/bhajan-aarti/${aarti.slug}`}
+                        className="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors"
+                      >
+                        {isAarti ? "Read Full Aarti" : "Read Full Bhajan"}
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-7">
-                  <Link
-                    to={`/media/aarti/${aarti.slug}`}
-                    className="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors"
-                  >
-                    Read Full Aarti
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
+                );
+              })
+            ) : (
+              <div className="col-span-full bg-white rounded-[32px] p-16 text-center border border-orange-100 shadow-sm max-w-lg mx-auto">
+                <Flame className="w-12 h-12 text-stone-300 mx-auto mb-4" />
+                <h3 className="text-xl font-black text-stone-800">No hymns found</h3>
+                <p className="text-stone-500 text-sm mt-1">Try adjusting your search query or filter selection.</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </main>

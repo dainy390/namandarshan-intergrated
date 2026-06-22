@@ -24,6 +24,7 @@ export const getApiBaseUrl = () => {
 
     // 2. Development Mode (Localhost)
     const devUrl = trimTrailingSlash(envBaseUrl || DEFAULT_DEV_API_BASE_URL);
+    // const devUrl = "https://api.namandarshan.com";
     return devUrl;
 };
 

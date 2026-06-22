@@ -10,20 +10,6 @@ import debounce from "lodash/debounce";
 import { useCallback } from "react";
 import { getApiUrl } from "@/utils/api";
 
-const loadScript = (src) => {
-  return new Promise((resolve) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.onload = () => {
-      resolve(true);
-    };
-    script.onerror = () => {
-      resolve(false);
-    };
-    document.body.appendChild(script);
-  });
-};
-
 const BookNow = () => {
   const { id } = useParams();
   const [isLoading, setIsLoading] = useState(false);
@@ -54,9 +40,10 @@ const BookNow = () => {
 
   useEffect(() => {
     let fetchBookingDetails = async () => {
-      let res = await fetch(getApiUrl(`/api/package/${id}`), {
+      const phoneNumber = localStorage.getItem("phoneNumber");
+      let res = await fetch(getApiUrl(`/api/package/${phoneNumber}`), {
         method: "GET",
-        headers: { "Content-Type": "application/json", "x-user-id": user._id },
+        headers: { "Content-Type": "application/json" },
       });
       if (res.ok) {
         let data = await res.json();
@@ -66,7 +53,7 @@ const BookNow = () => {
       }
     };
     fetchBookingDetails();
-  }, [id]);
+  }, []);
 
   useEffect(() => {
     if (!user || !orderDetail) return;
@@ -150,8 +137,8 @@ const BookNow = () => {
 
       await fetch(getApiUrl(`/api/package/remove-item/${orderDetail._id}`), {
         method: "PUT",
-        headers: { "Content-Type": "application/json", "x-user-id": user._id },
-        body: JSON.stringify({ itemId, userId: user._id }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId }),
       });
     } catch (err) {
       console.error(err);
@@ -169,21 +156,21 @@ const BookNow = () => {
       //     headers: { "Content-Type": "application/json" },
       //     body: JSON.stringify(orderData)
       // });
-
-      const res = await fetch(getApiUrl(`/api/package/${id}/create-payment`), {
+      let phoneNumber = localStorage.getItem("phoneNumber");
+      console.log("Calling Create Payment API for Package ID");
+      const res = await fetch(getApiUrl(`/api/package/${phoneNumber}/create-payment`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
 
       if (res.ok) {
         const data = await res.json();
-        console.log("Payment Creation Response:", data);
         const options = {
           key: import.meta.env.VITE_RZP_KEY_ID,
           amount: data.amount,
           currency: data.currency,
-          name: "Your Company Name",
-          description: "Test Transaction",
+          name: "Namandarshan",
+          description: "Booking Payment",
           order_id: data.razorpayOrderId,
           prefill: {
             name: "Your Name",
@@ -194,11 +181,21 @@ const BookNow = () => {
             color: "#ff0000",
           },
           handler: function (response) {
+
+            
+            console.log("=== HANDLER FIRED ===");
+            console.log(response);
+
+            console.log(
+              "Verify URL:",
+              getApiUrl("/api/package/verify-payment"),
+            );
+
+
             fetch(getApiUrl("/api/package/verify-payment"), {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                "x-user-id": user._id,
               },
               body: JSON.stringify({
                 packageId: data.packageId,
@@ -213,7 +210,7 @@ const BookNow = () => {
                   navigate("/thank-you", {
                     state: {
                       whatsappLink: `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(
-                        `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${user.name}\n*Booking ID:* ${id}\n\nPlease confirm my booking and provide further details.`,
+                        `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${data.order.name}\n*Booking ID:* ${data.order._id}\n\nPlease confirm my booking and provide further details.`,
                       )}&type=phone_number&app_absent=0`,
                       returnUrl: `/`,
                     },
@@ -229,15 +226,6 @@ const BookNow = () => {
               });
           },
         };
-
-        const RazScriptRes = await loadScript(
-          "https://checkout.razorpay.com/v1/checkout.js",
-        );
-
-        if (!RazScriptRes) {
-          alert("Razropay failed to load!!");
-          return;
-        }
 
         const rzp = new window.Razorpay(options);
 
@@ -347,7 +335,7 @@ const BookNow = () => {
                   >
                     <div>
                       <h3 className="text-xl font-semibold">
-                        {item.serviceName || "Service"}
+                        {item.serviceType || "Service"}
                       </h3>
 
                       {item.type === "order" && (

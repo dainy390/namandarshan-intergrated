@@ -17,11 +17,17 @@ const Disclaimer = () => {
                         <p className="leading-relaxed text-lg">
                             NamanDarshan provides professional pilgrimage assistance, ritual coordination, and darshan guidance services. Please be advised that NamanDarshan is an independent facilitator and is not affiliated with, nor a representative of, any temple trust or government authority.
                         </p>
+
                         <p className="leading-relaxed text-lg">
                             We do not offer, sell, or guarantee "VIP Darshan" tickets, priority access, or special entry passes. All darshan access, queue management, and ritual protocols are determined exclusively by the respective temple authorities and are subject to their rules, daily schedules, and real-time availability.
                         </p>
+
                         <p className="leading-relaxed text-lg">
                             Our services are limited to the professional facilitation, logistics, and guidance of your visit. By booking with us, you acknowledge that you are engaging a private service provider for assistance and coordination, not a direct provider of temple entry.
+                        </p>
+
+                        <p className="leading-relaxed text-lg">
+                            NamanDarshan operates solely as a technology-enabled platform that facilitates connections between pilgrims and independent third-party service providers. We do not directly deliver, supervise, or control the services rendered by such individuals, and accordingly, NamanDarshan shall not be held responsible or liable for any act, omission, conduct, or outcome attributable to any third-party provider engaged through our platform.
                         </p>
                     </div>
                 </div>

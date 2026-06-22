@@ -394,6 +394,57 @@ const PujaDetails = () => {
 
                         {/* Right Column - Sticky Sidebar */}
                         <div className="hidden lg:block w-full lg:w-[35%] space-y-6 lg:sticky lg:top-[340px]">
+                            {/* Quick Book Card */}
+                            <div className="bg-gradient-to-br from-orange-600 to-amber-700 text-white p-6 rounded-2xl shadow-md border border-orange-500/20 space-y-5 relative overflow-hidden">
+                                {/* Decorative elements */}
+                                <div className="absolute -right-8 -bottom-8 w-24 h-24 bg-white/10 rounded-full blur-xl pointer-events-none" />
+                                <div className="absolute -left-8 -top-8 w-24 h-24 bg-amber-500/20 rounded-full blur-xl pointer-events-none" />
+                                
+                                <div className="relative space-y-4">
+                                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-black uppercase tracking-wider">
+                                        <Sparkles className="w-3.5 h-3.5 text-yellow-300 fill-yellow-300" />
+                                        Fast & Secure Booking
+                                    </div>
+                                    
+                                    <div className="space-y-1">
+                                        <h4 className="font-display text-lg font-black leading-tight">
+                                            Ready to perform your puja?
+                                        </h4>
+                                        <p className="text-white/80 text-xs leading-relaxed font-medium">
+                                            Select your preference and submit Sankalp details to secure your spot.
+                                        </p>
+                                    </div>
+                                    
+                                    <div className="space-y-2.5 pt-2">
+                                        <div className="flex items-center gap-2.5 text-xs font-semibold">
+                                            <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                                                ✓
+                                            </div>
+                                            <span>Personalized Sankalp (Name & Gotra)</span>
+                                        </div>
+                                        <div className="flex items-center gap-2.5 text-xs font-semibold">
+                                            <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                                                ✓
+                                            </div>
+                                            <span>Full Video Proof Provided</span>
+                                        </div>
+                                        <div className="flex items-center gap-2.5 text-xs font-semibold">
+                                            <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                                                ✓
+                                            </div>
+                                            <span>Blessed Prasad Home Delivery</span>
+                                        </div>
+                                    </div>
+
+                                    <Button
+                                        onClick={() => handleBooking("online", "Individual")}
+                                        className="w-full bg-white text-orange-700 hover:bg-orange-50 hover:text-orange-850 font-black py-5 rounded-xl shadow-lg transition-transform hover:scale-[1.02]"
+                                    >
+                                        Book Puja Now
+                                    </Button>
+                                </div>
+                            </div>
+
                             {/* 1. Related Pujas Sidebar Widget */}
                             <RelatedPujas currentSlug={slug} variant="sidebar" />
                         </div>

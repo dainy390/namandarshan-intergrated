@@ -3,6 +3,7 @@ import { MapPin, CheckCircle2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
+import { useNavigate } from "react-router-dom";
 
 interface DarshanCardProps {
     name: string;
@@ -13,12 +14,13 @@ interface DarshanCardProps {
 }
 
 import { generateSlug } from "@/utils/slugUtils";
+import { s } from "node_modules/vite/dist/node/types.d-aGj9QkWt";
 
 const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const uniqueId = slug || generateSlug(name, "darshan");
     const formId = `booking-darshan-${uniqueId}`;
-
+    const navigate = useNavigate();
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
 
     useEffect(() => {
@@ -82,11 +84,16 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                                 View Details
                             </Button>
                         </Link>
-                        <Button
-                            className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white shadow-md font-semibold text-lg py-6"
-                            onClick={handleOpen}
+                       <Button
+                        className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white shadow-md font-semibold text-lg py-6"
+                        onClick={() => {
+                           handleOpen();
+                        }}
                         >
-                            Request Darshan Assistance
+                            {slug === "dwarkadhish-darshan-vipdarshan" ||
+                            slug === "somnath-jyotirlinga-darshan-vipdarshan"
+                                ? "Book Full Yatra Package"
+                                : "Book Guided Darshan"}
                         </Button>
                     </div>
                 </div>

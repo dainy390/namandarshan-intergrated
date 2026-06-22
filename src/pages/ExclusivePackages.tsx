@@ -113,6 +113,7 @@ const ExclusivePackages = () => {
                         onStateChange={setSelectedState}
                         states={states}
                         placeholder="Search packages..."
+                        selectedState={selectedState}
                     />
 
                     {/* Packages Grid */}

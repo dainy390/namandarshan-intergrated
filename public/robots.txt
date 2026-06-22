@@ -23,6 +23,20 @@ Disallow: /*/feed/
 Disallow: /*uc_content_tabs*
 Disallow: /wp-json/
 Disallow: /langs/
+Disallow: /wp-content/
+Disallow: /yatra_testing/
+Disallow: /testing/
+Disallow: /add-ons/
+Disallow: /elementor-hf/
+Disallow: /crm-logout/
+Disallow: /pages
+Disallow: /pages/
+Disallow: /uttarakhand-prasadam
+Disallow: /search*
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /baidyanath-temple
+Disallow: /baidyanath-temple/
 
 Allow: /wp-content/uploads/
 
