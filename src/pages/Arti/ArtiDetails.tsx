@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 
-import { Flame, BookOpen, Languages, Sparkles } from "lucide-react";
+import { Flame, BookOpen, Languages, Sparkles, Play, Pause } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
+import { Button } from "react-day-picker";
 
 const AartiDetailPage = () => {
   const { slug } = useParams();
@@ -17,6 +18,42 @@ const AartiDetailPage = () => {
   const [isHindi, setIsHindi] = useState(true);
 
   const [loading, setLoading] = useState(true);
+
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const togglePlay = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  const handleTimeUpdate = () => {
+    if (audioRef.current) {
+      setProgress(audioRef.current.currentTime);
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    if (audioRef.current) {
+      setDuration(audioRef.current.duration);
+    }
+  };
+
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const time = Number(e.target.value);
+    if (audioRef.current) {
+      audioRef.current.currentTime = time;
+      setProgress(time);
+    }
+  };
 
   useEffect(() => {
     const fetchAarti = async () => {
@@ -74,9 +111,9 @@ const AartiDetailPage = () => {
               alt={aarti.title.english}
               className="w-full h-[500px] object-contain"
             />
-
+          
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
-
+              
             <div className="absolute bottom-0 left-0 right-0 p-8 md:p-14 text-white">
               <div className="inline-flex items-center gap-2 bg-orange-500/90 backdrop-blur-md px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] mb-5">
                 <Flame className="w-4 h-4" />
@@ -88,11 +125,50 @@ const AartiDetailPage = () => {
                 {isHindi ? aarti.title.hindi : aarti.title.english}
               </h1>
 
-              <p className="text-orange-100 text-lg max-w-2xl">
+              <p className="text-orange-100 text-lg max-w-2xl mb-8">
                 {isHindi
                   ? "भक्ति, श्रद्धा और आध्यात्मिक ऊर्जा से भरपूर आरती"
                   : "A devotional aarti filled with faith, positivity and divine energy"}
               </p>
+
+              {aarti.audioUrl && (
+                <div className="flex flex-col gap-4 max-w-3xl">
+                  <div className="flex items-center gap-4">
+                    <button 
+                      onClick={togglePlay}
+                      className="w-14 h-14 flex-shrink-0 bg-orange-500 hover:bg-orange-600 text-white rounded-full flex items-center justify-center transition-transform hover:scale-105 shadow-lg"
+                    >
+                      {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
+                    </button>
+                    
+                    <div className="flex-grow flex items-center gap-3">
+                      <span className="text-xs font-medium w-10 text-right">
+                        {Math.floor(progress / 60)}:{(Math.floor(progress % 60)).toString().padStart(2, '0')}
+                      </span>
+                      <input 
+                        type="range" 
+                        min={0} 
+                        max={duration || 100} 
+                        value={progress} 
+                        onChange={handleSeek}
+                        className="w-full h-2 bg-white/30 rounded-lg appearance-none cursor-pointer accent-orange-500"
+                      />
+                      <span className="text-xs font-medium w-10">
+                        {Math.floor(duration / 60)}:{(Math.floor(duration % 60)).toString().padStart(2, '0')}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <audio 
+                    ref={audioRef}
+                    src={aarti.audioUrl} 
+                    onTimeUpdate={handleTimeUpdate}
+                    onLoadedMetadata={handleLoadedMetadata}
+                    onEnded={() => setIsPlaying(false)}
+                    className="hidden"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </section>

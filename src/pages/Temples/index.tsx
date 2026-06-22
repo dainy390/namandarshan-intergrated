@@ -93,25 +93,27 @@ const Temples = () => {
         const matchesSearch = temple.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
             temple.location?.toLowerCase().includes(searchQuery.toLowerCase());
 
-        // Category Filter Logic
-        // If "All International" is selected, show ALL international temples
+        // 1. All International selected
         if (selectedInternational === "all_international") {
             return matchesSearch && isInternational;
         }
 
-        // If a specific International location is selected, ONLY show international temples matching that location
+        // 2. A specific International location selected
         if (selectedInternational !== "all") {
             return matchesSearch && isInternational && temple.location?.includes(selectedInternational);
         }
 
-        // If a Domestic State is selected, ONLY show domestic temples matching that state
+        // 3. All States selected (show ALL domestic temples)
+        if (selectedState === "all_states") {
+            return matchesSearch && !isInternational;
+        }
+
+        // 4. A specific State selected
         if (selectedState !== "all") {
             return matchesSearch && !isInternational && temple.location?.includes(selectedState);
         }
 
-        // If NO filter is selected (all/all), show EVERYTHING? Or just Domestic?
-        // Usually "All Temples" implies everything.
-        // But if user wants to see "Domestic" vs "International", they use the dropdowns.
+        // 5. No filter active — show everything
         return matchesSearch;
     });
 

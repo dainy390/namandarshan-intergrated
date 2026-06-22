@@ -47,7 +47,7 @@ const Prasadam = () => {
     const filteredPrasadams = prasadams.filter((item: any) => {
         const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             item.templeName.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || item.location?.includes(selectedState);
+        const matchesState = selectedState === "all" || selectedState === "all_states" || item.location?.includes(selectedState);
         return matchesSearch && matchesState;
     });
 

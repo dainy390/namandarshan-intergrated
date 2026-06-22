@@ -54,7 +54,7 @@ const Chadhava = () => {
         const matchesSearch = offering.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
             offering.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
             offering.templeName.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || offering.templeName === selectedState; // Using templeName as "State" filter
+        const matchesState = selectedState === "all" || selectedState === "all_states" ||offering.templeName === selectedState;
         return matchesSearch && matchesState;
     });
 

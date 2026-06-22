@@ -35,6 +35,7 @@ const Footer = () => {
     { name: "News & Events", href: "/news-events" },
     { name: "Blogs", href: "/blogs" },
     { name: "Gallery", href: "/gallery" },
+    {name:"Media", href:"/media/aarti"},
     { name: "Volunteer", href: "/volunteer" },
     { name: "Privacy Policy", href: "/privacy-policy" },
     { name: "Terms & Conditions", href: "/terms-conditions" },
