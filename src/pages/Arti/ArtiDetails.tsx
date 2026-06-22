@@ -1086,23 +1086,7 @@ const AartiDetailPage = () => {
           </div>
         </div>
 
-        {/* Tags */}
-        <section className="container mx-auto px-4 mt-14">
-          <div className="bg-white rounded-[32px] p-8 shadow-sm border border-orange-100">
-            <h3 className="text-2xl font-black text-stone-900 mb-6">Tags</h3>
 
-            <div className="flex flex-wrap gap-3">
-              {aarti.tags.map((tag: string, index: number) => (
-                <span
-                  key={index}
-                  className="px-4 py-2 rounded-full bg-orange-100 text-orange-700 text-sm font-bold"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />
