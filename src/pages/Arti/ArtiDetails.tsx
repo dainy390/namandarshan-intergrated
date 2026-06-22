@@ -762,7 +762,44 @@ const AartiDetailPage = () => {
         ) : (
           /* LEGACY LAYOUT FALLBACK */
             <div className="space-y-10">
-              {aarti.sections.map((section: any, index: number) => (
+              {(aarti.sections || [])
+                .filter((section: any) => {
+                  const headingEnglish = (section.heading?.english || "").toLowerCase();
+                  const headingHindi = (section.heading?.hindi || "").toLowerCase();
+                  
+                  if (isHindi) {
+                    // Hindi Mode:
+                    // 1. Hide if no Hindi content
+                    const hasHindiContent = section.content?.hindi && section.content.hindi.filter((l: string) => l && l.trim() !== "").length > 0;
+                    if (!hasHindiContent) return false;
+                    
+                    // 2. Hide if heading specifically points to English / Roman / Transliteration
+                    if (
+                      headingEnglish.includes("english") || 
+                      headingEnglish.includes("roman") || 
+                      headingEnglish.includes("transliteration") ||
+                      headingHindi.includes("अंग्रेजी") ||
+                      headingHindi.includes("इंग्लिश")
+                    ) {
+                      return false;
+                    }
+                  } else {
+                    // English Mode:
+                    // 1. Hide if no English content
+                    const hasEnglishContent = section.content?.english && section.content.english.filter((l: string) => l && l.trim() !== "").length > 0;
+                    if (!hasEnglishContent) return false;
+                    
+                    // 2. Hide if heading specifically points to Hindi
+                    if (
+                      headingEnglish.includes("hindi") ||
+                      headingHindi.includes("हिंदी")
+                    ) {
+                      return false;
+                    }
+                  }
+                  return true;
+                })
+                .map((section: any, index: number) => (
                 <div
                   key={index}
                   className="bg-white rounded-[32px] p-8 md:p-10 shadow-sm border border-orange-100"
