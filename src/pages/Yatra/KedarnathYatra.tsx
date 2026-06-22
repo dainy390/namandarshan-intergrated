@@ -94,7 +94,7 @@ const KedarnathYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="/assets/kedarnath_4k.png"
+                        src="/images/kedarnath-yatra-banner.jpg"
                         alt="Kedarnath Yatra"
                         className="w-full h-full object-cover"
                     />

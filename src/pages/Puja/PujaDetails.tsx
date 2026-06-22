@@ -262,9 +262,9 @@ const PujaDetails = () => {
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
             />
             <Header />
-            <main className="flex-grow pt-[148px] lg:pt-[198px]">
+            <main className="flex-grow" style={{ paddingTop: "var(--header-height, 148px)" }}>
                 {/* Breadcrumbs - Non-sticky on Mobile, Sticky on Desktop */}
-                <div className="relative lg:sticky lg:top-[198px] z-40 bg-[#fffdf4] py-3 border-b border-stone-200 shadow-sm w-full mb-8">
+                <div className="puja-breadcrumbs-sticky z-40 bg-[#fffdf4] py-3 border-b border-stone-200 shadow-sm w-full mb-8">
                     <div className="container mx-auto px-4 max-w-7xl">
                         {/* Breadcrumb and Share */}
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -314,7 +314,7 @@ const PujaDetails = () => {
                 <div id="puja-content-start" />
 
                 {/* Full-width Sticky Nav Anchors - Sticky Block 2 */}
-                <div className="sticky top-[140px] lg:top-[278px] z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-12">
+                <div className="puja-tabs-sticky z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-12">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <div id="puja-tabs-nav" className="flex justify-between items-center text-sm font-bold text-stone-500 overflow-x-auto whitespace-nowrap gap-6 no-scrollbar pt-3">
                             {[

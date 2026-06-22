@@ -360,7 +360,10 @@ const AartiDetailPage = () => {
                       About {aarti.title.english}
                     </h2>
                   </div>
-                  <p className="text-stone-700 leading-relaxed text-lg whitespace-pre-wrap">{aarti.about}</p>
+                  <div 
+                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
+                    dangerouslySetInnerHTML={{ __html: aarti.about }}
+                  />
                 </div>
               )}
 
@@ -417,7 +420,10 @@ const AartiDetailPage = () => {
                       English Meaning of {aarti.title.english}
                     </h2>
                   </div>
-                  <p className="text-stone-700 leading-relaxed text-lg whitespace-pre-wrap">{aarti.englishMeaning}</p>
+                  <div 
+                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
+                    dangerouslySetInnerHTML={{ __html: aarti.englishMeaning }}
+                  />
                 </div>
               )}
 
@@ -432,7 +438,10 @@ const AartiDetailPage = () => {
                       Spiritual Significance of {aarti.title.english}
                     </h2>
                   </div>
-                  <p className="text-stone-700 leading-relaxed text-lg whitespace-pre-wrap">{aarti.spiritualSignificance}</p>
+                  <div 
+                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
+                    dangerouslySetInnerHTML={{ __html: aarti.spiritualSignificance }}
+                  />
                 </div>
               )}
 
@@ -469,7 +478,10 @@ const AartiDetailPage = () => {
                       Best Time to Sing {aarti.title.english}
                     </h2>
                   </div>
-                  <p className="text-stone-700 leading-relaxed text-lg whitespace-pre-wrap">{aarti.bestTime}</p>
+                  <div 
+                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
+                    dangerouslySetInnerHTML={{ __html: aarti.bestTime }}
+                  />
                 </div>
               )}
 
@@ -484,7 +496,10 @@ const AartiDetailPage = () => {
                       How to Sing {aarti.title.english} Correctly
                     </h2>
                   </div>
-                  <p className="text-stone-700 leading-relaxed text-lg whitespace-pre-wrap">{aarti.howToSing}</p>
+                  <div 
+                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
+                    dangerouslySetInnerHTML={{ __html: aarti.howToSing }}
+                  />
                 </div>
               )}
 
@@ -499,7 +514,10 @@ const AartiDetailPage = () => {
                       Which Deity is Worshipped Through This Bhajan?
                     </h2>
                   </div>
-                  <p className="text-stone-700 leading-relaxed text-lg whitespace-pre-wrap">{aarti.deityWorshipped}</p>
+                  <div 
+                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
+                    dangerouslySetInnerHTML={{ __html: aarti.deityWorshipped }}
+                  />
                 </div>
               )}
 
@@ -536,7 +554,10 @@ const AartiDetailPage = () => {
                       What This Bhajan Teaches Us
                     </h2>
                   </div>
-                  <p className="text-stone-700 leading-relaxed text-lg whitespace-pre-wrap">{aarti.teachings}</p>
+                  <div 
+                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
+                    dangerouslySetInnerHTML={{ __html: aarti.teachings }}
+                  />
                 </div>
               )}
 

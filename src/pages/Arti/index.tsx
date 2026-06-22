@@ -77,11 +77,12 @@ const AartiPage = () => {
     const hindiTitle = (aarti.title?.hindi || "").toLowerCase();
     const tags = (aarti.tags || []).map((t: string) => t.toLowerCase());
     
-    const isAarti = 
-      englishTitle.includes("aarti") || 
-      hindiTitle.includes("आरती") || 
-      tags.includes("aarti") || 
-      tags.includes("आरती");
+    const isAarti = aarti.type
+      ? aarti.type === "aarti"
+      : (englishTitle.includes("aarti") || 
+         hindiTitle.includes("आरती") || 
+         tags.includes("aarti") || 
+         tags.includes("आरती"));
 
     if (filterType === "aarti") return isAarti;
     if (filterType === "bhajan") return !isAarti;
@@ -269,11 +270,13 @@ const AartiPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {filteredAarties.length > 0 ? (
-              filteredAarties.map((aarti) => {
+              filteredAarties.map((aarti: any) => {
                 const et = (aarti.title?.english || "").toLowerCase();
                 const ht = (aarti.title?.hindi || "").toLowerCase();
                 const tg = (aarti.tags || []).map((t: string) => t.toLowerCase());
-                const isAarti = et.includes("aarti") || ht.includes("आरती") || tg.includes("aarti") || tg.includes("आरती");
+                const isAarti = aarti.type
+                  ? aarti.type === "aarti"
+                  : (et.includes("aarti") || ht.includes("आरती") || tg.includes("aarti") || tg.includes("आरती"));
 
                 return (
                   <div

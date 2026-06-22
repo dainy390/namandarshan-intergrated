@@ -25,7 +25,7 @@ import StateDestinationMap from "./components/StateDestinationMap";
 const yatraPackages = [
     {
         title: "Char Dham Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/badrinath-2-300x225_kqgg5s.jpg",
+        image: "/images/chardham-yatra-banner.jpg",
         duration: "11 Days / 10 Nights",
         location: "Uttarakhand",
         description: "One of the most sacred Hindu pilgrimages covering four divine abodes.",
@@ -41,7 +41,7 @@ const yatraPackages = [
     },
     {
         title: "Ayodhya Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/ram-murti_hlfmqw.jpg",
+        image: "/images/ayodhya-yatra-banner.jpg",
         duration: "3 Days / 2 Nights",
         location: "Ayodhya, UP",
         description: "The birthplace of Lord Ram and spiritual capital of devotion.",
@@ -49,7 +49,7 @@ const yatraPackages = [
     },
     {
         title: "Kedarnath Yatra",
-        image: "/assets/kedarnath_4k.png",
+        image: "/images/kedarnath-yatra-banner.jpg",
         duration: "5 Days / 4 Nights",
         location: "Uttarakhand",
         description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
