@@ -241,6 +241,14 @@ const Header = () => {
                   >
                     Zodiac Signs
                   </Link>
+
+                  <Link
+                    to="/astro-call"
+                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
+                    onClick={() => setIsAstroDropdownOpen(false)}
+                  >
+                    Astro Call
+                  </Link>
                 </div>
               </div>
             </div>
